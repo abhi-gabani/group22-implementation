@@ -1,4 +1,4 @@
 package net.iczelia.tile
 
-class BasicTileProperties {
+class BasicTileProperties (val id: Int, val coordinate: Coordinate, val shape: TileShape){
 }
