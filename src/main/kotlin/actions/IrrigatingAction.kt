@@ -6,7 +6,7 @@ import net.iczelia.tile.Tile
 class IrrigatingAction {
 
     companion object {
-        fun execute(m: Machine, t: Tile) {
+        fun execute(machine: Machine, tile: Tile) {
 
         }
     }

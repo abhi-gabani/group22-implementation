@@ -1,4 +1,4 @@
-package net.iczelia.entity
+package net.iczelia.actions
 
 enum class ActionType {
     SOWING,

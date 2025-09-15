@@ -8,7 +8,7 @@ import net.iczelia.tile.Tile
 class HarvestingAction {
 
     companion object {
-        fun execute(m: Machine, f: Farm, t: Tile, tick: Tick) {
+        fun execute(machine: Machine, farm: Farm, tile: Tile, tick: Tick) {
 
         }
     }

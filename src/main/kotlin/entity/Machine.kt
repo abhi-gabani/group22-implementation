@@ -1,5 +1,6 @@
 package net.iczelia.entity
 
+import net.iczelia.actions.ActionType
 import net.iczelia.simulation.Farm
 import net.iczelia.tile.Plant
 import net.iczelia.tile.PlantType
