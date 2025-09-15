@@ -3,6 +3,8 @@ package net.iczelia.simulation
 import net.iczelia.entity.Cloud
 import net.iczelia.incident.Incident
 import net.iczelia.tile.Coordinate
+import net.iczelia.tile.FieldTile
+import net.iczelia.tile.PlantationTile
 import net.iczelia.tile.Tick
 import net.iczelia.tile.Tile
 
@@ -67,6 +69,11 @@ class Environment {
         return null
     }
 
+    /**
+     * return the tile by a given id if exists otherwise null
+     * @param: tileId
+     * return: Tile?
+     */
     fun getTileById(id: Int): Tile?  {
         for(tile in tiles.values){
             if (tile.id == id) return tile
@@ -82,10 +89,14 @@ class Environment {
         return tiles.values.toList()
     }
 
-
-
-
-
-
+    /**
+     * return the list of all the tiles that a plant can grow
+     * @return List<PlantableTiles>
+     */
+    fun getAllPlantableTiles(): List<Tile> {
+        val allTiles = this.getAllTiles()
+        val plantableTiles = allTiles.filter{ it -> it is PlantationTile || it is FieldTile}
+        return plantableTiles
+    }
 
 }
