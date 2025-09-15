@@ -38,8 +38,7 @@ abstract class Tile(id: Int,
     }
 
     fun resetSunlight(month: Month) {
-        val (_, _, sunlight) = month
-        this.sunlight = sunlight
+        this.sunlight = month.sunlightHours
     }
 
     
