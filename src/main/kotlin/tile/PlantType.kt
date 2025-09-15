@@ -1,4 +1,12 @@
 package net.iczelia.tile
 
-class PlantType {
+enum class PlantType {
+    POTATO,
+    WHEAT,
+    OAT,
+    PUMPKIN,
+    APPLE,
+    GRAPE,
+    ALMOND,
+    CHERRY
 }
