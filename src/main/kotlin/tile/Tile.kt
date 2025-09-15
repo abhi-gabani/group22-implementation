@@ -3,7 +3,7 @@ package net.iczelia.tile
 import kotlin.math.max
 import kotlin.math.min
 
-abstract class Tile(id: Int,
+abstract class Tile(val id: Int,
                     val coordinate: Coordinate,
                     var airflow: Direction?,
                     val capacity: Int?,
