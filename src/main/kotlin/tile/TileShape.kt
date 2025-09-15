@@ -1,4 +1,9 @@
 package net.iczelia.tile
 
-class TileShape {
+/**
+ * Spec-mandated shape of a tile.
+ */
+enum class TileShape {
+    SQUARE,
+    OCTAGON
 }
