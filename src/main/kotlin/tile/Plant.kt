@@ -25,7 +25,8 @@ abstract class Plant(private val plantType: PlantType) {
         harvestPerTile -= (50 * ((moistureLevel - moistureRequired) / 100).toInt());
     }
 
-    protected fun applyPollinationBonus (){
+    protected open fun applyPollinationBonus (tick: Tick){
+        //TODO Logic Implementation
         harvestPerTile = (harvestPerTile * pollinationEffect).toLong();
     }
 
