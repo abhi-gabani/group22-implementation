@@ -7,7 +7,7 @@ import net.iczelia.tile.Tile
 class MowingAction {
 
     companion object {
-        fun execute(m: Machine, t: Tile, tick: Tick): Void{
+        fun execute(m: Machine, t: Tile, tick: Tick) {
 
         }
     }

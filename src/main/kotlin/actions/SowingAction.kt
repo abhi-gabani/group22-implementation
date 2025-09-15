@@ -5,7 +5,9 @@ import net.iczelia.tile.Tick
 import net.iczelia.tile.Tile
 
 class SowingAction {
-    companion object{
-        fun execute(m: Machine, t: Tile, tick: Tick): Void {}
+    companion object {
+        fun execute(m: Machine, t: Tile, tick: Tick) {
+            
+        }
     }
 }
