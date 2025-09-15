@@ -1,17 +1,15 @@
 package net.iczelia.entity
 
-import net.iczelia.actions.ActionType
+import net.iczelia.actions.*
 import net.iczelia.simulation.Farm
-import net.iczelia.tile.Plant
-import net.iczelia.tile.PlantType
-import net.iczelia.tile.Tile
+import net.iczelia.tile.*
 
 class Machine(
     val id: Int,
     private val availableActions: Set<ActionType>,
     private val availablePlantTypes: Set<PlantType>,
     private val usageDuration: Int,
-    private val location: Tile
+    private var location: Tile
 ) {
     var totalHarvest: Long? = null
 
@@ -21,13 +19,38 @@ class Machine(
 
     /** performs specific action available to the machine to target location and resumes with continuous action */
     fun performAction(
-        action: ActionType,
+        actionType: ActionType,
         plant: Plant?,
         tile: Tile,
         availableTiles: MutableList<Tile>,
         farm: Farm,
+        tick: Tick,
         remainingDays: Int
     ) {
+        // check preconditions first: target tile should be reachable and action has to be performed completely in remaining time
+        if (BFS.isReachable(location, tile) && remainingDays >= usageDuration) {
+            // execute action on current tile
+            when (actionType) {
+                ActionType.SOWING -> SowingAction.execute(this, tile, plant, tick)
+                ActionType.HARVESTING -> HarvestingAction.execute(this, farm, tile, tick)
+                ActionType.IRRIGATING -> IrrigatingAction.execute(this, tile)
+                ActionType.MOWING -> MowingAction.execute(this, tile, tick)
+                ActionType.CUTTING -> CuttingAction.execute(this, tile, tick)
+                ActionType.WEEDING -> WeedingAction.execute(this, tile, tick)
+            }
+
+            // mark tile as processed move machine to it
+            availableTiles.remove(tile)
+            location = tile
+
+            // check if more tiles are in radius of 2 to perform continuous action on
+            // assuming `BFS.tilesInRadius` returns in order of lowest id
+            val nextTile = BFS.tilesInRadius(tile, 2).intersect(availableTiles.toSet()).elementAtOrNull(0)
+
+            if (nextTile != null) {
+                // TODO: implement continous action stuff
+            }
+        }
     }
 
     /** tries to move machine back to shed and updates latest associated. unsuccessful if machine has harvest and has to travers over village tiles*/
