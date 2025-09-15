@@ -1,5 +1,6 @@
 package net.iczelia.simulation
 
+import net.iczelia.entity.ActionType
 import net.iczelia.entity.Machine
 import net.iczelia.tile.PlantType
 import net.iczelia.tile.Tick
@@ -58,41 +59,41 @@ class Farm (
         return consideredSowingPlans
     }
 
-    private fun SowableTiles(plan : SowingPlan) : MutableList<Tile> {
-        return
+    private fun sowableTiles(plan : SowingPlan) : MutableList<Tile> {
+        TODO()
     }
 
     private fun chooseMachine(action : ActionType,
                               availableMachines : MutableList<Machine>,
                               plant: PlantType) : Machine? {
-        return
+        TODO()
     }
 
     private fun getHarvestablePlantationTiles(tick : Tick) : MutableList<Tile> {
-        return
+        TODO()
     }
 
     private fun getHarvestableFieldTiles(tick : Tick) : MutableList<Tile> {
-        return
+        TODO()
     }
 
     private fun getCuttablePlantationTiles(tick : Tick) : MutableList<Tile> {
-        return
+        TODO()
     }
 
     private fun getIrrigationPlantationTiles(tick : Tick) : MutableList<Tile> {
-        return
+        TODO()
     }
 
     private fun getIrrigationFieldTiles(tick : Tick) : MutableList<Tile> {
-        return
+        TODO()
     }
 
     private fun getWeedingFieldTiles(tick : Tick) : MutableList<Tile> {
-        return
+        TODO()
     }
 
     private fun getMowingPlantationTiles(tick : Tick) : MutableList<Tile> {
-        return
+        TODO()
     }
 }
