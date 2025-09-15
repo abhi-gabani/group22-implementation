@@ -30,14 +30,15 @@ abstract class Tile(val id: Int,
         }
     }
 
-    fun reduceSunligh(diff: Int){
+    fun reduceSunlight(diff: Int){
         if(sunlight != null){
             sunlight = max(sunlight!! - diff, 0)
         }
     }
 
     fun resetSunlight(month: Month) {
-        this.sunlight = month.sunlightHours
+        if (this.sunlight != null)
+            this.sunlight = month.sunlightHours
     }
 
     
