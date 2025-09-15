@@ -1,6 +1,6 @@
 package net.iczelia.tile
 
-abstract class FieldPlant(val plantType: PlantType) : Plant(plantType) {
+abstract class FieldPlant(private val plantType: PlantType) : Plant(plantType) {
     protected var sowingWeeks: List<Int> = ArrayList();
     protected var weedingWeeks: List<Int> = ArrayList();
 
