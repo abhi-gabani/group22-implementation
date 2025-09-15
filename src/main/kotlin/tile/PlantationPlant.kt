@@ -109,4 +109,10 @@ abstract class PlantationPlant (private val plantType: PlantType) : Plant(plantT
         assert(mowingWeeks.contains(tick.currentTick), { "Mowing can't be applied" })
         this.lastActionTick.set(ActionType.MOWING, tick.currentTick)
     }
+
+    /**
+     * this method is called in every year tick 21 to reset everything and also set the ticks
+     * to the new year
+     */
+    abstract fun reset();
 }
