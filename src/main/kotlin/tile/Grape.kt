@@ -5,5 +5,19 @@ import net.iczelia.entity.ActionType
 class Grape(): PlantationPlant(PlantType.GRAPE) {
     override fun applyPollinationBonus(tick: Tick) {}
 
+    override fun applyHarvestDelayDamage(tick: Tick) {
+        TODO("Not yet implemented")
+    }
 
+    override fun isActionRequired(action: ActionType, tick: Tick) {
+        TODO("Not yet implemented")
+    }
+
+    override fun isActionDelayed(action: ActionType, tick: Tick) {
+        TODO("Not yet implemented")
+    }
+
+    override fun applyAnimalAttackDamage(tick: Tick) {
+        super.applyAnimalAttackDamage(tick)
+    }
 }
