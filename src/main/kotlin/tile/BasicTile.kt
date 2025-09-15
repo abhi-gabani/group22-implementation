@@ -6,7 +6,8 @@ class BasicTile (private val p: BasicTileProperties, val type: BasicTileType, ha
     null,
     null,
     null,
-
+    p.shape,
+    hasShed
 ) {
 
 }
