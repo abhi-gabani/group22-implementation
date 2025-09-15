@@ -3,36 +3,6 @@ package net.iczelia.logger
 import net.iczelia.simulation.Environment
 import net.iczelia.tile.Tick
 
-/*
-+ logSimulationStart(tick: Tick): void
-+ logSimulationEnd(tick: Tick): void
-+ logTickStart(tick: Tick): void
-+ logSoilMoistureBelowThreshold( fieldTiles: Int, plantationTiles: Int): void
-+ logCloudRained(cloudId: Int, tileId: Int, amount: Int): void
-+ logCloudMoved(cloudId: Int, cloudWaterContent: Int, fromTileId: Int, toTileId: Int): void
-+ logCloudSunlightChange(cloudId: Int, newSunlight: Int): void
-+ logCloudUnion(cloudId1: Int, cloudId2: Int, newCloudId: Int, amountOfWater: Int, duration: Int, tileId: Int): void
-+ logCloudStuckDissipated(cloudId: Int, tileId: Int): void
-+ logCloudDurationDissipated(cloudId: Int, tileId: Int): void
-+ logCloudPosition(cloudId: Int, tileId: Int, sunLight: Int): void
-+ logFarmActionStarted(farmId: Int): void
-+ logFarmSowingPlans(farmId: Int, planId: List<Int>): void
-+ logFarmMachineAction(machineId: Int, action: ActionType, tileId: Int, duration: Int): void
-+ logFarmMachineSowed(machineId: Int, plantType: PlantType, planId: Int): void
-+ logFarmMachineHarvested(machineId: Int, amount: Int, plantType: PlantType): void
-+ logFarmMachineReturnToShed(machineId: Int, shedTileId: Int): void
-+ logFarmMachineFailedToReturnToShed(machineId: Int): void
-+ logFarmMachineUnloadedHarvest(machineId: Int, amount: Int, plantType: PlantType): void
-+ logFarmActionEnded(farmId: Int): void
-+ logIncidentTriggered(incidentId: Int, incidentName: String, affectedTiles: List<Int>): void
-+ logRequiredActionsNotPerformed(tileId: Int, missing: Set<ActionType>): void
-+ logHarvestEstimateChanged(tileId: Int, plantType: PlantType, newEstimate: Int): void
-- logSimulationStatisticsStart(): void
-- logSimulationStatisticsFarmHarvestTotal(farmId: Int, total: Int): void
-- logSimulationStatisticsFarmHarvestByPlant(farmId: Int, plantType: PlantType, total: Int): void
-- logSimulationStatisticsTotalRemainingHarvestEstimate(total: Int): void
- */
-
 class Logger {
     private var logLevel: LogLevel = LogLevel.DEBUG
     private var output = java.io.PrintWriter(System.out, true)
@@ -136,16 +106,16 @@ class Logger {
     fun logHarvestEstimateChanged(tileId: Int, plantType: String, newEstimate: Int) {
         log(LogLevel.INFO, "Harvest Estimate: Harvest estimate on tile $tileId changed to $newEstimate g of $plantType.")
     }
-    fun logSimulationStatisticsStart() {
+    private fun logSimulationStatisticsStart() {
         log(LogLevel.IMPORTANT, "Simulation Info: Simulation statistics are calculated.")
     }
-    fun logSimulationStatisticsFarmHarvestTotal(farmId: Int, total: Int) {
+    private fun logSimulationStatisticsFarmHarvestTotal(farmId: Int, total: Int) {
         log(LogLevel.IMPORTANT, "Simulation Statistics: Farm $farmId collected $total g of harvest.")
     }
-    fun logSimulationStatisticsFarmHarvestByPlant(plantType: String, total: Int) {
+    private fun logSimulationStatisticsFarmHarvestByPlant(plantType: String, total: Int) {
         log(LogLevel.IMPORTANT, "Simulation Statistics: Total amount of $plantType harvested: $total g.")
     }
-    fun logSimulationStatisticsTotalRemainingHarvestEstimate(total: Int) {
+    private fun logSimulationStatisticsTotalRemainingHarvestEstimate(total: Int) {
         log(LogLevel.IMPORTANT, "Simulation Statistics: Total harvest estimate still in fields and plantations: $total g.")
     }
 }
