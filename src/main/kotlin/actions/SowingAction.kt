@@ -6,8 +6,8 @@ import net.iczelia.tile.Tile
 
 class SowingAction {
     companion object {
-        fun execute(m: Machine, t: Tile, tick: Tick) {
-            
+        fun execute(machine: Machine, tile: Tile,plant:Plant, tick: Tick) {
+
         }
     }
 }
