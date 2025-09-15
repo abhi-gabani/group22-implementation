@@ -3,7 +3,7 @@ package net.iczelia.tile
 import kotlin.math.pow
 import net.iczelia.entity.ActionType
 
-abstract class Plant(val plantType: PlantType) {
+abstract class Plant(private val plantType: PlantType) {
     protected var moistureRequired = 0;
     protected var sunLightOptimal = 0;
     var harvestPerTile: Long = 0;
@@ -29,13 +29,11 @@ abstract class Plant(val plantType: PlantType) {
         harvestPerTile = (harvestPerTile * pollinationEffect).toLong();
     }
 
-    fun isPlantAlive() {}
-
     abstract fun updateHarvestEstimate (parentTile: Tile, tick: Tick)
     abstract fun isActionRequired(action: ActionType, tick: Tick)
     abstract fun isActionDelayed(action: ActionType, tick: Tick)
     abstract fun harvestApplied(tick: Tick)
-    protected abstract fun applyHarvestDelayDamage(tick: Tick): Void
-    protected abstract fun applyAnimalAttackDamage(tick: Tick): Void
+    protected abstract fun applyHarvestDelayDamage(tick: Tick)
+    protected abstract fun applyAnimalAttackDamage(tick: Tick)
 
 }
