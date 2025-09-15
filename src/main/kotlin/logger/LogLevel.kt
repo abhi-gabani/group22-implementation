@@ -1,4 +1,7 @@
 package net.iczelia.logger
 
-class LogLevel {
+enum class LogLevel {
+    DEBUG,
+    INFO,
+    IMPORTANT
 }

@@ -1,4 +1,9 @@
 package net.iczelia.tile
 
-class BasicTileType {
+enum class BasicTileType {
+    FARMSTEAD,
+    FOREST,
+    MEADOW,
+    ROAD,
+    VILLAGE
 }

@@ -1,4 +1,10 @@
 package net.iczelia.entity
 
-class ActionType {
+enum class ActionType {
+    SOWING,
+    CUTTING,
+    MOWING,
+    WEEDING,
+    HARVESTING,
+    IRRIGATING
 }
