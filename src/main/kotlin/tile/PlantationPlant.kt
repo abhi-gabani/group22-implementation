@@ -1,4 +1,112 @@
 package net.iczelia.tile
 
-class PlantationPlant {
+import net.iczelia.entity.ActionType
+
+abstract class PlantationPlant (private val plantType: PlantType) : Plant(plantType) {
+    protected var cuttingWeeks: List<Int> = ArrayList();
+    protected var mowingWeeks: List<Int> = ArrayList();
+
+    /**
+     * applies the damage of missing the cutting
+     * in case of no delay no damage is applied
+     * @param tick
+     * @return void
+     *
+     */
+    protected fun applyCuttingDelayDamage(tick: Tick) {
+        val lastCut: Int? = this.lastActionTick.get(ActionType.CUTTING)
+        val firstCuttingTick = cuttingWeeks.min()
+        val lastCuttingTick = cuttingWeeks.max()
+        // if we haven't performed cutting or it was for the last iteration
+        if(lastCut == null || lastCut!! < firstCuttingTick) {
+            val currentTick = tick.currentTick
+            // if currentTick == lastCuttingTick then we missed the cutting
+            if(currentTick == lastCuttingTick){
+                this.harvestPerTile /= 2        // apply 50% damage
+            }
+        }
+    }
+    /**
+     * applies the damage of missing the cutting
+     * @param tick
+     * @return void
+     * in case of no delay no damage is applied
+     */
+    protected fun applyMowingDelayDamage(tick: Tick) {
+        val currentTick = tick.currentTick
+        // if the current tick is in the mowing tick
+        if (mowingWeeks.contains(currentTick)){
+            val lastMow = this.lastActionTick.get(ActionType.MOWING)
+            // if we didn't do cutting this tick even though we had to
+            if (lastMow != null && currentTick != lastMow!!) {
+                this.harvestPerTile = (this.harvestPerTile * 0.9).toLong()  // apply 10% damage
+            }
+        }
+    }
+
+    /**
+     * @param tick
+     * @return void
+     * apply 10% damage for animal attack (except grape which we override in Grape class)
+     * in case of no attack no damage is applied
+     */
+    override fun applyAnimalAttackDamage(tick: Tick) {
+        val currentTick = tick.currentTick
+        val bearAttackTime = this.lastAnimalAttack.currentTick
+        if (currentTick == bearAttackTime){
+            this.harvestPerTile = (this.harvestPerTile * 0.9).toLong()
+        }
+    }
+
+    /**
+     * @param parentTile    to get the moisture and sunlight of the tile
+     * @return void         applies all the damages
+     */
+    override fun updateHarvestEstimate(parentTile: Tile, tick: Tick) {
+        // apply extra sunlight
+        val tileSunlight = parentTile.sunlight
+        val sunlightDiff = tileSunlight!! - sunLightOptimal     // since the tile is a plantation !! is ok
+        this.applyExtraSunLightPenalty(sunlightDiff)
+
+        // apply moisture damage
+        val tileMoisture = parentTile.moisture
+        this.applyMoistureDamage(tileMoisture!!)    // since tile is a plantation !! is ok
+
+        applyCuttingDelayDamage(tick)
+        applyMowingDelayDamage(tick)
+        this.applyHarvestDelayDamage(tick)
+
+        this.applyAnimalAttackDamage(tick)
+        this.applyPollinationBonus(tick)
+    }
+
+    /**
+     * sets the lastActionTick(harvesting) to the current tick and the estimated harvest to 0
+     * @param tick
+     * @return void
+     */
+    override fun harvestApplied(tick: Tick) {
+        this.lastActionTick.set(ActionType.HARVESTING, tick.currentTick)
+        this.harvestPerTile = 0
+    }
+
+    /**
+     * sets the lastActionTick(cutting) to the current tick
+     * @param tick
+     * @return void
+     */
+    fun cuttingApplied(tick: Tick) {
+        assert(cuttingWeeks.contains(tick.currentTick), { "Cutting can't be applied" })
+        this.lastActionTick.set(ActionType.CUTTING, tick.currentTick)
+    }
+
+    /**
+     * sets the lastActionTick(mowing) to the current tick
+     * @param tick
+     * @return void
+     */
+    fun mowingApplied(tick: Tick) {
+        assert(mowingWeeks.contains(tick.currentTick), { "Mowing can't be applied" })
+        this.lastActionTick.set(ActionType.MOWING, tick.currentTick)
+    }
 }

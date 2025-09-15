@@ -1,4 +1,17 @@
 package net.iczelia.tile
 
-class Almond {
+import net.iczelia.entity.ActionType
+
+class Almond(): PlantationPlant(PlantType.ALMOND) {
+    override fun applyHarvestDelayDamage(tick: Tick) {
+        TODO("Not yet implemented")
+    }
+
+    override fun isActionRequired(action: ActionType, tick: Tick) {
+        TODO("Not yet implemented")
+    }
+
+    override fun isActionDelayed(action: ActionType, tick: Tick) {
+        TODO("Not yet implemented")
+    }
 }
