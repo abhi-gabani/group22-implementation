@@ -9,7 +9,6 @@ abstract class Tile(id: Int,
                     val capacity: Int?,
                     var plant: Plant?,
                     val shape: TileShape,
-                    val possiblePlants: List<Plant>,
                     val hasShed: Boolean
     ) {
     var neighbours: Map<Direction, Tile> = HashMap()
@@ -38,8 +37,7 @@ abstract class Tile(id: Int,
     }
 
     fun resetSunlight(month: Month) {
-        val (_, _, sunlight) = month
-        this.sunlight = sunlight
+        this.sunlight = month.sunlightHours
     }
 
     
