@@ -6,14 +6,13 @@ class FieldTile (val b : BasicTileProperties,
     plant, shape = TileShape.OCTAGON, hasShed = false) {
     var fallowUntilTick : Tick = Tick(0, 0, 0)
 
-    val possiblePlants = mutableSetOf<Plant>(PlantType.OAT, PlantType.POTATO, PlantType.WHEAT, PlantType.APPLE)
-
+    val possiblePlants = mutableSetOf<PlantType>(PlantType.OAT, PlantType.POTATO, PlantType.WHEAT, PlantType.APPLE)
 
     fun canSow(tick : Tick) : Boolean {
-        return
+        TODO()
     }
 
     fun setFallowUntilTick(value : Int) : Unit{
-        fallowUntilTick = value
+        TODO()
     }
 }

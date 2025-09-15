@@ -7,7 +7,7 @@ class PlantationTile(val b : BasicTileProperties,
     var permanantlyDead: Boolean = false
 
     fun isHarvestable(tick : Tick) : Boolean {
-        return
+        TODO()
     }
 
     fun markdead(){
