@@ -1,6 +1,6 @@
 package net.iczelia.simulation
 
-import net.iczelia.entity.ActionType
+import net.iczelia.actions.ActionType
 import net.iczelia.entity.Machine
 import net.iczelia.tile.PlantType
 import net.iczelia.tile.Tick
@@ -95,5 +95,11 @@ class Farm (
 
     private fun getMowingPlantationTiles(tick : Tick) : MutableList<Tile> {
         TODO()
+    }
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Farm) return false
+        return id == other.id
     }
 }
