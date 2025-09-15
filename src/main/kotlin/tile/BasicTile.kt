@@ -1,13 +1,16 @@
 package net.iczelia.tile
 
-class BasicTile (private val p: BasicTileProperties, val type: BasicTileType, hasShed: Boolean): Tile(
+import net.iczelia.simulation.Farm
+
+class BasicTile (private val p: BasicTileProperties, val type: BasicTileType, hasShed: Boolean, owner: Farm): Tile(
     p.id,
     p.coordinate,
     null,
     null,
     null,
     p.shape,
-    hasShed
+    hasShed,
+    owner
 ) {
 
 }

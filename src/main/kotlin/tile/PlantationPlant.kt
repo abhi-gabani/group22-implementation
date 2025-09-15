@@ -1,6 +1,6 @@
 package net.iczelia.tile
 
-import net.iczelia.entity.ActionType
+import net.iczelia.actions.ActionType
 
 abstract class PlantationPlant (private val plantType: PlantType) : Plant(plantType) {
     protected var cuttingWeeks: List<Int> = ArrayList();
@@ -14,11 +14,11 @@ abstract class PlantationPlant (private val plantType: PlantType) : Plant(plantT
      *
      */
     protected fun applyCuttingDelayDamage(tick: Tick) {
-        val lastCut: Int? = this.lastActionTick.get(ActionType.CUTTING)
+        val lastCut: Int? = this.lastActionTick[ActionType.CUTTING]
         val firstCuttingTick = cuttingWeeks.min()
         val lastCuttingTick = cuttingWeeks.max()
         // if we haven't performed cutting or it was for the last iteration
-        if(lastCut == null || lastCut!! < firstCuttingTick) {
+        if(lastCut == null || lastCut < firstCuttingTick) {
             val currentTick = tick.currentTick
             // if currentTick == lastCuttingTick then we missed the cutting
             if(currentTick == lastCuttingTick){
@@ -36,7 +36,7 @@ abstract class PlantationPlant (private val plantType: PlantType) : Plant(plantT
         val currentTick = tick.currentTick
         // if the current tick is in the mowing tick
         if (mowingWeeks.contains(currentTick)){
-            val lastMow = this.lastActionTick.get(ActionType.MOWING)
+            val lastMow = this.lastActionTick[ActionType.MOWING]
             // if we didn't do cutting this tick even though we had to
             if (lastMow != null && currentTick != lastMow!!) {
                 this.harvestPerTile = (this.harvestPerTile * 0.9).toLong()  // apply 10% damage
@@ -109,4 +109,10 @@ abstract class PlantationPlant (private val plantType: PlantType) : Plant(plantT
         assert(mowingWeeks.contains(tick.currentTick), { "Mowing can't be applied" })
         this.lastActionTick.set(ActionType.MOWING, tick.currentTick)
     }
+
+    /**
+     * this method is called in every year tick 21 to reset everything and also set the ticks
+     * to the new year
+     */
+    abstract fun reset();
 }

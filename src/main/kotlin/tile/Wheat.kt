@@ -1,6 +1,6 @@
 package net.iczelia.tile
 
-import net.iczelia.entity.ActionType
+import net.iczelia.actions.ActionType
 
 class Wheat(): FieldPlant(PlantType.WHEAT) {
     override fun applyPollinationBonus(tick: Tick) {}
