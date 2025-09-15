@@ -32,9 +32,9 @@ class Machine(
     /** tries to move machine back to shed and updates latest associated. unsuccessful if machine has harvest and has to travers over village tiles*/
     private fun moveToShed(farm: Farm): Unit {}
 
-    /**  */
-    public fun increaseTotalHarvest(harvest: Long): Unit {}
+    /** updates total harvest collect */
+    private fun increaseTotalHarvest(harvest: Long): Unit {}
 
-    /**  */
+    /** resets total harvest collected and plant processed */
     private fun unloadHarvest(): Unit {}
 }
