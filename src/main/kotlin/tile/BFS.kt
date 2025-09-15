@@ -8,7 +8,8 @@ class BFS {
             if (start == goal) return listOf(start)
 
             val visited = mutableSetOf(start)
-            val parent = mutableMapOf<Tile, Tile?>().apply { this[start] = null }
+            val parent = mutableMapOf<Tile, Tile?>()
+            parent[start] = null
             val q: ArrayDeque<Tile> = ArrayDeque()
             q.addLast(start)
 
