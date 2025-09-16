@@ -13,6 +13,8 @@ class Environment {
     val farms: MutableList<Farm> = ArrayList()
     val clouds: MutableList<Cloud> = ArrayList()
     val incidents: MutableList<Incident> = ArrayList()
+
+    // tick will be initialized at the beginning of the run method in Simulator class
     var tick = Tick(0, 0, 0)
 
     /**

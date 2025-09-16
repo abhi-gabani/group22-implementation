@@ -1,13 +1,13 @@
-package net.iczelia.simulation
 
 import net.iczelia.incident.Incident
+import net.iczelia.simulation.Environment
 import net.iczelia.tile.Month
 import net.iczelia.tile.PlantationPlant
 import net.iczelia.tile.Tick
 import net.iczelia.tile.Tile
 import sun.jvm.hotspot.HelloWorld.e
 
-class Simulator(private var environment: Environment, startTick: Tick) {
+class Simulator(private var environment: Environment, private val startTick: Tick) {
 
 
     /**
@@ -124,13 +124,16 @@ class Simulator(private var environment: Environment, startTick: Tick) {
      * @return
      */
     fun run(maxTicks: Int) {
+        environment.tick = startTick
+
         repeat(maxTicks) {
             val allTiles = environment.getAllTiles()
             val tick = environment.tick
             if (tick.currentYearTick == 21) {
                 for (tile in allTiles){
                     val plant = tile.plant
-                    val plantationPlant = plant as? PlantationPlant  // if plant is not a plantation then plantationPlant = null
+                    // if plant is not a plantation then plantationPlant = null
+                    val plantationPlant = plant as? PlantationPlant
                     plantationPlant?.reset()
                 }
             }
