@@ -127,16 +127,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         environment.tick = startTick
 
         repeat(maxTicks) {
-            val allTiles = environment.getAllTiles()
-            val tick = environment.tick
-            if (tick.currentYearTick == 21) {
-                for (tile in allTiles){
-                    val plant = tile.plant
-                    // if plant is not a plantation then plantationPlant = null
-                    val plantationPlant = plant as? PlantationPlant
-                    plantationPlant?.reset()
-                }
-            }
+            // TODO: Plantation plants must be reset in each november
             tick()
         }
     }
