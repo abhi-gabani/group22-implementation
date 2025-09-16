@@ -1,6 +1,6 @@
 package net.iczelia.tile
 
-import net.iczelia.entity.ActionType
+import net.iczelia.actions.ActionType
 
 class Almond(): PlantationPlant(PlantType.ALMOND) {
     override fun applyHarvestDelayDamage(tick: Tick) {

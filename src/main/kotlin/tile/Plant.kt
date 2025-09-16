@@ -1,7 +1,7 @@
 package net.iczelia.tile
 
 import kotlin.math.pow
-import net.iczelia.entity.ActionType
+import net.iczelia.actions.ActionType
 
 abstract class Plant(private val plantType: PlantType) {
     protected var moistureRequired = 0;

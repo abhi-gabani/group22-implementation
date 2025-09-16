@@ -1,6 +1,6 @@
 package net.iczelia.tile
 
-import net.iczelia.entity.ActionType
+import net.iczelia.actions.ActionType
 
 class Grape(): PlantationPlant(PlantType.GRAPE) {
     override fun applyPollinationBonus(tick: Tick) {}

@@ -1,5 +1,6 @@
 package net.iczelia.tile
 
+import net.iczelia.simulation.Farm
 import kotlin.math.max
 import kotlin.math.min
 
@@ -9,7 +10,8 @@ abstract class Tile(val id: Int,
                     val capacity: Int?,
                     var plant: Plant?,
                     val shape: TileShape,
-                    val hasShed: Boolean
+                    val hasShed: Boolean,
+                    val owner: Farm
     ) {
     var neighbours: Map<Direction, Tile> = HashMap()
     var moisture: Int? = capacity
@@ -17,6 +19,10 @@ abstract class Tile(val id: Int,
 
     fun getNeighbour(direction: Direction): Tile? {
         return neighbours.getOrDefault(direction, null)
+    }
+
+    fun getNeighbours(): List<Tile> {
+        return neighbours.values.toList()
     }
 
     fun reduceMoisture(diff: Int){
@@ -41,7 +47,10 @@ abstract class Tile(val id: Int,
             this.sunlight = month.sunlightHours
     }
 
-    
-
-
+    // Equals: just check by id
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Tile) return false
+        return id == other.id
+    }
 }
