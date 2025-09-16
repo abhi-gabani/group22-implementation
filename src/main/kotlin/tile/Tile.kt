@@ -11,7 +11,6 @@ abstract class Tile(val id: Int,
                     var plant: Plant?,
                     val shape: TileShape,
                     val hasShed: Boolean,
-                    val owner: Farm
     ) {
     var neighbours: Map<Direction, Tile> = HashMap()
     var moisture: Int? = capacity
