@@ -8,7 +8,7 @@ abstract class Plant(private val plantType: PlantType) {
     protected var sunLightOptimal = 0;
     var harvestPerTile: Long = 0;
     protected var bloomWeeks = ArrayList<Int>()
-    protected var harvestWeeks = ArrayList<Int>();
+    var harvestWeeks = ArrayList<Int>();
     protected var pollinationWeeks = ArrayList<Int>();
     var lastPollination = Tick(0, 0, 0);
     var lastAnimalAttack = Tick(0, 0, 0);

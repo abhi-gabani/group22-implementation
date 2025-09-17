@@ -1,16 +1,17 @@
 package net.iczelia.tile
 
 class PlantationTile(val b : BasicTileProperties,
-                     plant: Plant?,
+                     plant: Plant,
                      ) : Tile (b.id, b.coordinate, airflow = null, capacity = null,
     plant, shape = TileShape.OCTAGON, hasShed = false) {
-    var permanantlyDead: Boolean = false
+    var permanentlyDead: Boolean = false
 
     fun isHarvestable(tick : Tick) : Boolean {
-        TODO()
+        if (tick.currentYearTick in plant!!.harvestWeeks)
+            return true else return false
     }
 
-    fun markdead(){
-        permanantlyDead = true
+    fun markDead(){
+        permanentlyDead = true
     }
 }
