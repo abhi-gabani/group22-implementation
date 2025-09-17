@@ -8,20 +8,12 @@ import net.iczelia.tile.Tile
 
 class Farm (
     val id : Int,
-    val name : String,
-    val ownedTiles : MutableList<Tile>,
-    val ownedMachines : MutableList<Machine>,
-    val consideredSowingPlans: MutableList<SowingPlan>,
-    val recordedHarvest: MutableMap<PlantType, Int>
-    ){
-    constructor(id: Int, name: String) : this(
-        id,
-        name,
-        ownedTiles = mutableListOf<Tile>(),
-        ownedMachines = mutableListOf<Machine>(),
-        consideredSowingPlans = mutableListOf<SowingPlan>(),
-        recordedHarvest = mutableMapOf<PlantType, Int>()
-    )
+    private val name : String,
+    ) {
+    private val ownedTiles: MutableList<Tile> = mutableListOf()
+    private val ownedMachines: MutableList<Machine> = mutableListOf()
+    private val consideredSowingPlans: MutableList<SowingPlan> = mutableListOf()
+    private val recordedHarvest: MutableMap<PlantType, Int> = mutableMapOf()
 
     private fun moveMachines(e : Environment) : Unit {
         return
