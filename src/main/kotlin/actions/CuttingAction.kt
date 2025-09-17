@@ -5,10 +5,9 @@ import net.iczelia.tile.Tick
 import net.iczelia.tile.Tile
 
 class CuttingAction {
-
-    companion object {
-        fun execute(machine: Machine, tile: Tile, tick: Tick) {
-
+    companion object{
+        fun execute (m: Machine, t: Tile, tick: Tick) : Unit {
+            TODO()
         }
     }
 }
