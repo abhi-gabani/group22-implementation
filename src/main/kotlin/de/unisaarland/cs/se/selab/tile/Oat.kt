@@ -2,7 +2,7 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-class Oat (): FieldPlant(PlantType.OAT) {
+class Oat() : FieldPlant(PlantType.OAT) {
 
     override fun applyPollinationBonus(tick: Tick) {}
 

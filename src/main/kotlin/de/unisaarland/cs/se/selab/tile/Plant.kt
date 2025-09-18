@@ -1,7 +1,7 @@
 package de.unisaarland.cs.se.selab.tile
 
-import kotlin.math.pow
 import de.unisaarland.cs.se.selab.actions.ActionType
+import kotlin.math.pow
 
 abstract class Plant(private val plantType: PlantType) {
     var moistureRequired = 0;
@@ -24,12 +24,12 @@ abstract class Plant(private val plantType: PlantType) {
         harvestPerTile -= (50 * ((moistureLevel - moistureRequired) / 100).toInt());
     }
 
-    protected open fun applyPollinationBonus (tick: Tick){
+    protected open fun applyPollinationBonus(tick: Tick) {
         //TODO Logic Implementation
         harvestPerTile = (harvestPerTile * pollinationEffect).toLong();
     }
 
-    abstract fun updateHarvestEstimate (parentTile: Tile, tick: Tick)
+    abstract fun updateHarvestEstimate(parentTile: Tile, tick: Tick)
     abstract fun isActionRequired(action: ActionType, tick: Tick): Boolean
     abstract fun isActionDelayed(action: ActionType, tick: Tick)
     abstract fun harvestApplied(tick: Tick)
