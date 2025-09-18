@@ -13,9 +13,7 @@ class Environment {
     val farms: MutableList<Farm> = ArrayList()
     val clouds: MutableList<Cloud> = ArrayList()
     val incidents: MutableList<Incident> = ArrayList()
-    companion object {
-        var tick = Tick(0, 0, 0)
-    }
+    var tick = Tick(0, 0, 0)
 
     /**
      * return the tile with the given coordinate or null if it doesn't exist

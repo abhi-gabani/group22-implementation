@@ -97,7 +97,7 @@ abstract class PlantationPlant (private val plantType: PlantType) : Plant(plantT
      */
     fun cuttingApplied(tick: Tick) {
         assert(cuttingWeeks.contains(tick.currentTick), { "Cutting can't be applied" })
-        this.lastActionTick.set(ActionType.CUTTING, tick.currentTick)
+        this.lastActionTick[ActionType.CUTTING] = tick.currentTick
     }
 
     /**
@@ -107,7 +107,7 @@ abstract class PlantationPlant (private val plantType: PlantType) : Plant(plantT
      */
     fun mowingApplied(tick: Tick) {
         assert(mowingWeeks.contains(tick.currentTick), { "Mowing can't be applied" })
-        this.lastActionTick.set(ActionType.MOWING, tick.currentTick)
+        this.lastActionTick[ActionType.MOWING] = tick.currentTick
     }
 
     /**
