@@ -101,6 +101,8 @@ class Machine(
 
         // log if machine successfully returned to shed
         Logger.getInstance().logFarmMachineReturnToShed(id, latestShed.id)
+
+        unloadHarvest()
     }
 
     /** updates total harvest collect */
@@ -108,6 +110,14 @@ class Machine(
         totalHarvest += harvest
     }
 
-    /** resets total harvest collected and plant processed */
-    private fun unloadHarvest() {}
+    /** logs collected harvest and resets processed harvest and plant */
+    private fun unloadHarvest() {
+        // log if we were actually able to collect harvest
+        if (totalHarvest > 0 && plant != null) {
+            Logger.getInstance().logFarmMachineUnloadedHarvest(id, totalHarvest.toInt(), plant!!.name)
+        }
+
+        totalHarvest = 0
+        plant = null
+    }
 }
