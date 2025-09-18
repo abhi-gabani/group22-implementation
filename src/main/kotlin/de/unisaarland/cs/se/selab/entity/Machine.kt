@@ -8,7 +8,7 @@ class Machine(
     val id: Int,
     private val availableActions: Set<ActionType>,
     private val availablePlantTypes: Set<PlantType>,
-    private val usageDuration: Int,
+    val usageDuration: Int,
     private var location: Tile
 ) {
     var totalHarvest: Long? = null
@@ -57,7 +57,7 @@ class Machine(
     private fun moveToShed(farm: Farm) {}
 
     /** updates total harvest collect */
-    private fun increaseTotalHarvest(harvest: Long) {}
+    fun increaseTotalHarvest(harvest: Long?) {}
 
     /** resets total harvest collected and plant processed */
     private fun unloadHarvest() {}
