@@ -1,17 +1,17 @@
 package de.unisaarland.cs.se.selab.tile
 
-import de.unisaarland.cs.se.selab.simulation.Farm
 import kotlin.math.max
 import kotlin.math.min
 
-abstract class Tile(val id: Int,
-                    val coordinate: Coordinate,
-                    var airflow: Direction?,
-                    val capacity: Int?,
-                    var plant: Plant?,
-                    val shape: TileShape,
-                    val hasShed: Boolean,
-    ) {
+abstract class Tile(
+    val id: Int,
+    val coordinate: Coordinate,
+    var airflow: Direction?,
+    val capacity: Int?,
+    var plant: Plant?,
+    val shape: TileShape,
+    val hasShed: Boolean,
+) {
     var neighbours: Map<Direction, Tile> = HashMap()
     var moisture: Int? = capacity
     var sunlight: Int? = null;
@@ -24,19 +24,19 @@ abstract class Tile(val id: Int,
         return neighbours.values.toList()
     }
 
-    fun reduceMoisture(diff: Int){
-        if(moisture != null)
+    fun reduceMoisture(diff: Int) {
+        if (moisture != null)
             moisture = max(moisture!! - diff, 0)
     }
 
-    fun increaseMoisture(diff: Int){
-        if(moisture != null){
+    fun increaseMoisture(diff: Int) {
+        if (moisture != null) {
             moisture = min(moisture!! + diff, this.capacity!!)
         }
     }
 
-    fun reduceSunlight(diff: Int){
-        if(sunlight != null){
+    fun reduceSunlight(diff: Int) {
+        if (sunlight != null) {
             sunlight = max(sunlight!! - diff, 0)
         }
     }
