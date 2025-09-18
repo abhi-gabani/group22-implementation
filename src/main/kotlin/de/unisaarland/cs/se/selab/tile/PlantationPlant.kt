@@ -13,7 +13,7 @@ abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantTy
      * @return void
      *
      */
-    protected fun applyCuttingDelayDamage(tick: Tick) {
+    fun applyCuttingDelayDamage(tick: Tick) {
         val lastCut: Int? = this.lastActionTick[ActionType.CUTTING]
         val firstCuttingTick = cuttingWeeks.min()
         val lastCuttingTick = cuttingWeeks.max()
@@ -33,7 +33,7 @@ abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantTy
      * @return void
      * in case of no delay no damage is applied
      */
-    protected fun applyMowingDelayDamage(tick: Tick) {
+    fun applyMowingDelayDamage(tick: Tick) {
         val currentTick = tick.currentTick
         // if the current tick is in the mowing tick
         if (mowingWeeks.contains(currentTick)) {
