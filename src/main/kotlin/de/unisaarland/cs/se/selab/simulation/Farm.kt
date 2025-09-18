@@ -77,9 +77,8 @@ class Farm (
         for (tile in sowingTiles){
             val fieldTile = tile as FieldTile   // tiles in the plan must be fields
             val fallowUntil = fieldTile.fallowUntilTick
-            // TODO: make sure that < and not <=
             // make sure no plant is on that tile and the tile has been fallow long enough
-            if (fieldTile.plant == null && fallowUntil.currentTick < tick.currentTick) {
+            if (fieldTile.canSow(tick)) {
                 sowableTiles.add(fieldTile)
             }
         }
