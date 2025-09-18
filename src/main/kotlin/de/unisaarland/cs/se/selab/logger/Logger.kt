@@ -1,7 +1,7 @@
-package net.iczelia.logger
+package de.unisaarland.cs.se.selab.logger
 
-import net.iczelia.simulation.Environment
-import net.iczelia.tile.Tick
+import de.unisaarland.cs.se.selab.simulation.Environment
+import de.unisaarland.cs.se.selab.tile.Tick
 
 class Logger {
     private var logLevel: LogLevel = LogLevel.DEBUG

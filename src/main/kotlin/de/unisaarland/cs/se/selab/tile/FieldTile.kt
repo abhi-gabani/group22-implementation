@@ -1,7 +1,7 @@
-package net.iczelia.tile
+package de.unisaarland.cs.se.selab.tile
 
-import net.iczelia.simulation.Environment
-import net.iczelia.simulation.Farm
+import de.unisaarland.cs.se.selab.simulation.Environment
+import de.unisaarland.cs.se.selab.simulation.Farm
 
 class FieldTile (val b : BasicTileProperties,
                  plant: Plant?,  owner: Farm) : Tile (b.id, b.coordinate, airflow = null, capacity = null,
@@ -12,7 +12,7 @@ class FieldTile (val b : BasicTileProperties,
     val possiblePlants = mutableSetOf<PlantType>(PlantType.OAT, PlantType.POTATO, PlantType.WHEAT, PlantType.APPLE)
 
     fun canSow(tick : Tick) : Boolean {
-        if (fallowUntilTick.simulationTick <= tick.simulationTick )
+        if (fallowUntilTick.simulationTick <= tick.simulationTick && plant == null)
             return true
         else
             return false

@@ -1,8 +1,8 @@
-package net.iczelia.parser
+package de.unisaarland.cs.se.selab.parser
 
-import net.iczelia.simulation.Environment
-import net.iczelia.tile.Coordinate
-import net.iczelia.tile.Tile
+import de.unisaarland.cs.se.selab.simulation.Environment
+import de.unisaarland.cs.se.selab.tile.Coordinate
+import de.unisaarland.cs.se.selab.tile.Tile
 
 class MapParser  (
     private val path: String

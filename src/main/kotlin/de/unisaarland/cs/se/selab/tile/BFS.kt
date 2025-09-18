@@ -1,6 +1,6 @@
-package net.iczelia.tile
+package de.unisaarland.cs.se.selab.tile
 
-import net.iczelia.simulation.Farm
+import de.unisaarland.cs.se.selab.simulation.Farm
 
 class BFS {
     companion object {
@@ -97,7 +97,7 @@ class BFS {
             while (q.isNotEmpty()) {
                 val u = q.removeFirst()
                 for (v in u.getNeighbours()) {
-                    if (owningFarm != null && v.owner != owningFarm) continue
+                    if (owningFarm != null && !owningFarm.getOwnedTiles().contains(v)) continue
                     if (v == goal) return true
                     if (v !in visited) {
                         visited.add(v)
@@ -118,7 +118,7 @@ class BFS {
             while (q.isNotEmpty()) {
                 val u = q.removeFirst()
                 for (v in u.getNeighbours()) {
-                    if (owningFarm != null && v.owner != owningFarm) continue
+                    if (owningFarm != null && !owningFarm.getOwnedTiles().contains(v)) continue
                     if (v is BasicTile && v.type == BasicTileType.VILLAGE) continue
                     if (v == goal) return true
                     if (v !in visited) {

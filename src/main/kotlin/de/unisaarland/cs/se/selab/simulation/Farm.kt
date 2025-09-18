@@ -1,12 +1,12 @@
-package net.iczelia.simulation
+package de.unisaarland.cs.se.selab.simulation
 
-import net.iczelia.actions.ActionType
-import net.iczelia.entity.Machine
-import net.iczelia.tile.FieldTile
-import net.iczelia.tile.PlantType
-import net.iczelia.tile.PlantationTile
-import net.iczelia.tile.Tick
-import net.iczelia.tile.Tile
+import de.unisaarland.cs.se.selab.actions.ActionType
+import de.unisaarland.cs.se.selab.entity.Machine
+import de.unisaarland.cs.se.selab.tile.FieldTile
+import de.unisaarland.cs.se.selab.tile.PlantType
+import de.unisaarland.cs.se.selab.tile.PlantationTile
+import de.unisaarland.cs.se.selab.tile.Tick
+import de.unisaarland.cs.se.selab.tile.Tile
 
 class Farm (
     val id : Int,

@@ -1,7 +1,7 @@
-package net.iczelia.tile
+package de.unisaarland.cs.se.selab.tile
 
 import kotlin.math.pow
-import net.iczelia.actions.ActionType
+import de.unisaarland.cs.se.selab.actions.ActionType
 
 abstract class Plant(private val plantType: PlantType) {
     var moistureRequired = 0;

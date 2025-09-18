@@ -1,4 +1,4 @@
-package net.iczelia.tile
+package de.unisaarland.cs.se.selab.tile
 
 enum class Direction {
     DEG_0,

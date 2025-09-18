@@ -1,11 +1,11 @@
+package de.unisaarland.cs.se.selab.simulation
 
-import net.iczelia.incident.Incident
-import net.iczelia.simulation.Environment
-import net.iczelia.tile.Month
-import net.iczelia.tile.PlantationPlant
-import net.iczelia.tile.Tick
-import net.iczelia.tile.Tile
-import sun.jvm.hotspot.HelloWorld.e
+import de.unisaarland.cs.se.selab.incident.Incident
+import de.unisaarland.cs.se.selab.simulation.Environment
+import de.unisaarland.cs.se.selab.tile.Month
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
+import de.unisaarland.cs.se.selab.tile.Tick
+import de.unisaarland.cs.se.selab.tile.Tile
 
 class Simulator(private var environment: Environment, private val startTick: Tick) {
 
