@@ -21,13 +21,15 @@ class Machine(
     fun performAction(
         actionType: ActionType,
         plant: Plant?,
-        tile: Tile,
-        availableTiles: MutableList<Tile>,
+        mapData: Pair<Tile, MutableList<Tile>>,
         farm: Farm,
-        tick: Tick,
-        remainingDays: Int
+        timeData: Pair<Tick, Int>
     ) {
-        // check preconditions first: target tile should be reachable and action has to be performed completely in remaining time
+        val (tick, remainingDays) = timeData
+        val (tile, availableTiles) = mapData
+
+        // check preconditions first: target tile should be reachable
+        // and action has to be performed completely in remaining time
         if (BFS.isReachable(location, tile) && remainingDays >= usageDuration) {
             // execute action on current tile
             when (actionType) {
@@ -48,12 +50,19 @@ class Machine(
             val nextTile = BFS.tilesInRadius(tile, 2).intersect(availableTiles.toSet()).elementAtOrNull(0)
 
             if (nextTile != null) {
-                // TODO: implement continous action stuff
+                performAction(
+                    actionType,
+                    plant,
+                    Pair(nextTile, availableTiles),
+                    farm,
+                    Pair(tick, remainingDays - usageDuration)
+                )
             }
         }
     }
 
-    /** tries to move machine back to shed and updates latest associated. unsuccessful if machine has harvest and has to travers over village tiles*/
+    /** tries to move machine back to shed and updates latest associated.
+     * unsuccessful if machine has harvest and has to travers over village tiles*/
     private fun moveToShed(farm: Farm) {}
 
     /** updates total harvest collect */
