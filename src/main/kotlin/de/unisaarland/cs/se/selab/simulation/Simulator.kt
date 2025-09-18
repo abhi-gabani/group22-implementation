@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.simulation
 
 import de.unisaarland.cs.se.selab.incident.Incident
+import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.Month
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
@@ -125,9 +126,12 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      * @return
      */
     fun run(maxTicks: Int) {
+        val log = Logger.getInstance()
+        log.logSimulationStart(environment.tick.currentYearTick)
         environment.tick = startTick
 
         repeat(maxTicks) {
+            log.logTickStart(environment.tick)
             if (environment.tick.currentYearTick == 21){
                 val tiles = environment.getAllTiles()
                 // get all the plantation tiles and type cast to PlantationTile
@@ -141,6 +145,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             }
             tick()
         }
+        log.logSimulationEnd(maxTicks)
     }
 
 

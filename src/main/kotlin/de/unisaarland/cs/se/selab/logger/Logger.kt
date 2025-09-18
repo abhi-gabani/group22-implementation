@@ -37,29 +37,33 @@ class Logger {
     fun logFileInvalid(filePath: String) {
         log(LogLevel.IMPORTANT, "Initialization Info: $filePath is invalid.")
     }
-    fun logSimulationStart(tick: Tick) {
-        log(LogLevel.INFO, "Simulation Info: Simulation started at tick ${tick.currentYearTick} within the year.")
+    fun logSimulationStart(currentYearTick: Int) {
+        log(LogLevel.INFO, "Simulation Info: Simulation started at tick $currentYearTick within the year.")
     }
-    fun logSimulationEnd(tick: Tick) {
-        log(LogLevel.IMPORTANT, "Simulation Info: Simulation ended at tick ${tick.currentTick}.")
+    fun logSimulationEnd(simulationTick: Int) {
+        log(LogLevel.IMPORTANT, "Simulation Info: Simulation ended at tick ${simulationTick}.")
     }
     fun logTickStart(tick: Tick) {
-        log(LogLevel.INFO, "Simulation Info: Tick ${tick.currentTick} started at tick ${tick.currentYearTick} within the year.")
+        log(LogLevel.INFO, "Simulation Info:" +
+                " Tick ${tick.simulationTick} started at tick ${tick.currentYearTick} within the year.")
     }
     fun logSoilMoistureBelowThreshold(fieldTiles: Int, plantationTiles: Int) {
-        log(LogLevel.INFO, "Soil Moisture: The soil moisture is below threshold in $fieldTiles FIELD and $plantationTiles PLANTATION tiles.")
+        log(LogLevel.INFO, "Soil Moisture: " +
+                "The soil moisture is below threshold in $fieldTiles FIELD and $plantationTiles PLANTATION tiles.")
     }
     fun logCloudRained(cloudId: Int, tileId: Int, amount: Int) {
         log(LogLevel.IMPORTANT, "Cloud Rain: Cloud $cloudId on tile $tileId rained down $amount L water.")
     }
     fun logCloudMoved(cloudId: Int, cloudWaterContent: Int, fromTileId: Int, toTileId: Int) {
-        log(LogLevel.INFO, "Cloud Movement: Cloud $cloudId with $cloudWaterContent L water moved from tile $fromTileId to tile $toTileId.")
+        log(LogLevel.INFO, "Cloud Movement: " +
+                "Cloud $cloudId with $cloudWaterContent L water moved from tile $fromTileId to tile $toTileId.")
     }
     fun logCloudSunlightChange(cloudStartingTileId: Int, newSunlight: Int) {
         log(LogLevel.DEBUG, "Cloud Movement: On tile $cloudStartingTileId, the amount of sunlight is $newSunlight.")
     }
     fun logCloudUnion(cloudIDFromTile: Int, cloudIDMovingToTile: Int, cloudIDNew: Int, amountOfWater: Int, duration: Int, tileId: Int) {
-        log(LogLevel.IMPORTANT, "Cloud Union: Clouds $cloudIDFromTile and $cloudIDMovingToTile united to cloud $cloudIDNew with $amountOfWater L water and duration $duration on tile $tileId.")
+        log(LogLevel.IMPORTANT, "Cloud Union: " +
+                "Clouds $cloudIDFromTile and $cloudIDMovingToTile united to cloud $cloudIDNew with $amountOfWater L water and duration $duration on tile $tileId.")
     }
     fun logCloudStuckDissipated(cloudId: Int, tileId: Int) {
         log(LogLevel.INFO, "Cloud Dissipation: Cloud $cloudId got stuck on tile $tileId.")
@@ -68,19 +72,22 @@ class Logger {
         log(LogLevel.INFO, "Cloud Dissipation: Cloud $cloudId dissipates on tile $tileId.")
     }
     fun logCloudPosition(cloudId: Int, tileId: Int, sunLight: Int) {
-        log(LogLevel.DEBUG, "Cloud Position: Cloud $cloudId is on tile $tileId, where the amount of sunlight is $sunLight.")
+        log(LogLevel.DEBUG, "Cloud Position: " +
+                "Cloud $cloudId is on tile $tileId, where the amount of sunlight is $sunLight.")
     }
     fun logFarmActionStarted(farmId: Int) {
         log(LogLevel.IMPORTANT, "Farm: Farm $farmId started its actions.")
     }
     fun logFarmSowingPlans(farmId: Int, planId: List<Int>) {
-        log(LogLevel.DEBUG, "Farm: Farm $farmId has the following active sowing plans it intends to pursue in this tick: ${planId.joinToString(", ")}.")
+        log(LogLevel.DEBUG, "Farm: Farm " +
+                "$farmId has the following active sowing plans it intends to pursue in this tick: ${planId.joinToString(", ")}.")
     }
     fun logFarmMachineAction(machineId: Int, action: String, tileId: Int, duration: Int) {
         log(LogLevel.IMPORTANT, "Farm Action: Machine $machineId performs $action on tile $tileId for $duration days.")
     }
     fun logFarmMachineSowed(machineId: Int, plantType: String, planId: Int) {
-        log(LogLevel.IMPORTANT, "Farm Sowing: Machine $machineId has sowed $plantType according to sowing plan $planId.")
+        log(LogLevel.IMPORTANT, "Farm Sowing: " +
+                "Machine $machineId has sowed $plantType according to sowing plan $planId.")
     }
     fun logFarmMachineHarvested(machineId: Int, amount: Int, plantType: String) {
         log(LogLevel.IMPORTANT, "Farm Harvest: Machine $machineId has collected $amount g of $plantType harvest.")
@@ -98,13 +105,16 @@ class Logger {
         log(LogLevel.IMPORTANT, "Farm: Farm $farmId finished its actions.")
     }
     fun logIncidentTriggered(incidentId: Int, incidentName: String, affectedTiles: List<Int>) {
-        log(LogLevel.IMPORTANT, "Incident: Incident $incidentId of type $incidentName happened and affected tiles ${affectedTiles.joinToString(", ")}.")
+        log(LogLevel.IMPORTANT, "Incident: Incident $incidentId of " +
+                "type $incidentName happened and affected tiles ${affectedTiles.joinToString(", ")}.")
     }
     fun logRequiredActionsNotPerformed(tileId: Int, missing: Set<String>) {
-        log(LogLevel.DEBUG, "Harvest Estimate: Required actions on tile $tileId were not performed: ${missing.joinToString(", ")}.")
+        log(LogLevel.DEBUG, "Harvest Estimate:" +
+                " Required actions on tile $tileId were not performed: ${missing.joinToString(", ")}.")
     }
     fun logHarvestEstimateChanged(tileId: Int, plantType: String, newEstimate: Int) {
-        log(LogLevel.INFO, "Harvest Estimate: Harvest estimate on tile $tileId changed to $newEstimate g of $plantType.")
+        log(LogLevel.INFO, "Harvest Estimate:" +
+                " Harvest estimate on tile $tileId changed to $newEstimate g of $plantType.")
     }
     private fun logSimulationStatisticsStart() {
         log(LogLevel.IMPORTANT, "Simulation Info: Simulation statistics are calculated.")
@@ -116,6 +126,7 @@ class Logger {
         log(LogLevel.IMPORTANT, "Simulation Statistics: Total amount of $plantType harvested: $total g.")
     }
     private fun logSimulationStatisticsTotalRemainingHarvestEstimate(total: Int) {
-        log(LogLevel.IMPORTANT, "Simulation Statistics: Total harvest estimate still in fields and plantations: $total g.")
+        log(LogLevel.IMPORTANT,
+            "Simulation Statistics: Total harvest estimate still in fields and plantations: $total g.")
     }
 }
