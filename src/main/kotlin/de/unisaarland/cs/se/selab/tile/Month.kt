@@ -13,6 +13,7 @@ enum class Month(val firstTick: Int, val secondTick: Int, val sunlightHours: Int
     OCTOBER(19, 20, 112),
     NOVEMBER(21, 22, 98),
     DECEMBER(23, 24, 84);
+
     companion object {
         fun fromTick(t: Tick): Month {
             return entries.first { t.currentYearTick == it.firstTick || t.currentYearTick == it.secondTick }
