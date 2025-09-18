@@ -20,15 +20,76 @@ class Farm (
     private fun moveMachines(e : Environment) : Unit {
         var availableMachines = ownedMachines
         availableMachines.sortBy{it.id}
-        for (plan in consideredSowingPlans ) {
+
+        //Sowing
+        val plans = consideredSowingPlans.sortedWith(
+            compareBy<SowingPlan> { it.simulationTick }.thenBy { it.id }
+        )
+        for (plan in plans ) {
             var sowableTiles = sowableTiles(plan, e.tick)
             sowableTiles.sortBy{ it.id }
+            var plant = plan.plantType
             var machine = chooseMachine(ActionType.SOWING, availableMachines, plan.plantType)
             if (machine != null) {
-              //  machine.performAction(TODO())
+              machine.performAction(ActionType.SOWING,
+                  null,
+                  Pair(sowableTiles.first(),
+                      sowableTiles),
+                  this,
+                  Pair(e.tick, 14))
             }
         }
+
+        //Harvesting PlantationTiles
+        val harvestablePlantationTiles = getHarvestablePlantationTiles(e.tick)
+        for (tile in harvestablePlantationTiles) {
+            var machine =
+                chooseMachine(ActionType.HARVESTING, availableMachines, tile.plant?.plantType!!)
+            if (machine != null) {
+                machine.performAction(
+                    ActionType.HARVESTING,
+                    tile.plant!!,
+                    Pair(tile, harvestablePlantationTiles),
+                    this,
+                    Pair(e.tick, 14)
+                )
+            }
         }
+
+        //Harvesting FieldTiles
+        val harvestableFieldTiles = getHarvestableFieldTiles(e.tick)
+        for (tile in harvestableFieldTiles) {
+            var machine =
+                chooseMachine(ActionType.HARVESTING, availableMachines, tile.plant?.plantType!!)
+            if (machine != null) {
+                machine.performAction(
+                    ActionType.HARVESTING,
+                    tile.plant!!,
+                    Pair(tile, harvestableFieldTiles),
+                    this,
+                    Pair(e.tick, 14)
+                )
+            }
+        }
+
+        //Cutting Plantation Tiles
+        val cuttablePlantationTiles = getCuttablePlantationTiles(e.tick)
+        for (tile in cuttablePlantationTiles) {
+            var machine =
+                chooseMachine(ActionType.CUTTING, availableMachines, tile.plant?.plantType!!)
+            if (machine != null) {
+                machine.performAction(
+                    ActionType.CUTTING,
+                    tile.plant!!,
+                    Pair(tile, cuttablePlantationTiles),
+                    this,
+                    Pair(e.tick, 14)
+                )
+            }
+        }
+
+
+    }
 
 
     fun tick(e : Environment) : Unit {
@@ -81,15 +142,13 @@ class Farm (
      * @param: plan, tick
      * @return: sowable tiles in the plan
      */
-    private fun sowableTiles(plan : SowingPlan, tick: Tick) : MutableList<FieldTile> {
+    private fun sowableTiles(plan : SowingPlan, tick: Tick) : MutableList<Tile> {
         val sowingTiles = plan.fieldTiles
-        val sowableTiles: MutableList<FieldTile> = mutableListOf()
+        val sowableTiles: MutableList<Tile> = mutableListOf()
         for (tile in sowingTiles){
-            val fieldTile = tile as FieldTile   // tiles in the plan must be fields
-            val fallowUntil = fieldTile.fallowUntilTick
-            // make sure no plant is on that tile and the tile has been fallow long enough
+            val fieldTile = tile as FieldTile  // tiles in the plan must be fields
             if (fieldTile.canSow(tick)) {
-                sowableTiles.add(fieldTile)
+                sowableTiles.add(fieldTile as Tile)
             }
         }
         sowableTiles.sortBy { it.id }
@@ -111,13 +170,13 @@ class Farm (
      * given and action and tick return the list of plantation tiles that the action can be done (sorted by id)
      * (doesn't work with IRRIGATION)
      */
-    private fun getActionPlantationTiles(action: ActionType, tick: Tick): MutableList<PlantationTile>{
+    private fun getActionPlantationTiles(action: ActionType, tick: Tick): MutableList<Tile>{
         val ownedTiles = getOwnedTiles()
         // get all the plantation Tiles
         val plantationTiles: List<PlantationTile> = ownedTiles
             .filter{ it is PlantationTile }
             .map{ it as PlantationTile }
-        val result: MutableList<PlantationTile> = mutableListOf()
+        val result: MutableList<Tile> = mutableListOf()
         for (tile in plantationTiles) {
             val plant = tile.plant
             // if we can harvest the plant add the tile to the result
@@ -135,13 +194,13 @@ class Farm (
      * given and action and tick return the list of field tiles that the action can be done (sorted by id)
      * ( doesn't work with IRRIGATION and SOWING)
      */
-    private fun getActionFieldTiles(action: ActionType, tick: Tick): List<FieldTile>{
+    private fun getActionFieldTiles(action: ActionType, tick: Tick): MutableList<Tile>{
         val ownedTiles = getOwnedTiles()
         // get all the field Tiles
         val fieldTiles: List<FieldTile> = ownedTiles
             .filter{ it is FieldTile }
             .map{ it as FieldTile }
-        val result: MutableList<FieldTile> = mutableListOf()
+        val result: MutableList<Tile> = mutableListOf()
         for (tile in fieldTiles) {
             val plant = tile.plant
             // if we can harvest the plant add the tile to the result
@@ -149,24 +208,25 @@ class Farm (
                 result.add(tile)
             }
         }
-        return result.sortedBy { it.id }
+        result.sortedBy { it.id }
+        return result
     }
 
     /**
      * return the list of tiles that have a plant that can be harvested now (sorted by id)
      */
-    private fun getHarvestablePlantationTiles(tick : Tick) : List<PlantationTile> {
+    private fun getHarvestablePlantationTiles(tick : Tick) : MutableList<Tile> {
         return getActionPlantationTiles(ActionType.HARVESTING, tick)
     }
 
     /**
      * return the list of field tiles that can be harvested now (sorted by id)
      */
-    private fun getHarvestableFieldTiles(tick : Tick) : List<FieldTile> {
+    private fun getHarvestableFieldTiles(tick : Tick) : MutableList<Tile> {
         return getActionFieldTiles(ActionType.HARVESTING, tick)
     }
 
-    private fun getCuttablePlantationTiles(tick : Tick) : List<PlantationTile> {
+    private fun getCuttablePlantationTiles(tick : Tick) : MutableList<Tile> {
         return getActionPlantationTiles(ActionType.CUTTING, tick)
     }
 
@@ -212,14 +272,14 @@ class Farm (
     /**
      * return the list of fields that weeding action can be performed
      */
-    private fun getWeedingFieldTiles(tick : Tick) : List<FieldTile> {
+    private fun getWeedingFieldTiles(tick : Tick) : MutableList<Tile> {
         return getActionFieldTiles(ActionType.WEEDING, tick)
     }
 
     /**
      * return the list of plantation tiles that mowing can be performed
      */
-    private fun getMowingPlantationTiles(tick : Tick) : List<PlantationTile> {
+    private fun getMowingPlantationTiles(tick : Tick) : MutableList<Tile> {
         return getActionPlantationTiles(ActionType.MOWING, tick)
     }
 
