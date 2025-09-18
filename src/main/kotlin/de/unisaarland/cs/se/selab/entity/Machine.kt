@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.entity
 
 import de.unisaarland.cs.se.selab.actions.*
+import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Farm
 import de.unisaarland.cs.se.selab.tile.*
 
@@ -63,7 +64,35 @@ class Machine(
 
     /** tries to move machine back to shed and updates latest associated.
      * unsuccessful if machine has harvest and has to travers over village tiles*/
-    private fun moveToShed(farm: Farm) {}
+    private fun moveToShed(farm: Farm) {
+
+        if (totalHarvest != null) {
+            if (BFS.isReachableWithoutVillageTile(location, latestShed, farm)) {
+                location = latestShed
+            } else {
+                val availableShedTiles = farm.getOwnedTiles().sortedBy { it.id }.filter { it.hasShed }
+
+                var foundShed = false
+                for (tile in availableShedTiles) {
+                    if (BFS.isReachableWithoutVillageTile(location, tile, farm)) {
+                        location = tile
+                        latestShed = tile
+                        foundShed = true
+                        break
+                    }
+                }
+
+                if (!foundShed) {
+                    Logger.getInstance().logFarmMachineFailedToReturnToShed(id); return
+                }
+            }
+
+        } else {
+            location = latestShed
+
+        }
+        Logger.getInstance().logFarmMachineReturnToShed(id, latestShed.id)
+    }
 
     /** updates total harvest collect */
     private fun increaseTotalHarvest(harvest: Long) {}
