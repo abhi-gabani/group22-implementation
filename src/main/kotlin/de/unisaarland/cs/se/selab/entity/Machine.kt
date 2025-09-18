@@ -60,18 +60,24 @@ class Machine(
                 )
             }
         }
+
+        moveToShed(farm)
     }
 
     /** tries to move machine back to shed and updates latest associated.
      * unsuccessful if machine has harvest and has to travers over village tiles*/
     private fun moveToShed(farm: Farm) {
-
         if (totalHarvest != null) {
+            // move to latest shed if reachable without traversing village
             if (BFS.isReachableWithoutVillageTile(location, latestShed, farm)) {
                 location = latestShed
             } else {
+                // in case the latest shed is not reachable,
+                // loop through all tiles of farm and filter for tiles with shed
                 val availableShedTiles = farm.getOwnedTiles().sortedBy { it.id }.filter { it.hasShed }
 
+                // check again if any of the shed tiles is reachable
+                // and move to the first reachable one
                 var foundShed = false
                 for (tile in availableShedTiles) {
                     if (BFS.isReachableWithoutVillageTile(location, tile, farm)) {
@@ -82,15 +88,18 @@ class Machine(
                     }
                 }
 
+                // log if no shed is reachable
                 if (!foundShed) {
-                    Logger.getInstance().logFarmMachineFailedToReturnToShed(id); return
+                    Logger.getInstance().logFarmMachineFailedToReturnToShed(id)
+                    return
                 }
             }
-
         } else {
+            // simply update location to latest shed if we did not collect any harvest
             location = latestShed
-
         }
+
+        // log if machine successfully returned to shed
         Logger.getInstance().logFarmMachineReturnToShed(id, latestShed.id)
     }
 
