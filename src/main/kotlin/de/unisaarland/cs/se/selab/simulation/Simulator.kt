@@ -1,7 +1,9 @@
 package de.unisaarland.cs.se.selab.simulation
 
+import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.Month
 import de.unisaarland.cs.se.selab.tile.Tick
+import de.unisaarland.cs.se.selab.tile.Tile
 
 class Simulator(private var environment: Environment, private val startTick: Tick) {
 
@@ -53,10 +55,20 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      * decrease the sunlight on the tiles that the clouds are staying by 50
      */
     private fun finalReduceSunlight() {
+
+        val tileList = mutableListOf<Tile>()
         for (cloud in environment.clouds) {
-            val cloudTile = cloud.location
-            // for the tiles that clouds are staying reduce the sunligh by 50
-            cloudTile.reduceSunlight(50)
+            tileList.add(cloud.location)
+        }
+        tileList.sortedBy { it.id }
+        for (tile in tileList) {
+            if (tile !is BasicTile) {
+                // for the tiles that clouds are staying reduce the sunlight by 50
+                tile.reduceSunlight(50)
+
+                //TODO
+                /*Logger.getInstance().logCloudPosition(cloud.id, tile.id, tile.sunlight!!)*/
+            }
         }
     }
 
