@@ -63,7 +63,8 @@ class Logger {
     }
     fun logCloudUnion(cloudIDFromTile: Int, cloudIDMovingToTile: Int, cloudIDNew: Int, amountOfWater: Int, duration: Int, tileId: Int) {
         log(LogLevel.IMPORTANT, "Cloud Union: " +
-                "Clouds $cloudIDFromTile and $cloudIDMovingToTile united to cloud $cloudIDNew with $amountOfWater L water and duration $duration on tile $tileId.")
+                "Clouds $cloudIDFromTile and $cloudIDMovingToTile united to cloud " +
+                "$cloudIDNew with $amountOfWater L water and duration $duration on tile $tileId.")
     }
     fun logCloudStuckDissipated(cloudId: Int, tileId: Int) {
         log(LogLevel.INFO, "Cloud Dissipation: Cloud $cloudId got stuck on tile $tileId.")
@@ -80,7 +81,8 @@ class Logger {
     }
     fun logFarmSowingPlans(farmId: Int, planId: List<Int>) {
         log(LogLevel.DEBUG, "Farm: Farm " +
-                "$farmId has the following active sowing plans it intends to pursue in this tick: ${planId.joinToString(", ")}.")
+                "$farmId has the following active sowing plans it intends to pursue in this " +
+                "tick: ${planId.joinToString(", ")}.")
     }
     fun logFarmMachineAction(machineId: Int, action: String, tileId: Int, duration: Int) {
         log(LogLevel.IMPORTANT, "Farm Action: Machine $machineId performs $action on tile $tileId for $duration days.")
