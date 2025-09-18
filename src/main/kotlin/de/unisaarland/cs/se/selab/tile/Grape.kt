@@ -1,6 +1,6 @@
-package net.iczelia.tile
+package de.unisaarland.cs.se.selab.tile
 
-import net.iczelia.actions.ActionType
+import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Grape(): PlantationPlant(PlantType.GRAPE) {
     override fun applyPollinationBonus(tick: Tick) {}

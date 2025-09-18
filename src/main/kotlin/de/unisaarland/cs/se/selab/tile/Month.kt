@@ -1,4 +1,4 @@
-package net.iczelia.tile
+package de.unisaarland.cs.se.selab.tile
 
 enum class Month(val firstTick: Int, val secondTick: Int, val sunlightHours: Int) {
     JANUARY(1, 2, 98),

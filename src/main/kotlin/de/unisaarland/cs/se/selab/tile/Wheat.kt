@@ -1,6 +1,6 @@
-package net.iczelia.tile
+package de.unisaarland.cs.se.selab.tile
 
-import net.iczelia.actions.ActionType
+import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Wheat(): FieldPlant(PlantType.WHEAT) {
     override fun applyPollinationBonus(tick: Tick) {}

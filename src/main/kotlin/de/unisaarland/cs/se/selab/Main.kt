@@ -1,7 +1,7 @@
 package de.unisaarland.cs.se.selab
 
-import net.iczelia.logger.LogLevel
-import net.iczelia.logger.Logger
+import de.unisaarland.cs.se.selab.logger.LogLevel
+import de.unisaarland.cs.se.selab.logger.Logger
 
 /*
 

@@ -1,6 +1,6 @@
-package net.iczelia.tile
+package de.unisaarland.cs.se.selab.tile
 
-import net.iczelia.actions.ActionType
+import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Apple(): PlantationPlant(PlantType.APPLE) {
     override fun applyHarvestDelayDamage(tick: Tick) {

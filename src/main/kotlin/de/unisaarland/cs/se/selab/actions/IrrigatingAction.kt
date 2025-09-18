@@ -1,7 +1,7 @@
-package net.iczelia.actions
+package de.unisaarland.cs.se.selab.actions
 
-import net.iczelia.entity.Machine
-import net.iczelia.tile.Tile
+import de.unisaarland.cs.se.selab.entity.Machine
+import de.unisaarland.cs.se.selab.tile.Tile
 
 class IrrigatingAction {
 

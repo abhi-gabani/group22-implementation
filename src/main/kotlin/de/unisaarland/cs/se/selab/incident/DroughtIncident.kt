@@ -1,4 +1,4 @@
-package net.iczelia.incident
+package de.unisaarland.cs.se.selab.incident
 
 class DroughtIncident {
 }

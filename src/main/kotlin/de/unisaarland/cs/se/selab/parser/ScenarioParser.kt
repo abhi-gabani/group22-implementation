@@ -1,4 +1,4 @@
-package net.iczelia.parser
+package de.unisaarland.cs.se.selab.parser
 
 class ScenarioParser {
 }

@@ -1,12 +1,12 @@
-package net.iczelia.simulation
+package de.unisaarland.cs.se.selab.simulation
 
-import net.iczelia.entity.Cloud
-import net.iczelia.incident.Incident
-import net.iczelia.tile.Coordinate
-import net.iczelia.tile.FieldTile
-import net.iczelia.tile.PlantationTile
-import net.iczelia.tile.Tick
-import net.iczelia.tile.Tile
+import de.unisaarland.cs.se.selab.entity.Cloud
+import de.unisaarland.cs.se.selab.incident.Incident
+import de.unisaarland.cs.se.selab.tile.Coordinate
+import de.unisaarland.cs.se.selab.tile.FieldTile
+import de.unisaarland.cs.se.selab.tile.PlantationTile
+import de.unisaarland.cs.se.selab.tile.Tick
+import de.unisaarland.cs.se.selab.tile.Tile
 
 class Environment {
     val tiles: MutableMap<Coordinate, Tile> = HashMap()

@@ -1,4 +1,4 @@
-package net.iczelia.tile
+package de.unisaarland.cs.se.selab.tile
 
 class PlantationTile(val b : BasicTileProperties,
                      plant: Plant,

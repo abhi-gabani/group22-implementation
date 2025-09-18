@@ -1,9 +1,9 @@
-package net.iczelia.actions
+package de.unisaarland.cs.se.selab.actions
 
-import net.iczelia.entity.Machine
-import net.iczelia.tile.Plant
-import net.iczelia.tile.Tick
-import net.iczelia.tile.Tile
+import de.unisaarland.cs.se.selab.entity.Machine
+import de.unisaarland.cs.se.selab.tile.Plant
+import de.unisaarland.cs.se.selab.tile.Tick
+import de.unisaarland.cs.se.selab.tile.Tile
 
 class SowingAction {
     companion object {
