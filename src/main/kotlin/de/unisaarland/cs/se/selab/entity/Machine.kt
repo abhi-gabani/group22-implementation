@@ -12,7 +12,7 @@ class Machine(
     private val usageDuration: Int,
     private var location: Tile
 ) {
-    var totalHarvest: Long? = null
+    var totalHarvest: Long = 0
 
     var plant: PlantType? = null
 
@@ -104,7 +104,9 @@ class Machine(
     }
 
     /** updates total harvest collect */
-    private fun increaseTotalHarvest(harvest: Long) {}
+    private fun increaseTotalHarvest(harvest: Long) {
+        totalHarvest += harvest
+    }
 
     /** resets total harvest collected and plant processed */
     private fun unloadHarvest() {}
