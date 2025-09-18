@@ -23,11 +23,14 @@ class Machine(
         actionType: ActionType,
         plant: Plant?,
         mapData: Pair<Tile, MutableList<Tile>>,
-        farm: Farm,
+        // we actually need the `availableMachines` list from the farm.tick here because we need to remove it from there
+        // only if machine successfully moved to shed again
+        farmData: Pair<MutableList<Machine>, Farm>,
         timeData: Pair<Tick, Int>
     ) {
         val (tick, remainingDays) = timeData
         val (tile, availableTiles) = mapData
+        val (availableMachines, farm) = farmData
 
         // check preconditions first: target tile should be reachable
         // and action has to be performed completely in remaining time
@@ -62,6 +65,8 @@ class Machine(
         }
 
         moveToShed(farm)
+        // remove machine because it performed an action in this tick
+        availableMachines.remove(this)
     }
 
     /** tries to move machine back to shed and updates latest associated.
