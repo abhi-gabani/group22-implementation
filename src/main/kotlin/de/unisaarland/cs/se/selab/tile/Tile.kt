@@ -12,7 +12,7 @@ abstract class Tile(
     val shape: TileShape,
     val hasShed: Boolean,
 ) {
-    var neighbours: Map<Direction, Tile> = HashMap()
+    var neighbours: HashMap<Direction, Tile> = HashMap()
     var moisture: Int? = capacity
     var sunlight: Int? = null;
 
