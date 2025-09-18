@@ -1,0 +1,17 @@
+package net.iczelia.tile
+
+import net.iczelia.actions.ActionType
+
+class Apple(): PlantationPlant(PlantType.APPLE) {
+    override fun applyHarvestDelayDamage(tick: Tick) {
+        TODO("Not yet implemented")
+    }
+
+    override fun isActionRequired(action: ActionType, tick: Tick) {
+        TODO("Not yet implemented")
+    }
+
+    override fun isActionDelayed(action: ActionType, tick: Tick) {
+        TODO("Not yet implemented")
+    }
+}
