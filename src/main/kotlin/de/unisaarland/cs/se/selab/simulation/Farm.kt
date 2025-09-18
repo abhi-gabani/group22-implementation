@@ -18,11 +18,14 @@ class Farm (
     private val recordedHarvest: MutableMap<PlantType, Int> = mutableMapOf()
 
     private fun moveMachines(e : Environment) : Unit {
-        return
-    }
+        for (plan in consideredSowingPlans ) {
+            sowableTiles(plan, e.tick)
+        }
+        }
+
 
     fun tick(e : Environment) : Unit {
-        return
+        return moveMachines(e)
     }
 
     fun getOwnedTiles() : List<Tile> {
