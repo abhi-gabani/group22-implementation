@@ -2,6 +2,12 @@ package de.unisaarland.cs.se.selab
 
 import de.unisaarland.cs.se.selab.logger.LogLevel
 import de.unisaarland.cs.se.selab.logger.Logger
+import de.unisaarland.cs.se.selab.parser.FarmParser
+import de.unisaarland.cs.se.selab.parser.MapParser
+import de.unisaarland.cs.se.selab.parser.ScenarioParser
+import de.unisaarland.cs.se.selab.simulation.Environment
+import de.unisaarland.cs.se.selab.simulation.Simulator
+import de.unisaarland.cs.se.selab.tile.Tick
 
 /*
 
@@ -150,11 +156,20 @@ fun main(args: Array<String>) {
     LogLevel.valueOf(logLevel).let { level ->
         Logger.getInstance().setLogLevel(level)
     }
+
     // Create print-writer for path
     if (outPath != null && outPath != "stdout") {
         val pw = java.io.PrintWriter(java.io.File(outPath))
         Logger.getInstance().setOutput(pw)
     }
 
-    // ...
+    val env = Environment()
+    val mapParser = MapParser(mapPath)
+    val farmParser = FarmParser(farmsPath)
+    val scenarioParser = ScenarioParser(scenarioPath)
+    mapParser.parse(env)
+    farmParser.parse(env)
+    scenarioParser.parse(env)
+    val sim = Simulator(env, Tick(0, 0, startYearTick))
+    sim.run(maxTicks)
 }
