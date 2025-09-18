@@ -12,7 +12,7 @@ class FieldTile (val b : BasicTileProperties,
     val possiblePlants = mutableSetOf<PlantType>(PlantType.OAT, PlantType.POTATO, PlantType.WHEAT, PlantType.APPLE)
 
     fun canSow(tick : Tick) : Boolean {
-        if (fallowUntilTick.simulationTick <= tick.simulationTick )
+        if (fallowUntilTick.simulationTick <= tick.simulationTick && plant == null)
             return true
         else
             return false
