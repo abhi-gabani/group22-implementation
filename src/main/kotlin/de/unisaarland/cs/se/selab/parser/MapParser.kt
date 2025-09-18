@@ -6,6 +6,17 @@ import de.unisaarland.cs.se.selab.tile.Tile
 import org.json.JSONObject
 import com.github.erosb.jsonsKema.*
 import de.unisaarland.cs.se.selab.logger.Logger
+import de.unisaarland.cs.se.selab.tile.Almond
+import de.unisaarland.cs.se.selab.tile.Apple
+import de.unisaarland.cs.se.selab.tile.BasicTile
+import de.unisaarland.cs.se.selab.tile.BasicTileProperties
+import de.unisaarland.cs.se.selab.tile.BasicTileType
+import de.unisaarland.cs.se.selab.tile.Cherry
+import de.unisaarland.cs.se.selab.tile.Coordinate
+import de.unisaarland.cs.se.selab.tile.Direction
+import de.unisaarland.cs.se.selab.tile.Grape
+import de.unisaarland.cs.se.selab.tile.PlantationTile
+import de.unisaarland.cs.se.selab.tile.TileShape
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -39,7 +50,44 @@ class MapParser(
         val plant = jsonObject.get("plant")?.requireString()
         val possiblePlants = jsonObject.get("possiblePlants")?.requireArray()?.elements?.map { it.requireString() } ?: listOf()
         val shed = jsonObject.get("shed")?.requireBoolean()
-        
+        // if both x,y are even then it's octagon, if both are odd it's rhombus
+        val shape = if (x % 2 == 0 && y % 2 == 0) {
+            TileShape.OCTAGON
+        } else {
+            TileShape.SQUARE
+        }
+        val basicProperties = BasicTileProperties(id, Coordinate(x, y), shape)
+        // switch on category
+        if (category.value == "VILLAGE") {
+            return BasicTile(basicProperties, BasicTileType.VILLAGE, shed!!.value)
+        } else if (category.value == "ROAD") {
+            return BasicTile(basicProperties, BasicTileType.ROAD, shed!!.value)
+        } else if (category.value == "PLANTATION") {
+            val p = when(plant!!.value) {
+                "ALMOND" -> Almond()
+                "APPLE" -> Apple()
+                "CHERRY" -> Cherry()
+                "GRAPE" -> Grape()
+                else -> throw IllegalArgumentException("Unknown plant type: $plant")
+            }
+
+            var flow: Direction? = null
+            if (airflow!!.value) {
+                flow = when (direction!!.value) {
+                    "0" -> Direction.DEG_0
+                    "45" -> Direction.DEG_45
+                    "90" -> Direction.DEG_90
+                    "135" -> Direction.DEG_135
+                    "180" -> Direction.DEG_180
+                    "225" -> Direction.DEG_225
+                    "270" -> Direction.DEG_270
+                    "315" -> Direction.DEG_315
+                    else -> throw IllegalArgumentException("Unknown direction: $direction")
+                }
+            }
+
+            return PlantationTile(basicProperties, p, flow, capacity!!)
+        }
     }
 
     fun fixUpFarms(json: JSONObject, environment: Environment): Unit {
