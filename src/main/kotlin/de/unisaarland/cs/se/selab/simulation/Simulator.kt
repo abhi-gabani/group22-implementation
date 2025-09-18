@@ -4,6 +4,7 @@ import de.unisaarland.cs.se.selab.incident.Incident
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.Month
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
+import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
@@ -127,7 +128,17 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         environment.tick = startTick
 
         repeat(maxTicks) {
-            // TODO: Plantation plants must be reset in each november
+            if (environment.tick.currentYearTick == 21){
+                val tiles = environment.getAllTiles()
+                // get all the plantation tiles and type cast to PlantationTile
+                val plantationTiles = tiles.filter { it is PlantationTile }
+                    .map { it as PlantationTile }
+                for (tile in plantationTiles){
+                    // call reset on each plant in the plantation Tile
+                    val plant = tile.plant as? PlantationPlant
+                    plant?.reset(environment.tick)
+                }
+            }
             tick()
         }
     }
