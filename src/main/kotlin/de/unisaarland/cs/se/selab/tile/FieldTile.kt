@@ -19,12 +19,12 @@ class FieldTile (val b : BasicTileProperties,
 
     }
 
-    fun setFallowUntilTick(value : Int) : Unit{
-        fallowUntilTick = Tick(Environment.tick.currentTick + 4,
-            Environment.tick.simulationTick + 4,
-        if (Environment.tick.currentYearTick == 24)
+    fun setFallowUntilTick(tick: Tick, value : Int) : Unit{
+        fallowUntilTick = Tick(tick.currentTick + 4,
+            tick.simulationTick + 4,
+        if (tick.currentYearTick == 24)
                             4
                         else
-                            Environment.tick.currentYearTick + 4 )
+                            tick.currentYearTick + 4 )
     }
 }

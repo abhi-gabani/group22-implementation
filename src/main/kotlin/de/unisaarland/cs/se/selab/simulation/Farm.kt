@@ -77,9 +77,8 @@ class Farm (
         for (tile in sowingTiles){
             val fieldTile = tile as FieldTile   // tiles in the plan must be fields
             val fallowUntil = fieldTile.fallowUntilTick
-            // TODO: make sure that < and not <=
             // make sure no plant is on that tile and the tile has been fallow long enough
-            if (fieldTile.plant == null && fallowUntil.currentTick < tick.currentTick) {
+            if (fieldTile.canSow(tick)) {
                 sowableTiles.add(fieldTile)
             }
         }
@@ -174,7 +173,23 @@ class Farm (
     }
 
     private fun getIrrigationFieldTiles(tick : Tick) : List<FieldTile> {
-        TODO()
+        val ownedTiles = getOwnedTiles()
+        // get all field tiles
+        val fieldTile: List<FieldTile> = ownedTiles
+            .filter{ it is FieldTile }
+            .map { it as FieldTile }
+
+        val result: MutableList<FieldTile> = mutableListOf()
+        for (tile in fieldTile){
+            val plant = tile.plant
+            val moisture = tile.moisture!!  // moisture for FieldTile mustn't be null
+            // if the tile has a plant and the plant needs more water
+            if (plant != null && plant.moistureRequired!! > moisture){
+                result.add(tile)
+            }
+        }
+        return result.sortedBy { it.id }
+
     }
 
     /**
