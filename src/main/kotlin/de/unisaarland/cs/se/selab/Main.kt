@@ -1,8 +1,5 @@
-package de.unisaarland.cs.se.selab
+package net.iczelia
 
-/**
- Main Function
- **/
-fun main(args: Array<String>) {
-    "Hello World"
+fun main() {
+    println("Hello World!")
 }
