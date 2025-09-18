@@ -87,7 +87,10 @@ class MapParser(
             }
 
             return PlantationTile(basicProperties, p, flow, capacity!!)
+        } else if (category.value == "MEADOW") {
+            return BasicTile(basicProperties, BasicTileType.MEADOW, shed!!.value)
         }
+        // todo: parse FOREST, FIELD, FARMSTEAD.
     }
 
     fun fixUpFarms(json: JSONObject, environment: Environment): Unit {
