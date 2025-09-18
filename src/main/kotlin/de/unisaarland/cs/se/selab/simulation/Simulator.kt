@@ -6,7 +6,6 @@ import de.unisaarland.cs.se.selab.tile.Month
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
-import sun.jvm.hotspot.HelloWorld.e
 
 class Simulator(private var environment: Environment, private val startTick: Tick) {
 
