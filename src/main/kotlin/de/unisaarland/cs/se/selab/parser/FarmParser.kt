@@ -2,10 +2,6 @@ package de.unisaarland.cs.se.selab.parser
 
 import de.unisaarland.cs.se.selab.simulation.Environment
 
-
-// TODO: need to update with json parsing lib
-class JSONObject
-
 class FarmParser(
     private val path: String
 ) {
