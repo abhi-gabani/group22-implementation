@@ -22,10 +22,8 @@ class Wheat(): FieldPlant(PlantType.WHEAT) {
     }
 
     override fun sowingApplied(tick: Tick) {
-        TODO("Not yet implemented")
-    }
-
-    override fun weedingApplied(tick: Tick) {
-        TODO("Not yet implemented")
+        val currentTick = tick.currentTick
+        this.lastActionTick[ActionType.SOWING] = currentTick
+        this.weedingWeeks = listOf<Int>(currentTick + 3, currentTick + 9)
     }
 }

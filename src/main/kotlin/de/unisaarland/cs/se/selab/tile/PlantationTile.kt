@@ -7,7 +7,7 @@ class PlantationTile(val b : BasicTileProperties,
     var permanentlyDead: Boolean = false
 
     fun isHarvestable(tick : Tick) : Boolean {
-        if (tick.currentYearTick in plant!!.harvestWeeks)
+        if (tick.currentYearTick in plant!!.harvestingWeeks)
             return true else return false
     }
 

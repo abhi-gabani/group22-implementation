@@ -2,7 +2,7 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-class Oat (): FieldPlant(PlantType.OAT) {
+class Oat (tick: Int): FieldPlant(PlantType.OAT) {
 
     override fun applyPollinationBonus(tick: Tick) {}
 
@@ -23,10 +23,8 @@ class Oat (): FieldPlant(PlantType.OAT) {
     }
 
     override fun sowingApplied(tick: Tick) {
-        TODO("Not yet implemented")
-    }
-
-    override fun weedingApplied(tick: Tick) {
-        TODO("Not yet implemented")
+        var currentTick = tick.currentTick
+        this.lastActionTick[ActionType.SOWING] = currentTick
+        this.weedingWeeks = listOf<Int>(currentTick + 1, currentTick + 2, currentTick + 3)
     }
 }

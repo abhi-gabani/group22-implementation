@@ -21,10 +21,14 @@ class Pumpkin(): FieldPlant(PlantType.PUMPKIN) {
     }
 
     override fun sowingApplied(tick: Tick) {
-        TODO("Not yet implemented")
-    }
-
-    override fun weedingApplied(tick: Tick) {
-        TODO("Not yet implemented")
+        var currentTick = tick.currentTick
+        this.lastActionTick[ActionType.SOWING] = currentTick
+        val mutableWeedingWeeks: MutableList<Int> = mutableListOf()
+        currentTick += 2
+        while(currentTick <= Month.OCTOBER.secondTick) {
+            mutableWeedingWeeks.add(currentTick)
+            currentTick += 2
+        }
+        this.weedingWeeks = mutableWeedingWeeks
     }
 }
