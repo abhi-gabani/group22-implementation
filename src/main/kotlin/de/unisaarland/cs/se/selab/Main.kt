@@ -151,13 +151,10 @@ fun main(args: Array<String>) {
         Logger.getInstance().setLogLevel(level)
     }
     // Create print-writer for path
-    val printWriter = if (outPath == null) {
-        System.out.writer()
-    } else {
-        java.io.File(outPath).printWriter()
+    if (outPath != null && outPath != "stdout") {
+        val pw = java.io.PrintWriter(java.io.File(outPath))
+        Logger.getInstance().setOutput(pw)
     }
-    Logger.getInstance().setOutput(printWriter)
 
     // ...
-
 }
