@@ -1,6 +1,6 @@
-package net.iczelia.incident
+package de.unisaarland.cs.se.selab.incident
 
-import net.iczelia.simulation.Environment
+import de.unisaarland.cs.se.selab.simulation.Environment
 
 abstract class Incident (val id: Int,
                          val tick: Int,      // based on the simulation tick

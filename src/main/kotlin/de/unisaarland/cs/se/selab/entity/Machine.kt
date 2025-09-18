@@ -1,8 +1,8 @@
-package net.iczelia.entity
+package de.unisaarland.cs.se.selab.entity
 
-import net.iczelia.actions.*
-import net.iczelia.simulation.Farm
-import net.iczelia.tile.*
+import de.unisaarland.cs.se.selab.actions.*
+import de.unisaarland.cs.se.selab.simulation.Farm
+import de.unisaarland.cs.se.selab.tile.*
 
 class Machine(
     val id: Int,

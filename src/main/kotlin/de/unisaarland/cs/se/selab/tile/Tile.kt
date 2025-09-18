@@ -1,6 +1,6 @@
-package net.iczelia.tile
+package de.unisaarland.cs.se.selab.tile
 
-import net.iczelia.simulation.Farm
+import de.unisaarland.cs.se.selab.simulation.Farm
 import kotlin.math.max
 import kotlin.math.min
 

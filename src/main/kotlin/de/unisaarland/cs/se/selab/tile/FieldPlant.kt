@@ -1,4 +1,4 @@
-package net.iczelia.tile
+package de.unisaarland.cs.se.selab.tile
 
 abstract class FieldPlant(private val plantType: PlantType) : Plant(plantType) {
     protected var sowingWeeks: List<Int> = ArrayList();

@@ -1,4 +1,4 @@
-package net.iczelia.logger
+package de.unisaarland.cs.se.selab.logger
 
 enum class LogLevel {
     DEBUG,
