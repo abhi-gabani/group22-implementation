@@ -4,7 +4,7 @@ import kotlin.math.pow
 import net.iczelia.actions.ActionType
 
 abstract class Plant(private val plantType: PlantType) {
-    protected var moistureRequired = 0;
+    var moistureRequired = 0;
     protected var sunLightOptimal = 0;
     var harvestPerTile: Long = 0;
     protected var bloomWeeks = ArrayList<Int>()
@@ -30,7 +30,7 @@ abstract class Plant(private val plantType: PlantType) {
     }
 
     abstract fun updateHarvestEstimate (parentTile: Tile, tick: Tick)
-    abstract fun isActionRequired(action: ActionType, tick: Tick)
+    abstract fun isActionRequired(action: ActionType, tick: Tick): Boolean
     abstract fun isActionDelayed(action: ActionType, tick: Tick)
     abstract fun harvestApplied(tick: Tick)
     protected abstract fun applyHarvestDelayDamage(tick: Tick)

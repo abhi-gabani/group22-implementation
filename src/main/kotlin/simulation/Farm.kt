@@ -2,7 +2,9 @@ package net.iczelia.simulation
 
 import net.iczelia.actions.ActionType
 import net.iczelia.entity.Machine
+import net.iczelia.tile.FieldTile
 import net.iczelia.tile.PlantType
+import net.iczelia.tile.PlantationTile
 import net.iczelia.tile.Tick
 import net.iczelia.tile.Tile
 
@@ -28,11 +30,11 @@ class Farm (
     }
 
     fun registerOwnedTiles(tile: Tile) : Unit {
-        return
+        ownedTiles.add(tile)
     }
 
     fun registerOwnedMachine(machine : Machine) {
-        return
+        ownedMachines.add(machine)
     }
 
     fun getTotalRecordedHarvest(plant : PlantType) : Int {
@@ -40,19 +42,48 @@ class Farm (
     }
 
     fun addSowingPlan(sowingPlan: SowingPlan) : Unit {
-        return
+        consideredSowingPlans.add(sowingPlan)
     }
 
     fun updateRecordedHarvest(plant: PlantType, amount : Int) : Unit {
-        return
+        if (recordedHarvest.contains(plant))
+            recordedHarvest[plant] = amount
+        else
+            recordedHarvest[plant]?.plus(amount)
     }
 
-    private fun getSowingPlans(tick : Tick) : MutableList<SowingPlan>  {
-        return consideredSowingPlans
+    /**
+     * return the available list of sowing plans sorted by first simulation tick and then by id
+     * @param tick
+     * @return sorted available sowing plans
+     */
+    private fun getSowingPlans(tick : Tick) : List<SowingPlan>  {
+        // get the plans that can be done in this tick
+        val availableSowingPlans = consideredSowingPlans.filter { it.simulationTick <= tick.simulationTick}
+        // sort the plans first by their tick and then by their id
+        val sortedSowingPlans = availableSowingPlans.sortedWith(
+                    compareBy<SowingPlan> { it.simulationTick }.thenBy { it.id })
+        return sortedSowingPlans
     }
 
-    private fun sowableTiles(plan : SowingPlan) : MutableList<Tile> {
-        TODO()
+    /**
+     * returns all the tiles in the sowing plan that have been fallow long enough and have no plant on the currently
+     * @param: plan, tick
+     * @return: sowable tiles in the plan
+     */
+    private fun sowableTiles(plan : SowingPlan, tick: Tick) : List<FieldTile> {
+        val sowingTiles = plan.fieldTiles
+        val sowableTiles: MutableList<FieldTile> = mutableListOf()
+        for (tile in sowingTiles){
+            val fieldTile = tile as FieldTile   // tiles in the plan must be fields
+            val fallowUntil = fieldTile.fallowUntilTick
+            // TODO: make sure that < and not <=
+            // make sure no plant is on that tile and the tile has been fallow long enough
+            if (fieldTile.plant == null && fallowUntil.currentTick < tick.currentTick) {
+                sowableTiles.add(fieldTile)
+            }
+        }
+        return sowableTiles.sortedBy { it.id }
     }
 
     private fun chooseMachine(action : ActionType,
@@ -61,32 +92,103 @@ class Farm (
         TODO()
     }
 
-    private fun getHarvestablePlantationTiles(tick : Tick) : MutableList<Tile> {
+    /**
+     * given and action and tick return the list of plantation tiles that the action can be done (sorted by id)
+     * (doesn't work with IRRIGATION)
+     */
+    private fun getActionPlantationTiles(action: ActionType, tick: Tick): List<PlantationTile>{
+        val ownedTiles = getOwnedTiles()
+        // get all the plantation Tiles
+        val plantationTiles: List<PlantationTile> = ownedTiles
+            .filter{ it is PlantationTile }
+            .map{ it as PlantationTile }
+        val result: MutableList<PlantationTile> = mutableListOf()
+        for (tile in plantationTiles) {
+            val plant = tile.plant
+            // if we can harvest the plant add the tile to the result
+            // TODO: make sure permanently dead plantations are removed from tile.plant
+            if (plant?.isActionRequired(action, tick) == true){
+                result.add(tile)
+            }
+        }
+        return result.sortedBy { it.id }
+    }
+
+
+    /**
+     * given and action and tick return the list of field tiles that the action can be done (sorted by id)
+     * ( doesn't work with IRRIGATION and SOWING)
+     */
+    private fun getActionFieldTiles(action: ActionType, tick: Tick): List<FieldTile>{
+        val ownedTiles = getOwnedTiles()
+        // get all the field Tiles
+        val fieldTiles: List<FieldTile> = ownedTiles
+            .filter{ it is FieldTile }
+            .map{ it as FieldTile }
+        val result: MutableList<FieldTile> = mutableListOf()
+        for (tile in fieldTiles) {
+            val plant = tile.plant
+            // if we can harvest the plant add the tile to the result
+            if (plant?.isActionRequired(action, tick) == true){
+                result.add(tile)
+            }
+        }
+        return result.sortedBy { it.id }
+    }
+
+    /**
+     * return the list of tiles that have a plant that can be harvested now (sorted by id)
+     */
+    private fun getHarvestablePlantationTiles(tick : Tick) : List<PlantationTile> {
+        return getActionPlantationTiles(ActionType.HARVESTING, tick)
+    }
+
+    /**
+     * return the list of field tiles that can be harvested now (sorted by id)
+     */
+    private fun getHarvestableFieldTiles(tick : Tick) : List<FieldTile> {
+        return getActionFieldTiles(ActionType.HARVESTING, tick)
+    }
+
+    private fun getCuttablePlantationTiles(tick : Tick) : List<PlantationTile> {
+        return getActionPlantationTiles(ActionType.CUTTING, tick)
+    }
+
+    private fun getIrrigationPlantationTiles(tick : Tick) : List<PlantationTile> {
+        val ownedTiles = getOwnedTiles()
+        // get all the plantation Tiles
+        val plantationTiles: List<PlantationTile> = ownedTiles
+            .filter{ it is PlantationTile }
+            .map{ it as PlantationTile }
+
+        val result: MutableList<PlantationTile> = mutableListOf()
+        for (tile in plantationTiles){
+            val plant = tile.plant
+            val moisture = tile.moisture!!  // moisture for plantationTiles mustn't be null
+            // if the tile has a plant and the plant needs more water
+            if (plant != null && plant.moistureRequired!! > moisture){
+                result.add(tile)
+            }
+        }
+        return result.sortedBy { it.id }
+    }
+
+    private fun getIrrigationFieldTiles(tick : Tick) : List<FieldTile> {
         TODO()
     }
 
-    private fun getHarvestableFieldTiles(tick : Tick) : MutableList<Tile> {
-        TODO()
+    /**
+     * return the list of fields that weeding action can be performed
+     */
+    private fun getWeedingFieldTiles(tick : Tick) : List<FieldTile> {
+        return getActionFieldTiles(ActionType.WEEDING, tick)
     }
 
-    private fun getCuttablePlantationTiles(tick : Tick) : MutableList<Tile> {
-        TODO()
-    }
-
-    private fun getIrrigationPlantationTiles(tick : Tick) : MutableList<Tile> {
-        TODO()
-    }
-
-    private fun getIrrigationFieldTiles(tick : Tick) : MutableList<Tile> {
-        TODO()
-    }
-
-    private fun getWeedingFieldTiles(tick : Tick) : MutableList<Tile> {
-        TODO()
-    }
-
-    private fun getMowingPlantationTiles(tick : Tick) : MutableList<Tile> {
-        TODO()
+    /**
+     * return the list of plantation tiles that mowing can be performed
+     */
+    private fun getMowingPlantationTiles(tick : Tick) : List<PlantationTile> {
+        return getActionPlantationTiles(ActionType.MOWING, tick)
     }
 
     override fun equals(other: Any?): Boolean {

@@ -37,5 +37,5 @@ class Cloud(
     fun dissipate(environment: Environment) {}
 
     /** handles tick logic for cloud */
-    fun tick(tick: Tick) {}
+    fun tick(environment: Environment) {}
 }
