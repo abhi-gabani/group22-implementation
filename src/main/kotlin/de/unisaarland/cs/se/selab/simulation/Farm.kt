@@ -25,7 +25,7 @@ class Farm (
             sowableTiles.sortBy{ it.id }
             var machine = chooseMachine(ActionType.SOWING, availableMachines, plan.plantType)
             if (machine != null) {
-                machine.performAction(TODO())
+              //  machine.performAction(TODO())
             }
         }
         }
