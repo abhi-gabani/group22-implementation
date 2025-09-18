@@ -4,9 +4,10 @@ import de.unisaarland.cs.se.selab.simulation.Farm
 
 class FieldTile(
     val b: BasicTileProperties,
-    plant: Plant?, owner: Farm
+    capacity: Int?,
+    plant: Plant?
 ) : Tile(
-    b.id, b.coordinate, airflow = null, capacity = null,
+    b.id, b.coordinate, airflow = null, capacity,
     plant, shape = TileShape.OCTAGON, hasShed = false
 ) {
 
