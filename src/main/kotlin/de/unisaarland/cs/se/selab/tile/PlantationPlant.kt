@@ -114,5 +114,5 @@ abstract class PlantationPlant (private val plantType: PlantType) : Plant(plantT
      * this method is called in every year tick 21 to reset everything and also set the ticks
      * to the new year
      */
-    abstract fun reset();
+    abstract fun reset(tick: Tick);
 }

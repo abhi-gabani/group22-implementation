@@ -7,11 +7,15 @@ class Almond(): PlantationPlant(PlantType.ALMOND) {
         TODO("Not yet implemented")
     }
 
-    override fun isActionRequired(action: ActionType, tick: Tick) {
+    override fun isActionRequired(action: ActionType, tick: Tick): Boolean {
         TODO("Not yet implemented")
     }
 
     override fun isActionDelayed(action: ActionType, tick: Tick) {
+        TODO("Not yet implemented")
+    }
+
+    override fun reset(tick: Tick) {
         TODO("Not yet implemented")
     }
 }

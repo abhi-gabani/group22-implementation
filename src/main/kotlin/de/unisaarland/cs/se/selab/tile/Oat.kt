@@ -10,7 +10,7 @@ class Oat (): FieldPlant(PlantType.OAT) {
         TODO("Not yet implemented")
     }
 
-    override fun isActionRequired(action: ActionType, tick: Tick) {
+    override fun isActionRequired(action: ActionType, tick: Tick): Boolean {
         TODO("Not yet implemented")
     }
 

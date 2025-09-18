@@ -9,7 +9,7 @@ class Wheat(): FieldPlant(PlantType.WHEAT) {
         TODO("Not yet implemented")
     }
 
-    override fun isActionRequired(action: ActionType, tick: Tick) {
+    override fun isActionRequired(action: ActionType, tick: Tick): Boolean {
         TODO("Not yet implemented")
     }
 

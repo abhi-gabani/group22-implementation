@@ -9,7 +9,7 @@ class Grape(): PlantationPlant(PlantType.GRAPE) {
         TODO("Not yet implemented")
     }
 
-    override fun isActionRequired(action: ActionType, tick: Tick) {
+    override fun isActionRequired(action: ActionType, tick: Tick): Boolean {
         TODO("Not yet implemented")
     }
 
@@ -19,5 +19,9 @@ class Grape(): PlantationPlant(PlantType.GRAPE) {
 
     override fun applyAnimalAttackDamage(tick: Tick) {
         super.applyAnimalAttackDamage(tick)
+    }
+
+    override fun reset(tick: Tick) {
+        TODO("Not yet implemented")
     }
 }
