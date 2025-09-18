@@ -20,40 +20,40 @@ class Environment {
      * @param c: Coordiante
      * @return Tile?
      */
-    fun getTileByCoordinate(c: Coordinate): Tile?{
+    fun getTileByCoordinate(c: Coordinate): Tile? {
         return tiles.getOrDefault(c, null)
     }
 
 
-    fun nextTick(){
+    fun nextTick() {
         val yearTick = if (tick.currentYearTick == 24) 1 else tick.currentYearTick + 1
-        tick = Tick(tick.simulationTick+1, tick.currentTick + 1, yearTick)
+        tick = Tick(tick.simulationTick + 1, tick.currentTick + 1, yearTick)
     }
 
 
-    fun addTile(tile: Tile){
+    fun addTile(tile: Tile) {
         val c: Coordinate = tile.coordinate
         tiles.put(c, tile)
     }
 
-    fun addFarm(farm: Farm){
+    fun addFarm(farm: Farm) {
         farms.add(farm)
     }
 
-    fun addCloud(cloud: Cloud){
+    fun addCloud(cloud: Cloud) {
         clouds.add(cloud)
     }
 
-    fun addIncident(inc: Incident){
+    fun addIncident(inc: Incident) {
         incidents.add(inc)
     }
 
-    fun removeIncident(inc: Incident){
+    fun removeIncident(inc: Incident) {
         assert(incidents.contains(inc), { "incident doesn't exist" })
         incidents.remove(inc)
     }
 
-    fun removeCloud(cloud: Cloud){
+    fun removeCloud(cloud: Cloud) {
         assert(clouds.contains(cloud), { "cloud doesn't exist" })
     }
 
@@ -62,8 +62,8 @@ class Environment {
      * @param: farmId
      * return: Farm?
      */
-    fun getFarmById(id: Int): Farm?{
-        for(farm in farms){
+    fun getFarmById(id: Int): Farm? {
+        for (farm in farms) {
             if (farm.id == id) return farm
         }
         return null
@@ -74,8 +74,8 @@ class Environment {
      * @param: tileId
      * return: Tile?
      */
-    fun getTileById(id: Int): Tile?  {
-        for(tile in tiles.values){
+    fun getTileById(id: Int): Tile? {
+        for (tile in tiles.values) {
             if (tile.id == id) return tile
         }
         return null
@@ -95,7 +95,7 @@ class Environment {
      */
     fun getAllPlantableTiles(): List<Tile> {
         val allTiles = this.getAllTiles()
-        val plantableTiles = allTiles.filter{ it -> it is PlantationTile || it is FieldTile}
+        val plantableTiles = allTiles.filter { it -> it is PlantationTile || it is FieldTile }
         return plantableTiles
     }
 

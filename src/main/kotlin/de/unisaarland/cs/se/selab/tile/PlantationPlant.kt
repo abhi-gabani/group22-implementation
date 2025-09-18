@@ -2,7 +2,7 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-abstract class PlantationPlant (private val plantType: PlantType) : Plant(plantType) {
+abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantType) {
     protected var cuttingWeeks: List<Int> = ArrayList();
     protected var mowingWeeks: List<Int> = ArrayList();
 
@@ -18,15 +18,16 @@ abstract class PlantationPlant (private val plantType: PlantType) : Plant(plantT
         val firstCuttingTick = cuttingWeeks.min()
         val lastCuttingTick = cuttingWeeks.max()
         // if we haven't performed cutting or it was for the last iteration
-        if(lastCut == null || lastCut < firstCuttingTick) {
+        if (lastCut == null || lastCut < firstCuttingTick) {
             val currentTick = tick.currentTick
             // if currentTick == lastCuttingTick then we missed the cutting
-            if(currentTick == lastCuttingTick){
+            if (currentTick == lastCuttingTick) {
                 this.harvestPerTile /= 2        // apply 50% damage
                 lastEstimateHarvestChange = tick
             }
         }
     }
+
     /**
      * applies the damage of missing the cutting
      * @param tick
@@ -36,7 +37,7 @@ abstract class PlantationPlant (private val plantType: PlantType) : Plant(plantT
     protected fun applyMowingDelayDamage(tick: Tick) {
         val currentTick = tick.currentTick
         // if the current tick is in the mowing tick
-        if (mowingWeeks.contains(currentTick)){
+        if (mowingWeeks.contains(currentTick)) {
             val lastMow = this.lastActionTick[ActionType.MOWING]
             // if we didn't do cutting this tick even though we had to
             if (lastMow != null && currentTick != lastMow!!) {
@@ -55,7 +56,7 @@ abstract class PlantationPlant (private val plantType: PlantType) : Plant(plantT
     override fun applyAnimalAttackDamage(tick: Tick) {
         val currentTick = tick.currentTick
         val bearAttackTime = this.lastAnimalAttack.currentTick
-        if (currentTick == bearAttackTime){
+        if (currentTick == bearAttackTime) {
             this.harvestPerTile = (this.harvestPerTile * 0.9).toLong()
             lastEstimateHarvestChange = tick
         }

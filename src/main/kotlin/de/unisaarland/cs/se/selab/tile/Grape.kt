@@ -2,7 +2,7 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-class Grape(): PlantationPlant(PlantType.GRAPE) {
+class Grape() : PlantationPlant(PlantType.GRAPE) {
     override fun applyPollinationBonus(tick: Tick) {}
 
     override fun applyHarvestDelayDamage(tick: Tick) {

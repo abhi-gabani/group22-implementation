@@ -2,13 +2,13 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-class Potato(): FieldPlant(PlantType.POTATO) {
+class Potato() : FieldPlant(PlantType.POTATO) {
 
     override fun applyPollinationBonus(tick: Tick) {}
 
     override fun applyHarvestDelayDamage(tick: Tick) {
         val currentTick = tick.currentTick
-        if(currentTick >= harvestingWeeks.max() && lastActionTick[ActionType.HARVESTING] != null) {
+        if(currentTick >= harvestWeeks.max() && lastActionTick[ActionType.HARVESTING] != null) {
             harvestPerTile = 0
             lastEstimateHarvestChange = tick
         }

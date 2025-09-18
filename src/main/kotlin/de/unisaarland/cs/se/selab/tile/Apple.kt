@@ -2,7 +2,7 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-class Apple(): PlantationPlant(PlantType.APPLE) {
+class Apple() : PlantationPlant(PlantType.APPLE) {
     override fun applyHarvestDelayDamage(tick: Tick) {
         TODO("Not yet implemented")
     }

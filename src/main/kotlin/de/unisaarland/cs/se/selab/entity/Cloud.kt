@@ -1,7 +1,6 @@
 package de.unisaarland.cs.se.selab.entity
 
 import de.unisaarland.cs.se.selab.simulation.Environment
-import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
 class Cloud(

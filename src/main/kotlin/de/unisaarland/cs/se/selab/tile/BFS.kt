@@ -98,6 +98,7 @@ class BFS {
                 val u = q.removeFirst()
                 for (v in u.getNeighbours()) {
                     if (owningFarm != null && !owningFarm.getOwnedTiles().contains(v)) continue
+                    if (v is BasicTile && v.type == BasicTileType.FOREST) continue
                     if (v == goal) return true
                     if (v !in visited) {
                         visited.add(v)
@@ -119,7 +120,7 @@ class BFS {
                 val u = q.removeFirst()
                 for (v in u.getNeighbours()) {
                     if (owningFarm != null && !owningFarm.getOwnedTiles().contains(v)) continue
-                    if (v is BasicTile && v.type == BasicTileType.VILLAGE) continue
+                    if (v is BasicTile && (v.type == BasicTileType.VILLAGE || v.type == BasicTileType.FOREST)) continue
                     if (v == goal) return true
                     if (v !in visited) {
                         visited.add(v)

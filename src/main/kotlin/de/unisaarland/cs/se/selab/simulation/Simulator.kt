@@ -1,11 +1,7 @@
 package de.unisaarland.cs.se.selab.simulation
 
-import de.unisaarland.cs.se.selab.incident.Incident
-import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.Month
-import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tick
-import de.unisaarland.cs.se.selab.tile.Tile
 
 class Simulator(private var environment: Environment, private val startTick: Tick) {
 
@@ -18,7 +14,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         val allTiles = environment.getAllTiles()
         val currentTick = environment.tick
         val month = Month.fromTick(currentTick)
-        for (tile in allTiles){
+        for (tile in allTiles) {
             tile.resetSunlight(month)
         }
     }
@@ -31,10 +27,10 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         for (tile in allTiles) {
             val plant = tile.plant
             if (plant != null)
-                // reduce by moisture if plant exists
+            // reduce by moisture if plant exists
                 tile.reduceMoisture(100)
             else
-                // reduce by 70 if no plant exists
+            // reduce by 70 if no plant exists
                 tile.reduceMoisture(70)
         }
     }
@@ -46,7 +42,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
     private fun moveClouds() {
         // to avoid concurrent modification exception
         val cloudsClone = environment.clouds.toList()
-        for (cloud in cloudsClone){
+        for (cloud in cloudsClone) {
             cloud.tick(environment)
         }
         finalReduceSunlight()
@@ -69,7 +65,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      */
     private fun tickFarms() {
         val farms = environment.farms
-        for (farm in farms){
+        for (farm in farms) {
             farm.tick(environment)
         }
     }
@@ -80,11 +76,11 @@ class Simulator(private var environment: Environment, private val startTick: Tic
     private fun applyIncidents() {
         val simulationTick = environment.tick.simulationTick
         // get all the incidents with tick <= currentSimulationTick
-        val availableIncidents = environment.incidents.filter { it.tick <= simulationTick}
+        val availableIncidents = environment.incidents.filter { it.tick <= simulationTick }
         // sort the incidents by id
         val sortedAvailableIncidents = availableIncidents.sortedBy { it.id }
         // tick on each incident
-        for (inc in sortedAvailableIncidents){
+        for (inc in sortedAvailableIncidents) {
             inc.tick(environment)
         }
     }

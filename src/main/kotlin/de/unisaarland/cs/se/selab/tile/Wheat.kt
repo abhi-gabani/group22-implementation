@@ -2,7 +2,7 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-class Wheat(): FieldPlant(PlantType.WHEAT) {
+class Wheat() : FieldPlant(PlantType.WHEAT) {
     override fun applyPollinationBonus(tick: Tick) {}
 
     override fun applyHarvestDelayDamage(tick: Tick) {
