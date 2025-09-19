@@ -121,7 +121,7 @@ class Machine(
     }
 
     /** updates total harvest collect */
-    private fun increaseTotalHarvest(harvest: Long) {
+    fun increaseTotalHarvest(harvest: Long) {
         totalHarvest += harvest
     }
 
