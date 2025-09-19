@@ -8,7 +8,7 @@ class Potato() : FieldPlant(PlantType.POTATO) {
 
     override fun applyHarvestDelayDamage(tick: Tick) {
         val currentTick = tick.currentTick
-        if(currentTick >= harvestWeeks.max() && lastActionTick[ActionType.HARVESTING] != null) {
+        if(currentTick >= harvestWeeks.max() && lastActionTick[ActionType.HARVESTING] == null) {
             harvestPerTile = 0
             lastEstimateHarvestChange = tick
         }
@@ -20,11 +20,6 @@ class Potato() : FieldPlant(PlantType.POTATO) {
 
     override fun isActionDelayed(action: ActionType, tick: Tick): Boolean {
         TODO("Not yet implemented")
-    }
-
-    override fun harvestApplied(tick: Tick) {
-        var currentTick = tick.currentTick
-        this.lastActionTick[ActionType.HARVESTING] = currentTick
     }
 
     override fun sowingApplied(tick: Tick) {
