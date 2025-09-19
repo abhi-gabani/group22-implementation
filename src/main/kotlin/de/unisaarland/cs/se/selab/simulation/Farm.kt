@@ -8,6 +8,7 @@ import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
+import sun.jvm.hotspot.HelloWorld.e
 
 
 const val WEEKDAYS = 14
@@ -20,28 +21,37 @@ class Farm (
     private val consideredSowingPlans: MutableList<SowingPlan> = mutableListOf()
     private val recordedHarvest: MutableMap<PlantType, Int> = mutableMapOf()
 
-    private fun moveMachines(e : Environment) {
-        val availableMachines = ownedMachines
-        availableMachines.sortBy{it.id}
-
+    private fun moveMachineSowing(e: Environment, availableMachines: MutableList<Machine>){
         //Sowing
-        // TODO probably wrong
         val plans = getSowingPlans(e.tick)
         val plansClone = plans.toMutableList()
-        for (plan in plans ) {
+        for (plan in plans) {
             if (!plansClone.contains(plan)) continue
             val sowableTiles = sowableTiles(plan, e.tick)
             sowableTiles.sortBy{ it.id }
             val plant = plan.plantType
-            val machine = chooseMachine(ActionType.SOWING, availableMachines, plant, sowableTiles.first())
-            machine?.performAction(ActionType.SOWING,
-                null,
-                Pair(sowableTiles.first(),
-                    sowableTiles),
-                this,
-                Pair(e.tick, WEEKDAYS))
-            plan.fulfilled = true
+            do {
+                val machine = chooseMachine(ActionType.SOWING, availableMachines, plant, sowableTiles.first())
+                machine?.performAction(
+                    ActionType.SOWING,
+                    null,
+                    Pair(
+                        sowableTiles.first(),
+                        sowableTiles
+                    ),
+                    this,
+                    Pair(e.tick, WEEKDAYS)
+                )
+                if(machine != null)
+                    plan.fulfilled = true
+            } while(machine != null)
         }
+    }
+    private fun moveMachines(e : Environment) {
+        val availableMachines = ownedMachines
+        availableMachines.sortBy{it.id}
+
+
         // remove the plans that are fulfilled
         consideredSowingPlans.removeIf { !it.fulfilled }
 
