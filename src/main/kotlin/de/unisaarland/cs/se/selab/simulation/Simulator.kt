@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.simulation
 
+import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.Month
 import de.unisaarland.cs.se.selab.tile.Tick
@@ -55,19 +56,20 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      * decrease the sunlight on the tiles that the clouds are staying by 50
      */
     private fun finalReduceSunlight() {
-
-        val tileList = mutableListOf<Tile>()
+        // storing the Tile in ascending Order for the logging together with its CloudId
+        val tileList: ArrayList<Pair<Tile, Int>> = ArrayList()
         for (cloud in environment.clouds) {
-            tileList.add(cloud.location)
+            tileList.add(Pair(cloud.location, cloud.id))
         }
-        tileList.sortedBy { it.id }
-        for (tile in tileList) {
+        tileList.sortedBy { it.first.id }
+
+        // looping over every tile and logging the change in Sunlight.
+        for ((tile, id) in tileList) {
             if (tile !is BasicTile) {
                 // for the tiles that clouds are staying reduce the sunlight by 50
                 tile.reduceSunlight(50)
-
-                //TODO
-                /*Logger.getInstance().logCloudPosition(cloud.id, tile.id, tile.sunlight!!)*/
+                // logging the sunlight on the tile where are the clouds are after their movement.
+                Logger.getInstance().logCloudPosition(id, tile.id, tile.sunlight!!)
             }
         }
     }
