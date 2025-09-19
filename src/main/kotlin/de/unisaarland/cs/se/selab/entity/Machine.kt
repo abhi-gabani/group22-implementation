@@ -103,6 +103,8 @@ class Machine(
 
                 // log if no shed is reachable
                 if (!foundShed) {
+                    // remove machine from farm because it cannot be considered for the whole simulation anymore
+                    farm.ownedMachines.remove(this)
                     Logger.getInstance().logFarmMachineFailedToReturnToShed(id)
                     return
                 }
