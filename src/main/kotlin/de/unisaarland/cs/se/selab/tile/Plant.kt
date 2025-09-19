@@ -20,8 +20,13 @@ abstract class Plant(val plantType: PlantType) {
         harvestPerTile = (harvestPerTile * 0.9.pow(((sunLightOptimal - hours) / 25).toInt())).toLong()
     }
 
-    protected fun applyMoistureDamage(moistureLevel: Int) {
-        harvestPerTile -= (50 * ((moistureLevel - moistureRequired) / 100).toInt())
+    protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
+        var estimateChanged = false
+        if(moistureLevel <= moistureRequired - 100){
+            harvestPerTile -= (50 * ((moistureLevel - moistureRequired) / 100).toInt());
+            estimateChanged = true
+        }
+        return estimateChanged
     }
 
     protected open fun applyPollinationBonus(tick: Tick) {
@@ -31,9 +36,8 @@ abstract class Plant(val plantType: PlantType) {
 
     abstract fun updateHarvestEstimate(parentTile: Tile, tick: Tick)
     abstract fun isActionRequired(action: ActionType, tick: Tick): Boolean
-    abstract fun isActionDelayed(action: ActionType, tick: Tick): Boolean
     abstract fun harvestApplied(tick: Tick)
-    protected abstract fun applyHarvestDelayDamage(tick: Tick)
+    protected abstract fun applyHarvestDelayDamage(tick: Tick): Boolean
     protected abstract fun applyAnimalAttackDamage(tick: Tick)
 
 }
