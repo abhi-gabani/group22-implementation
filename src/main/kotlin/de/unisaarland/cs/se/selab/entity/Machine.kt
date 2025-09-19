@@ -7,10 +7,10 @@ import de.unisaarland.cs.se.selab.tile.*
 
 class Machine(
     val id: Int,
-    private val availableActions: Set<ActionType>,
-    private val availablePlantTypes: Set<PlantType>,
+    val availableActions: Set<ActionType>,
+    val availablePlantTypes: Set<PlantType>,
     private val usageDuration: Int,
-    private var location: Tile
+    var location: Tile
 ) {
     var totalHarvest: Long = 0
 

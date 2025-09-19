@@ -3,7 +3,7 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 import kotlin.math.pow
 
-abstract class Plant(private val plantType: PlantType) {
+abstract class Plant(val plantType: PlantType) {
     var moistureRequired = 0;
     protected var sunLightOptimal = 0;
     var harvestPerTile: Long = 0;
