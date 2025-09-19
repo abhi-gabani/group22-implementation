@@ -25,8 +25,31 @@ class Wheat() : FieldPlant(PlantType.WHEAT) {
         return estimateChanged
     }
 
-    override fun isActionRequired(action: ActionType, tick: Tick): Boolean {
-        TODO("Not yet implemented")
+    override fun isActionRequired(action: ActionType, parentTile: Tile, tick: Tick): Boolean {
+        var actionRequired = false
+        val currentTick = tick.currentTick
+        if(action == ActionType.SOWING) {
+            if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
+                actionRequired = true
+            }
+        }
+        if(action == ActionType.WEEDING) {
+            if(weedingWeeks.contains(currentTick)) {
+                actionRequired = true
+            }
+        }
+        if(action == ActionType.IRRIGATING) {
+            val plant = parentTile.plant
+            if(plant != null && parentTile.moisture!! < plant.moistureRequired) {
+                actionRequired = true
+            }
+        }
+        if(action == ActionType.HARVESTING) {
+            if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
+                actionRequired = true
+            }
+        }
+        return actionRequired
     }
 
     override fun sowingApplied(tick: Tick) {
