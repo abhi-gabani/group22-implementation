@@ -3,15 +3,16 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Cherry() : PlantationPlant(PlantType.CHERRY) {
-    override fun applyHarvestDelayDamage(tick: Tick) {
+    override var cuttingWeeks: List<Int> = listOf()
+    override var mowingWeeks: List<Int> = listOf()
+    override var bloomingWeeks: List<Int> = listOf()
+    override var harvestWeeks: List<Int> = listOf()
+    override var pollinationWeeks: List<Int> = listOf()
+    override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         TODO("Not yet implemented")
     }
 
-    override fun isActionRequired(action: ActionType, tick: Tick): Boolean {
-        TODO("Not yet implemented")
-    }
-
-    override fun isActionDelayed(action: ActionType, tick: Tick) {
+    override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         TODO("Not yet implemented")
     }
 
