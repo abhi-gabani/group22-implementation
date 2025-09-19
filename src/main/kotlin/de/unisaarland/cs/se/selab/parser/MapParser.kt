@@ -147,6 +147,9 @@ class MapParser(
             Logger.getInstance().logFileInvalid(path)
         }
 
-        parseTiles(instanceJsonValue.requireObject().get("tiles")!!, environment)
+        val tiles = parseTiles(instanceJsonValue.requireObject().get("tiles")!!, environment)
+        for (tile in tiles) {
+            environment.addTile(tile)
+        }
     }
 }
