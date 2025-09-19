@@ -4,6 +4,13 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Pumpkin() : FieldPlant(PlantType.PUMPKIN) {
 
+    override var sowingWeeks: List<Int> = listOf()
+    override var weedingWeeks: List<Int> = listOf()
+    override var harvestWeeks: List<Int> = listOf()
+    override var bloomingWeeks: List<Int> = listOf()
+
+
+
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick

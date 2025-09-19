@@ -7,7 +7,6 @@ class Almond() : PlantationPlant(PlantType.ALMOND) {
     override var mowingWeeks: List<Int> = listOf()
     override var bloomingWeeks: List<Int> = listOf()
     override var harvestWeeks: List<Int> = listOf()
-    override var pollinationWeeks: List<Int> = listOf()
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false

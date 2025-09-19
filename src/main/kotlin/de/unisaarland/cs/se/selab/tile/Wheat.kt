@@ -2,7 +2,14 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-class Wheat() : FieldPlant(PlantType.WHEAT) {
+class Wheat : FieldPlant(PlantType.WHEAT) {
+
+    override var sowingWeeks: List<Int> = listOf()
+    override var weedingWeeks: List<Int> = listOf()
+    override var harvestWeeks: List<Int> = listOf()
+    override var bloomingWeeks: List<Int> = listOf()
+
+
     override fun applyPollinationBonus(tick: Tick) {}
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
