@@ -1,11 +1,17 @@
 package de.unisaarland.cs.se.selab.simulation
 
 import de.unisaarland.cs.se.selab.logger.Logger
-import de.unisaarland.cs.se.selab.tile.*
+import de.unisaarland.cs.se.selab.tile.Tick
+import de.unisaarland.cs.se.selab.tile.Month
+import de.unisaarland.cs.se.selab.tile.PlantationTile
+import de.unisaarland.cs.se.selab.tile.Tile
+import de.unisaarland.cs.se.selab.tile.BasicTile
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
 
 
 const val REDUCTION_WITH_PLANT = 100
 const val REDUCTION_WITHOUT_PLANT = 70
+const val SUNLIGHT_REDUCTION = 50
 
 class Simulator(private var environment: Environment, private val startTick: Tick) {
 
@@ -79,7 +85,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         for ((tile, id) in tileList) {
             if (tile !is BasicTile) {
                 // for the tiles that clouds are staying reduce the sunlight by 50
-                tile.reduceSunlight(50)
+                tile.reduceSunlight(SUNLIGHT_REDUCTION)
                 // logging the sunlight on the tile where are the clouds are after their movement.
                 Logger.getInstance().logCloudPosition(id, tile.id, tile.sunlight!!)
             }
@@ -152,7 +158,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
 
         repeat(maxTicks) {
             log.logTickStart(environment.tick)
-            if (environment.tick.currentYearTick == 21) {
+            if (environment.tick.currentYearTick == Month.NOVEMBER.firstTick) {
                 val tiles = environment.getAllTiles()
                 // get all the plantation tiles and type cast to PlantationTile
                 val plantationTiles = tiles.filter { it is PlantationTile }
