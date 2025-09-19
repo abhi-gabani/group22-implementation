@@ -9,7 +9,7 @@ class Grape() : PlantationPlant(PlantType.GRAPE) {
         TODO("Not yet implemented")
     }
 
-    override fun isActionRequired(action: ActionType, parentTile: Tile, tick: Tick): Boolean {
+    override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         TODO("Not yet implemented")
     }
 

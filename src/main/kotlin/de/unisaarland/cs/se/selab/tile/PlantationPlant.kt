@@ -13,10 +13,11 @@ abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantTy
      * @return void
      *
      */
-    fun applyCuttingDelayDamage(tick: Tick) {
+    fun applyCuttingDelayDamage(tick: Tick): Boolean {
         val lastCut: Int? = this.lastActionTick[ActionType.CUTTING]
         val firstCuttingTick = cuttingWeeks.min()
         val lastCuttingTick = cuttingWeeks.max()
+        var estimateChanged = false
         // if we haven't performed cutting, or it was for the last iteration
         if (lastCut == null || lastCut < firstCuttingTick) {
             val currentTick = tick.currentTick
@@ -24,8 +25,10 @@ abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantTy
             if (currentTick == lastCuttingTick) {
                 this.harvestPerTile /= 2        // apply 50% damage
                 lastEstimateHarvestChange = tick
+                estimateChanged = true
             }
         }
+        return estimateChanged
     }
 
     /**
@@ -34,8 +37,9 @@ abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantTy
      * @return void
      * in case of no delay no damage is applied
      */
-    fun applyMowingDelayDamage(tick: Tick) {
+    fun applyMowingDelayDamage(tick: Tick): Boolean {
         val currentTick = tick.currentTick
+        var estimateChanged = false
         // if the current tick is in the mowing tick
         if (mowingWeeks.contains(currentTick)) {
             val lastMow = this.lastActionTick[ActionType.MOWING]
@@ -43,8 +47,10 @@ abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantTy
             if (lastMow != null && currentTick != lastMow!!) {
                 this.harvestPerTile = (this.harvestPerTile * 0.9).toLong()  // apply 10% damage
                 lastEstimateHarvestChange = tick
+                estimateChanged = true
             }
         }
+        return estimateChanged
     }
 
     /**
@@ -74,11 +80,12 @@ abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantTy
 
         // apply moisture damage
         val tileMoisture = parentTile.moisture
-        this.applyMoistureDamage(tileMoisture!!)    // since tile is a plantation !! is ok
+        val irrigatingDelayed = this.applyMoistureDamage(tileMoisture!!)    // since tile is a plantation !! is ok
 
-        applyCuttingDelayDamage(tick)
-        applyMowingDelayDamage(tick)
-        this.applyHarvestDelayDamage(tick)
+        //delayed actions damages
+        val cuttingDelayed = applyCuttingDelayDamage(tick)
+        val mowingDelayed = applyMowingDelayDamage(tick)
+        val harvestDelayed = this.applyHarvestDelayDamage(tick)
 
         this.applyAnimalAttackDamage(tick)
         this.applyPollinationBonus(tick)
