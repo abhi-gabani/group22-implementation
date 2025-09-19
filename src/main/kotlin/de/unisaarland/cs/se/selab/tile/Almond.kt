@@ -9,7 +9,7 @@ class Almond() : PlantationPlant(PlantType.ALMOND) {
 
         // if it is not a current tick, a damage should not be applied
         val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
-        if(lastHarvestAppliedTick == null || (lastHarvestAppliedTick != null && lastHarvestAppliedTick < harvestWeeks.min())) {
+        if(lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
             if(currentTick == harvestWeeks.max()) {
                 this.harvestPerTile = (this.harvestPerTile * 0.9).toLong()
                 lastEstimateHarvestChange = tick
