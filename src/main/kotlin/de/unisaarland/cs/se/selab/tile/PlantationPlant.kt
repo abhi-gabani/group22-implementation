@@ -4,8 +4,8 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.logger.Logger
 
 abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
-    protected var cuttingWeeks: List<Int> = ArrayList()
-    protected var mowingWeeks: List<Int> = ArrayList()
+    abstract  var cuttingWeeks: List<Int>
+    abstract var mowingWeeks: List<Int>
 
     /**
      * applies the damage of missing the cutting
