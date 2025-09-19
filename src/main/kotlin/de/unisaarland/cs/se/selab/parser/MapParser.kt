@@ -120,8 +120,17 @@ class MapParser(
         }
     }
 
-    fun fixUpFarms(json: JSONObject, environment: Environment): Unit {
-
+    fun fixUpFarms(environment: Environment): Unit {
+        // for each farm: set tiles
+        for (f in environment.farms) {
+            val farmTiles = tileIdToFarmId.filter { it.value == f.id }.map { it.key }
+            for (tileId in farmTiles) {
+                val tile = environment.getTileById(tileId)
+                if (tile != null) {
+                    f.registerOwnedTile(tile)
+                }
+            }
+        }
     }
 
     fun parse(environment: Environment) {
@@ -134,7 +143,7 @@ class MapParser(
 
         // load instance JSON
         val instanceText = Files.readString(
-            Paths.get(ClassLoader.getSystemResource("data/example.json").toURI())
+            Paths.get(path)
         )
         val instanceJsonValue = JsonParser(instanceText).parse()
 
