@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
 object SowingAction {
-    fun execute(machine: Machine, tile: Tile, plant: Plant, tick: Tick) {
+    fun execute(tile: Tile, plant: Plant, tick: Tick) {
         // assuming the tile we get is sowable
         val fieldPlant = plant as FieldPlant
         fieldPlant.sowingApplied(tick)

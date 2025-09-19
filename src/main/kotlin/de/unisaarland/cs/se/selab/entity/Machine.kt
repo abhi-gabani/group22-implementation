@@ -37,7 +37,7 @@ class Machine(
         if (BFS.isReachable(location, tile) && remainingDays >= usageDuration) {
             // execute action on current tile
             when (actionType) {
-                ActionType.SOWING -> SowingAction.execute(this, tile, plant!!, tick)
+                ActionType.SOWING -> SowingAction.execute(tile, plant!!, tick)
                 ActionType.HARVESTING -> HarvestingAction.execute(this, farm, tile, tick)
                 ActionType.IRRIGATING -> IrrigatingAction.execute(this, tile)
                 ActionType.MOWING -> MowingAction.execute(this, tile, tick)
@@ -52,11 +52,11 @@ class Machine(
             // check if more tiles are in radius of 2 to perform continuous action on
             val nextTile =
                 BFS.tilesInRadius(tile, 2)
-                .intersect(availableTiles.toSet()) // only consider available tiles
-                .sortedBy { it.id } // sort by id first
-                // for irrigation: sort by field tiles first
-                .sortedBy { if (actionType == ActionType.IRRIGATING) it is FieldTile else false }
-                .elementAtOrNull(0)
+                    .intersect(availableTiles.toSet()) // only consider available tiles
+                    .sortedBy { it.id } // sort by id first
+                    // for irrigation: sort by field tiles first
+                    .sortedBy { if (actionType == ActionType.IRRIGATING) it is FieldTile else false }
+                    .elementAtOrNull(0)
 
             if (nextTile != null) {
                 performAction(
