@@ -28,7 +28,30 @@ class Grape() : PlantationPlant(PlantType.GRAPE) {
 
 
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
-        TODO("Not yet implemented")
+        var actionRequired = false
+        val currentTick = tick.currentTick
+        if(action == ActionType.CUTTING) {
+            if(cuttingWeeks.contains(currentTick)) {
+                actionRequired = true
+            }
+        }
+        if(action == ActionType.MOWING) {
+            if(mowingWeeks.contains(currentTick)) {
+                actionRequired = true
+            }
+        }
+        if(action == ActionType.HARVESTING) {
+            if(currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 3) {
+                actionRequired = true
+            }
+        }
+        if(action == ActionType.IRRIGATING) {
+            val plant = parentTile?.plant
+            if(plant != null && parentTile.moisture!! < plant.moistureRequired) {
+                actionRequired = true
+            }
+        }
+        return actionRequired
     }
 
     override fun applyAnimalAttackDamage(tick: Tick) {
