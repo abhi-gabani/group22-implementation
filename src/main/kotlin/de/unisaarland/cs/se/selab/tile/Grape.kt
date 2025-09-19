@@ -6,8 +6,26 @@ class Grape() : PlantationPlant(PlantType.GRAPE) {
     override fun applyPollinationBonus(tick: Tick) {}
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
-        TODO("Not yet implemented")
+        var estimateChanged = false
+        val currentTick = tick.currentTick
+
+        // if it is not a current tick, a damage should not be applied
+        val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
+        if(lastHarvestAppliedTick == null || (lastHarvestAppliedTick != null && lastHarvestAppliedTick < harvestWeeks.min())) {
+            if(currentTick >= harvestWeeks.max() && currentTick <= harvestWeeks.max() + 2) {
+                this.harvestPerTile = (this.harvestPerTile * 0.95).toLong()
+                lastEstimateHarvestChange = tick
+                estimateChanged = true
+            }
+            if(currentTick > harvestWeeks.max()) {
+                this.harvestPerTile = 0
+                lastEstimateHarvestChange = tick
+                estimateChanged = true
+            }
+        }
+        return estimateChanged
     }
+
 
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         TODO("Not yet implemented")

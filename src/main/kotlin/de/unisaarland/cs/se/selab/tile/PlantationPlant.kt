@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
+import de.unisaarland.cs.se.selab.logger.Logger
 
 abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantType) {
     protected var cuttingWeeks: List<Int> = ArrayList()
@@ -87,8 +88,17 @@ abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantTy
         val mowingDelayed = applyMowingDelayDamage(tick)
         val harvestDelayed = this.applyHarvestDelayDamage(tick)
 
+        //incidents
         this.applyAnimalAttackDamage(tick)
         this.applyPollinationBonus(tick)
+
+        //Logging
+        val actionDelayed = mutableSetOf<String>()
+        if(cuttingDelayed) actionDelayed.add("CUTTING")
+        if(mowingDelayed) actionDelayed.add("MOWING")
+        if(irrigatingDelayed) actionDelayed.add("IRRIGATING")
+        if(harvestDelayed) actionDelayed.add("HARVESTING")
+        Logger.getInstance().logRequiredActionsNotPerformed(parentTile.id, actionDelayed)
     }
 
     /**

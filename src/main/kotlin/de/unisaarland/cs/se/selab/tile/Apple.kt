@@ -4,10 +4,27 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Apple() : PlantationPlant(PlantType.APPLE) {
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
-        TODO("Not yet implemented")
+        var estimateChanged = false
+        val currentTick = tick.currentTick
+
+        // if it is not a current tick, a damage should not be applied
+        val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
+        if(lastHarvestAppliedTick == null || (lastHarvestAppliedTick != null && lastHarvestAppliedTick < harvestWeeks.min())) {
+            if(currentTick == harvestWeeks.max()) {
+                this.harvestPerTile /= 2
+                lastEstimateHarvestChange = tick
+                estimateChanged = true
+            }
+            if(currentTick > harvestWeeks.max()) {
+                this.harvestPerTile = 0
+                lastEstimateHarvestChange = tick
+                estimateChanged = true
+            }
+        }
+        return  estimateChanged
     }
 
-    override fun isActionRequired(action: ActionType, parentTile: Tile, tick: Tick): Boolean {
+    override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         TODO("Not yet implemented")
     }
 
