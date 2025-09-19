@@ -13,7 +13,7 @@ class Farm(
     private val name: String,
 ) {
     private val ownedTiles: MutableList<Tile> = mutableListOf()
-    private val ownedMachines: MutableList<Machine> = mutableListOf()
+    val ownedMachines: MutableList<Machine> = mutableListOf()
     private val consideredSowingPlans: MutableList<SowingPlan> = mutableListOf()
     private val recordedHarvest: MutableMap<PlantType, Int> = mutableMapOf()
 
