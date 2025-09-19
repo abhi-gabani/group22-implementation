@@ -2,6 +2,7 @@ package de.unisaarland.cs.se.selab.simulation
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.entity.Machine
+import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
@@ -30,7 +31,7 @@ class Farm (
             val sowableTiles = sowableTiles(plan, e.tick)
             sowableTiles.sortBy{ it.id }
             val plant = plan.plantType
-            val machine = chooseMachine(ActionType.SOWING, availableMachines, plant)
+            val machine = chooseMachine(ActionType.SOWING, availableMachines, plant, sowableTiles.first())
             if (machine != null) {
               machine.performAction(ActionType.SOWING,
                   null,
@@ -50,7 +51,7 @@ class Farm (
         for (tile in harvestablePlantationTiles) {
             if (harvestableTileClone.contains(tile)) continue
             val machine =
-                chooseMachine(ActionType.HARVESTING, availableMachines, tile.plant?.plantType!!)
+                chooseMachine(ActionType.HARVESTING, availableMachines, tile.plant?.plantType!!, tile)
             if (machine != null) {
                 machine.performAction(
                     ActionType.HARVESTING,
@@ -68,7 +69,8 @@ class Farm (
         for (tile in harvestableFieldTiles) {
             if (!harvestableClone.contains(tile)) continue
             val machine =
-                chooseMachine(ActionType.HARVESTING, availableMachines, tile.plant?.plantType!!)
+                chooseMachine(ActionType.HARVESTING, availableMachines, tile.plant?.plantType!!, tile)
+
             if (machine != null) {
                 machine.performAction(
                     ActionType.HARVESTING,
@@ -86,7 +88,7 @@ class Farm (
         for (tile in cuttablePlantationTiles) {
             if (!cuttableClone.contains(tile)) continue
             val machine =
-                chooseMachine(ActionType.CUTTING, availableMachines, tile.plant?.plantType!!)
+                chooseMachine(ActionType.CUTTING, availableMachines, tile.plant?.plantType!!, tile)
             if (machine != null) {
                 machine.performAction(
                     ActionType.CUTTING,
@@ -227,9 +229,12 @@ class Farm (
 
     private fun chooseMachine(action : ActionType,
                               availableMachines : MutableList<Machine>,
-                              plant: PlantType) : Machine? {
+                              plant: PlantType,
+                              tile : Tile) : Machine? {
         for (machine in availableMachines) {
-            if (machine.availableActions.contains(action) && machine.availablePlantTypes.contains(plant)) {
+            if (machine.availableActions.contains(action) &&
+                machine.availablePlantTypes.contains(plant) &&
+                BFS.isReachable(machine.location, tile)) {
                 return machine
             }
         }

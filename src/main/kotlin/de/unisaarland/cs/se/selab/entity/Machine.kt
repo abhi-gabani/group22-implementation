@@ -9,7 +9,7 @@ class Machine(
     val availableActions: Set<ActionType>,
     val availablePlantTypes: Set<PlantType>,
     private val usageDuration: Int,
-    private var location: Tile
+    var location: Tile
 ) {
     var totalHarvest: Long? = null
 
