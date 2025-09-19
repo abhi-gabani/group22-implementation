@@ -48,8 +48,8 @@ abstract class FieldPlant(private val plantType: PlantType) : Plant(plantType) {
         val tileMoisture = parentTile.moisture
         this.applyMoistureDamage(tileMoisture!!)
 
-        //sowing delay damage
-        this.applySowingDelayDamage(tick)
+        //weeding delay damage
+        this.applyWeedingDelayDamage(tick)
 
         //harvest delay damage
         this.applyHarvestDelayDamage(tick)
@@ -65,6 +65,10 @@ abstract class FieldPlant(private val plantType: PlantType) : Plant(plantType) {
     }
 
     abstract fun sowingApplied(tick: Tick)
+
+    fun harvestApplied(tick: Tick) {
+        this.lastActionTick[ActionType.HARVESTING] = tick.currentTick
+    }
 
     fun weedingApplied(tick: Tick) {
         this.lastActionTick[ActionType.WEEDING] = tick.currentTick

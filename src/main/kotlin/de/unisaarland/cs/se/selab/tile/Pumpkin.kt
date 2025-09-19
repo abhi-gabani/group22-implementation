@@ -5,18 +5,18 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 class Pumpkin() : FieldPlant(PlantType.PUMPKIN) {
 
     override fun applyHarvestDelayDamage(tick: Tick) {
-        TODO("Not yet implemented")
+        val currentTick = tick.currentTick
+        if(currentTick >= harvestWeeks.max() && lastActionTick[ActionType.HARVESTING] == null) {
+            harvestPerTile = 0
+            lastEstimateHarvestChange = tick
+        }
     }
 
     override fun isActionRequired(action: ActionType, tick: Tick): Boolean {
         TODO("Not yet implemented")
     }
 
-    override fun isActionDelayed(action: ActionType, tick: Tick) {
-        TODO("Not yet implemented")
-    }
-
-    override fun harvestApplied(tick: Tick) {
+    override fun isActionDelayed(action: ActionType, tick: Tick): Boolean {
         TODO("Not yet implemented")
     }
 
