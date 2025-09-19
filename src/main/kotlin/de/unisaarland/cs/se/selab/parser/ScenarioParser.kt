@@ -7,11 +7,18 @@ import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
 import de.unisaarland.cs.se.selab.entity.Cloud
+import de.unisaarland.cs.se.selab.entity.Machine
+import de.unisaarland.cs.se.selab.incident.AnimalAttackIncident
 import de.unisaarland.cs.se.selab.incident.BasicIncidentProperties
+import de.unisaarland.cs.se.selab.incident.BeeHappyIncident
+import de.unisaarland.cs.se.selab.incident.BrokenMachineIncident
 import de.unisaarland.cs.se.selab.incident.CityExpansionIncident
+import de.unisaarland.cs.se.selab.incident.CloudFormationIncident
+import de.unisaarland.cs.se.selab.incident.DroughtIncident
 import de.unisaarland.cs.se.selab.incident.Incident
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
+import de.unisaarland.cs.se.selab.simulation.Farm
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -54,8 +61,36 @@ class ScenarioParser(
         val duration = jsonObject.get("duration")?.requireInt() ?: 0
         val location = jsonObject.get("location")?.requireInt()?.let { e.getTileById(it) }
         val radius = jsonObject.get("radius")?.requireInt()
+        val effect = jsonObject.get("effect")?.requireInt()
+        val amount = jsonObject.get("amount")?.requireInt()
+        val machineId = jsonObject.get("machineId")?.requireInt()
+        // find machine with this id in a farm in e.farms
+        var machineRef: Machine? = null
+        var farmRef: Farm? = null
+        if (machineId != null) {
+            for (f in e.farms) {
+                val m = f.ownedMachines.find { it.id == machineId }
+                if (m != null) {
+                    machineRef = m
+                    farmRef = f
+                    break
+                }
+            }
+            if (machineRef == null) {
+                throw IllegalArgumentException("Machine with id $machineId not found in any farm")
+            }
+        }
         val props = BasicIncidentProperties(id, duration, tick, location, radius)
         TODO("extend with other incident types")
+        return when (type.value) {
+            AnimalAttackIncident.NAME -> AnimalAttackIncident(props)
+            BeeHappyIncident.NAME -> BeeHappyIncident(props, effect!!.toFloat())
+            BrokenMachineIncident.NAME -> BrokenMachineIncident(props, machineRef!!, farmRef!!)
+            CityExpansionIncident.NAME -> CityExpansionIncident(props)
+            DroughtIncident.NAME -> DroughtIncident(props)
+            CloudFormationIncident.NAME -> CloudFormationIncident(props, amount!!)
+            else -> throw IllegalArgumentException("Unknown incident type: ${type.value}")
+        }
     }
     fun parse(e: Environment) {
         // load schema text
