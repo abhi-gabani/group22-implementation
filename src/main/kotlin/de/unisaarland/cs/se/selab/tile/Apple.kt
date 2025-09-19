@@ -21,7 +21,7 @@ class Apple() : PlantationPlant(PlantType.APPLE) {
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
-            if(currentTick > harvestWeeks.max()) {
+            if(currentTick == harvestWeeks.max() + 1) {
                 this.harvestPerTile = 0
                 lastEstimateHarvestChange = tick
                 estimateChanged = true

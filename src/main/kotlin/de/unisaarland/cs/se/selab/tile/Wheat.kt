@@ -16,7 +16,7 @@ class Wheat() : FieldPlant(PlantType.WHEAT) {
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
-            if(currentTick > harvestWeeks.max() + 1) {
+            if(currentTick == harvestWeeks.max() + 2) {
                 this.harvestPerTile = 0
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
