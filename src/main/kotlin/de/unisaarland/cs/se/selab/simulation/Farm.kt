@@ -123,7 +123,7 @@ class Farm (
 
     }
 
-    private fun moveMachineHarvestingPlantationTiles(e : Environment) {
+    private fun moveMachineHarvestingPlantationTiles(e : Environment, availableMachines: MutableList<Machine>) {
         //Harvesting PlantationTiles
         val harvestablePlantationTiles = getHarvestablePlantationTiles(e.tick)
         val harvestableTileClone = harvestablePlantationTiles.toMutableList()
@@ -141,7 +141,8 @@ class Farm (
         }
     }
 
-    private fun moveMachineHarvestingFieldTiles(e : Environment) {val harvestableFieldTiles = getHarvestableFieldTiles(e.tick)
+    private fun moveMachineHarvestingFieldTiles(e : Environment, availableMachines: MutableList<Machine>) {
+        val harvestableFieldTiles = getHarvestableFieldTiles(e.tick)
         val harvestableClone = getHarvestableFieldTiles(e.tick).toMutableList()
         for (tile in harvestableFieldTiles) {
             if (!harvestableClone.contains(tile)) continue
