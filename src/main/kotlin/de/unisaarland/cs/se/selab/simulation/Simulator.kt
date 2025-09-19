@@ -2,7 +2,6 @@ package de.unisaarland.cs.se.selab.simulation
 
 import de.unisaarland.cs.se.selab.incident.Incident
 import de.unisaarland.cs.se.selab.simulation.Environment
-import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.Month
 import de.unisaarland.cs.se.selab.tile.PlantationPlant

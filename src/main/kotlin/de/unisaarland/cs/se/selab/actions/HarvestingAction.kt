@@ -21,7 +21,8 @@ object HarvestingAction {
         val harvestOnTile = plant?.harvestPerTile
 
         // loading the Harvest on the Machine
-        machine.increaseTotalHarvest(harvestOnTile)
+        if (harvestOnTile != null)
+            machine.increaseTotalHarvest(harvestOnTile)
 
         // logging about the Harvest collected by Machine
         Logger.getInstance().logFarmMachineHarvested(machine.id, harvestOnTile!!.toInt(), tile.plant?.plantType!!.name)
