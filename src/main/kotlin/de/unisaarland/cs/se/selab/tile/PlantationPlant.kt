@@ -7,6 +7,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
     abstract  var cuttingWeeks: List<Int>
     abstract var mowingWeeks: List<Int>
 
+
     /**
      * applies the damage of missing the cutting
      * in case of no delay no damage is applied
