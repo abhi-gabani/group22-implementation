@@ -7,6 +7,8 @@ import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
 import de.unisaarland.cs.se.selab.entity.Cloud
+import de.unisaarland.cs.se.selab.incident.BasicIncidentProperties
+import de.unisaarland.cs.se.selab.incident.CityExpansionIncident
 import de.unisaarland.cs.se.selab.incident.Incident
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
@@ -44,6 +46,16 @@ class ScenarioParser(
         return Cloud(e.getTileById(location)!!, duration, amount, id, 0)
     }
     fun parseIncident(json: IJsonValue, e: Environment): Incident {
+        //  id, type, tick
+        val jsonObject = json.requireObject()
+        val id = jsonObject.get("id")!!.requireInt()
+        val type = jsonObject.get("type")!!.requireString()
+        val tick = jsonObject.get("tick")!!.requireInt()
+        val duration = jsonObject.get("duration")?.requireInt() ?: 0
+        val location = jsonObject.get("location")?.requireInt()?.let { e.getTileById(it) }
+        val radius = jsonObject.get("radius")?.requireInt()
+        val props = BasicIncidentProperties(id, duration, tick, location, radius)
+        TODO("extend with other incident types")
     }
     fun parse(e: Environment) {
         // load schema text
