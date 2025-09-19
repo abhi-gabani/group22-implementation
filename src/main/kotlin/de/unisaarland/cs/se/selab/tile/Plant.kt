@@ -9,7 +9,6 @@ abstract class Plant(val plantType: PlantType) {
     var harvestPerTile: Long = 0
     abstract var bloomingWeeks: List<Int>
     abstract var harvestWeeks:List<Int>
-    abstract var pollinationWeeks : List<Int>
     var lastPollination = Tick(0, 0, 0)
     var lastAnimalAttack = Tick(0, 0, 0)
     var pollinationEffect = 0.0

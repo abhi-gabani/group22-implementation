@@ -10,7 +10,6 @@ class Almond() : PlantationPlant(PlantType.ALMOND) {
     override var bloomingWeeks: List<Int> = listOf(Month.FEBRUARY.secondTick, Month.MARCH.firstTick)
     override var harvestWeeks: List<Int> = listOf(Month.AUGUST.secondTick, Month.SEPTEMBER.firstTick,
         Month.SEPTEMBER.secondTick, Month.OCTOBER.firstTick)
-    override var pollinationWeeks: List<Int> = listOf(Month.FEBRUARY.secondTick, Month.MARCH.firstTick)
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         TODO("Not yet implemented")
     }

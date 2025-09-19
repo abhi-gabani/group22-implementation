@@ -3,6 +3,11 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Pumpkin() : FieldPlant(PlantType.PUMPKIN) {
+    override var sowingWeeks: List<Int> = listOf(Month.MAY.secondTick, Month.JUNE.firstTick, Month.JUNE.secondTick)
+    override var weedingWeeks: List<Int> = listOf()
+    override var bloomingWeeks: List<Int> = listOf()
+    override var harvestWeeks: List<Int> = listOf(Month.SEPTEMBER.firstTick, Month.SEPTEMBER.secondTick,
+        Month.OCTOBER.firstTick, Month.OCTOBER.secondTick)
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false

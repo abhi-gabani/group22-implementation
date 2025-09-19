@@ -3,6 +3,11 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Oat (tick: Int): FieldPlant(PlantType.OAT) {
+    override var sowingWeeks: List<Int> = listOf(Month.MARCH.secondTick)
+    override var weedingWeeks: List<Int> = listOf()
+    override var bloomingWeeks: List<Int> = listOf()
+    override var harvestWeeks: List<Int> = listOf(Month.JULY.firstTick, Month.JULY.secondTick,
+        Month.AUGUST.firstTick, Month.AUGUST.secondTick)
 
     override fun applyPollinationBonus(tick: Tick) {}
 

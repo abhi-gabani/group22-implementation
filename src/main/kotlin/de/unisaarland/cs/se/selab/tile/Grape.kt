@@ -8,7 +8,6 @@ class Grape() : PlantationPlant(PlantType.GRAPE) {
     override var mowingWeeks: List<Int> = listOf(Month.APRIL.firstTick,Month.JULY.firstTick)
     override var bloomingWeeks: List<Int> = listOf(Month.JUNE.secondTick, Month.JULY.firstTick)
     override var harvestWeeks: List<Int> = listOf(Month.SEPTEMBER.firstTick)
-    override var pollinationWeeks: List<Int> = listOf(Month.JUNE.secondTick, Month.JULY.firstTick)
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         TODO("Not yet implemented")
     }
