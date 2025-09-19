@@ -1,14 +1,11 @@
 package de.unisaarland.cs.se.selab.simulation
 
-import de.unisaarland.cs.se.selab.incident.Incident
-import de.unisaarland.cs.se.selab.simulation.Environment
-import de.unisaarland.cs.se.selab.tile.BasicTile
-import de.unisaarland.cs.se.selab.tile.Month
-import de.unisaarland.cs.se.selab.tile.PlantationPlant
-import de.unisaarland.cs.se.selab.tile.PlantationTile
-import de.unisaarland.cs.se.selab.tile.Tick
-import de.unisaarland.cs.se.selab.tile.Tile
 import de.unisaarland.cs.se.selab.logger.Logger
+import de.unisaarland.cs.se.selab.tile.*
+
+
+const val REDUCTION_WITH_PLANT = 100
+const val REDUCTION_WITHOUT_PLANT = 70
 
 class Simulator(private var environment: Environment, private val startTick: Tick) {
 
@@ -21,7 +18,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         val allTiles = environment.getAllTiles()
         val currentTick = environment.tick
         val month = Month.fromTick(currentTick)
-        for (tile in allTiles){
+        for (tile in allTiles) {
             tile.resetSunlight(month)
         }
     }
@@ -30,16 +27,27 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      * reduce the soil moisture by 70 if no plant and 100 otherwise
      */
     private fun reduceSoilMoisture() {
+
+        /** variables to store the number of Field and plantation Tiles with Moisture below Threshold. */
+        var fieldBelowThreshold = 0
+        var plantationBelowThreshold = 0
+
         val allTiles = environment.getAllTiles()
         for (tile in allTiles) {
             val plant = tile.plant
             if (plant != null)
-                // reduce by moisture if plant exists
-                tile.reduceMoisture(100)
-            else
-                // reduce by 70 if no plant exists
-                tile.reduceMoisture(70)
+            // reduce by moisture if plant exists
+                tile.reduceMoisture(REDUCTION_WITH_PLANT)
+            else tile.reduceMoisture(REDUCTION_WITHOUT_PLANT) // reduce by 70 if no plant exists
+
+            // Logic to count the number of Field and Plantation Tiles where the moisture is below Threshold
+            if (tile.plant!!.moistureRequired > tile.moisture!!) {
+                if (tile is PlantationTile) plantationBelowThreshold += 1 else fieldBelowThreshold += 1
+            }
         }
+        // Logging the number of Tiles below required Moisture
+        Logger.getInstance().logSoilMoistureBelowThreshold(fieldBelowThreshold, plantationBelowThreshold)
+
     }
 
     /**
@@ -49,7 +57,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
     private fun moveClouds() {
         // to avoid concurrent modification exception
         val cloudsClone = environment.clouds.toList()
-        for (cloud in cloudsClone){
+        for (cloud in cloudsClone) {
             cloud.tick(environment)
         }
         finalReduceSunlight()
@@ -83,7 +91,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      */
     private fun tickFarms() {
         val farms = environment.farms
-        for (farm in farms){
+        for (farm in farms) {
             farm.tick(environment)
         }
     }
@@ -94,11 +102,11 @@ class Simulator(private var environment: Environment, private val startTick: Tic
     private fun applyIncidents() {
         val simulationTick = environment.tick.simulationTick
         // get all the incidents with tick <= currentSimulationTick
-        val availableIncidents = environment.incidents.filter { it.tick <= simulationTick}
+        val availableIncidents = environment.incidents.filter { it.tick <= simulationTick }
         // sort the incidents by id
         val sortedAvailableIncidents = availableIncidents.sortedBy { it.id }
         // tick on each incident
-        for (inc in sortedAvailableIncidents){
+        for (inc in sortedAvailableIncidents) {
             inc.tick(environment)
         }
     }
@@ -113,8 +121,8 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         for (plantableTile in sortedPlantableTiles) {
             val plant = plantableTile.plant
             // if the plant exists and the harvest estimate is not null
-            if (plant != null && plant!!.harvestPerTile != 0.toLong())
-                plant?.updateHarvestEstimate(plantableTile, environment.tick)
+            if (plant != null && plant.harvestPerTile != 0.toLong())
+                plant.updateHarvestEstimate(plantableTile, environment.tick)
         }
 
     }
@@ -144,12 +152,12 @@ class Simulator(private var environment: Environment, private val startTick: Tic
 
         repeat(maxTicks) {
             log.logTickStart(environment.tick)
-            if (environment.tick.currentYearTick == 21){
+            if (environment.tick.currentYearTick == 21) {
                 val tiles = environment.getAllTiles()
                 // get all the plantation tiles and type cast to PlantationTile
                 val plantationTiles = tiles.filter { it is PlantationTile }
                     .map { it as PlantationTile }
-                for (tile in plantationTiles){
+                for (tile in plantationTiles) {
                     // call reset on each plant in the plantation Tile
                     val plant = tile.plant as? PlantationPlant
                     plant?.reset(environment.tick)
