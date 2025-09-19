@@ -18,11 +18,27 @@ import java.nio.file.Paths
 class FarmParser(
     private val path: String
 ) {
-    private fun parseMachines(json: IJsonValue, environment: Environment) : List<Machine> {}
+    private fun parseMachines(json: IJsonValue, environment: Environment) : List<Machine> {
+        val jsonArray = json.requireArray()
+        val machines = mutableListOf<Machine>()
+        for (jsonValue in jsonArray.elements) {
+            val machine = parseMachine(jsonValue, environment)
+            machines.add(machine)
+        }
+        return machines
+    }
 
     private fun parseMachine(json: IJsonValue, environment: Environment) : Machine {}
 
-    private fun parseSowingPlans(json: IJsonValue, environment: Environment) : List<SowingPlan> {}
+    private fun parseSowingPlans(json: IJsonValue, environment: Environment) : List<SowingPlan> {
+        val jsonArray = json.requireArray()
+        val sowingPlans = mutableListOf<SowingPlan>()
+        for (jsonValue in jsonArray.elements) {
+            val sowingPlan = parseSowingPlan(jsonValue, environment)
+            sowingPlans.add(sowingPlan)
+        }
+        return sowingPlans
+    }
 
     private fun parseSowingPlan(json: IJsonValue, environment: Environment) : SowingPlan {}
 
