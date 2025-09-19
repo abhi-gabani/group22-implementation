@@ -7,7 +7,7 @@ class SowingPlan(
     val id: Int,
     val simulationTick: Int,
     val plantType: PlantType,
-    val fieldTiles: MutableList<Tile>
+    val fieldTiles: MutableList<FieldTile>
 ) {
     var fulfilled: Boolean = false
 }

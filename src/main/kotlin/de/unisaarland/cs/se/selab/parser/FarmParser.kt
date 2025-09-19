@@ -12,6 +12,10 @@ import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.simulation.Farm
 import de.unisaarland.cs.se.selab.simulation.SowingPlan
+import de.unisaarland.cs.se.selab.tile.BFS
+import de.unisaarland.cs.se.selab.tile.Coordinate
+import de.unisaarland.cs.se.selab.tile.FieldTile
+import de.unisaarland.cs.se.selab.tile.PlantType
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -40,7 +44,39 @@ class FarmParser(
         return sowingPlans
     }
 
-    private fun parseSowingPlan(json: IJsonValue, environment: Environment) : SowingPlan {}
+    private fun parseSowingPlan(json: IJsonValue, environment: Environment) : SowingPlan {
+        /*
+        "anyOf": [
+        { "required": ["id", "tick", "plant", "fields"] },
+        { "required": ["id", "tick", "plant", "location", "radius"] }
+      ]
+         */
+        val jsonObject = json.requireObject()
+        val id = jsonObject.get("id")!!.requireInt()
+        val tick = jsonObject.get("tick")!!.requireInt()
+        val plant = jsonObject.get("plant")!!.requireString()
+        val fields = jsonObject.get("fields")?.requireArray()
+        val location = jsonObject.get("location")?.requireObject()
+        val radius = jsonObject.get("radius")?.requireInt()
+        val plantType = when (plant.value) {
+            "POTATO" -> PlantType.POTATO
+            "WHEAT" -> PlantType.WHEAT
+            "OAT" -> PlantType.OAT
+            "PUMPKIN" -> PlantType.PUMPKIN
+            else -> throw IllegalArgumentException("Unknown plant type: ${plant.value}")
+        }
+        if (fields != null) {
+            val fieldTiles = fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }.filterIsInstance<FieldTile>().toMutableList()
+            return SowingPlan(id, tick, plantType, fieldTiles)
+        } else if (location != null && radius != null) {
+            val x = location.get("x")!!.requireInt()
+            val y = location.get("y")!!.requireInt()
+            val tiles = BFS.tilesInRadius(environment.getTileByCoordinate(Coordinate(x, y))!!, radius).filterIsInstance<FieldTile>().toMutableList()
+            return SowingPlan(id, tick, plantType, tiles)
+        } else {
+            throw IllegalArgumentException("Sowing plan $id must have either fields or location and radius")
+        }
+    }
 
     private fun parseFarms(json: IJsonValue, environment: Environment): List<Farm> {
         val jsonArray = json.requireArray()
