@@ -4,26 +4,26 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 import kotlin.math.pow
 
 abstract class Plant(private val plantType: PlantType) {
-    var moistureRequired = 0;
-    protected var sunLightOptimal = 0;
-    var harvestPerTile: Long = 0;
+    var moistureRequired = 0
+    protected var sunLightOptimal = 0
+    var harvestPerTile: Long = 0
     protected var bloomingWeeks = ArrayList<Int>()
-    var harvestWeeks = ArrayList<Int>();
-    protected var pollinationWeeks = ArrayList<Int>();
-    var lastPollination = Tick(0, 0, 0);
-    var lastAnimalAttack = Tick(0, 0, 0);
-    var pollinationEffect = 0.0;
-    protected var lastActionTick: MutableMap<ActionType, Int> = HashMap();
-    var lastEstimateHarvestChange = Tick(0, 0, 0);
+    var harvestWeeks = ArrayList<Int>()
+    protected var pollinationWeeks = ArrayList<Int>()
+    var lastPollination = Tick(0, 0, 0)
+    var lastAnimalAttack = Tick(0, 0, 0)
+    var pollinationEffect = 0.0
+    protected var lastActionTick: MutableMap<ActionType, Int> = HashMap()
+    var lastEstimateHarvestChange = Tick(0, 0, 0)
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
-        harvestPerTile = (harvestPerTile * 0.9.pow(((sunLightOptimal - hours) / 25).toInt())).toLong();
+        harvestPerTile = (harvestPerTile * 0.9.pow(((sunLightOptimal - hours) / 25))).toLong()
     }
 
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
         var estimateChanged = false
         if(moistureLevel <= moistureRequired - 100){
-            harvestPerTile -= (50 * ((moistureLevel - moistureRequired) / 100).toInt());
+            harvestPerTile -= (50 * ((moistureLevel - moistureRequired) / 100))
             estimateChanged = true
         }
         return estimateChanged
@@ -31,7 +31,7 @@ abstract class Plant(private val plantType: PlantType) {
 
     protected open fun applyPollinationBonus(tick: Tick) {
         //TODO Logic Implementation
-        harvestPerTile = (harvestPerTile * pollinationEffect).toLong();
+        harvestPerTile = (harvestPerTile * pollinationEffect).toLong()
     }
 
     abstract fun updateHarvestEstimate(parentTile: Tile, tick: Tick)
