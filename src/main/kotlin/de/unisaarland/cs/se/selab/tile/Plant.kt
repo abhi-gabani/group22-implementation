@@ -35,7 +35,7 @@ abstract class Plant(val plantType: PlantType) {
     }
 
     abstract fun updateHarvestEstimate(parentTile: Tile, tick: Tick)
-    abstract fun isActionRequired(action: ActionType, parentTile: Tile, tick: Tick): Boolean
+    abstract fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean
     abstract fun harvestApplied(tick: Tick)
     protected abstract fun applyHarvestDelayDamage(tick: Tick): Boolean
     protected abstract fun applyAnimalAttackDamage(tick: Tick)
