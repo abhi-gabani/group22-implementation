@@ -4,8 +4,8 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.logger.Logger
 
 abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
-    protected var sowingWeeks: List<Int> = ArrayList()
-    protected var weedingWeeks: List<Int> = ArrayList()
+    abstract var sowingWeeks: List<Int>
+    abstract var weedingWeeks: List<Int>
 
     protected fun applyWeedingDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
