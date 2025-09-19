@@ -1,4 +1,14 @@
 package de.unisaarland.cs.se.selab.incident
 
-class BasicIncidentProperties {
-}
+import de.unisaarland.cs.se.selab.tile.Tile
+
+/**
+ * A data class to hold the basic properties of an incident.
+ */
+data class BasicIncidentProperties(
+    val id: Int,
+    val duration: Int,
+    val tick: Int,
+    val location: Tile?,
+    val radius: Int?
+)

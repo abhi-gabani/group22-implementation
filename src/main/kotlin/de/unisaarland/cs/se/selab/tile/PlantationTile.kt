@@ -2,10 +2,11 @@ package de.unisaarland.cs.se.selab.tile
 
 class PlantationTile(
     val b: BasicTileProperties,
-    capacity: Int?,
-    plant: Plant?,
+    plant: Plant,
+    airflow: Direction?,
+    capacity: Int
 ) : Tile(
-    b.id, b.coordinate, airflow = null, capacity,
+    b.id, b.coordinate, airflow = airflow, capacity = capacity,
     plant, shape = TileShape.OCTAGON, hasShed = false
 ) {
     var permanentlyDead: Boolean = false

@@ -3,23 +3,19 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.simulation.Farm
 
 class FieldTile(
-    val b: BasicTileProperties,
-    capacity: Int?,
-    plant: Plant?
+    b: BasicTileProperties,
+    val possiblePlants: Set<PlantType>,
+    flow: Direction?,
+    capacity: Int
 ) : Tile(
-    b.id, b.coordinate, airflow = null, capacity,
-    plant, shape = TileShape.OCTAGON, hasShed = false
+    b.id, b.coordinate, airflow = flow, capacity = capacity,
+    null, shape = TileShape.OCTAGON, hasShed = false
 ) {
 
     var fallowUntilTick: Tick = Tick(0, 0, 0)
 
-    val possiblePlants = mutableSetOf<PlantType>(PlantType.OAT, PlantType.POTATO, PlantType.WHEAT, PlantType.APPLE)
-
     fun canSow(tick: Tick): Boolean {
-        if (fallowUntilTick.simulationTick <= tick.simulationTick && plant == null)
-            return true
-        else
-            return false
+        return fallowUntilTick.simulationTick <= tick.simulationTick && plant == null
 
     }
 

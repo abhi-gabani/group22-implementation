@@ -7,7 +7,7 @@ abstract class Plant(val plantType: PlantType) {
     var moistureRequired = 0;
     protected var sunLightOptimal = 0;
     var harvestPerTile: Long = 0;
-    protected var bloomWeeks = ArrayList<Int>()
+    protected var bloomingWeeks = ArrayList<Int>()
     var harvestWeeks = ArrayList<Int>();
     protected var pollinationWeeks = ArrayList<Int>();
     var lastPollination = Tick(0, 0, 0);
@@ -31,7 +31,7 @@ abstract class Plant(val plantType: PlantType) {
 
     abstract fun updateHarvestEstimate(parentTile: Tile, tick: Tick)
     abstract fun isActionRequired(action: ActionType, tick: Tick): Boolean
-    abstract fun isActionDelayed(action: ActionType, tick: Tick)
+    abstract fun isActionDelayed(action: ActionType, tick: Tick): Boolean
     abstract fun harvestApplied(tick: Tick)
     protected abstract fun applyHarvestDelayDamage(tick: Tick)
     protected abstract fun applyAnimalAttackDamage(tick: Tick)
