@@ -35,10 +35,15 @@ class ScenarioParser(
         return incidents
     }
     fun parseCloud(json: IJsonValue, e: Environment): Cloud {
-        TODO("Not yet implemented")
+        // id location duration amount
+        val jsonObject = json.requireObject()
+        val id = jsonObject.get("id")!!.requireInt()
+        val location = jsonObject.get("location")!!.requireInt()
+        val duration = jsonObject.get("duration")!!.requireInt()
+        val amount = jsonObject.get("amount")!!.requireInt()
+        return Cloud(e.getTileById(location)!!, duration, amount, id, 0)
     }
     fun parseIncident(json: IJsonValue, e: Environment): Incident {
-        TODO("Not yet implemented")
     }
     fun parse(e: Environment) {
         // load schema text
