@@ -55,9 +55,9 @@ class Farm (
         // remove the plans that are fulfilled
         consideredSowingPlans.removeIf { !it.fulfilled }
 
-        moveMachineHarvestingPlantationTiles(e)
-        moveMachineHarvestingFieldTiles(e)
-        moveMachinesCuttingPlantationTiles(e)
+        moveMachineHarvestingPlantationTiles(e, availableMachines)
+        moveMachineHarvestingFieldTiles(e, availableMachines)
+        moveMachinesCuttingPlantationTiles(e, availableMachines)
         //Harvesting FieldTiles
 
         // pick the machine and give it a job
@@ -152,14 +152,14 @@ class Farm (
             machine?.performAction(
                 ActionType.HARVESTING,
                 tile.plant!!,
-                Pair(tile, harvestableTileClone),
+                Pair(tile, harvestableClone),
                 this,
                 Pair(e.tick, WEEKDAYS)
             )
         }
     }
 
-    private fun moveMachinesCuttingPlantationTiles(e: Environment){
+    private fun moveMachinesCuttingPlantationTiles(e: Environment, availableMachines: MutableList<Machine>){
         //Cutting Plantation Tiles
         val cuttablePlantationTiles = getCuttablePlantationTiles(e.tick)
         val cuttableClone = cuttablePlantationTiles.toMutableList()
