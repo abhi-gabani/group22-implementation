@@ -67,7 +67,7 @@ class Machine(
                     Pair(tick, remainingDays - usageDuration)
                 )
 
-                // return here so that only the deepest resursive call will call the post-action stuff below
+                // return here so that only the deepest recursive call will call the post-action stuff below
                 return
             }
         }
@@ -80,7 +80,7 @@ class Machine(
     /** tries to move machine back to shed and updates latest associated.
      * unsuccessful if machine has harvest and has to travers over village tiles*/
     private fun moveToShed(farm: Farm) {
-        if (totalHarvest != null) {
+        if (totalHarvest > 0) {
             // move to latest shed if reachable without traversing village
             if (BFS.isReachableWithoutVillageTile(location, latestShed, farm)) {
                 location = latestShed
