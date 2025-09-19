@@ -1,13 +1,14 @@
 package de.unisaarland.cs.se.selab.actions
 
 import de.unisaarland.cs.se.selab.entity.Machine
+import de.unisaarland.cs.se.selab.tile.FieldPlant
+import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
-class WeedingAction {
-    companion object {
-        fun execute(machine: Machine, tile: Tile, tick: Tick) {
-
-        }
+object WeedingAction {
+    fun execute(tile: Tile, tick: Tick) {
+        val plant = tile.plant as FieldPlant
+        plant.weedingApplied(tick)
     }
 }
