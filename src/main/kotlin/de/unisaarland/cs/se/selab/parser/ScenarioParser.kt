@@ -81,7 +81,6 @@ class ScenarioParser(
             }
         }
         val props = BasicIncidentProperties(id, duration, tick, location, radius)
-        TODO("extend with other incident types")
         return when (type.value) {
             AnimalAttackIncident.NAME -> AnimalAttackIncident(props)
             BeeHappyIncident.NAME -> BeeHappyIncident(props, effect!!.toFloat())
