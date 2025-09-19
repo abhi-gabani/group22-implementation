@@ -9,6 +9,8 @@ import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
+
+const val WEEKDAYS = 14
 class Farm (
     val id : Int,
     private val name : String,
@@ -32,14 +34,12 @@ class Farm (
             sowableTiles.sortBy{ it.id }
             val plant = plan.plantType
             val machine = chooseMachine(ActionType.SOWING, availableMachines, plant, sowableTiles.first())
-            if (machine != null) {
-              machine.performAction(ActionType.SOWING,
-                  null,
-                  Pair(sowableTiles.first(),
-                      sowableTiles),
-                  this,
-                  Pair(e.tick, 14))
-            }
+            machine?.performAction(ActionType.SOWING,
+                null,
+                Pair(sowableTiles.first(),
+                    sowableTiles),
+                this,
+                Pair(e.tick, WEEKDAYS))
             plan.fulfilled = true
         }
         // remove the plans that are fulfilled
@@ -52,15 +52,13 @@ class Farm (
             if (harvestableTileClone.contains(tile)) continue
             val machine =
                 chooseMachine(ActionType.HARVESTING, availableMachines, tile.plant?.plantType!!, tile)
-            if (machine != null) {
-                machine.performAction(
-                    ActionType.HARVESTING,
-                    tile.plant!!,
-                    Pair(tile, harvestableTileClone),
-                    this,
-                    Pair(e.tick, 14)
-                )
-            }
+            machine?.performAction(
+                ActionType.HARVESTING,
+                tile.plant!!,
+                Pair(tile, harvestableTileClone),
+                this,
+                Pair(e.tick, WEEKDAYS)
+            )
         }
 
         //Harvesting FieldTiles
@@ -71,15 +69,13 @@ class Farm (
             val machine =
                 chooseMachine(ActionType.HARVESTING, availableMachines, tile.plant?.plantType!!, tile)
 
-            if (machine != null) {
-                machine.performAction(
-                    ActionType.HARVESTING,
-                    tile.plant!!,
-                    Pair(tile, harvestableTileClone),
-                    this,
-                    Pair(e.tick, 14)
-                )
-            }
+            machine?.performAction(
+                ActionType.HARVESTING,
+                tile.plant!!,
+                Pair(tile, harvestableTileClone),
+                this,
+                Pair(e.tick, WEEKDAYS)
+            )
         }
 
         //Cutting Plantation Tiles
@@ -89,15 +85,13 @@ class Farm (
             if (!cuttableClone.contains(tile)) continue
             val machine =
                 chooseMachine(ActionType.CUTTING, availableMachines, tile.plant?.plantType!!, tile)
-            if (machine != null) {
-                machine.performAction(
-                    ActionType.CUTTING,
-                    tile.plant!!,
-                    Pair(tile, cuttableClone),
-                    this,
-                    Pair(e.tick, 14)
-                )
-            }
+            machine?.performAction(
+                ActionType.CUTTING,
+                tile.plant!!,
+                Pair(tile, cuttableClone),
+                this,
+                Pair(e.tick, WEEKDAYS)
+            )
         }
 
         // pick the machine and give it a job
@@ -113,7 +107,7 @@ class Farm (
                         tile.plant!!,
                         Pair(tile, irrigationClone),
                         this,
-                        Pair(e.tick, 14)
+                        Pair(e.tick,WEEKDAYS)
                     )
                 }
             }
@@ -125,7 +119,7 @@ class Farm (
                         tile.plant!!,
                         Pair(tile, weedingTiles),
                         this,
-                        Pair(e.tick, 14)
+                        Pair(e.tick, WEEKDAYS)
                     )
                 }
             }
@@ -139,7 +133,7 @@ class Farm (
                         tile.plant!!,
                         Pair(tile, irrigationClone),
                         this,
-                        Pair(e.tick, 14)
+                        Pair(e.tick, WEEKDAYS)
                     )
                 }
             }
@@ -153,7 +147,7 @@ class Farm (
                         tile.plant!!,
                         Pair(tile, mowingClone),
                         this,
-                        Pair(e.tick, 14)
+                        Pair(e.tick, WEEKDAYS)
                     )
                 }
 
