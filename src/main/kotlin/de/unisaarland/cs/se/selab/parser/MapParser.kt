@@ -14,8 +14,11 @@ import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.Cherry
 import de.unisaarland.cs.se.selab.tile.Coordinate
 import de.unisaarland.cs.se.selab.tile.Direction
+import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.Grape
+import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
+import de.unisaarland.cs.se.selab.tile.Potato
 import de.unisaarland.cs.se.selab.tile.TileShape
 import java.nio.file.Files
 import java.nio.file.Paths
@@ -50,6 +53,20 @@ class MapParser(
         val plant = jsonObject.get("plant")?.requireString()
         val possiblePlants = jsonObject.get("possiblePlants")?.requireArray()?.elements?.map { it.requireString() } ?: listOf()
         val shed = jsonObject.get("shed")?.requireBoolean()
+        var flow: Direction? = null
+        if (airflow != null && airflow.value) {
+            flow = when (direction!!.value) {
+                "0" -> Direction.DEG_0
+                "45" -> Direction.DEG_45
+                "90" -> Direction.DEG_90
+                "135" -> Direction.DEG_135
+                "180" -> Direction.DEG_180
+                "225" -> Direction.DEG_225
+                "270" -> Direction.DEG_270
+                "315" -> Direction.DEG_315
+                else -> throw IllegalArgumentException("Unknown direction: $direction")
+            }
+        }
         // if both x,y are even then it's octagon, if both are odd it's rhombus
         val shape = if (x % 2 == 0 && y % 2 == 0) {
             TileShape.OCTAGON
@@ -59,10 +76,13 @@ class MapParser(
         val basicProperties = BasicTileProperties(id, Coordinate(x, y), shape)
         // switch on category
         if (category.value == "VILLAGE") {
-            return BasicTile(basicProperties, BasicTileType.VILLAGE, shed!!.value)
+            return BasicTile(basicProperties, BasicTileType.VILLAGE, shed!!.value, null)
         } else if (category.value == "ROAD") {
-            return BasicTile(basicProperties, BasicTileType.ROAD, shed!!.value)
+            return BasicTile(basicProperties, BasicTileType.ROAD, shed!!.value, flow)
         } else if (category.value == "PLANTATION") {
+            if (farm != null) {
+                tileIdToFarmId[id] = farm
+            }
             val p = when(plant!!.value) {
                 "ALMOND" -> Almond()
                 "APPLE" -> Apple()
@@ -71,26 +91,33 @@ class MapParser(
                 else -> throw IllegalArgumentException("Unknown plant type: $plant")
             }
 
-            var flow: Direction? = null
-            if (airflow!!.value) {
-                flow = when (direction!!.value) {
-                    "0" -> Direction.DEG_0
-                    "45" -> Direction.DEG_45
-                    "90" -> Direction.DEG_90
-                    "135" -> Direction.DEG_135
-                    "180" -> Direction.DEG_180
-                    "225" -> Direction.DEG_225
-                    "270" -> Direction.DEG_270
-                    "315" -> Direction.DEG_315
-                    else -> throw IllegalArgumentException("Unknown direction: $direction")
-                }
-            }
-
             return PlantationTile(basicProperties, p, flow, capacity!!)
         } else if (category.value == "MEADOW") {
-            return BasicTile(basicProperties, BasicTileType.MEADOW, shed!!.value)
+            return BasicTile(basicProperties, BasicTileType.MEADOW, shed!!.value, flow)
+        } else if (category.value == "FOREST") {
+            return BasicTile(basicProperties, BasicTileType.FOREST, shed!!.value, flow)
+        } else if (category.value == "FIELD") {
+            if (farm != null) {
+                tileIdToFarmId[id] = farm
+            }
+            val possiblePlants = possiblePlants.map {
+                when (it.value) {
+                    "POTATO" -> PlantType.POTATO
+                    "WHEAT" -> PlantType.WHEAT
+                    "OAT" -> PlantType.OAT
+                    "PUMPKIN" -> PlantType.PUMPKIN
+                    else -> throw IllegalArgumentException("Unknown plant type: $it")
+                }
+            }.toSet()
+            return FieldTile(basicProperties, possiblePlants, flow, capacity!!)
+        } else if (category.value == "FARMSTEAD") {
+            if (farm != null) {
+                tileIdToFarmId[id] = farm
+            }
+            return BasicTile(basicProperties, BasicTileType.FARMSTEAD, shed!!.value, flow)
+        } else {
+            throw IllegalArgumentException("Unknown category: $category")
         }
-        // todo: parse FOREST, FIELD, FARMSTEAD.
     }
 
     fun fixUpFarms(json: JSONObject, environment: Environment): Unit {
