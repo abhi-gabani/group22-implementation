@@ -2,19 +2,19 @@ package de.unisaarland.cs.se.selab.simulation
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.entity.Machine
+import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
-import sun.jvm.hotspot.HelloWorld.e
+import kotlin.comparisons.compareBy
 
 
 const val WEEKDAYS = 14
 class Farm (
     val id : Int,
-    private val name : String,
     ) {
     private val ownedTiles: MutableList<Tile> = mutableListOf()
     private val ownedMachines: MutableList<Machine> = mutableListOf()
@@ -28,7 +28,6 @@ class Farm (
         for (plan in plans) {
             if (!plansClone.contains(plan)) continue
             val sowableTiles = sowableTiles(plan, e.tick)
-            sowableTiles.sortBy{ it.id }
             val plant = plan.plantType
             do {
                 val machine = chooseMachine(ActionType.SOWING, availableMachines, plant, sowableTiles.first())
@@ -42,85 +41,102 @@ class Farm (
                     this,
                     Pair(e.tick, WEEKDAYS)
                 )
-                if(machine != null)
+                availableMachines.remove(machine)
+                if(machine != null) {
                     plan.fulfilled = true
+                    Logger.getInstance().logFarmMachineSowed(machine.id,
+                        plan.plantType.toString(), plan.id)
+                }
             } while(machine != null)
         }
     }
     private fun moveMachines(e : Environment) {
-        val availableMachines = ownedMachines
-        availableMachines.sortBy{it.id}
-
-
+        val availableMachinesUnsorted = ownedMachines
+        val availableMachines = availableMachinesUnsorted
+            .sortedWith(compareBy<Machine>{ it.usageDuration }.thenBy { it.id }).toMutableList()
+        moveMachineSowing(e, availableMachines)
         // remove the plans that are fulfilled
         consideredSowingPlans.removeIf { !it.fulfilled }
-
         moveMachineHarvestingPlantationTiles(e, availableMachines)
         moveMachineHarvestingFieldTiles(e, availableMachines)
         moveMachinesCuttingPlantationTiles(e, availableMachines)
         //Harvesting FieldTiles
-
         // pick the machine and give it a job
-        for (machine in availableMachines) {
-            val availableActions = machine.availableActions
-            if (availableActions.contains(ActionType.IRRIGATING)) {
-                val irrigatingTiles = getIrrigationFieldTiles()
-                val irrigationClone = irrigatingTiles.toMutableList()
-                for (tile in irrigatingTiles) {
-                    if (!irrigationClone.contains(tile)) continue
-                    machine.performAction(
-                        ActionType.IRRIGATING,
-                        tile.plant!!,
-                        Pair(tile, irrigationClone),
-                        this,
-                        Pair(e.tick,WEEKDAYS)
-                    )
-                }
+        for (machine in availableMachines){
+            moveMachineIrrigationField(e, machine)
+            // if the machine is not used
+            if (machine.usageDuration != WEEKDAYS){
+                moveMachineWeeding(e, machine)
             }
-            else if (availableActions.contains(ActionType.WEEDING)){
-                val weedingTiles = getWeedingFieldTiles(e.tick)
-                for (tile in weedingTiles) {
-                    machine.performAction(
-                        ActionType.WEEDING,
-                        tile.plant!!,
-                        Pair(tile, weedingTiles),
-                        this,
-                        Pair(e.tick, WEEKDAYS)
-                    )
-                }
+            if (machine.usageDuration != WEEKDAYS){
+                moveMachineIrrigationPlantation(e, machine)
             }
-            else if (availableActions.contains(ActionType.IRRIGATING)){
-                val irrigatingTiles = getIrrigationPlantationTiles()
-                val irrigationClone = irrigatingTiles.toMutableList()
-                for (tile in irrigatingTiles) {
-                    if (!irrigationClone.contains(tile)) continue
-                    machine.performAction(
-                        ActionType.IRRIGATING,
-                        tile.plant!!,
-                        Pair(tile, irrigationClone),
-                        this,
-                        Pair(e.tick, WEEKDAYS)
-                    )
-                }
-            }
-            else if (availableActions.contains(ActionType.MOWING)){
-                val mowingTiles = getMowingPlantationTiles(e.tick)
-                val mowingClone = mowingTiles.toMutableList()
-                for (tile in mowingTiles){
-                    if (!mowingClone.contains(tile)) continue
-                    machine.performAction(
-                        ActionType.IRRIGATING,
-                        tile.plant!!,
-                        Pair(tile, mowingClone),
-                        this,
-                        Pair(e.tick, WEEKDAYS)
-                    )
-                }
-
+            if (machine.usageDuration != WEEKDAYS) {
+                moveMachineMowing(e, machine)
             }
         }
 
+    }
 
+    private fun moveMachineWeeding(e: Environment, machine: Machine){
+        val availableActions = machine.availableActions
+        if (availableActions.contains(ActionType.WEEDING)){
+            val weedingTiles = getWeedingFieldTiles(e.tick)
+            for (tile in weedingTiles) {
+                machine.performAction(
+                    ActionType.WEEDING,
+                    tile.plant!!, Pair(tile, weedingTiles),
+                    this, Pair(e.tick, WEEKDAYS))
+            }
+        }
+    }
+
+    private fun moveMachineIrrigationPlantation(e: Environment, machine: Machine){
+        val availableActions = machine.availableActions
+        if (availableActions.contains(ActionType.IRRIGATING)) {
+            val irrigatingTiles = getIrrigationPlantationTiles()
+            val irrigationPlantationClone = irrigatingTiles.toMutableList()
+            val irrigationAll = irrigationPlantationClone.union(getIrrigationFieldTiles()).toMutableList()
+            for (tile in irrigatingTiles) {
+                if (!irrigationPlantationClone.contains(tile)) continue
+                machine.performAction(ActionType.IRRIGATING, tile.plant!!,
+                    Pair(tile, irrigationAll), this,
+                    Pair(e.tick,WEEKDAYS))
+            }
+        }
+    }
+
+    private fun moveMachineIrrigationField(e: Environment, machine: Machine){
+        val availableActions = machine.availableActions
+        if (availableActions.contains(ActionType.IRRIGATING)) {
+            val irrigatingTiles = getIrrigationFieldTiles()
+            val irrigationFieldClone = irrigatingTiles.toMutableList()
+            val irrigationAll = irrigationFieldClone.union(getIrrigationPlantationTiles()).toMutableList()
+            for (tile in irrigatingTiles) {
+                if (!irrigationFieldClone.contains(tile)) continue
+                machine.performAction(ActionType.IRRIGATING, tile.plant!!,
+                    Pair(tile, irrigationAll), this,
+                    Pair(e.tick,WEEKDAYS))
+            }
+        }
+    }
+
+    private fun moveMachineMowing(e: Environment, machine: Machine){
+        val availableActions = machine.availableActions
+        if (availableActions.contains(ActionType.MOWING)){
+            val mowingTiles = getMowingPlantationTiles(e.tick)
+            val mowingClone = mowingTiles.toMutableList()
+            for (tile in mowingTiles){
+                if (!mowingClone.contains(tile)) continue
+                machine.performAction(
+                    ActionType.MOWING,
+                    tile.plant!!,
+                    Pair(tile, mowingClone),
+                    this,
+                    Pair(e.tick, WEEKDAYS)
+                )
+            }
+        }
     }
 
     private fun moveMachineHarvestingPlantationTiles(e : Environment, availableMachines: MutableList<Machine>) {
