@@ -1,15 +1,22 @@
 package de.unisaarland.cs.se.selab.entity
 
+import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
+import de.unisaarland.cs.se.selab.tile.BasicTile
+import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.Tile
+import kotlin.math.min
+
 
 class Cloud(
     var location: Tile,
-    val duration: Int,
+    var duration: Int,
     var amount: Int,
     id: Int?,
     var traversedTiles: Int
 ) {
+    private var isDissipated = false
+
     companion object {
         private var maxId = 0
     }
@@ -24,17 +31,109 @@ class Cloud(
 
     /** handles cloud traversal, triggers rain, sunlight reduction, merging, dissipation */
     private fun move(environment: Environment) {
+        // get next tile or return if cloud cannot move anymore
+        val airFlow = location.airflow ?: return
+        val nextTile = location.getNeighbour(airFlow) ?: return
+
+        // rain and eventually dissipate if possible
+        rain(environment)
+        if (isDissipated) return
+
+        // reduce sunlight on field and plantation tiles only by 3 hours
+        if (location !is BasicTile) {
+            location.reduceSunlight(3)
+            Logger.getInstance().logCloudSunlightChange(location.id,location.sunlight!!)
+        }
+
+        // move cloud to next tile and log
+        Logger.getInstance().logCloudMoved(id , amount, location.id, nextTile.id)
+        location = nextTile
+
+
+        // immediately dissipate if we are on a village tile
+        if ((location as? BasicTile)?.type === BasicTileType.VILLAGE) {
+            Logger.getInstance().logCloudStuckDissipated(id, location.id)
+            dissipate(environment)
+            return
+        }
+
+        tryMerge(environment)
     }
 
     /** checks and executes raining and eventual dissipation */
-    private fun rain(environment: Environment) {}
+    private fun rain(environment: Environment) {
+        // only rain if cloud contains more than 5000L (spec) and we are not on a village tile
+        if (amount < 5000 || (location as? BasicTile)?.type == BasicTileType.VILLAGE) return
+
+        val amountToRain =
+            // if we are on a road, village, forest or farmstead, rain down the whole amount we hold
+            if (location is BasicTile) { amount }
+            // if we are on a field or plantation, only rain as much as the tile can take
+            else { min(location.capacity!! - location.moisture!!, amount) }
+
+        location.increaseMoisture(amountToRain)
+        Logger.getInstance().logCloudRained(id, location.id, amountToRain)
+
+        // reduce amount of water in rain and dissipate if empty
+        amount -= amountToRain
+        if (amount == 0) {
+            Logger.getInstance().logCloudDurationDissipated(id, location.id)
+            dissipate(environment)
+        }
+    }
 
     /** executes merging: creates new cloud and dissipates involved ones */
-    private fun tryMerge(environment: Environment) {}
+    private fun tryMerge(environment: Environment) {
+        // getting all the clouds from the environment and checking if there is already a cloud on a tile
+        val cloud = environment.clouds.find { it.location == location && it.id != id }
+
+        // InCase there is no cloud, we return since no merging will take place
+        if (cloud == null) return
+
+        // Preparing the properties of the new Cloud
+        val newAmount = cloud.amount + amount
+        val newDuration = min(cloud.duration, duration)
+        val newTraversedTiles = min(cloud.traversedTiles, traversedTiles)
+
+        val mergeCloud = Cloud(location, newDuration, newAmount, null, newTraversedTiles)
+
+        // removing the two old Clouds from the environment and adding the new one
+        dissipate(environment)
+        environment.removeCloud(cloud)
+
+        environment.addCloud(mergeCloud)
+
+        Logger.getInstance().logCloudUnion(this.id, cloud.id, mergeCloud.id, newAmount, newDuration, location.id)
+    }
 
     /** removes current cloud from the environment */
-    fun dissipate(environment: Environment) {}
+    fun dissipate(environment: Environment) {
+        if (isDissipated) return
+        isDissipated = true
+        environment.removeCloud(this)
+    }
 
     /** handles tick logic for cloud */
-    fun tick(environment: Environment) {}
+    fun tick(environment: Environment) {
+        // check if we have to dissipate due to duration running out
+        // see spec page 29 line 18
+        if (duration == 0) {
+            Logger.getInstance().logCloudDurationDissipated(id, location.id)
+            dissipate(environment)
+            return
+        }
+
+        traversedTiles = 0
+
+        // try to move up to 10 tiles or until we dissipate
+        do {
+            move(environment)
+            traversedTiles += 1
+        } while (traversedTiles < 10 && !isDissipated)
+
+        // rain one more time after moving to catch the last tile in case we did not dissipate before
+        if (!isDissipated) rain(environment)
+
+        if (duration != -1) duration -= 1
+    }
 }

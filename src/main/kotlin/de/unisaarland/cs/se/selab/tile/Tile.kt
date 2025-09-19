@@ -42,7 +42,7 @@ abstract class Tile(
     }
 
     fun resetSunlight(month: Month) {
-        if (this.sunlight != null)
+        if (this is PlantationTile || this is FieldTile)
             this.sunlight = month.sunlightHours
     }
 

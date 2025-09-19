@@ -1,15 +1,39 @@
 package de.unisaarland.cs.se.selab.actions
 
 import de.unisaarland.cs.se.selab.entity.Machine
+import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Farm
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
-class HarvestingAction {
+/**
+ * Method responsible for performing Harvest on a tile
+ */
+object HarvestingAction {
 
-    companion object {
-        fun execute(machine: Machine, farm: Farm, tile: Tile, tick: Tick) {
+    fun execute(machine: Machine, farm: Farm, tile: Tile, tick: Tick) {
 
-        }
+        // logging the starting of the action
+        Logger.getInstance().logFarmMachineAction(machine.id, "HARVESTING", tile.id, machine.usageDuration)
+
+        // getting the amount of Harvest available for the plant
+        val plant = tile.plant
+        val harvestOnTile = plant?.harvestPerTile
+
+        // loading the Harvest on the Machine
+        if (harvestOnTile != null)
+            machine.increaseTotalHarvest(harvestOnTile)
+
+        // logging about the Harvest collected by Machine
+        Logger.getInstance().logFarmMachineHarvested(machine.id, harvestOnTile!!.toInt(), tile.plant?.plantType!!.name)
+
+        // adding the Harvest to the Farm
+        farm.updateRecordedHarvest(tile.plant?.plantType!!, harvestOnTile.toInt())
+
+        // resetting the plant to null
+        tile.plant = null
+
+        // TODO : if (tile is FieldTile) tile.fallowUntilTick = (tick.currentTick + 4)
+
     }
 }

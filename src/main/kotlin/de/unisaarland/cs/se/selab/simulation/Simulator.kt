@@ -1,10 +1,14 @@
 package de.unisaarland.cs.se.selab.simulation
 
-import de.unisaarland.cs.se.selab.logger.Logger
+import de.unisaarland.cs.se.selab.incident.Incident
+import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.Month
+import de.unisaarland.cs.se.selab.tile.PlantationPlant
+import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
+import de.unisaarland.cs.se.selab.logger.Logger
 
 class Simulator(private var environment: Environment, private val startTick: Tick) {
 
@@ -17,7 +21,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         val allTiles = environment.getAllTiles()
         val currentTick = environment.tick
         val month = Month.fromTick(currentTick)
-        for (tile in allTiles) {
+        for (tile in allTiles){
             tile.resetSunlight(month)
         }
     }
@@ -30,10 +34,10 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         for (tile in allTiles) {
             val plant = tile.plant
             if (plant != null)
-            // reduce by moisture if plant exists
+                // reduce by moisture if plant exists
                 tile.reduceMoisture(100)
             else
-            // reduce by 70 if no plant exists
+                // reduce by 70 if no plant exists
                 tile.reduceMoisture(70)
         }
     }
@@ -45,7 +49,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
     private fun moveClouds() {
         // to avoid concurrent modification exception
         val cloudsClone = environment.clouds.toList()
-        for (cloud in cloudsClone) {
+        for (cloud in cloudsClone){
             cloud.tick(environment)
         }
         finalReduceSunlight()
@@ -79,7 +83,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      */
     private fun tickFarms() {
         val farms = environment.farms
-        for (farm in farms) {
+        for (farm in farms){
             farm.tick(environment)
         }
     }
@@ -90,11 +94,11 @@ class Simulator(private var environment: Environment, private val startTick: Tic
     private fun applyIncidents() {
         val simulationTick = environment.tick.simulationTick
         // get all the incidents with tick <= currentSimulationTick
-        val availableIncidents = environment.incidents.filter { it.tick <= simulationTick }
+        val availableIncidents = environment.incidents.filter { it.tick <= simulationTick}
         // sort the incidents by id
         val sortedAvailableIncidents = availableIncidents.sortedBy { it.id }
         // tick on each incident
-        for (inc in sortedAvailableIncidents) {
+        for (inc in sortedAvailableIncidents){
             inc.tick(environment)
         }
     }
@@ -134,12 +138,26 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      * @return
      */
     fun run(maxTicks: Int) {
+        val log = Logger.getInstance()
+        log.logSimulationStart(environment.tick.currentYearTick)
         environment.tick = startTick
 
         repeat(maxTicks) {
-            // TODO: Plantation plants must be reset in each november
+            log.logTickStart(environment.tick)
+            if (environment.tick.currentYearTick == 21){
+                val tiles = environment.getAllTiles()
+                // get all the plantation tiles and type cast to PlantationTile
+                val plantationTiles = tiles.filter { it is PlantationTile }
+                    .map { it as PlantationTile }
+                for (tile in plantationTiles){
+                    // call reset on each plant in the plantation Tile
+                    val plant = tile.plant as? PlantationPlant
+                    plant?.reset(environment.tick)
+                }
+            }
             tick()
         }
+        log.logSimulationEnd(maxTicks)
     }
 
 
