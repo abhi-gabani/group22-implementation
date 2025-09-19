@@ -5,15 +5,11 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 class Grape() : PlantationPlant(PlantType.GRAPE) {
     override fun applyPollinationBonus(tick: Tick) {}
 
-    override fun applyHarvestDelayDamage(tick: Tick) {
+    override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         TODO("Not yet implemented")
     }
 
-    override fun isActionRequired(action: ActionType, tick: Tick): Boolean {
-        TODO("Not yet implemented")
-    }
-
-    override fun isActionDelayed(action: ActionType, tick: Tick): Boolean {
+    override fun isActionRequired(action: ActionType, parentTile: Tile, tick: Tick): Boolean {
         TODO("Not yet implemented")
     }
 
