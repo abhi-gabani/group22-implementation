@@ -4,9 +4,9 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 import kotlin.math.pow
 
 abstract class Plant(val plantType: PlantType) {
-    var moistureRequired = 0;
-    protected var sunLightOptimal = 0;
-    var harvestPerTile: Long = 0;
+    var moistureRequired = 0
+    protected var sunLightOptimal = 0
+    var harvestPerTile: Long = 0
     protected var bloomingWeeks = ArrayList<Int>()
     var harvestWeeks = ArrayList<Int>()
     protected var pollinationWeeks = ArrayList<Int>()
@@ -17,13 +17,13 @@ abstract class Plant(val plantType: PlantType) {
     var lastEstimateHarvestChange = Tick(0, 0, 0)
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
-        harvestPerTile = (harvestPerTile * 0.9.pow(((sunLightOptimal - hours) / 25).toInt())).toLong()
+        harvestPerTile = (harvestPerTile * 0.9.pow(((sunLightOptimal - hours) / 25))).toLong()
     }
 
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
         var estimateChanged = false
-        if(moistureLevel <= moistureRequired - 100){
-            harvestPerTile -= (50 * ((moistureLevel - moistureRequired) / 100).toInt());
+        if (moistureLevel <= moistureRequired - 100) {
+            harvestPerTile -= (50 * ((moistureLevel - moistureRequired) / 100))
             estimateChanged = true
         }
         return estimateChanged

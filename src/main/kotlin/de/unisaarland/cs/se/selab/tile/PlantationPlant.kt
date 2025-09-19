@@ -3,8 +3,8 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 
 abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantType) {
-    protected var cuttingWeeks: List<Int> = ArrayList();
-    protected var mowingWeeks: List<Int> = ArrayList();
+    protected var cuttingWeeks: List<Int> = ArrayList()
+    protected var mowingWeeks: List<Int> = ArrayList()
 
     /**
      * applies the damage of missing the cutting
@@ -17,7 +17,7 @@ abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantTy
         val lastCut: Int? = this.lastActionTick[ActionType.CUTTING]
         val firstCuttingTick = cuttingWeeks.min()
         val lastCuttingTick = cuttingWeeks.max()
-        // if we haven't performed cutting or it was for the last iteration
+        // if we haven't performed cutting, or it was for the last iteration
         if (lastCut == null || lastCut < firstCuttingTick) {
             val currentTick = tick.currentTick
             // if currentTick == lastCuttingTick then we missed the cutting
@@ -118,5 +118,5 @@ abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantTy
      * this method is called in every year tick 21 to reset everything and also set the ticks
      * to the new year
      */
-    abstract fun reset(tick: Tick);
+    abstract fun reset(tick: Tick)
 }

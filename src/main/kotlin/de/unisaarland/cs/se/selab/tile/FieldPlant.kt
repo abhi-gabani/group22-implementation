@@ -4,8 +4,8 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.logger.Logger
 
 abstract class FieldPlant(private val plantType: PlantType) : Plant(plantType) {
-    protected var sowingWeeks: List<Int> = ArrayList();
-    protected var weedingWeeks: List<Int> = ArrayList();
+    protected var sowingWeeks: List<Int> = ArrayList()
+    protected var weedingWeeks: List<Int> = ArrayList()
 
     protected fun applyWeedingDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
@@ -45,7 +45,7 @@ abstract class FieldPlant(private val plantType: PlantType) : Plant(plantType) {
 
     override fun updateHarvestEstimate(parentTile: Tile, tick: Tick) {
         //sowing delay damage
-        val sowingDelayed = this.applySowingDelayDamage(tick)
+        this.applySowingDelayDamage(tick)
 
         //sunlight damage
         val tileSunlight = parentTile.sunlight
