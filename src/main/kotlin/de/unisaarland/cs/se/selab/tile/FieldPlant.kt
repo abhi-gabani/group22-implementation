@@ -3,9 +3,9 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.logger.Logger
 
-abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
-    abstract var sowingWeeks: List<Int>
-    abstract var weedingWeeks: List<Int>
+abstract class FieldPlant(plantType: PlantType): Plant(plantType) {
+    protected var sowingWeeks: List<Int> = ArrayList() // currentYearTick is used (currentTick for everything else)
+    protected var weedingWeeks: List<Int> = ArrayList()
 
     protected fun applyWeedingDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
