@@ -55,54 +55,10 @@ class Farm (
         // remove the plans that are fulfilled
         consideredSowingPlans.removeIf { !it.fulfilled }
 
-        //Harvesting PlantationTiles
-        val harvestablePlantationTiles = getHarvestablePlantationTiles(e.tick)
-        val harvestableTileClone = harvestablePlantationTiles.toMutableList()
-        for (tile in harvestablePlantationTiles) {
-            if (harvestableTileClone.contains(tile)) continue
-            val machine =
-                chooseMachine(ActionType.HARVESTING, availableMachines, tile.plant?.plantType!!, tile)
-            machine?.performAction(
-                ActionType.HARVESTING,
-                tile.plant!!,
-                Pair(tile, harvestableTileClone),
-                this,
-                Pair(e.tick, WEEKDAYS)
-            )
-        }
-
+        moveMachineHarvestingPlantationTiles(e)
+        moveMachineHarvestingFieldTiles(e)
+        moveMachinesCuttingPlantationTiles(e)
         //Harvesting FieldTiles
-        val harvestableFieldTiles = getHarvestableFieldTiles(e.tick)
-        val harvestableClone = getHarvestableFieldTiles(e.tick).toMutableList()
-        for (tile in harvestableFieldTiles) {
-            if (!harvestableClone.contains(tile)) continue
-            val machine =
-                chooseMachine(ActionType.HARVESTING, availableMachines, tile.plant?.plantType!!, tile)
-
-            machine?.performAction(
-                ActionType.HARVESTING,
-                tile.plant!!,
-                Pair(tile, harvestableTileClone),
-                this,
-                Pair(e.tick, WEEKDAYS)
-            )
-        }
-
-        //Cutting Plantation Tiles
-        val cuttablePlantationTiles = getCuttablePlantationTiles(e.tick)
-        val cuttableClone = cuttablePlantationTiles.toMutableList()
-        for (tile in cuttablePlantationTiles) {
-            if (!cuttableClone.contains(tile)) continue
-            val machine =
-                chooseMachine(ActionType.CUTTING, availableMachines, tile.plant?.plantType!!, tile)
-            machine?.performAction(
-                ActionType.CUTTING,
-                tile.plant!!,
-                Pair(tile, cuttableClone),
-                this,
-                Pair(e.tick, WEEKDAYS)
-            )
-        }
 
         // pick the machine and give it a job
         for (machine in availableMachines) {
@@ -167,6 +123,58 @@ class Farm (
 
     }
 
+    private fun moveMachineHarvestingPlantationTiles(e : Environment) {
+        //Harvesting PlantationTiles
+        val harvestablePlantationTiles = getHarvestablePlantationTiles(e.tick)
+        val harvestableTileClone = harvestablePlantationTiles.toMutableList()
+        for (tile in harvestablePlantationTiles) {
+            if (harvestableTileClone.contains(tile)) continue
+            val machine =
+                chooseMachine(ActionType.HARVESTING, availableMachines, tile.plant?.plantType!!, tile)
+            machine?.performAction(
+                ActionType.HARVESTING,
+                tile.plant!!,
+                Pair(tile, harvestableTileClone),
+                this,
+                Pair(e.tick, WEEKDAYS)
+            )
+        }
+    }
+
+    private fun moveMachineHarvestingFieldTiles(e : Environment) {val harvestableFieldTiles = getHarvestableFieldTiles(e.tick)
+        val harvestableClone = getHarvestableFieldTiles(e.tick).toMutableList()
+        for (tile in harvestableFieldTiles) {
+            if (!harvestableClone.contains(tile)) continue
+            val machine =
+                chooseMachine(ActionType.HARVESTING, availableMachines, tile.plant?.plantType!!, tile)
+
+            machine?.performAction(
+                ActionType.HARVESTING,
+                tile.plant!!,
+                Pair(tile, harvestableTileClone),
+                this,
+                Pair(e.tick, WEEKDAYS)
+            )
+        }
+    }
+
+    private fun moveMachinesCuttingPlantationTiles(e: Environment){
+        //Cutting Plantation Tiles
+        val cuttablePlantationTiles = getCuttablePlantationTiles(e.tick)
+        val cuttableClone = cuttablePlantationTiles.toMutableList()
+        for (tile in cuttablePlantationTiles) {
+            if (!cuttableClone.contains(tile)) continue
+            val machine =
+                chooseMachine(ActionType.CUTTING, availableMachines, tile.plant?.plantType!!, tile)
+            machine?.performAction(
+                ActionType.CUTTING,
+                tile.plant!!,
+                Pair(tile, cuttableClone),
+                this,
+                Pair(e.tick, WEEKDAYS)
+            )
+        }
+    }
 
     fun tick(e : Environment) {
         return moveMachines(e)
