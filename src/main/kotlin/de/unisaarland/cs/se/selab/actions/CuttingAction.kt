@@ -5,7 +5,7 @@ import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
-object MowingAction {
+object CuttingAction {
     fun execute(machine: Machine, tile: Tile, tick: Tick): Unit {
         val plant = tile.plant!! as PlantationPlant
         plant.cuttingApplied(tick)

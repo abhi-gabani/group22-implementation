@@ -39,6 +39,7 @@ class Farm (
                   this,
                   Pair(e.tick, 14))
             }
+            plan.fulfilled = true
         }
         // remove the plans that are fulfilled
         consideredSowingPlans.removeIf { !it.fulfilled }
