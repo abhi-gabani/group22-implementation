@@ -2,7 +2,7 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-abstract class PlantationPlant(private val plantType: PlantType) : Plant(plantType) {
+abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
     protected var cuttingWeeks: List<Int> = ArrayList()
     protected var mowingWeeks: List<Int> = ArrayList()
 

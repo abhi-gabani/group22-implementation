@@ -3,7 +3,7 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.logger.Logger
 
-abstract class FieldPlant(private val plantType: PlantType) : Plant(plantType) {
+abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     protected var sowingWeeks: List<Int> = ArrayList()
     protected var weedingWeeks: List<Int> = ArrayList()
 
