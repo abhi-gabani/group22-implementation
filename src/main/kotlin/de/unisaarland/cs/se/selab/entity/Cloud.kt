@@ -7,6 +7,10 @@ import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.Tile
 import kotlin.math.min
 
+const val TRAVERSING_SUNLIGHT_REDUCTION = 3
+const val MIN_RAIN_AMOUNT = 5000
+const val MAX_TRAVERSING_TILES = 10
+
 
 class Cloud(
     var location: Tile,
@@ -22,7 +26,7 @@ class Cloud(
     }
 
     // if null is passed as id, use maxId+1
-    val id: Int = id ?: maxId + 1
+    val id: Int = id ?: (maxId + 1)
 
     init {
         // increment maxId to current one
@@ -32,44 +36,52 @@ class Cloud(
     /** handles cloud traversal, triggers rain, sunlight reduction, merging, dissipation */
     private fun move(environment: Environment) {
         // get next tile or return if cloud cannot move anymore
-        val airFlow = location.airflow ?: return
-        val nextTile = location.getNeighbour(airFlow) ?: return
+        val airFlow = location.airflow
+        val nextTile = airFlow?.let { location.getNeighbour(it) }
+
+        if (nextTile == null) return
+
 
         // rain and eventually dissipate if possible
         rain(environment)
-        if (isDissipated) return
 
-        // reduce sunlight on field and plantation tiles only by 3 hours
-        if (location !is BasicTile) {
-            location.reduceSunlight(3)
-            Logger.getInstance().logCloudSunlightChange(location.id,location.sunlight!!)
+        if (!isDissipated) {
+            // reduce sunlight on field and plantation tiles only by 3 hours
+            if (location !is BasicTile) {
+                location.reduceSunlight(TRAVERSING_SUNLIGHT_REDUCTION)
+                Logger.getInstance().logCloudSunlightChange(location.id, location.sunlight!!)
+            }
+
+            // move cloud to next tile and log
+            Logger.getInstance().logCloudMoved(id, amount, location.id, nextTile.id)
+            location = nextTile
+
+
+            // immediately dissipate if we are on a village tile
+            if ((location as? BasicTile)?.type === BasicTileType.VILLAGE) {
+                Logger.getInstance().logCloudStuckDissipated(id, location.id)
+                dissipate(environment)
+                return
+            }
+
+            tryMerge(environment)
         }
-
-        // move cloud to next tile and log
-        Logger.getInstance().logCloudMoved(id , amount, location.id, nextTile.id)
-        location = nextTile
-
-
-        // immediately dissipate if we are on a village tile
-        if ((location as? BasicTile)?.type === BasicTileType.VILLAGE) {
-            Logger.getInstance().logCloudStuckDissipated(id, location.id)
-            dissipate(environment)
-            return
-        }
-
-        tryMerge(environment)
     }
 
     /** checks and executes raining and eventual dissipation */
     private fun rain(environment: Environment) {
         // only rain if cloud contains more than 5000L (spec) and we are not on a village tile
-        if (amount < 5000 || (location as? BasicTile)?.type == BasicTileType.VILLAGE) return
+        if (amount < MIN_RAIN_AMOUNT || (location as? BasicTile)?.type == BasicTileType.VILLAGE) return
 
         val amountToRain =
             // if we are on a road, village, forest or farmstead, rain down the whole amount we hold
-            if (location is BasicTile) { amount }
+            if (location is BasicTile) {
+                amount
+            }
             // if we are on a field or plantation, only rain as much as the tile can take
-            else { min(location.capacity!! - location.moisture!!, amount) }
+            else {
+                min(location.capacity!! - location.moisture!!, amount)
+            }
 
         location.increaseMoisture(amountToRain)
         Logger.getInstance().logCloudRained(id, location.id, amountToRain)
@@ -129,7 +141,7 @@ class Cloud(
         do {
             move(environment)
             traversedTiles += 1
-        } while (traversedTiles < 10 && !isDissipated)
+        } while (traversedTiles < MAX_TRAVERSING_TILES && !isDissipated)
 
         // rain one more time after moving to catch the last tile in case we did not dissipate before
         if (!isDissipated) rain(environment)

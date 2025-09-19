@@ -143,7 +143,7 @@ class FarmParser(
         val plantations = jsonObject.get("plantations")!!.requireArray()
         val machines = jsonObject.get("machines")!!.requireArray()
         val sowingPlans = jsonObject.get("sowingPlans")!!.requireArray()
-        val farm = Farm(id, name.value)
+        val farm = Farm(id)
         farmsteads.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
             if(it == null) throw IllegalArgumentException("Farmstead tile with id ${it} does not exist")
             farm.registerOwnedTile(it)

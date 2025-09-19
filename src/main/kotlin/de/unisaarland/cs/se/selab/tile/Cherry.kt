@@ -3,25 +3,30 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Cherry() : PlantationPlant(PlantType.CHERRY) {
+    override var cuttingWeeks: List<Int> = listOf()
+    override var mowingWeeks: List<Int> = listOf()
+    override var bloomingWeeks: List<Int> = listOf()
+    override var harvestWeeks: List<Int> = listOf()
+    override var pollinationWeeks: List<Int> = listOf()
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick
 
         // if it is not a current tick, a damage should not be applied
         val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
-        if(lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
-            if(currentTick == harvestWeeks.max()) {
+        if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
+            if (currentTick == harvestWeeks.max()) {
                 this.harvestPerTile = (this.harvestPerTile * 0.3).toLong()
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
-            if(currentTick > harvestWeeks.max()) {
+            if (currentTick > harvestWeeks.max()) {
                 this.harvestPerTile = 0
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
         }
-        return  estimateChanged
+        return estimateChanged
     }
 
 

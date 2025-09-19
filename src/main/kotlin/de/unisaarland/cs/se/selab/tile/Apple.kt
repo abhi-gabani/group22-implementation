@@ -3,6 +3,12 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Apple() : PlantationPlant(PlantType.APPLE) {
+    override var cuttingWeeks: List<Int> = listOf()
+    override var mowingWeeks: List<Int> = listOf()
+    override var bloomingWeeks: List<Int> = listOf()
+    override var harvestWeeks: List<Int> = listOf()
+    override var pollinationWeeks: List<Int> = listOf()
+
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick

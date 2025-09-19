@@ -3,8 +3,13 @@ package de.unisaarland.cs.se.selab.actions
 import de.unisaarland.cs.se.selab.entity.Machine
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Farm
+import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
+
+
+const val FALLOW_TIME = 4
+const val MOD = 25
 
 /**
  * Method responsible for performing Harvest on a tile
@@ -33,7 +38,12 @@ object HarvestingAction {
         // resetting the plant to null
         tile.plant = null
 
-        // TODO : if (tile is FieldTile) tile.fallowUntilTick = (tick.currentTick + 4)
+        val fallowUntilYear = (tick.currentYearTick + FALLOW_TIME) % MOD
+
+        // setting the fallowTick since the field will be fallow for 4 ticks
+        if (tile is FieldTile) tile.fallowUntilTick =
+            Tick(tick.simulationTick + FALLOW_TIME, tick.currentTick + FALLOW_TIME, fallowUntilYear)
+
 
     }
 }
