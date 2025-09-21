@@ -3,6 +3,10 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.logger.Logger
 
+const val WEEDING_FACTOR = 0.9
+const val SOWING_FACTOR1 = 0.8
+const val SOWING_FACTOR2 = 0.64
+
 abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     abstract var sowingWeeks: List<Int>
     abstract var weedingWeeks: List<Int>
@@ -13,7 +17,7 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         if(weedingWeeks.contains(currentTick)) {
             val lastWeedingTick = lastActionTick[ActionType.WEEDING]
             if(lastWeedingTick != currentTick) {
-                this.harvestPerTile = (this.harvestPerTile * 0.9).toLong()
+                this.harvestPerTile = (this.harvestPerTile * WEEDING_FACTOR).toLong()
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
@@ -31,12 +35,12 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
 
         val lastSowingTick = sowingWeeks.max()
         if(currentTick == lastSowingTick + 1) {
-            this.harvestPerTile = (this.harvestPerTile * 0.8).toLong()
+            this.harvestPerTile = (this.harvestPerTile * SOWING_FACTOR1).toLong()
             lastEstimateHarvestChange = tick
             estimateChanged = true
         }
         if(currentTick == lastSowingTick + 2){
-            this.harvestPerTile = (this.harvestPerTile * 0.64).toLong()
+            this.harvestPerTile = (this.harvestPerTile * SOWING_FACTOR2).toLong()
             lastEstimateHarvestChange = tick
             estimateChanged = true
         }

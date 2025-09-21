@@ -1,6 +1,5 @@
 package de.unisaarland.cs.se.selab.tile
 
-import de.unisaarland.cs.se.selab.simulation.Farm
 
 class FieldTile(
     b: BasicTileProperties,
@@ -20,14 +19,14 @@ class FieldTile(
 
     }
 
-    fun setFallowUntilTick(tick: Tick, value: Int): Unit {
-        fallowUntilTick = Tick(
-            tick.currentTick + 4,
-            tick.simulationTick + 4,
-            if (tick.currentYearTick == 24)
-                4
-            else
-                tick.currentYearTick + 4
-        )
-    }
+//    fun setFallowUntilTick(tick: Tick, value: Int): Unit {
+//        fallowUntilTick = Tick(
+//            tick.currentTick + FOUR_TICK,
+//            tick.simulationTick + FOUR_TICK,
+//            if (tick.currentYearTick == LAST_TICK)
+//                FOUR_TICK
+//            else
+//                tick.currentYearTick + FOUR_TICK
+//        )
+//    }
 }

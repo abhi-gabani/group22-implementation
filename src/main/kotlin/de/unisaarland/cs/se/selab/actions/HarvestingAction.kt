@@ -9,7 +9,8 @@ import de.unisaarland.cs.se.selab.tile.Tile
 
 
 const val FALLOW_TIME = 4
-const val MOD = 25
+const val C3 = 3
+const val C24 = 24
 
 /**
  * Method responsible for performing Harvest on a tile
@@ -38,11 +39,11 @@ object HarvestingAction {
         // resetting the plant to null
         tile.plant = null
 
-        val fallowUntilYear = (tick.currentYearTick + FALLOW_TIME) % MOD
-
         // setting the fallowTick since the field will be fallow for 4 ticks
         if (tile is FieldTile) tile.fallowUntilTick =
-            Tick(tick.simulationTick + FALLOW_TIME, tick.currentTick + FALLOW_TIME, fallowUntilYear)
+            Tick(tick.simulationTick + FALLOW_TIME,
+                tick.currentTick + FALLOW_TIME,
+                ((tick.currentYearTick + C3) % C24) + 1)
 
 
     }
