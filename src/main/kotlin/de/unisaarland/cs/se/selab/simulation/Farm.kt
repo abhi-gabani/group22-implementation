@@ -201,7 +201,7 @@ class Farm (
         return ownedTiles
     }
 
-    fun registerOwnedTile(tile: Tile): Unit {
+    fun registerOwnedTile(tile: Tile) {
         ownedTiles.add(tile)
     }
 

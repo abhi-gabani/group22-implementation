@@ -23,7 +23,7 @@ class Potato() : FieldPlant(PlantType.POTATO) {
         return estimateChanged
     }
 
-    override fun isActionRequired(action: ActionType, parentTile: Tile, tick: Tick): Boolean {
+    override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         var actionRequired = false
         val currentTick = tick.currentTick
         if(action == ActionType.SOWING) {
@@ -37,7 +37,7 @@ class Potato() : FieldPlant(PlantType.POTATO) {
             }
         }
         if(action == ActionType.IRRIGATING) {
-            val plant = parentTile.plant
+            val plant = parentTile?.plant
             if(plant != null && parentTile.moisture!! < plant.moistureRequired) {
                 actionRequired = true
             }
