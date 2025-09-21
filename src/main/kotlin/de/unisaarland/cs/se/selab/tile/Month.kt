@@ -1,18 +1,55 @@
 package de.unisaarland.cs.se.selab.tile
+const val JANSUNLIGHT = 98
+const val FEBSUNLIGHT = 98
+const val MARSUNLIGHT = 98
+const val APRSUNLIGHT = 98
+const val MAYSUNLIGHT = 98
+const val JUNSUNLIGHT = 98
+const val JULSUNLIGHT = 98
+const val AUGSUNLIGHT = 98
+const val SEPSUNLIGHT = 126
+const val OCTSUNLIGHT = 112
+const val NOVSUNLIGHT = 98
+const val DECSUNLIGHT = 84
+
+const val JAN1 = 1
+const val JAN2 = 2
+const val FEB1 = 3
+const val FEB2 = 4
+const val MAR1 = 5
+const val MAR2 = 6
+const val APR1 = 7
+const val APR2 = 8
+const val MAY1 = 9
+const val MAY2 = 10
+const val JUN1 = 11
+const val JUN2 = 12
+const val JUL1 = 13
+const val JUL2 = 14
+const val AUG1 = 15
+const val AUG2 = 16
+const val SEP1 = 17
+const val SEP2 = 18
+const val OCT1 = 19
+const val OCT2 = 20
+const val NOV1 = 21
+const val NOV2 = 22
+const val DEC1 = 23
+const val DEC2 = 24
 
 enum class Month(val firstTick: Int, val secondTick: Int, val sunlightHours: Int) {
-    JANUARY(1, 2, 98),
-    FEBRUARY(3, 4, 112),
-    MARCH(5, 6, 126),
-    APRIL(7, 8, 140),
-    MAY(9, 10, 168),
-    JUNE(11, 12, 168),
-    JULY(13, 14, 168),
-    AUGUST(15, 16, 154),
-    SEPTEMBER(17, 18, 126),
-    OCTOBER(19, 20, 112),
-    NOVEMBER(21, 22, 98),
-    DECEMBER(23, 24, 84);
+    JANUARY(JAN1, JAN2, JANSUNLIGHT),
+    FEBRUARY(FEB1, FEB2, FEBSUNLIGHT),
+    MARCH(MAR1, MAR2, MARSUNLIGHT),
+    APRIL(APR1, APR2, APRSUNLIGHT),
+    MAY(MAY1, MAY2, MAYSUNLIGHT),
+    JUNE(JUN1, JUN2, JUNSUNLIGHT),
+    JULY(JUL1, JUL2, JULSUNLIGHT),
+    AUGUST(AUG1, AUG2, AUGSUNLIGHT),
+    SEPTEMBER(SEP1, SEP2, SEPSUNLIGHT),
+    OCTOBER(OCT1, OCT2, OCTSUNLIGHT),
+    NOVEMBER(NOV1, NOV2, NOVSUNLIGHT),
+    DECEMBER(DEC1, DEC2, DECSUNLIGHT);
 
     companion object {
         fun fromTick(t: Tick): Month {

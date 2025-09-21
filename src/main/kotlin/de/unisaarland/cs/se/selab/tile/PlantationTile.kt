@@ -1,7 +1,7 @@
 package de.unisaarland.cs.se.selab.tile
 
 class PlantationTile(
-    val b: BasicTileProperties,
+    b: BasicTileProperties,
     plant: Plant,
     airflow: Direction?,
     capacity: Int
@@ -12,8 +12,7 @@ class PlantationTile(
     var permanentlyDead: Boolean = false
 
     fun isHarvestable(tick: Tick): Boolean {
-        if (tick.currentYearTick in plant!!.harvestWeeks)
-            return true else return false
+        return tick.currentYearTick in plant!!.harvestWeeks
     }
 
     fun markDead() {
