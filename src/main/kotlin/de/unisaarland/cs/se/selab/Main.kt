@@ -28,10 +28,40 @@ INFO or IMPORTANT) String11
  */
 
 const val KURWA = 1000
-const val PAAMAYIM_NEKUDOTAYIM = 24
 
-/**a*/
-fun main(args: Array<String>) {
+const val MAX_YEAR_TICK = 24
+
+val USAGE_INFO = """
+    Usage: 
+    --map <path>           Path to the map. (Required)
+    --farms <path>         Path to the file with farm information. (Required)
+    --scenario <path>      Path to the scenario file. (Required)
+    --max_ticks <int>      Maximum simulation ticks. (Required, 0-$KURWA)
+    --log_level <level>    Log detail level: DEBUG, INFO, or IMPORTANT. (Required)
+    --start_year_tick <int> The tick to start with (Optional, 1-$MAX_YEAR_TICK, default: 1)
+    --out <path>           Path to output file. (Optional, defaults to stdout)
+    --help                 Show this usage info.
+""".trimIndent()
+
+/** holds parsed simulation arguments */
+data class ProgramArguments(
+    val mapPath: String,
+    val farmsPath: String,
+    val scenarioPath: String,
+    val startYearTick: Int = 1,
+    val maxTicks: Int,
+    val logLevel: String,
+    val outPath: String? = null
+)
+
+/** retrieves next val or throws excetpion */
+private fun Iterator<String>.nextValue(currentArg: String): String {
+    require(hasNext()) { "$currentArg requires a value." }
+    return next()
+}
+
+/** parses cli arguments for simulation */
+fun parseArguments(iterator: Iterator<String>): ProgramArguments? {
     var mapPath: String? = null
     var farmsPath: String? = null
     var scenarioPath: String? = null
@@ -40,108 +70,93 @@ fun main(args: Array<String>) {
     var logLevel: String? = null
     var outPath: String? = null
 
-    var i = 0
-    while (i < args.size) {
-        when (args[i]) {
+    while (iterator.hasNext()) {
+        when (val arg = iterator.next()) {
             "--map" -> {
-                require(i + 1 < args.size)
-                mapPath = args[i + 1]
-                i += 2
+                mapPath = iterator.nextValue(arg)
             }
 
             "--farms" -> {
-                require(i + 1 < args.size)
-                farmsPath = args[i + 1]
-                i += 2
+                farmsPath = iterator.nextValue(arg)
             }
 
             "--scenario" -> {
-                require(i + 1 < args.size)
-                scenarioPath = args[i + 1]
-                i += 2
-            }
-
-            "--start_year_tick" -> {
-                require(i + 1 < args.size)
-                startYearTick = args[i + 1].toIntOrNull()
-                    ?: throw IllegalArgumentException("Invalid value for --start_year_tick")
-                require(startYearTick in 1..PAAMAYIM_NEKUDOTAYIM)
-                i += 2
-            }
-
-            "--max_ticks" -> {
-                require(i + 1 < args.size)
-                if (i + 1 < args.size) {
-                    maxTicks = args[i + 1].toIntOrNull()
-                        ?: throw IllegalArgumentException("Invalid value for --max_ticks")
-                    require(maxTicks >= 0 && maxTicks <= KURWA)
-                    i += 2
-                }
-            }
-
-            "--log_level" -> {
-                require(i + 1 < args.size)
-                logLevel = args[i + 1]
-                require(logLevel in listOf("DEBUG", "INFO", "IMPORTANT")) {
-                    "--log_level must be either DEBUG, INFO or IMPORTANT"
-                }
-                i += 2
+                scenarioPath = iterator.nextValue(arg)
             }
 
             "--out" -> {
-                require(i + 1 < args.size)
-                outPath = args[i + 1]
-                i += 2
+                outPath = iterator.nextValue(arg)
+            }
+
+            "--log_level" -> {
+                logLevel = iterator.nextValue(arg)
+                val valid = listOf("DEBUG", "INFO", "IMPORTANT")
+                require(logLevel in valid) { "$arg must be one of $valid." }
+            }
+
+            "--start_year_tick" -> {
+                startYearTick = iterator.nextValue(arg).toIntOrNull()
+                    ?: throw IllegalArgumentException("Invalid value for $arg")
+                require(startYearTick in 1..MAX_YEAR_TICK) { "$arg must be 1..$MAX_YEAR_TICK." }
+            }
+
+            "--max_ticks" -> {
+                maxTicks = iterator.nextValue(arg).toIntOrNull()
+                    ?: throw IllegalArgumentException("Invalid value for $arg")
+                require(maxTicks in 0..KURWA) { "$arg must be 0..$KURWA." }
             }
 
             "--help" -> {
-                println(
-                    """
-                    Usage: 
-                    --map Path to the map. (always required) String
-                    --farms Path to the file with information about the farms. (always required) String
-                    --scenario Path to the scenario file. (always required) String
-                    --start_year_tick The tick to start with within a year (optional, default value 1, between 1 and 24 inclusive) Int
-                    --max_ticks Maximum allowed number of simulation ticks. (always required, must not exceed 1’000) Int
-                    --log_level The level of log detail that shall be output (always required, either DEBUG, INFO or IMPORTANT) String
-                    --out Path to output file. Uses ’stdout’ by default. String
-                    --help Usage info
-                    """.trimIndent()
-                )
-                return
+                println(USAGE_INFO)
+                return null
             }
 
             else -> {
-                throw IllegalArgumentException("Unknown argument: ${args[i]}")
+                throw IllegalArgumentException("Unknown argument: $arg")
             }
         }
     }
 
-    require(mapPath != null)
-    require(farmsPath != null)
-    require(scenarioPath != null)
-    require(maxTicks != null)
-    require(logLevel != null)
+    listOf(
+        "--map" to mapPath, "--farms" to farmsPath, "--scenario" to scenarioPath,
+        "--max_ticks" to maxTicks, "--log_level" to logLevel
+    ).forEach { (arg, value) -> require(value != null) { "Missing required argument: $arg" } }
+
+    return ProgramArguments(
+        mapPath = mapPath!!,
+        farmsPath = farmsPath!!,
+        scenarioPath = scenarioPath!!,
+        startYearTick = startYearTick,
+        maxTicks = maxTicks!!,
+        logLevel = logLevel!!,
+        outPath = outPath
+    )
+}
+
+/**a*/
+fun main(args: Array<String>) {
+    val iterator = args.iterator()
+    val parsedArguments = parseArguments(iterator) ?: return
 
     // Configure the logger.
-    LogLevel.valueOf(logLevel).let { level ->
+    LogLevel.valueOf(parsedArguments.logLevel).let { level ->
         Logger.getInstance().logLevel = level
     }
 
     // Create print-writer for path
-    if (outPath != null && outPath != "stdout") {
-        val pw = java.io.PrintWriter(java.io.File(outPath))
+    if (parsedArguments.outPath != null && parsedArguments.outPath != "stdout") {
+        val pw = java.io.PrintWriter(java.io.File(parsedArguments.outPath))
         Logger.getInstance().output = pw
     }
 
     val env = Environment()
-    val mapParser = MapParser(mapPath)
-    val farmParser = FarmParser(farmsPath)
-    val scenarioParser = ScenarioParser(scenarioPath)
+    val mapParser = MapParser(parsedArguments.mapPath)
+    val farmParser = FarmParser(parsedArguments.farmsPath)
+    val scenarioParser = ScenarioParser(parsedArguments.scenarioPath)
     mapParser.parse(env)
     farmParser.parse(env)
     // mapParser.fixUpFarms(env) => may not be necessary
     scenarioParser.parse(env)
-    val sim = Simulator(env, Tick(0, 0, startYearTick))
-    sim.run(maxTicks)
+    val sim = Simulator(env, Tick(0, 0, parsedArguments.startYearTick))
+    sim.run(parsedArguments.maxTicks)
 }
