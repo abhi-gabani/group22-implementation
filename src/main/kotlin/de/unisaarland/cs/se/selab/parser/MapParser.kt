@@ -30,6 +30,24 @@ import java.nio.file.Paths
 
 const val KURWA = -2
 
+val DELTAS_OCTAGON = listOf(
+    Pair(0, KURWA) to Direction.DEG_0,
+    Pair(1, -1) to Direction.DEG_45,
+    Pair(2, 0) to Direction.DEG_90,
+    Pair(1, 1) to Direction.DEG_135,
+    Pair(0, 2) to Direction.DEG_180,
+    Pair(-1, 1) to Direction.DEG_225,
+    Pair(KURWA, 0) to Direction.DEG_270,
+    Pair(-1, -1) to Direction.DEG_315
+)
+
+val DELTAS_SQUARE = listOf(
+    Pair(-1, -1) to Direction.DEG_225,
+    Pair(-1, 1) to Direction.DEG_135,
+    Pair(1, -1) to Direction.DEG_315,
+    Pair(1, 1) to Direction.DEG_45
+)
+
 /**a*/
 class MapParser(
     private val path: String
@@ -198,6 +216,24 @@ class MapParser(
         }
     }
 
+    private fun fillInTiles(tiles: List<Tile>, environment: Environment) {
+        for (tile in tiles) {
+            val source = if (tile.basicProperties.shape == TileShape.SQUARE) {
+                DELTAS_SQUARE
+            } else {
+                DELTAS_OCTAGON
+            }
+            for ((delta, direction) in source) {
+                val neighborCoord =
+                    Coordinate(tile.coordinate.x + delta.first, tile.coordinate.y + delta.second)
+                val neighborTile = environment.getTileByCoordinate(neighborCoord)
+                if (neighborTile != null) {
+                    tile.neighbours[direction] = neighborTile
+                }
+            }
+        }
+    }
+
     /**a*/
     fun parse(environment: Environment) {
         val schema = SchemaLoader.forURL("classpath://schema/map.schema").load()
@@ -223,48 +259,7 @@ class MapParser(
             for (tile in tiles) {
                 environment.addTile(tile)
             }
-            for (tile in tiles) {
-                // Set neighbours of each tile. For each tile, if it is square then
-                // it has 4 neighbours: -1,-1, -1,1, 1,-1, 1,1
-                // directions are 45, 135, 225, 315
-                if (tile.basicProperties.shape == TileShape.SQUARE) {
-                    val deltas = listOf(
-                        Pair(-1, -1) to Direction.DEG_225,
-                        Pair(-1, 1) to Direction.DEG_135,
-                        Pair(1, -1) to Direction.DEG_315,
-                        Pair(1, 1) to Direction.DEG_45
-                    )
-                    for ((delta, direction) in deltas) {
-                        val neighborCoord =
-                            Coordinate(tile.coordinate.x + delta.first, tile.coordinate.y + delta.second)
-                        val neighborTile = environment.getTileByCoordinate(neighborCoord)
-                        if (neighborTile != null) {
-                            tile.neighbours[direction] = neighborTile
-                        }
-                    }
-                } else {
-                    // for octagon, coordinates are (0,-2), (1,1), (2,0), (1,-1), (0,2), (-1,1), (-2,0), (-1,-1)
-                    // directions are 0, 45, 90, 135, 180, 225, 270, 315
-                    val deltas = listOf(
-                        Pair(0, KURWA) to Direction.DEG_0,
-                        Pair(1, -1) to Direction.DEG_45,
-                        Pair(2, 0) to Direction.DEG_90,
-                        Pair(1, 1) to Direction.DEG_135,
-                        Pair(0, 2) to Direction.DEG_180,
-                        Pair(-1, 1) to Direction.DEG_225,
-                        Pair(KURWA, 0) to Direction.DEG_270,
-                        Pair(-1, -1) to Direction.DEG_315
-                    )
-                    for ((delta, direction) in deltas) {
-                        val neighborCoord =
-                            Coordinate(tile.coordinate.x + delta.first, tile.coordinate.y + delta.second)
-                        val neighborTile = environment.getTileByCoordinate(neighborCoord)
-                        if (neighborTile != null) {
-                            tile.neighbours[direction] = neighborTile
-                        }
-                    }
-                }
-            }
+            fillInTiles(tiles, environment)
             Logger.getInstance().logFileParsedAndValidated(path)
         } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
