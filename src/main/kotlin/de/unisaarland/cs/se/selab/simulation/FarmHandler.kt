@@ -30,7 +30,7 @@ abstract class FarmHandler {
     /**
      * remove machine from the ownedMachines
      */
-    fun unregisterOwnedMachine(machine: Machine){
+    fun unregisterOwnedMachine(machine: Machine) {
         ownedMachines.remove(machine)
     }
 
