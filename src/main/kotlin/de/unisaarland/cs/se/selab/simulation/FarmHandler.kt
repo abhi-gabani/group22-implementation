@@ -10,6 +10,30 @@ abstract class FarmHandler {
     abstract val consideredSowingPlans: MutableList<SowingPlan>
     abstract val recordedHarvest: MutableMap<PlantType, Int>
 
+    fun getOwnedTiles() : List<Tile> {
+        return ownedTiles
+    }
 
+    fun registerOwnedTile(tile: Tile) {
+        ownedTiles.add(tile)
+    }
 
+    fun registerOwnedMachine(machine : Machine) {
+        ownedMachines.add(machine)
+    }
+
+    fun getTotalRecordedHarvest(plant : PlantType) : Int {
+        return recordedHarvest[plant] ?: 0
+    }
+
+    fun addSowingPlan(sowingPlan: SowingPlan) {
+        consideredSowingPlans.add(sowingPlan)
+    }
+
+    fun updateRecordedHarvest(plant: PlantType, amount : Int) {
+        if (recordedHarvest.contains(plant))
+            recordedHarvest[plant] = amount
+        else
+            recordedHarvest[plant]?.plus(amount)
+    }
 }

@@ -17,9 +17,9 @@ class Farm (
     val id : Int,
 ): FarmHandler(){
     override val ownedTiles: MutableList<Tile> = mutableListOf()
-    val ownedMachines: MutableList<Machine> = mutableListOf()
-    private val consideredSowingPlans: MutableList<SowingPlan> = mutableListOf()
-    private val recordedHarvest: MutableMap<PlantType, Int> = mutableMapOf()
+    override val ownedMachines: MutableList<Machine> = mutableListOf()
+    override val consideredSowingPlans: MutableList<SowingPlan> = mutableListOf()
+    override val recordedHarvest: MutableMap<PlantType, Int> = mutableMapOf()
 
 
     /**
@@ -152,32 +152,7 @@ class Farm (
         return moveMachines(e)
     }
 
-    fun getOwnedTiles() : List<Tile> {
-        return ownedTiles
-    }
 
-    fun registerOwnedTile(tile: Tile) {
-        ownedTiles.add(tile)
-    }
-
-    fun registerOwnedMachine(machine : Machine) {
-        ownedMachines.add(machine)
-    }
-
-    fun getTotalRecordedHarvest(plant : PlantType) : Int {
-        return recordedHarvest[plant] ?: 0
-    }
-
-    fun addSowingPlan(sowingPlan: SowingPlan) {
-        consideredSowingPlans.add(sowingPlan)
-    }
-
-    fun updateRecordedHarvest(plant: PlantType, amount : Int) {
-        if (recordedHarvest.contains(plant))
-            recordedHarvest[plant] = amount
-        else
-            recordedHarvest[plant]?.plus(amount)
-    }
 
     /**
      * return the available list of sowing plans sorted by first simulation tick and then by id
