@@ -5,11 +5,18 @@ import de.unisaarland.cs.se.selab.incident.Incident
 import de.unisaarland.cs.se.selab.tile.Coordinate
 import de.unisaarland.cs.se.selab.tile.Tile
 
+/**
+ * environment handler mostly for getters and setters
+ */
 abstract class EnvironmentHandler {
     abstract val tiles: MutableMap<Coordinate, Tile>
     abstract val farms: MutableList<Farm>
     abstract val clouds: MutableList<Cloud>
     abstract val incidents: MutableList<Incident>
+
+    /**
+     * add tile
+     */
     fun addTile(tile: Tile) {
         val c: Coordinate = tile.coordinate
         tiles[c] = tile
