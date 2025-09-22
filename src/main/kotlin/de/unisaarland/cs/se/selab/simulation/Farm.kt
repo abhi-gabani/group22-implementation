@@ -23,7 +23,7 @@ class Farm (
 
 
     /**
-     * given the actions cutting, sowing, harvesting
+     * given the actions cutting,  harvesting
      */
     private fun chooseMachineAndPerform(tick: Tick,
                                         availableMachines: MutableList<Machine>,
@@ -50,6 +50,30 @@ class Farm (
         }
         return null
     }
+
+
+    private fun moveMachineIrrigation(tick: Tick, availableMachines: MutableList<Machine>,
+                                      mainTile: MutableList<Tile>, secondaryTile: MutableList<Tile>){
+        val mainTileClone = mainTile.toList()
+        for (tile in mainTileClone){
+            if (!mainTile.contains(tile)) continue
+            val machine = chooseMachine(ActionType.IRRIGATING, availableMachines, null, tile)
+
+            val unionTile = mainTile.union(secondaryTile).toMutableList()
+            machine?.performAction(
+                ActionType.IRRIGATING,
+                null,
+                Pair(tile, unionTile),
+                this,
+                Pair(tick, WEEKDAYS)
+            )
+            if (machine != null){
+                availableMachines.remove(machine)
+                mainTile.removeIf { !unionTile.contains(it) }
+            }
+        }
+    }
+
 
     /**
      * find the best machines from the list of available machines and move the machine for sowing
@@ -102,18 +126,19 @@ class Farm (
 
             val machineSingleList = mutableListOf(machine)
 
-            // TODO IRRIGATING MUST CHANGE
-            val irrigatingFieldTiles = getActionFieldTiles(ActionType.IRRIGATING, e.tick)
-            chooseMachineAndPerform(e.tick, machineSingleList, irrigatingFieldTiles,
-                ActionType.IRRIGATING, null)
+            var irrigatingFieldTiles = getActionFieldTiles(ActionType.IRRIGATING, e.tick)
+            var irrigationPlantationTile = getActionPlantationTiles(ActionType.IRRIGATING, e.tick)
+            moveMachineIrrigation(e.tick, machineSingleList,
+                irrigatingFieldTiles, irrigationPlantationTile)
 
             val weedingField = getActionFieldTiles(ActionType.WEEDING, e.tick)
             chooseMachineAndPerform(e.tick, machineSingleList, weedingField,
                 ActionType.WEEDING, null)
 
-            val irrigatingPlantationTile = getActionPlantationTiles(ActionType.IRRIGATING, e.tick)
-            chooseMachineAndPerform(e.tick, machineSingleList, irrigatingPlantationTile,
-                ActionType.IRRIGATING, null)
+            irrigatingFieldTiles = getActionFieldTiles(ActionType.IRRIGATING, e.tick)
+            irrigationPlantationTile = getActionPlantationTiles(ActionType.IRRIGATING, e.tick)
+            moveMachineIrrigation(e.tick, machineSingleList,
+                irrigationPlantationTile, irrigatingFieldTiles)
 
             val mowingTile = getActionPlantationTiles(ActionType.MOWING, e.tick)
             chooseMachineAndPerform(e.tick, machineSingleList, mowingTile,
@@ -121,16 +146,6 @@ class Farm (
         }
 
     }
-
-
-
-
-
-
-
-
-
-
 
 
     fun tick(e : Environment) {
