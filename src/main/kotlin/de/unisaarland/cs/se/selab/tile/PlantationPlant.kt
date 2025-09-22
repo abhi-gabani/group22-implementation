@@ -3,8 +3,16 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.logger.Logger
 
-const val C09 = 0.9
-
+/**
+ * Abstract base class for plantation-type plants (grape, apple,
+ * almond, and cherry)
+ *
+ * Adds logic for cutting and mowing actions for plantation-type
+ * plants and how they affect harvest.
+ *
+ * Has a specific updateHarvestEstimate function for the
+ * action needed to be done for the plantation plants.
+ */
 abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
     abstract var cuttingWeeks: List<Int>
     abstract var mowingWeeks: List<Int>
@@ -12,9 +20,9 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
     /**
      * applies the damage of missing the cutting
      * in case of no delay no damage is applied
+     *
      * @param tick
      * @return void
-     *
      */
     fun applyCuttingDelayDamage(tick: Tick): Boolean {
         val lastCut: Int? = this.lastActionTick[ActionType.CUTTING]
@@ -36,9 +44,10 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
 
     /**
      * applies the damage of missing the cutting
+     * (in case of no delay no damage is applied)
+     *
      * @param tick
      * @return void
-     * in case of no delay no damage is applied
      */
     fun applyMowingDelayDamage(tick: Tick): Boolean {
         val currentTick = tick.currentTick
@@ -59,6 +68,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
     /**
      * @param tick
      * @return void
+     *
      * apply 10% damage for animal attack (except grape which we override in Grape class)
      * in case of no attack no damage is applied
      */
@@ -105,6 +115,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
 
     /**
      * sets the lastActionTick(harvesting) to the current tick and the estimated harvest to 0
+     *
      * @param tick
      * @return void
      */
@@ -115,6 +126,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
 
     /**
      * sets the lastActionTick(cutting) to the current tick
+     *
      * @param tick
      * @return void
      */
@@ -125,6 +137,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
 
     /**
      * sets the lastActionTick(mowing) to the current tick
+     *
      * @param tick
      * @return void
      */

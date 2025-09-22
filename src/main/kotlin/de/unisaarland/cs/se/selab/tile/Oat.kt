@@ -4,6 +4,11 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 import kotlin.compareTo
 import kotlin.text.compareTo
 
+/**
+ * Represents an oat plant and defines its life cycle,
+ * includes all the needed information and functions
+ * for the classes Machine and Farm
+ */
 class Oat : FieldPlant(PlantType.OAT) {
     override var sowingWeeks: List<Int> = listOf(Month.MARCH.secondTick)
     override var weedingWeeks: List<Int> = listOf()

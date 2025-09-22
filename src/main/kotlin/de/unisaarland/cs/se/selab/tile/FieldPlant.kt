@@ -7,6 +7,16 @@ const val WEEDING_FACTOR = 0.9
 const val SOWING_FACTOR1 = 0.8
 const val SOWING_FACTOR2 = 0.64
 
+/**
+ * Abstract base class for field-type plants (wheat, potato,
+ * pumpkin, and oat)
+ *
+ * Adds logic for sowing and weeding actions for field-type
+ * plants and how they affect harvest.
+ *
+ * Has a specific updateHarvestEstimate function for the
+ * action needed to be done for the field plants.
+ */
 abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     abstract var sowingWeeks: List<Int>
     abstract var weedingWeeks: List<Int>
@@ -83,17 +93,49 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         lastEstimateHarvestChange = tick
     }
 
+    /**
+     * sets the lastActionTick(sowing) to the current tick and,
+     * depending on the plant, sets weeding weeks,
+     * since they are dependent on the sowing time
+     *
+     * @param tick
+     * @return void
+     */
     abstract fun sowingApplied(tick: Tick)
 
     override fun harvestApplied(tick: Tick) {
         this.lastActionTick[ActionType.HARVESTING] = tick.currentTick
     }
 
+    /**
+     * sets the lastActionTick(weeding) to the current tick
+     *
+     * @param tick
+     * @return void
+     */
     fun weedingApplied(tick: Tick) {
         this.lastActionTick[ActionType.WEEDING] = tick.currentTick
     }
 
+    /**
+     * Contains method related to field plants, can be used statically,
+     * since does not depend on any specific instance of a FieldPlant class.
+     */
     companion object {
+        /**
+         * Checks if the current tick is within or near the sowing period
+         * for a given plant type.
+         *
+         * This helps determine if a sowing action is allowed or expected
+         * at the current time.
+         *
+         * Needed for chooseMachine.
+         *
+         * @param plantType The type of plant.
+         * @param tick The current simulation tick.
+         * @return Boolean that depends on whether
+         * it is sowing time for the given plant type.
+         */
         fun isSowingTime(plantType: PlantType, tick: Tick): Boolean {
             var isSowingTime = false
             when (plantType) {
