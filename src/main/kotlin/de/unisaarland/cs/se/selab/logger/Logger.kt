@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.logger
 
+import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.Tick
 
@@ -45,6 +46,7 @@ class Logger {
      * Displays the collected statistics at the end of the simulation.
      */
     fun displayStatistics(e: Environment) {
+        MagicGobbler.gobble(e)
         throw NotImplementedError("Method not implemented yet")
     }
 

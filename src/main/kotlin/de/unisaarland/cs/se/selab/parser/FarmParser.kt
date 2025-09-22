@@ -19,6 +19,8 @@ import de.unisaarland.cs.se.selab.tile.PlantType
 import java.nio.file.Files
 import java.nio.file.Paths
 
+const val IDEE = "id"
+
 /**a*/
 class FarmParser(
     private val path: String
@@ -36,7 +38,7 @@ class FarmParser(
     private fun parseMachine(json: IJsonValue, environment: Environment): Machine {
         // "id", "name", "actions", "plants", "duration", "location"
         val jsonObject = json.requireObject()
-        val id = jsonObject.get("id")!!.requireInt()
+        val id = jsonObject.get(IDEE)!!.requireInt()
         val actions = jsonObject.get("actions")!!.requireArray()
         val plants = jsonObject.get("plants")!!.requireArray()
         val duration = jsonObject.get("duration")!!.requireInt()
@@ -88,7 +90,7 @@ class FarmParser(
       ]
          */
         val jsonObject = json.requireObject()
-        val id = jsonObject.get("id")!!.requireInt()
+        val id = jsonObject.get(IDEE)!!.requireInt()
         val tick = jsonObject.get("tick")!!.requireInt()
         val plant = jsonObject.get("plant")!!.requireString()
         val fields = jsonObject.get("fields")?.requireArray()
@@ -137,7 +139,7 @@ class FarmParser(
         "sowingPlans"
          */
         val jsonObject = json.requireObject()
-        val id = jsonObject.get("id")!!.requireInt()
+        val id = jsonObject.get(IDEE)!!.requireInt()
         val farmsteads = jsonObject.get("farmsteads")!!.requireArray()
         val fields = jsonObject.get("fields")!!.requireArray()
         val plantations = jsonObject.get("plantations")!!.requireArray()
