@@ -48,29 +48,29 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     }
 
     override fun updateHarvestEstimate(parentTile: Tile, tick: Tick) {
-        //sowing delay damage
+        // sowing delay damage
         this.applySowingDelayDamage(tick)
 
-        //sunlight damage
+        // sunlight damage
         val tileSunlight = parentTile.sunlight
         val sunlightDiff = tileSunlight!! - sunLightOptimal
         this.applyExtraSunLightPenalty(sunlightDiff)
 
-        //soil moisture damage
+        // soil moisture damage
         val tileMoisture = parentTile.moisture
         val irrigatingDelayed = this.applyMoistureDamage(tileMoisture!!)
 
-        //weeding delay damage
+        // weeding delay damage
         val weedingDelayed = this.applyWeedingDelayDamage(tick)
 
-        //harvest delay damage
+        // harvest delay damage
         val harvestDelayed = this.applyHarvestDelayDamage(tick)
 
-        //incidents applied
+        // incidents applied
         this.applyAnimalAttackDamage(tick)
         this.applyPollinationBonus(tick)
 
-        //Logging
+        // Logging
         val actionDelayed = mutableSetOf<String>()
         if (weedingDelayed) actionDelayed.add("WEEDING")
         if (irrigatingDelayed) actionDelayed.add("IRRIGATING")

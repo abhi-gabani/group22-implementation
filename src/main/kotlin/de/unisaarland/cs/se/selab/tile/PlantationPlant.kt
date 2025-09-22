@@ -24,7 +24,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
             val currentTick = tick.currentTick
             // if currentTick == lastCuttingTick then we missed the cutting
             if (currentTick == lastCuttingTick) {
-                this.harvestPerTile /= 2        // apply 50% damage
+                this.harvestPerTile /= 2 // apply 50% damage
                 lastEstimateHarvestChange = tick
             }
         }
@@ -43,7 +43,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
             val lastMow = this.lastActionTick[ActionType.MOWING]
             // if we didn't do cutting this tick even though we had to
             if (lastMow != null && currentTick != lastMow) {
-                this.harvestPerTile = (this.harvestPerTile * C09).toLong()  // apply 10% damage
+                this.harvestPerTile = (this.harvestPerTile * C09).toLong() // apply 10% damage
                 lastEstimateHarvestChange = tick
             }
         }
@@ -71,7 +71,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
     override fun updateHarvestEstimate(parentTile: Tile, tick: Tick) {
         // apply extra sunlight
         val tileSunlight = parentTile.sunlight
-        val sunlightDiff = tileSunlight!! - sunLightOptimal     // since the tile is a plantation !! is ok
+        val sunlightDiff = tileSunlight!! - sunLightOptimal    // since the tile is a plantation !! is ok
         this.applyExtraSunLightPenalty(sunlightDiff)
 
         // apply moisture damage
