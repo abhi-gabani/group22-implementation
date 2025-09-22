@@ -1,20 +1,21 @@
 package de.unisaarland.cs.se.selab.entity
 
 import de.unisaarland.cs.se.selab.actions.ActionType
-import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.actions.CuttingAction
 import de.unisaarland.cs.se.selab.actions.HarvestingAction
 import de.unisaarland.cs.se.selab.actions.IrrigatingAction
 import de.unisaarland.cs.se.selab.actions.MowingAction
 import de.unisaarland.cs.se.selab.actions.SowingAction
 import de.unisaarland.cs.se.selab.actions.WeedingAction
-import de.unisaarland.cs.se.selab.tile.PlantType
-import de.unisaarland.cs.se.selab.tile.Tile
-import de.unisaarland.cs.se.selab.tile.FieldTile
-import de.unisaarland.cs.se.selab.simulation.Farm
-import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.logger.Logger
+import de.unisaarland.cs.se.selab.simulation.Farm
+import de.unisaarland.cs.se.selab.tile.BFS
+import de.unisaarland.cs.se.selab.tile.FieldTile
+import de.unisaarland.cs.se.selab.tile.PlantType
+import de.unisaarland.cs.se.selab.tile.Tick
+import de.unisaarland.cs.se.selab.tile.Tile
 
+/** Represents a machine instance as specified in farm.json */
 class Machine(
     val id: Int,
     val availableActions: Set<ActionType>,
@@ -83,7 +84,6 @@ class Machine(
     /** tries to move machine back to shed and updates latest associated.
      * unsuccessful if machine has harvest and has to travers over village tiles*/
     private fun moveToShed(farm: Farm, plantType: PlantType?) {
-
         // check if any of the available shed tiles is reachable and move to it
         val hasShedAvailable: (availableShedTiles: List<Tile>) -> Boolean = { availableShedTiles ->
             var foundShed = false

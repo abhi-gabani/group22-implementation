@@ -8,11 +8,11 @@ import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 const val LAST_TICK = 24
-class Environment {
-    val tiles: MutableMap<Coordinate, Tile> = HashMap()
-    val farms: MutableList<Farm> = ArrayList()
-    val clouds: MutableList<Cloud> = ArrayList()
-    val incidents: MutableList<Incident> = ArrayList()
+class Environment: EnvironmentHandler() {
+    override val tiles: MutableMap<Coordinate, Tile> = HashMap()
+    override val farms: MutableList<Farm> = ArrayList()
+    override val clouds: MutableList<Cloud> = ArrayList()
+    override val incidents: MutableList<Incident> = ArrayList()
     var tick = Tick(0, 0, 0)
 
     /**
@@ -30,34 +30,7 @@ class Environment {
         tick = Tick(tick.simulationTick + 1, tick.currentTick + 1, yearTick)
     }
 
-
-    fun addTile(tile: Tile) {
-        val c: Coordinate = tile.coordinate
-        tiles[c] = tile
-    }
-
-    fun addFarm(farm: Farm) {
-        farms.add(farm)
-    }
-
-    fun addCloud(cloud: Cloud) {
-        clouds.add(cloud)
-    }
-
-    fun addIncident(inc: Incident) {
-        incidents.add(inc)
-    }
-
-    fun removeIncident(inc: Incident) {
-        assert(incidents.contains(inc), ({ "incident doesn't exist" }))
-        incidents.remove(inc)
-    }
-
-    fun removeCloud(cloud: Cloud) {
-        assert(clouds.contains(cloud), ({ "cloud doesn't exist" }))
-    }
-
-    /**
+     /**
      * return the farm by a given id if exists otherwise null
      * @param: farmId
      * return: Farm?
