@@ -221,7 +221,7 @@ class MapParser(
         }
 
         try {
-            val tiles = parseTiles(instanceJsonValue.requireObject().get("tiles")!!, environment)
+            val tiles = parseTiles(instanceJsonValue.requireObject().get("tiles")!!)
             for (tile in tiles) {
                 environment.addTile(tile)
             }
