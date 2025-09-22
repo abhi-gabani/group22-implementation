@@ -18,11 +18,11 @@ abstract class FarmHandler {
         ownedTiles.add(tile)
     }
 
-    fun registerOwnedMachine(machine : Machine) {
+    fun registerOwnedMachine(machine: Machine) {
         ownedMachines.add(machine)
     }
 
-    fun getTotalRecordedHarvest(plant : PlantType) : Int {
+    fun getTotalRecordedHarvest(plant: PlantType): Int {
         return recordedHarvest[plant] ?: 0
     }
 
@@ -30,7 +30,7 @@ abstract class FarmHandler {
         consideredSowingPlans.add(sowingPlan)
     }
 
-    fun updateRecordedHarvest(plant: PlantType, amount : Int) {
+    fun updateRecordedHarvest(plant: PlantType, amount: Int) {
         if (recordedHarvest.contains(plant))
             recordedHarvest[plant] = amount
         else

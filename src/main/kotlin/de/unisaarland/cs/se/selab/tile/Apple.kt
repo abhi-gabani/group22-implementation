@@ -40,7 +40,7 @@ class Apple : PlantationPlant(PlantType.APPLE) {
                 estimateChanged = true
             }
         }
-        return  estimateChanged
+        return estimateChanged
     }
 
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
