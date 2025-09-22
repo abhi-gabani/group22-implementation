@@ -48,7 +48,7 @@ abstract class Plant(val plantType: PlantType) {
     }
 
     protected open fun applyPollinationBonus(tick: Tick) {
-        if(lastPollination == tick) {
+        if (lastPollination == tick) {
             harvestPerTile = (harvestPerTile * pollinationEffect).toLong()
         }
     }

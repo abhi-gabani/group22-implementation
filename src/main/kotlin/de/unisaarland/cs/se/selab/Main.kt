@@ -27,6 +27,8 @@ INFO or IMPORTANT) String11
 
  */
 
+const val KURWA = 1000
+
 /**a*/
 fun main(args: Array<String>) {
     var mapPath: String? = null
@@ -71,7 +73,7 @@ fun main(args: Array<String>) {
                 if (i + 1 < args.size) {
                     maxTicks = args[i + 1].toIntOrNull()
                         ?: throw IllegalArgumentException("Invalid value for --max_ticks")
-                    require(maxTicks >= 0 && maxTicks <= 1000)
+                    require(maxTicks >= 0 && maxTicks <= KURWA)
                     i += 2
                 }
             }

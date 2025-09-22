@@ -191,7 +191,7 @@ class MapParser(
                         }
                     }
                 } else {
-                    //for octagon, coordinates are (0,-2), (1,1), (2,0), (1,-1), (0,2), (-1,1), (-2,0), (-1,-1)
+                    // for octagon, coordinates are (0,-2), (1,1), (2,0), (1,-1), (0,2), (-1,1), (-2,0), (-1,-1)
                     // directions are 0, 45, 90, 135, 180, 225, 270, 315
                     val deltas = listOf(
                         Pair(0, KURWA) to Direction.DEG_0,

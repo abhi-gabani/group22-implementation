@@ -45,7 +45,6 @@ class Logger {
      * Displays the collected statistics at the end of the simulation.
      */
     fun displayStatistics(e: Environment) {
-        if(e.tick.currentTick == 2) {}
         throw NotImplementedError("Method not implemented yet")
     }
 
@@ -84,7 +83,7 @@ class Logger {
      * Logs the end of the simulation.
      */
     fun logSimulationEnd(simulationTick: Int) {
-        log(LogLevel.IMPORTANT, "Simulation Info: Simulation ended at tick ${simulationTick}.")
+        log(LogLevel.IMPORTANT, "Simulation Info: Simulation ended at tick $simulationTick.")
     }
 
     /**

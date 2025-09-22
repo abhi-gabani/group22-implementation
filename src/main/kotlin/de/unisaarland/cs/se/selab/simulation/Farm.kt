@@ -236,7 +236,6 @@ class Farm(
         return sowableTiles
     }
 
-
     // TODO Must change
     private fun chooseMachine(
         action: ActionType,
