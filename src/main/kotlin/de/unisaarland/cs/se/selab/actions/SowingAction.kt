@@ -13,8 +13,8 @@ import de.unisaarland.cs.se.selab.tile.Wheat
 object SowingAction {
     fun execute(machine: Machine, tile: Tile, tick: Tick) {
         // assuming the tile we get is sowable
-        //val fieldPlant = plant as FieldPlant
-        //fieldPlant.sowingApplied(tick)
+        // val fieldPlant = plant as FieldPlant
+        // fieldPlant.sowingApplied(tick)
 
         when (machine.plant) {
             PlantType.POTATO -> tile.plant = Potato()
@@ -29,6 +29,6 @@ object SowingAction {
         // need to pass the plan here
 
         // set the plant on the tile
-        //tile.plant = plant
+        // tile.plant = plant
     }
 }

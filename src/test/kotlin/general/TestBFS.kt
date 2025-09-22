@@ -5,7 +5,6 @@ import de.unisaarland.cs.se.selab.tile.BasicTileProperties
 import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.Coordinate
 import de.unisaarland.cs.se.selab.tile.Direction
-import de.unisaarland.cs.se.selab.tile.Tile
 import de.unisaarland.cs.se.selab.tile.TileShape
 import kotlin.test.Test
 
