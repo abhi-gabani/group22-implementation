@@ -61,7 +61,7 @@ class Oat : FieldPlant(PlantType.OAT) {
             }
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
-                if (plant != null && parentTile.moisture!! < plant.moistureRequired) {
+                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired) {
                     actionRequired = true
                 }
             }

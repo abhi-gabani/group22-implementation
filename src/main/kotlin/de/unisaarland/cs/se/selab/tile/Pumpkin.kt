@@ -22,6 +22,10 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
         Month.OCTOBER.secondTick
     )
 
+    override var harvestPerTile: Long = C500000
+    override var moistureRequired = C600
+    override var sunLightOptimal = C120
+
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick
@@ -31,9 +35,6 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
         }
         return estimateChanged
     }
-    override var harvestPerTile: Long = C500000
-    override var moistureRequired = C600
-    override var sunLightOptimal = C120
 
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         var actionRequired = false
@@ -51,7 +52,7 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
             }
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
-                if (plant != null && parentTile.moisture!! < plant.moistureRequired) {
+                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired) {
                     actionRequired = true
                 }
             }

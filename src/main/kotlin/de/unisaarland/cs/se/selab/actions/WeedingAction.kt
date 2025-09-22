@@ -8,7 +8,7 @@ import de.unisaarland.cs.se.selab.tile.Tile
 object WeedingAction {
     /** applies weeding to the plant on the tile */
     fun execute(tile: Tile, tick: Tick) {
-        val plant = tile.plant as FieldPlant
+        val plant = (tile.plant ?: error("is null")) as FieldPlant
         plant.weedingApplied(tick)
     }
 }

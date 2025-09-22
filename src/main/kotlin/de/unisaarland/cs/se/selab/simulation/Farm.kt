@@ -144,8 +144,8 @@ class Farm(
         for (machine in availableMachines) {
             val machineSingleList = mutableListOf(machine)
 
-            var irrigatingFieldTiles = getActionFieldTiles(ActionType.IRRIGATING, e.tick)
-            var irrigationPlantationTile = getActionPlantationTiles(ActionType.IRRIGATING, e.tick)
+            val irrigatingFieldTiles = getActionFieldTiles(ActionType.IRRIGATING, e.tick)
+            val irrigationPlantationTile = getActionPlantationTiles(ActionType.IRRIGATING, e.tick)
             moveMachineIrrigation(
                 e.tick,
                 machineSingleList,
@@ -161,9 +161,9 @@ class Farm(
                 ActionType.WEEDING,
                 null
             )
-
-            irrigatingFieldTiles = getActionFieldTiles(ActionType.IRRIGATING, e.tick)
-            irrigationPlantationTile = getActionPlantationTiles(ActionType.IRRIGATING, e.tick)
+//            ASK AAAARRRYYAAANNNNN!!!!!!!! if we at all need to reassign
+//            irrigatingFieldTiles = getActionFieldTiles(ActionType.IRRIGATING, e.tick)
+//            irrigationPlantationTile = getActionPlantationTiles(ActionType.IRRIGATING, e.tick)
             moveMachineIrrigation(
                 e.tick,
                 machineSingleList,

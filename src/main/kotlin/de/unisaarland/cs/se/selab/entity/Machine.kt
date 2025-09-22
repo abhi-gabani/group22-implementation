@@ -43,7 +43,7 @@ class Machine(
         if (BFS.isReachable(location, tile) && remainingDays >= usageDuration) {
             // execute action on current tile
             when (actionType) {
-                ActionType.SOWING -> SowingAction.execute(plantType as PlantType, tile, tick)
+                ActionType.SOWING -> SowingAction.execute(plantType ?: error("not of type plant"), tile, tick)
                 ActionType.HARVESTING -> HarvestingAction.execute(this, farm, tile, tick)
                 ActionType.IRRIGATING -> IrrigatingAction.execute(this, tile)
                 ActionType.MOWING -> MowingAction.execute(this, tile, tick)

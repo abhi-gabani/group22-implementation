@@ -48,8 +48,8 @@ abstract class Plant(val plantType: PlantType) {
     var lastPollination = Tick(0, 0, 0)
     var lastAnimalAttack = Tick(0, 0, 0)
     var pollinationEffect = 0.0
-    protected var lastActionTick: MutableMap<ActionType, Int> = HashMap()
-    var lastTickHarvestEstimate: MutableMap<Int, Long> = HashMap()
+    protected val lastActionTick: MutableMap<ActionType, Int> = HashMap()
+    val lastTickHarvestEstimate: MutableMap<Int, Long> = HashMap()
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
         harvestPerTile = (harvestPerTile * C09.pow((sunLightOptimal - hours) / C25)).toLong()

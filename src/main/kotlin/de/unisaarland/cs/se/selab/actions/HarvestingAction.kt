@@ -30,10 +30,14 @@ object HarvestingAction {
         }
 
         // logging about the Harvest collected by Machine
-        Logger.getInstance().logFarmMachineHarvested(machine.id, harvestOnTile!!.toInt(), tile.plant?.plantType!!.name)
+        Logger.getInstance().logFarmMachineHarvested(
+            machine.id,
+            requireNotNull(harvestOnTile).toInt(),
+            requireNotNull(tile.plant?.plantType).name
+        )
 
         // adding the Harvest to the Farm
-        farm.updateRecordedHarvest(tile.plant?.plantType!!, harvestOnTile.toInt())
+        farm.updateRecordedHarvest(requireNotNull(tile.plant?.plantType), harvestOnTile.toInt())
 
         // resetting the plant to null
         tile.plant = null

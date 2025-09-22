@@ -15,7 +15,7 @@ open class Tile(
 ) {
     val id = basicProperties.id
     val coordinate = basicProperties.coordinate
-    var neighbours: HashMap<Direction, Tile> = HashMap()
+    val neighbours: HashMap<Direction, Tile> = HashMap()
     var moisture: Int? = capacity
     var sunlight: Int? = null
 
@@ -50,7 +50,7 @@ open class Tile(
      */
     fun reduceMoisture(diff: Int) {
         if (moisture != null) {
-            moisture = max(moisture!! - diff, 0)
+            moisture = max(requireNotNull(moisture) - diff, 0)
         }
     }
 
@@ -60,7 +60,7 @@ open class Tile(
      */
     fun increaseMoisture(diff: Int) {
         if (moisture != null) {
-            moisture = min(moisture!! + diff, this.capacity!!)
+            moisture = min(requireNotNull(moisture) + diff, requireNotNull(this.capacity))
         }
     }
 
@@ -70,7 +70,7 @@ open class Tile(
      */
     fun reduceSunlight(diff: Int) {
         if (sunlight != null) {
-            sunlight = max(sunlight!! - diff, 0)
+            sunlight = max(requireNotNull(sunlight) - diff, 0)
         }
     }
 

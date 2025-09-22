@@ -51,7 +51,7 @@ class Cloud(
             // reduce sunlight on field and plantation tiles only by 3 hours
             if (location !is BasicTile) {
                 location.reduceSunlight(TRAVERSING_SUNLIGHT_REDUCTION)
-                Logger.getInstance().logCloudSunlightChange(location.id, location.sunlight!!)
+                Logger.getInstance().logCloudSunlightChange(location.id, requireNotNull(location.sunlight))
             }
 
             // move cloud to next tile and log
@@ -81,7 +81,7 @@ class Cloud(
             }
             // if we are on a field or plantation, only rain as much as the tile can take
             else {
-                min(location.capacity!! - location.moisture!!, amount)
+                min(requireNotNull(location.capacity) - requireNotNull(location.moisture), amount)
             }
 
         location.increaseMoisture(amountToRain)

@@ -47,7 +47,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             } // reduce by 70 if no plant exists
 
             // Logic to count the number of Field and Plantation Tiles where the moisture is below Threshold
-            if (tile.plant!!.moistureRequired > tile.moisture!!) {
+            if (requireNotNull(tile.plant).moistureRequired > requireNotNull(tile.moisture)) {
                 if (tile is PlantationTile) plantationBelowThreshold += 1 else fieldBelowThreshold += 1
             }
         }
@@ -85,7 +85,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
                 // for the tiles that clouds are staying reduce the sunlight by 50
                 tile.reduceSunlight(SUNLIGHT_REDUCTION)
                 // logging the sunlight on the tile where are the clouds are after their movement.
-                Logger.getInstance().logCloudPosition(id, tile.id, tile.sunlight!!)
+                Logger.getInstance().logCloudPosition(id, tile.id, requireNotNull(tile.sunlight))
             }
         }
     }
