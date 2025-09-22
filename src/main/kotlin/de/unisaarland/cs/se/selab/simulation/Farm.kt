@@ -85,12 +85,12 @@ class Farm (
         val plans = getSowingPlans(e.tick)
         for (plan in plans) {
             val sowableTiles = sowableTiles(plan, e.tick)
-            val plant = plan.plantType
+            val plantType = plan.plantType
             // pick a machine and try to fulfill the plan until the plan is fully done or there is no machine that can
             // satisfy the plan
             do {
                 val machine = chooseMachineAndPerform(e.tick, availableMachines,
-                    sowableTiles, ActionType.SOWING, plant)
+                    sowableTiles, ActionType.SOWING, plantType)
                 // if a machine was actually picked so the action is performed
                 if(machine != null) {
                     // plan is fulfilled (maybe partially)
