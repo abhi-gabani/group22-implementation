@@ -3,6 +3,9 @@ package de.unisaarland.cs.se.selab.tile
 import kotlin.math.max
 import kotlin.math.min
 
+/**
+ * Abstract class for Tile, has basic functions for simulation
+ */
 abstract class Tile(
     val basicProperties: BasicTileProperties,
     var airflow: Direction?,
@@ -16,32 +19,57 @@ abstract class Tile(
     var moisture: Int? = capacity
     var sunlight: Int? = null
 
+    /**
+     * @param direction
+     * @return gets neighbour tile in that direction if available
+     * helper function for getNeighbours
+     */
     fun getNeighbour(direction: Direction): Tile? {
         return neighbours.getOrDefault(direction, null)
     }
 
+    /**
+     * @param
+     * @return gets list of all neighbours
+     */
     fun getNeighbours(): List<Tile> {
         return neighbours.values.toList()
     }
 
+    /**
+     * @param diff : difference, that should be deducted
+     * reduces the moisture of tile, given the difference
+     */
     fun reduceMoisture(diff: Int) {
         if (moisture != null) {
             moisture = max(moisture!! - diff, 0)
         }
     }
 
+    /**
+     * @param diff : difference, that should be added
+     * increases the moisture of tile, given the difference
+     */
     fun increaseMoisture(diff: Int) {
         if (moisture != null) {
             moisture = min(moisture!! + diff, this.capacity!!)
         }
     }
 
+    /**
+     * @param diff : difference, that should be deducted
+     * reduces the Sunlight of tile, given the difference
+     */
     fun reduceSunlight(diff: Int) {
         if (sunlight != null) {
             sunlight = max(sunlight!! - diff, 0)
         }
     }
 
+    /**
+     * @param month : current month
+     * resets the Sunlight of tile, to the sunlight of the given month
+     */
     fun resetSunlight(month: Month) {
         if (this is PlantationTile || this is FieldTile) {
             this.sunlight = month.sunlightHours
