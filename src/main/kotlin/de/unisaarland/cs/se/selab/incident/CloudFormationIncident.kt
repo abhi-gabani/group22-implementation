@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.incident
 
+import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.entity.Cloud
 import de.unisaarland.cs.se.selab.simulation.Environment
 
@@ -20,5 +21,6 @@ class CloudFormationIncident(
      */
     override fun tick(e: Environment) {
         TODO("Not yet implemented")
+        MagicGobbler.gobble(e)
     }
 }

@@ -96,25 +96,41 @@ class FarmParser(
         val fields = jsonObject.get("fields")?.requireArray()
         val location = jsonObject.get("location")?.requireObject()
         val radius = jsonObject.get("radius")?.requireInt()
-        val plantType = when (plant.value) {
-            "POTATO" -> PlantType.POTATO
-            "WHEAT" -> PlantType.WHEAT
-            "OAT" -> PlantType.OAT
-            "PUMPKIN" -> PlantType.PUMPKIN
-            else -> throw IllegalArgumentException("Unknown plant type: ${plant.value}")
+        val plantType = run {
+            require(PlantType.entries.any { it.name == plant.value }) {
+                "Unknown plant type: ${plant.value}"
+            }
+            PlantType.valueOf(plant.value)
         }
-        if (fields != null) {
-            val fieldTiles = fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }
-                .filterIsInstance<FieldTile>().toMutableList()
-            return SowingPlan(id, tick, plantType, fieldTiles)
-        } else if (location != null && radius != null) {
-            val x = location.get("x")!!.requireInt()
-            val y = location.get("y")!!.requireInt()
-            val tiles = BFS.tilesInRadius(environment.getTileByCoordinate(Coordinate(x, y))!!, radius)
-                .filterIsInstance<FieldTile>().toMutableList()
-            return SowingPlan(id, tick, plantType, tiles)
+
+        val hasFields = fields != null
+        val hasArea = location != null && radius != null
+        require(hasFields.xor(hasArea)) {
+            "Sowing plan $id must have either fields or location and radius"
+        }
+
+        return if (hasFields) {
+            val fieldTiles = fields!!.elements
+                .map { it.requireInt() }
+                .map { environment.getTileById(it) }
+                .filterIsInstance<FieldTile>()
+                .toMutableList()
+
+            SowingPlan(id, tick, plantType, fieldTiles)
         } else {
-            throw IllegalArgumentException("Sowing plan $id must have either fields or location and radius")
+            val xEl = requireNotNull(location!!.get("x")) { "location.x required" }
+            val yEl = requireNotNull(location.get("y")) { "location.y required" }
+            val r = requireNotNull(radius) { "radius required" }
+
+            val origin = requireNotNull(
+                environment.getTileByCoordinate(Coordinate(xEl.requireInt(), yEl.requireInt()))
+            ) { "No tile at given location" }
+
+            val tiles = BFS.tilesInRadius(origin, r)
+                .filterIsInstance<FieldTile>()
+                .toMutableList()
+
+            SowingPlan(id, tick, plantType, tiles)
         }
     }
 
