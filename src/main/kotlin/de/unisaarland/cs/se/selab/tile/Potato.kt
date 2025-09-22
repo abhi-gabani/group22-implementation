@@ -2,7 +2,7 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-class Potato() : FieldPlant(PlantType.POTATO) {
+class Potato : FieldPlant(PlantType.POTATO) {
     override var sowingWeeks: List<Int> = listOf(Month.APRIL.firstTick, Month.APRIL.secondTick,
         Month.MAY.firstTick, Month.MAY.secondTick)
     override var weedingWeeks: List<Int> = listOf()
@@ -10,7 +10,9 @@ class Potato() : FieldPlant(PlantType.POTATO) {
     override var harvestWeeks: List<Int> = listOf(Month.SEPTEMBER.firstTick, Month.SEPTEMBER.secondTick,
         Month.OCTOBER.firstTick, Month.OCTOBER.secondTick)
 
-    override fun applyPollinationBonus(tick: Tick) {}
+    override fun applyPollinationBonus(tick: Tick) {
+        TODO()
+    }
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false

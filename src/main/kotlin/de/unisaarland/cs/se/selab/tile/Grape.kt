@@ -2,7 +2,7 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-class Grape() : PlantationPlant(PlantType.GRAPE) {
+class Grape : PlantationPlant(PlantType.GRAPE) {
     override var cuttingWeeks: List<Int> = listOf(Month.JULY.secondTick, Month.AUGUST.firstTick,
         Month.AUGUST.secondTick)
     override var mowingWeeks: List<Int> = listOf(Month.APRIL.firstTick,Month.JULY.firstTick)

@@ -14,7 +14,7 @@ abstract class Tile(
 ) {
     var neighbours: HashMap<Direction, Tile> = HashMap()
     var moisture: Int? = capacity
-    var sunlight: Int? = null;
+    var sunlight: Int? = null
 
     fun getNeighbour(direction: Direction): Tile? {
         return neighbours.getOrDefault(direction, null)

@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.tile
 
-class BasicTile(private val p: BasicTileProperties, val type: BasicTileType, hasShed: Boolean, airFlow: Direction?) : Tile(
+class BasicTile( p: BasicTileProperties, val type: BasicTileType, hasShed: Boolean, airFlow: Direction?)
+    : Tile(
     p.id,
     p.coordinate,
     airFlow,
@@ -8,6 +9,4 @@ class BasicTile(private val p: BasicTileProperties, val type: BasicTileType, has
     null,
     p.shape,
     hasShed
-) {
-
-}
+)
