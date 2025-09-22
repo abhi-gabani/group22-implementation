@@ -18,6 +18,7 @@ import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantType
 import java.nio.file.Files
 import java.nio.file.Paths
+import java.util.Objects.requireNonNull
 
 const val IDEE = "id"
 
@@ -163,16 +164,16 @@ class FarmParser(
         val sowingPlans = jsonObject.get("sowingPlans")!!.requireArray()
         val farm = Farm(id)
         farmsteads.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            require(it != null)
-            farm.registerOwnedTile(it)
+            requireNonNull(it)
+            farm.registerOwnedTile(it!!)
         }
         fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            require(it != null)
-            farm.registerOwnedTile(it)
+            requireNonNull(it)
+            farm.registerOwnedTile(it!!)
         }
         plantations.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            require(it != null)
-            farm.registerOwnedTile(it)
+            requireNonNull(it)
+            farm.registerOwnedTile(it!!)
         }
         parseMachines(machines, environment).forEach { farm.registerOwnedMachine(it) }
         parseSowingPlans(sowingPlans, environment).forEach { farm.addSowingPlan(it) }

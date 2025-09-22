@@ -13,8 +13,8 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
         Month.JUNE.firstTick,
         Month.JUNE.secondTick
     )
-    override var weedingWeeks: List<Int> = listOf()
-    override var bloomingWeeks: List<Int> = listOf()
+    override var weedingWeeks: List<Int> = emptyList()
+    override var bloomingWeeks: List<Int> = emptyList()
     override var harvestWeeks: List<Int> = listOf(
         Month.SEPTEMBER.firstTick,
         Month.SEPTEMBER.secondTick,

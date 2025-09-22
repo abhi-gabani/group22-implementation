@@ -78,7 +78,7 @@ class MapParser(
         val capacity = jsonObject.get("capacity")?.requireInt()
         val plant = jsonObject.get("plant")?.requireString()
         val possiblePlants =
-            jsonObject.get("possiblePlants")?.requireArray()?.elements?.map { it.requireString() } ?: listOf()
+            jsonObject.get("possiblePlants")?.requireArray()?.elements?.map { it.requireString() }.orEmpty()
         val shed = jsonObject.get("shed")?.requireBoolean()
 
         val flow = airflow?.value?.let {
@@ -110,10 +110,10 @@ class MapParser(
             basicProperties,
             farm,
             flow,
-            capacity,
+            capacity!!,
             plant,
             possiblePlants,
-            shed
+            shed!!
         )
 
         return tile
@@ -149,10 +149,10 @@ class MapParser(
         basicProperties: BasicTileProperties,
         farm: Int?,
         flow: Direction?,
-        capacity: Int?,
+        capacity: Int,
         plant: IJsonString?,
         possiblePlants: List<IJsonString>,
-        shed: IJsonBoolean?
+        shed: IJsonBoolean
     ): Tile {
         val farmOwnedFields = listOf("PLANTATION", "FIELD", "FARMSTEAD")
         if (category.value in farmOwnedFields && farm != null) {

@@ -11,8 +11,8 @@ import kotlin.text.compareTo
  */
 class Oat : FieldPlant(PlantType.OAT) {
     override var sowingWeeks: List<Int> = listOf(Month.MARCH.secondTick)
-    override var weedingWeeks: List<Int> = listOf()
-    override var bloomingWeeks: List<Int> = listOf()
+    override var weedingWeeks: List<Int> = emptyList()
+    override var bloomingWeeks: List<Int> = emptyList()
     override var harvestWeeks: List<Int> = listOf(
         Month.JULY.firstTick,
         Month.JULY.secondTick,

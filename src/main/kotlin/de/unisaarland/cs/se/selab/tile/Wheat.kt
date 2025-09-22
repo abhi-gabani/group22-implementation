@@ -12,8 +12,8 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
         Month.OCTOBER.firstTick,
         Month.OCTOBER.secondTick
     )
-    override var weedingWeeks: List<Int> = listOf()
-    override var bloomingWeeks: List<Int> = listOf()
+    override var weedingWeeks: List<Int> = emptyList()
+    override var bloomingWeeks: List<Int> = emptyList()
     override var harvestWeeks: List<Int> = listOf(
         Month.JUNE.firstTick,
         Month.JUNE.secondTick,

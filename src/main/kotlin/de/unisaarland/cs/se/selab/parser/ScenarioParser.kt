@@ -21,6 +21,7 @@ import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.simulation.Farm
 import java.nio.file.Files
 import java.nio.file.Paths
+import java.util.Objects.requireNonNull
 
 /**a*/
 class ScenarioParser(
@@ -84,7 +85,7 @@ class ScenarioParser(
                     break
                 }
             }
-            require(machineRef != null)
+            requireNonNull(machineRef)
         }
         val props = BasicIncidentProperties(id, duration, tick, location, radius)
         return when (type.value) {
