@@ -1,6 +1,8 @@
 package de.unisaarland.cs.se.selab.parser
 
 import com.github.erosb.jsonsKema.FormatValidationPolicy
+import com.github.erosb.jsonsKema.IJsonBoolean
+import com.github.erosb.jsonsKema.IJsonString
 import com.github.erosb.jsonsKema.IJsonValue
 import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader
@@ -18,6 +20,7 @@ import de.unisaarland.cs.se.selab.tile.Coordinate
 import de.unisaarland.cs.se.selab.tile.Direction
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.Grape
+import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tile
@@ -33,17 +36,17 @@ class MapParser(
 ) {
     val tileIdToFarmId = mutableMapOf<Int, Int>()
 
-    private fun parseTiles(json: IJsonValue, environment: Environment): List<Tile> {
+    private fun parseTiles(json: IJsonValue): List<Tile> {
         val jsonArray = json.requireArray()
         val tiles = mutableListOf<Tile>()
         for (jsonValue in jsonArray.elements) {
-            val tile = parseTile(jsonValue, environment)
+            val tile = parseTile(jsonValue)
             tiles.add(tile)
         }
         return tiles
     }
 
-    private fun parseTile(json: IJsonValue, environment: Environment): Tile {
+    private fun parseTile(json: IJsonValue): Tile {
         val jsonObject = json.requireObject()
         // General propreties.
         val id = jsonObject.get("id")!!.requireInt()
@@ -59,9 +62,9 @@ class MapParser(
         val possiblePlants =
             jsonObject.get("possiblePlants")?.requireArray()?.elements?.map { it.requireString() } ?: listOf()
         val shed = jsonObject.get("shed")?.requireBoolean()
-        var flow: Direction? = null
-        if (airflow != null && airflow.value) {
-            flow = when (direction!!.value) {
+
+        var flow = airflow?.value?.let {
+            when (direction?.value) {
                 "0" -> Direction.DEG_0
                 "45" -> Direction.DEG_45
                 "90" -> Direction.DEG_90
@@ -73,6 +76,7 @@ class MapParser(
                 else -> throw IllegalArgumentException("Unknown direction: $direction")
             }
         }
+
         // if both x,y are even then it's octagon, if both are odd it's rhombus
         val shape = if (x % 2 == 0 && y % 2 == 0) {
             TileShape.OCTAGON
@@ -80,54 +84,104 @@ class MapParser(
             TileShape.SQUARE
         }
         val basicProperties = BasicTileProperties(id, Coordinate(x, y), shape)
+
         // switch on category
-        val tile =
-            when (category.value) {
-                "VILLAGE" ->
-                    BasicTile(basicProperties, BasicTileType.VILLAGE, shed!!.value, null)
+        val tile = initializeTile(
+            category,
+            id,
+            basicProperties,
+            farm,
+            flow,
+            capacity,
+            plant,
+            possiblePlants,
+            shed
+        )
 
-                "ROAD" ->
-                    BasicTile(basicProperties, BasicTileType.ROAD, shed!!.value, flow)
+        return tile
+    }
 
-                "PLANTATION" -> {
-                    if (farm != null) tileIdToFarmId[id] = farm
-                    val p = when (plant!!.value) {
-                        "ALMOND" -> Almond()
-                        "APPLE" -> Apple()
-                        "CHERRY" -> Cherry()
-                        "GRAPE" -> Grape()
-                        else -> throw IllegalArgumentException("Unknown plant type: $plant")
-                    }
-                    PlantationTile(basicProperties, p, flow, capacity!!)
-                }
+    private fun parsePlantationPlant(plant: IJsonString?): Plant? {
+        return when (plant?.value) {
+            "ALMOND" -> Almond()
+            "APPLE" -> Apple()
+            "CHERRY" -> Cherry()
+            "GRAPE" -> Grape()
+            else -> null
+        }
+    }
 
-                "MEADOW" ->
-                    BasicTile(basicProperties, BasicTileType.MEADOW, shed!!.value, flow)
-
-                "FOREST" ->
-                    BasicTile(basicProperties, BasicTileType.FOREST, shed!!.value, flow)
-
-                "FIELD" -> {
-                    if (farm != null) tileIdToFarmId[id] = farm
-                    val allowed = possiblePlants.map {
-                        when (it.value) {
-                            "POTATO" -> PlantType.POTATO
-                            "WHEAT" -> PlantType.WHEAT
-                            "OAT" -> PlantType.OAT
-                            "PUMPKIN" -> PlantType.PUMPKIN
-                            else -> throw IllegalArgumentException("Unknown plant type: $it")
-                        }
-                    }.toSet()
-                    FieldTile(basicProperties, allowed, flow, capacity!!)
-                }
-
-                "FARMSTEAD" -> {
-                    if (farm != null) tileIdToFarmId[id] = farm
-                    BasicTile(basicProperties, BasicTileType.FARMSTEAD, shed!!.value, flow)
-                }
-
-                else -> throw IllegalArgumentException("Unknown category: $category")
+    private fun parseAllowedPlants(possiblePlants: List<IJsonString>): Set<PlantType>? {
+        val allowedPlants = possiblePlants.map {
+            when (it.value) {
+                "POTATO" -> PlantType.POTATO
+                "WHEAT" -> PlantType.WHEAT
+                "OAT" -> PlantType.OAT
+                "PUMPKIN" -> PlantType.PUMPKIN
+                else -> null
             }
+        }
+            .toSet()
+            .takeIf { null !in it }
+
+        return allowedPlants as? Set<PlantType>
+    }
+
+    private fun initializeTile(
+        category: IJsonString,
+        id: Int,
+        basicProperties: BasicTileProperties,
+        farm: Int?,
+        flow: Direction?,
+        capacity: Int?,
+        plant: IJsonString?,
+        possiblePlants: List<IJsonString>,
+        shed: IJsonBoolean?
+    ): Tile {
+        val farmOwnedFields = listOf("PLANTATION", "FIELD", "FARMSTEAD")
+        if (category.value in farmOwnedFields && farm != null) {
+            tileIdToFarmId[id] = farm
+        }
+
+        val tile = when (category.value) {
+            "VILLAGE" -> {
+                BasicTile(basicProperties, BasicTileType.VILLAGE, shed!!.value, null)
+            }
+
+            "ROAD" -> {
+                BasicTile(basicProperties, BasicTileType.ROAD, shed!!.value, flow)
+            }
+
+            "PLANTATION" -> {
+                val plantationPlant =
+                    parsePlantationPlant(plant) ?: throw IllegalArgumentException("Unknown plant type: $plant")
+
+                PlantationTile(basicProperties, plantationPlant as Plant, flow, capacity!!)
+            }
+
+            "MEADOW" -> {
+                BasicTile(basicProperties, BasicTileType.MEADOW, shed!!.value, flow)
+            }
+
+            "FOREST" -> {
+                BasicTile(basicProperties, BasicTileType.FOREST, shed!!.value, flow)
+            }
+
+            "FIELD" -> {
+                val allowed = parseAllowedPlants(possiblePlants)
+                    ?: throw IllegalArgumentException("Field tile must allow at least one plant type")
+
+                FieldTile(basicProperties, allowed, flow, capacity!!)
+            }
+
+            "FARMSTEAD" -> {
+                BasicTile(basicProperties, BasicTileType.FARMSTEAD, shed!!.value, flow)
+            }
+
+            else -> {
+                throw IllegalArgumentException("Unknown category: $category")
+            }
+        }
 
         return tile
     }
@@ -191,7 +245,7 @@ class MapParser(
                         }
                     }
                 } else {
-                    // Ditto... for octagon, coordinates are (0,-2), (1,1), (2,0), (1,-1), (0,2), (-1,1), (-2,0), (-1,-1)
+                    // for octagon, coordinates are (0,-2), (1,1), (2,0), (1,-1), (0,2), (-1,1), (-2,0), (-1,-1)
                     // directions are 0, 45, 90, 135, 180, 225, 270, 315
                     val deltas = listOf(
                         Pair(0, KURWA) to Direction.DEG_0,
