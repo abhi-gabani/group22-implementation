@@ -149,50 +149,58 @@ class MapParser(
         val result = validator.validate(instanceJsonValue)
         if (result != null) {
             Logger.getInstance().logFileInvalid(path)
+            return;
         }
 
-        val tiles = parseTiles(instanceJsonValue.requireObject().get("tiles")!!, environment)
-        for (tile in tiles) {
-            environment.addTile(tile)
-        }
-        for (tile in tiles) {
-            // Set neighbours of each tile. For each tile, if it is square then it has 4 neighbours: -1,-1, -1,1, 1,-1, 1,1
-            // directions are 45, 135, 225, 315
-            if (tile.shape == TileShape.SQUARE) {
-                val deltas = listOf(
-                    Pair(-1, -1) to Direction.DEG_225,
-                    Pair(-1, 1) to Direction.DEG_135,
-                    Pair(1, -1) to Direction.DEG_315,
-                    Pair(1, 1) to Direction.DEG_45
-                )
-                for ((delta, direction) in deltas) {
-                    val neighborCoord = Coordinate(tile.coordinate.x + delta.first, tile.coordinate.y + delta.second)
-                    val neighborTile = environment.getTileByCoordinate(neighborCoord)
-                    if (neighborTile != null) {
-                        tile.neighbours[direction] = neighborTile
+        try {
+            val tiles = parseTiles(instanceJsonValue.requireObject().get("tiles")!!, environment)
+            for (tile in tiles) {
+                environment.addTile(tile)
+            }
+            for (tile in tiles) {
+                // Set neighbours of each tile. For each tile, if it is square then it has 4 neighbours: -1,-1, -1,1, 1,-1, 1,1
+                // directions are 45, 135, 225, 315
+                if (tile.shape == TileShape.SQUARE) {
+                    val deltas = listOf(
+                        Pair(-1, -1) to Direction.DEG_225,
+                        Pair(-1, 1) to Direction.DEG_135,
+                        Pair(1, -1) to Direction.DEG_315,
+                        Pair(1, 1) to Direction.DEG_45
+                    )
+                    for ((delta, direction) in deltas) {
+                        val neighborCoord =
+                            Coordinate(tile.coordinate.x + delta.first, tile.coordinate.y + delta.second)
+                        val neighborTile = environment.getTileByCoordinate(neighborCoord)
+                        if (neighborTile != null) {
+                            tile.neighbours[direction] = neighborTile
+                        }
                     }
-                }
-            } else {
-                // Ditto... for octagon, coordinates are (0,-2), (1,1), (2,0), (1,-1), (0,2), (-1,1), (-2,0), (-1,-1)
-                // directions are 0, 45, 90, 135, 180, 225, 270, 315
-                val deltas = listOf(
-                    Pair(0, -2) to Direction.DEG_0,
-                    Pair(1, -1) to Direction.DEG_45,
-                    Pair(2, 0) to Direction.DEG_90,
-                    Pair(1, 1) to Direction.DEG_135,
-                    Pair(0, 2) to Direction.DEG_180,
-                    Pair(-1, 1) to Direction.DEG_225,
-                    Pair(-2, 0) to Direction.DEG_270,
-                    Pair(-1, -1) to Direction.DEG_315
-                )
-                for ((delta, direction) in deltas) {
-                    val neighborCoord = Coordinate(tile.coordinate.x + delta.first, tile.coordinate.y + delta.second)
-                    val neighborTile = environment.getTileByCoordinate(neighborCoord)
-                    if (neighborTile != null) {
-                        tile.neighbours[direction] = neighborTile
+                } else {
+                    // Ditto... for octagon, coordinates are (0,-2), (1,1), (2,0), (1,-1), (0,2), (-1,1), (-2,0), (-1,-1)
+                    // directions are 0, 45, 90, 135, 180, 225, 270, 315
+                    val deltas = listOf(
+                        Pair(0, -2) to Direction.DEG_0,
+                        Pair(1, -1) to Direction.DEG_45,
+                        Pair(2, 0) to Direction.DEG_90,
+                        Pair(1, 1) to Direction.DEG_135,
+                        Pair(0, 2) to Direction.DEG_180,
+                        Pair(-1, 1) to Direction.DEG_225,
+                        Pair(-2, 0) to Direction.DEG_270,
+                        Pair(-1, -1) to Direction.DEG_315
+                    )
+                    for ((delta, direction) in deltas) {
+                        val neighborCoord =
+                            Coordinate(tile.coordinate.x + delta.first, tile.coordinate.y + delta.second)
+                        val neighborTile = environment.getTileByCoordinate(neighborCoord)
+                        if (neighborTile != null) {
+                            tile.neighbours[direction] = neighborTile
+                        }
                     }
                 }
             }
+            Logger.getInstance().logFileParsedAndValidated(path)
+        } catch (e: Exception) {
+            Logger.getInstance().logFileInvalid(path)
         }
     }
 }
