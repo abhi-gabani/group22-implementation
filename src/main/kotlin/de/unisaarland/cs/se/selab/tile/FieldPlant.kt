@@ -28,7 +28,6 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
             val lastWeedingTick = lastActionTick[ActionType.WEEDING]
             if (lastWeedingTick != currentTick) {
                 this.harvestPerTile = (this.harvestPerTile * WEEDING_FACTOR).toLong()
-                lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
         }
@@ -46,12 +45,10 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         val lastSowingTick = sowingWeeks.max()
         if (currentTick == lastSowingTick + 1) {
             this.harvestPerTile = (this.harvestPerTile * SOWING_FACTOR1).toLong()
-            lastEstimateHarvestChange = tick
             estimateChanged = true
         }
         if (currentTick == lastSowingTick + 2) {
             this.harvestPerTile = (this.harvestPerTile * SOWING_FACTOR2).toLong()
-            lastEstimateHarvestChange = tick
             estimateChanged = true
         }
         return estimateChanged
@@ -80,6 +77,9 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         this.applyAnimalAttackDamage(tick)
         this.applyPollinationBonus(tick)
 
+        // recording the harvest estimate for the current tick
+        lastTickHarvestEstimate[tick.currentTick] = parentTile.plant!!.harvestPerTile
+
         // Logging
         val actionDelayed = mutableSetOf<String>()
         if (weedingDelayed) actionDelayed.add("WEEDING")
@@ -90,7 +90,6 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
 
     override fun applyAnimalAttackDamage(tick: Tick) {
         this.harvestPerTile /= 2
-        lastEstimateHarvestChange = tick
     }
 
     /**

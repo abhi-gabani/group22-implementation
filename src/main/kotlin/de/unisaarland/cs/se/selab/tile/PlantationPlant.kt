@@ -104,7 +104,10 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         this.applyAnimalAttackDamage(tick)
         this.applyPollinationBonus(tick)
 
-        // Logging
+        // recording the harvest estimate for the current tick
+        lastTickHarvestEstimate[tick.currentTick] = parentTile.plant!!.harvestPerTile
+
+        // Logging delayed actions
         val actionDelayed = mutableSetOf<String>()
         if (cuttingDelayed) actionDelayed.add("CUTTING")
         if (mowingDelayed) actionDelayed.add("MOWING")

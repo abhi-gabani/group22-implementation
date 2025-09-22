@@ -45,6 +45,7 @@ class Logger {
      * Displays the collected statistics at the end of the simulation.
      */
     fun displayStatistics(e: Environment) {
+        if(e.tick.currentTick == 2) {}
         throw NotImplementedError("Method not implemented yet")
     }
 
