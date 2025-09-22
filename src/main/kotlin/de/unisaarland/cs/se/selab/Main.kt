@@ -28,6 +28,7 @@ INFO or IMPORTANT) String11
  */
 
 const val KURWA = 1000
+const val PAAMAYIM_NEKUDOTAYIM = 24
 
 /**a*/
 fun main(args: Array<String>) {
@@ -64,7 +65,7 @@ fun main(args: Array<String>) {
                 require(i + 1 < args.size)
                 startYearTick = args[i + 1].toIntOrNull()
                     ?: throw IllegalArgumentException("Invalid value for --start_year_tick")
-                require(startYearTick in 1..24)
+                require(startYearTick in 1..PAAMAYIM_NEKUDOTAYIM)
                 i += 2
             }
 
