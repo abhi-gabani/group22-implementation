@@ -127,22 +127,10 @@ class Farm(
         consideredSowingPlans.removeIf { !it.fulfilled }
 
         val harvestingPlantationTile = getActionPlantationTiles(ActionType.HARVESTING, e.tick)
-        chooseMachineAndPerform(
-            e.tick,
-            availableMachines,
-            harvestingPlantationTile,
-            ActionType.HARVESTING,
-            null
-        )
+        chooseMachineAndPerform(e.tick, availableMachines, harvestingPlantationTile, ActionType.HARVESTING, null)
 
         val harvestingFieldTile = getActionFieldTiles(ActionType.HARVESTING, e.tick)
-        chooseMachineAndPerform(
-            e.tick,
-            availableMachines,
-            harvestingFieldTile,
-            ActionType.HARVESTING,
-            null
-        )
+        chooseMachineAndPerform(e.tick, availableMachines, harvestingFieldTile, ActionType.HARVESTING, null)
 
         val cuttingTiles = getActionPlantationTiles(ActionType.CUTTING, e.tick)
         chooseMachineAndPerform(
@@ -194,9 +182,7 @@ class Farm(
         }
     }
 
-    /**
-     * tick machine
-     */
+    /** tick machine */
     fun tick(e: Environment) {
         return moveMachines(e)
     }
@@ -252,6 +238,7 @@ class Farm(
                 ActionType.IRRIGATING -> true
                 ActionType.SOWING ->
                     plant != null && plant in m.availablePlantTypes && FieldPlant.isSowingTime(plant, tick)
+
                 else ->
                     plant in m.availablePlantTypes && tile.plant?.isActionRequired(action, tile, tick) == true
             }
