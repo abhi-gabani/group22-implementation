@@ -256,8 +256,7 @@ class Farm(
                     plant in m.availablePlantTypes && tile.plant?.isActionRequired(action, tile, tick) == true
             }
         }
-
-
+    
     /**
      * given and action and tick return the list of plantation tiles that the action can be done (sorted by id)
      * (doesn't work with IRRIGATION)
