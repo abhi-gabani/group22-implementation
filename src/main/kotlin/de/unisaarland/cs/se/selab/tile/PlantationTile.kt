@@ -6,8 +6,8 @@ class PlantationTile(
     airflow: Direction?,
     capacity: Int
 ) : Tile(
-    b.id, b.coordinate, airflow = airflow, capacity = capacity,
-    plant, shape = TileShape.OCTAGON, hasShed = false
+    b, airflow = airflow, capacity = capacity,
+    plant, hasShed = false
 ) {
     var permanentlyDead: Boolean = false
 

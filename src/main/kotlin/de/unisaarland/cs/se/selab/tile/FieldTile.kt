@@ -6,12 +6,11 @@ class FieldTile(
     flow: Direction?,
     capacity: Int
 ) : Tile(
-    b.id,
-    b.coordinate,
+    b,
     airflow = flow,
     capacity = capacity,
     null,
-    shape = TileShape.OCTAGON,
+
     hasShed = false
 ) {
     var fallowUntilTick: Tick = Tick(0, 0, 0)
