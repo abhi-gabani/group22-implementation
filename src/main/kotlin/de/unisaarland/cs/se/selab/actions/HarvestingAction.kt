@@ -7,7 +7,6 @@ import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
-
 const val FALLOW_TIME = 4
 const val C3 = 3
 const val C24 = 24
@@ -16,9 +15,8 @@ const val C24 = 24
  * Method responsible for performing Harvest on a tile
  */
 object HarvestingAction {
-
+    /** The method is responsible for performing the Harvesting action on a Tile  */
     fun execute(machine: Machine, farm: Farm, tile: Tile, tick: Tick) {
-
         // logging the starting of the action
         Logger.getInstance().logFarmMachineAction(machine.id, "HARVESTING", tile.id, machine.usageDuration)
 
@@ -43,11 +41,11 @@ object HarvestingAction {
         // setting the fallowTick since the field will be fallow for 4 ticks
         if (tile is FieldTile) {
             tile.fallowUntilTick =
-                Tick(tick.simulationTick + FALLOW_TIME,
+                Tick(
+                    tick.simulationTick + FALLOW_TIME,
                     tick.currentTick + FALLOW_TIME,
-                    ((tick.currentYearTick + C3) % C24) + 1)
+                    ((tick.currentYearTick + C3) % C24) + 1
+                )
         }
-
-
     }
 }
