@@ -107,14 +107,22 @@ object BFS {
     }
 
     /**
-     * return true if the tile can reach the goal (possibly using only the owning farm tile)
+     * General BFS reachability check.
+     * @param start start tile
+     * @param goal target tile
+     * @param owningFarm optional farm whose tiles must be used
+     * @param isBlocked function that defines if a tile should be considered blocked
      */
-    fun isReachable(start: Tile, goal: Tile, owningFarm: Farm? = null): Boolean {
+    private fun isReachableWithCondition(
+        start: Tile,
+        goal: Tile,
+        owningFarm: Farm? = null,
+        isBlocked: (Tile) -> Boolean
+    ): Boolean {
         if (start == goal) return true
 
-        fun Tile.isBlocked(): Boolean =
-            (owningFarm != null && this !in owningFarm.ownedTiles) ||
-                (this is BasicTile && this.type == BasicTileType.FOREST)
+        val visited = mutableSetOf<Tile>().apply { add(start) }
+        val q = ArrayDeque<Tile>().apply { addLast(start) }
 
         val visited = hashSetOf(start)
         val q = ArrayDeque<Tile>().apply { add(start) }
@@ -122,38 +130,32 @@ object BFS {
         while (q.isNotEmpty()) {
             val u = q.removeFirst()
             for (v in u.getNeighbours()) {
-                if (v == goal) return true
-                if (v.isBlocked() || v in visited) continue
-                visited.add(v)
-                q.addLast(v)
-            }
-        }
-        return false
-    }
-
-    /**
-     * returns true if you can reach the goal from the start by not passing
-     * any village and possibly only owning farms
-     */
-    fun isReachableWithoutVillageTile(start: Tile, goal: Tile, owningFarm: Farm? = null): Boolean {
-        if (start == goal) return true
-
-        val visited = mutableSetOf(start)
-        val q: ArrayDeque<Tile> = ArrayDeque()
-        q.addLast(start)
-
-        while (q.isNotEmpty()) {
-            val u = q.removeFirst()
-            for (v in u.getNeighbours()) {
-                if (owningFarm != null && !owningFarm.ownedTiles.contains(v)) continue
-                if (v is BasicTile && (v.type == BasicTileType.VILLAGE || v.type == BasicTileType.FOREST)) continue
-                if (v == goal) return true
-                if (v !in visited) {
-                    visited.add(v)
+                // single guard combining ownership and blocked checks
+                if ((owningFarm != null && !owningFarm.ownedTiles.contains(v)) || isBlocked(v)) {
+                    continue
+                } else if (v == goal) {
+                    return true
+                } else if (visited.add(v)) {
                     q.addLast(v)
                 }
             }
         }
         return false
     }
+
+    /**
+     * return true if the tile can reach the goal (possibly using only the owning farm tile)
+     */
+    fun isReachable(start: Tile, goal: Tile, owningFarm: Farm? = null): Boolean =
+        isReachableWithCondition(start, goal, owningFarm) { tile ->
+            tile is BasicTile && tile.type == BasicTileType.FOREST
+        }
+
+    /**
+     * return true if the tile can reach the goal by not passing any village (and possibly only using owning farm tiles)
+     */
+    fun isReachableWithoutVillageTile(start: Tile, goal: Tile, owningFarm: Farm? = null): Boolean =
+        isReachableWithCondition(start, goal, owningFarm) { tile ->
+            tile is BasicTile && (tile.type == BasicTileType.VILLAGE || tile.type == BasicTileType.FOREST)
+        }
 }
