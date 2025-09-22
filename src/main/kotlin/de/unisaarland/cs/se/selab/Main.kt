@@ -119,7 +119,7 @@ private fun processArg(arg: String, iterator: Iterator<String>, parsedArgs: Inte
 /** parses cli arguments for simulation */
 fun parseArguments(args: Array<String>): ProgramArguments? {
     if ("--help" in args) {
-        println(USAGE_INFO)
+        System.out.println(USAGE_INFO)
         return null
     }
 
