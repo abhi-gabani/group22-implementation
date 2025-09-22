@@ -28,7 +28,7 @@ class Apple : PlantationPlant(PlantType.APPLE) {
 
         // if it is not a current tick, a damage should not be applied
         val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
-        if (lastHarvestAppliedTick == null ||  lastHarvestAppliedTick < harvestWeeks.min()) {
+        if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
             if (currentTick == harvestWeeks.max()) {
                 this.harvestPerTile /= 2
                 lastEstimateHarvestChange = tick

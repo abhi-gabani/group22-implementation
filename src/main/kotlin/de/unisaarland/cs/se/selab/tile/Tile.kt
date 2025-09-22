@@ -54,4 +54,9 @@ abstract class Tile(
         if (other !is Tile) return false
         return id == other.id
     }
+
+    // HashCode: ID
+    override fun hashCode(): Int {
+        return id
+    }
 }

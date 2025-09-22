@@ -91,7 +91,8 @@ class Logger {
      */
     fun logTickStart(tick: Tick) {
         log(
-            LogLevel.INFO, "Simulation Info:" +
+            LogLevel.INFO,
+                "Simulation Info:" +
                     " Tick ${tick.simulationTick} started at tick ${tick.currentYearTick} within the year."
         )
     }
@@ -101,7 +102,8 @@ class Logger {
      */
     fun logSoilMoistureBelowThreshold(fieldTiles: Int, plantationTiles: Int) {
         log(
-            LogLevel.INFO, "Soil Moisture: " +
+            LogLevel.INFO,
+                "Soil Moisture: " +
                     "The soil moisture is below threshold in $fieldTiles FIELD and $plantationTiles PLANTATION tiles."
         )
     }
@@ -118,7 +120,8 @@ class Logger {
      */
     fun logCloudMoved(cloudId: Int, cloudWaterContent: Int, fromTileId: Int, toTileId: Int) {
         log(
-            LogLevel.INFO, "Cloud Movement: " +
+            LogLevel.INFO,
+                "Cloud Movement: " +
                     "Cloud $cloudId with $cloudWaterContent L water moved from tile $fromTileId to tile $toTileId."
         )
     }
