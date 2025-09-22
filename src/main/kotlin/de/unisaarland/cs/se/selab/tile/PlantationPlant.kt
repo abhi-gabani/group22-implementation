@@ -16,6 +16,7 @@ import de.unisaarland.cs.se.selab.logger.Logger
 abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
     abstract var cuttingWeeks: List<Int>
     abstract var mowingWeeks: List<Int>
+    abstract val initialHarvest: Long
 
     /**
      * applies the damage of missing the cutting

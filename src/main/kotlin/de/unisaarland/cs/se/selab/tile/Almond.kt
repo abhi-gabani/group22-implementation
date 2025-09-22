@@ -29,6 +29,10 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
         Month.SEPTEMBER.secondTick,
         Month.OCTOBER.firstTick
     )
+    override val initialHarvest: Long = C800000
+    override var harvestPerTile: Long = initialHarvest
+    override var moistureRequired = C400
+    override var sunLightOptimal = C130
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick

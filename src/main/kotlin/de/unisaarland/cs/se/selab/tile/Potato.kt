@@ -22,6 +22,9 @@ class Potato : FieldPlant(PlantType.POTATO) {
         Month.OCTOBER.firstTick,
         Month.OCTOBER.secondTick
     )
+    override var harvestPerTile: Long = C1000000
+    override var moistureRequired = C500
+    override var sunLightOptimal = C130
 
     override fun applyPollinationBonus(tick: Tick) {
         // does not do anything and is not dependent on the Bee Happy incident

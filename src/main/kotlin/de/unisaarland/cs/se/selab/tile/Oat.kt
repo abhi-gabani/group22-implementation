@@ -19,6 +19,9 @@ class Oat : FieldPlant(PlantType.OAT) {
         Month.AUGUST.firstTick,
         Month.AUGUST.secondTick
     )
+    override var harvestPerTile: Long = C1200000
+    override var moistureRequired = C300
+    override var sunLightOptimal = C90
 
     override fun applyPollinationBonus(tick: Tick) {
         // does not do anything and is not dependent on the Bee Happy incident

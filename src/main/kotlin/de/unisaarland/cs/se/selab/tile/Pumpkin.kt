@@ -31,6 +31,9 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
         }
         return estimateChanged
     }
+    override var harvestPerTile: Long = C500000
+    override var moistureRequired = C600
+    override var sunLightOptimal = C120
 
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         var actionRequired = false

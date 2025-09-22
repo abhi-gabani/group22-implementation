@@ -19,6 +19,9 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
         Month.JUNE.secondTick,
         Month.JULY.firstTick
     )
+    override var harvestPerTile: Long = C1500000
+    override var moistureRequired = C450
+    override var sunLightOptimal = C90
 
     override fun applyPollinationBonus(tick: Tick) {
         // does not do anything and is not dependent on the Bee Happy incident
