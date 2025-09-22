@@ -174,7 +174,7 @@ class MapParser(
             for (tile in tiles) {
                 // Set neighbours of each tile. For each tile, if it is square then it has 4 neighbours: -1,-1, -1,1, 1,-1, 1,1
                 // directions are 45, 135, 225, 315
-                if (tile.shape == TileShape.SQUARE) {
+                if (tile.basicProperties.shape == TileShape.SQUARE) {
                     val deltas = listOf(
                         Pair(-1, -1) to Direction.DEG_225,
                         Pair(-1, 1) to Direction.DEG_135,
