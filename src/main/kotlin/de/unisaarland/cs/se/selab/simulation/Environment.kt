@@ -68,12 +68,11 @@ class Environment : EnvironmentHandler() {
     }
 
     /**
-    * adding a tile to the Environment
-    */
-    fun addTile(coordinate: Coordinate, tile: Tile){
+     * adding a tile to the Environment
+     */
+    fun addTile(coordinate: Coordinate, tile: Tile) {
         tiles[coordinate] = tile
     }
-
 
     /**
      * return the list of all the tiles that a plant can grow

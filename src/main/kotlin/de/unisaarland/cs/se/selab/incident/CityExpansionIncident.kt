@@ -41,8 +41,7 @@ class CityExpansionIncident(
         val affectedTiles = mutableListOf(p.location.id)
         Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTiles)
 
-        //removing the incident from the Environment
+        // removing the incident from the Environment
         e.removeIncident(this)
-
     }
 }

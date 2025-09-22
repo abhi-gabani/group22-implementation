@@ -40,7 +40,7 @@ open class Tile(
      * @param newNeighbours: newNeigbours
      * assign the Neighbours to new Tile created in City expansion
      */
-    fun setNeighbours(newNeighbours:Map<Direction,Tile>){
+    fun setNeighbours(newNeighbours: Map<Direction, Tile>) {
         neighbours.putAll(newNeighbours)
     }
 

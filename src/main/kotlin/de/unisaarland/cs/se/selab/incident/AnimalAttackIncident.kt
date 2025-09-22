@@ -15,7 +15,6 @@ class AnimalAttackIncident(
 
     /**a*/
     override fun tick(e: Environment) {
-
         // first we extract all the tiles within the radius and the respective tick from the environment
         val tiles = BFS.tilesInRadius(requireNotNull(p.location), requireNotNull(p.radius)).filter { it.plant != null }
         val tick = e.tick
