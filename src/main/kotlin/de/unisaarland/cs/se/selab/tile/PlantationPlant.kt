@@ -6,9 +6,8 @@ import de.unisaarland.cs.se.selab.logger.Logger
 const val C09 = 0.9
 
 abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
-    abstract  var cuttingWeeks: List<Int>
+    abstract var cuttingWeeks: List<Int>
     abstract var mowingWeeks: List<Int>
-
 
     /**
      * applies the damage of missing the cutting
@@ -27,7 +26,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
             val currentTick = tick.currentTick
             // if currentTick == lastCuttingTick then we missed the cutting
             if (currentTick == lastCuttingTick) {
-                this.harvestPerTile /= 2        // apply 50% damage
+                this.harvestPerTile /= 2 // apply 50% damage
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
@@ -49,7 +48,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
             val lastMow = this.lastActionTick[ActionType.MOWING]
             // if we didn't do cutting this tick even though we had to
             if (lastMow != null && currentTick != lastMow) {
-                this.harvestPerTile = (this.harvestPerTile * C09).toLong()  // apply 10% damage
+                this.harvestPerTile = (this.harvestPerTile * C09).toLong() // apply 10% damage
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
@@ -84,23 +83,23 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
 
         // apply moisture damage
         val tileMoisture = parentTile.moisture
-        val irrigatingDelayed = this.applyMoistureDamage(tileMoisture!!)    // since tile is a plantation !! is ok
+        val irrigatingDelayed = this.applyMoistureDamage(tileMoisture!!) // since tile is a plantation !! is ok
 
-        //delayed actions damages
+        // delayed actions damages
         val cuttingDelayed = applyCuttingDelayDamage(tick)
         val mowingDelayed = applyMowingDelayDamage(tick)
         val harvestDelayed = this.applyHarvestDelayDamage(tick)
 
-        //incidents
+        // incidents
         this.applyAnimalAttackDamage(tick)
         this.applyPollinationBonus(tick)
 
-        //Logging
+        // Logging
         val actionDelayed = mutableSetOf<String>()
-        if(cuttingDelayed) actionDelayed.add("CUTTING")
-        if(mowingDelayed) actionDelayed.add("MOWING")
-        if(irrigatingDelayed) actionDelayed.add("IRRIGATING")
-        if(harvestDelayed) actionDelayed.add("HARVESTING")
+        if (cuttingDelayed) actionDelayed.add("CUTTING")
+        if (mowingDelayed) actionDelayed.add("MOWING")
+        if (irrigatingDelayed) actionDelayed.add("IRRIGATING")
+        if (harvestDelayed) actionDelayed.add("HARVESTING")
         Logger.getInstance().logRequiredActionsNotPerformed(parentTile.id, actionDelayed)
     }
 

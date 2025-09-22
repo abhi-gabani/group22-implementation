@@ -11,7 +11,7 @@ abstract class Plant(val plantType: PlantType) {
     protected var sunLightOptimal = 0
     var harvestPerTile: Long = 0
     abstract var bloomingWeeks: List<Int>
-    abstract var harvestWeeks:List<Int>
+    abstract var harvestWeeks: List<Int>
     var lastPollination = Tick(0, 0, 0)
     var lastAnimalAttack = Tick(0, 0, 0)
     var pollinationEffect = 0.0
@@ -32,7 +32,7 @@ abstract class Plant(val plantType: PlantType) {
     }
 
     protected open fun applyPollinationBonus(tick: Tick) {
-        //TODO Logic Implementation
+        // TODO Logic Implementation
         harvestPerTile = (harvestPerTile * pollinationEffect).toLong()
     }
 
@@ -41,5 +41,4 @@ abstract class Plant(val plantType: PlantType) {
     abstract fun harvestApplied(tick: Tick)
     protected abstract fun applyHarvestDelayDamage(tick: Tick): Boolean
     protected abstract fun applyAnimalAttackDamage(tick: Tick)
-
 }

@@ -3,10 +3,17 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Wheat : FieldPlant(PlantType.WHEAT) {
-    override var sowingWeeks: List<Int> = listOf(Month.OCTOBER.firstTick, Month.OCTOBER.secondTick)
+    override var sowingWeeks: List<Int> = listOf(
+        Month.OCTOBER.firstTick,
+        Month.OCTOBER.secondTick
+    )
     override var weedingWeeks: List<Int> = listOf()
     override var bloomingWeeks: List<Int> = listOf()
-    override var harvestWeeks: List<Int> = listOf(Month.JUNE.firstTick, Month.JUNE.secondTick, Month.JULY.firstTick)
+    override var harvestWeeks: List<Int> = listOf(
+        Month.JUNE.firstTick,
+        Month.JUNE.secondTick,
+        Month.JULY.firstTick
+    )
 
     override fun applyPollinationBonus(tick: Tick) {
         TODO()
@@ -17,13 +24,13 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
         val currentTick = tick.currentTick
 
         val harvestingAppliedTick = lastActionTick[ActionType.HARVESTING]
-        if(harvestingAppliedTick == null) {
-            if(currentTick == harvestWeeks.max() || currentTick == harvestWeeks.max() + 1) {
+        if (harvestingAppliedTick == null) {
+            if (currentTick == harvestWeeks.max() || currentTick == harvestWeeks.max() + 1) {
                 this.harvestPerTile = (this.harvestPerTile * C08).toLong()
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
-            if(currentTick == harvestWeeks.max() + 2) {
+            if (currentTick == harvestWeeks.max() + 2) {
                 this.harvestPerTile = 0
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
@@ -36,15 +43,15 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
         var actionRequired = false
         val currentTick = tick.currentTick
         when(action) {
-            ActionType.SOWING -> if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) actionRequired = true
-            ActionType.WEEDING -> if(weedingWeeks.contains(currentTick)) actionRequired = true
+            ActionType.SOWING -> if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) actionRequired = true
+            ActionType.WEEDING -> if (weedingWeeks.contains(currentTick)) actionRequired = true
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
-                if(plant != null && parentTile.moisture!! < plant.moistureRequired) {
+                if (plant != null && parentTile.moisture!! < plant.moistureRequired) {
                     actionRequired = true
                 }
             }
-            ActionType.HARVESTING -> if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) actionRequired = true
+            ActionType.HARVESTING -> if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) actionRequired = true
             else -> {}
         }
         return actionRequired

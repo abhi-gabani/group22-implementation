@@ -1,6 +1,5 @@
 package de.unisaarland.cs.se.selab.tile
 
-
 class FieldTile(
     b: BasicTileProperties,
     val possiblePlants: Set<PlantType>,
@@ -20,7 +19,6 @@ class FieldTile(
 
     fun canSow(tick: Tick): Boolean {
         return fallowUntilTick.simulationTick <= tick.simulationTick && plant == null
-
     }
 
 //    fun setFallowUntilTick(tick: Tick, value: Int): Unit {
