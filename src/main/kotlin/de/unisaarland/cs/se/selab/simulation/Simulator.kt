@@ -32,7 +32,6 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      * reduce the soil moisture by 70 if no plant and 100 otherwise
      */
     private fun reduceSoilMoisture() {
-
         /** variables to store the number of Field and plantation Tiles with Moisture below Threshold. */
         var fieldBelowThreshold = 0
         var plantationBelowThreshold = 0
@@ -53,7 +52,6 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         }
         // Logging the number of Tiles below required Moisture
         Logger.getInstance().logSoilMoistureBelowThreshold(fieldBelowThreshold, plantationBelowThreshold)
-
     }
 
     /**
@@ -67,7 +65,6 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             cloud.tick(environment)
         }
         finalReduceSunlight()
-
     }
 
     /**
@@ -127,8 +124,9 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         for (plantableTile in sortedPlantableTiles) {
             val plant = plantableTile.plant
             // if the plant exists and the harvest estimate is not null
-            if (plant != null && plant.harvestPerTile != 0.toLong())
+            if (plant != null && plant.harvestPerTile != 0.toLong()) {
                 plant.updateHarvestEstimate(plantableTile, environment.tick)
+            }
         }
     }
 
