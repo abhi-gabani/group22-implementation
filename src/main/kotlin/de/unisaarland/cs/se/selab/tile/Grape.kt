@@ -2,6 +2,11 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
+/**
+ * Represents a grape plant and defines its life cycle,
+ * includes all the needed information and functions
+ * for the classes Machine and Farm
+ */
 class Grape : PlantationPlant(PlantType.GRAPE) {
     override var cuttingWeeks: List<Int> = listOf(
         Month.JULY.secondTick,

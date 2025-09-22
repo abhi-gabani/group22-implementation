@@ -10,7 +10,7 @@ abstract class FarmHandler {
     abstract val consideredSowingPlans: MutableList<SowingPlan>
     abstract val recordedHarvest: MutableMap<PlantType, Int>
 
-    fun getOwnedTiles(): List<Tile> {
+    fun getOwnedTiles(): MutableList<Tile> {
         return ownedTiles
     }
 

@@ -10,6 +10,7 @@ class FieldTile(
     airflow = flow,
     capacity = capacity,
     null,
+
     hasShed = false
 ) {
     var fallowUntilTick: Tick = Tick(0, 0, 0)

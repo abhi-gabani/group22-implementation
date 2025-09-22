@@ -2,6 +2,11 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
+/**
+ * Represents an almond plant and defines its life cycle,
+ * includes all the needed information and functions
+ * for the classes Machine and Farm
+ */
 class Almond : PlantationPlant(PlantType.ALMOND) {
     override var cuttingWeeks: List<Int> = listOf(
         Month.NOVEMBER.firstTick,
@@ -32,7 +37,7 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
         val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
         if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
             if (currentTick == harvestWeeks.max()) {
-                this.harvestPerTile = (this.harvestPerTile * 0.9).toLong()
+                this.harvestPerTile = (this.harvestPerTile * C09).toLong()
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }

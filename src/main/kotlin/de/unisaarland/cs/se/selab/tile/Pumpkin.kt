@@ -2,6 +2,11 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
+/**
+ * Represents a pumpkin plant and defines its life cycle,
+ * includes all the needed information and functions
+ * for the classes Machine and Farm
+ */
 class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
     override var sowingWeeks: List<Int> = listOf(
         Month.MAY.secondTick,
