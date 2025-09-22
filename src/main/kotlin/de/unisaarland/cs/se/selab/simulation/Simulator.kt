@@ -12,6 +12,8 @@ const val REDUCTION_WITH_PLANT = 100
 const val REDUCTION_WITHOUT_PLANT = 70
 const val SUNLIGHT_REDUCTION = 50
 
+/** Class Simulator is responsible for implementing the Simulation before, making sure we perform
+ *  all the action one after the other */
 class Simulator(private var environment: Environment, private val startTick: Tick) {
     /**
      * reset sunlight for all the tiles depending on the month
@@ -40,8 +42,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             val plant = tile.plant
             if (plant != null) {
                 tile.reduceMoisture(REDUCTION_WITH_PLANT)
-            }
-            else {
+            } else {
                 tile.reduceMoisture(REDUCTION_WITHOUT_PLANT)
             } // reduce by 70 if no plant exists
 
