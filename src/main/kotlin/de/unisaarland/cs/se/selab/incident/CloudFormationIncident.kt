@@ -15,6 +15,9 @@ class CloudFormationIncident(
         const val NAME = "CLOUD_FORMATION"
     }
 
+    /**
+     * tick
+     */
     override fun tick(e: Environment) {
         TODO("Not yet implemented")
     }

@@ -53,6 +53,9 @@ enum class Month(val firstTick: Int, val secondTick: Int, val sunlightHours: Int
     NOVEMBER(NOV1, NOV2, NOVSUNLIGHT),
     DECEMBER(DEC1, DEC2, DECSUNLIGHT);
 
+    /**
+     * static function to get the Month by passing a tick
+     */
     companion object {
         /**a*/
         fun fromTick(t: Tick): Month {
