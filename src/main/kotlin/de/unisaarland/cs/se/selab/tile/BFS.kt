@@ -112,20 +112,20 @@ object BFS {
     fun isReachable(start: Tile, goal: Tile, owningFarm: Farm? = null): Boolean {
         if (start == goal) return true
 
-        val visited = mutableSetOf(start)
-        val q: ArrayDeque<Tile> = ArrayDeque()
-        q.addLast(start)
+        fun Tile.isBlocked(): Boolean =
+            (owningFarm != null && this !in owningFarm.ownedTiles) ||
+                (this is BasicTile && this.type == BasicTileType.FOREST)
+
+        val visited = hashSetOf(start)
+        val q = ArrayDeque<Tile>().apply { add(start) }
 
         while (q.isNotEmpty()) {
             val u = q.removeFirst()
             for (v in u.getNeighbours()) {
-                if (owningFarm != null && !owningFarm.ownedTiles.contains(v)) continue
-                if (v is BasicTile && v.type == BasicTileType.FOREST) continue
                 if (v == goal) return true
-                if (v !in visited) {
-                    visited.add(v)
-                    q.addLast(v)
-                }
+                if (v.isBlocked() || v in visited) continue
+                visited.add(v)
+                q.addLast(v)
             }
         }
         return false
