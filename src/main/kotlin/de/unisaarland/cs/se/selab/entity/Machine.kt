@@ -1,20 +1,20 @@
 package de.unisaarland.cs.se.selab.entity
 
 import de.unisaarland.cs.se.selab.actions.ActionType
-import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.actions.CuttingAction
 import de.unisaarland.cs.se.selab.actions.HarvestingAction
 import de.unisaarland.cs.se.selab.actions.IrrigatingAction
 import de.unisaarland.cs.se.selab.actions.MowingAction
 import de.unisaarland.cs.se.selab.actions.SowingAction
 import de.unisaarland.cs.se.selab.actions.WeedingAction
-import de.unisaarland.cs.se.selab.tile.PlantType
-import de.unisaarland.cs.se.selab.tile.Plant
-import de.unisaarland.cs.se.selab.tile.Tile
-import de.unisaarland.cs.se.selab.tile.FieldTile
-import de.unisaarland.cs.se.selab.simulation.Farm
-import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.logger.Logger
+import de.unisaarland.cs.se.selab.simulation.Farm
+import de.unisaarland.cs.se.selab.tile.BFS
+import de.unisaarland.cs.se.selab.tile.FieldTile
+import de.unisaarland.cs.se.selab.tile.Plant
+import de.unisaarland.cs.se.selab.tile.PlantType
+import de.unisaarland.cs.se.selab.tile.Tick
+import de.unisaarland.cs.se.selab.tile.Tile
 
 /**
  * A machine that can perform specific actions on the farm and tiles.

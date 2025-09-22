@@ -27,6 +27,7 @@ INFO or IMPORTANT) String11
 
  */
 
+/**a*/
 fun main(args: Array<String>) {
     var mapPath: String? = null
     var farmsPath: String? = null
@@ -40,43 +41,29 @@ fun main(args: Array<String>) {
     while (i < args.size) {
         when (args[i]) {
             "--map" -> {
-                if (i + 1 < args.size) {
-                    mapPath = args[i + 1]
-                    i += 2
-                } else {
-                    throw IllegalArgumentException("Missing value for --map")
-                }
+                require(i + 1 < args.size)
+                mapPath = args[i + 1]
+                i += 2
             }
 
             "--farms" -> {
-                if (i + 1 < args.size) {
-                    farmsPath = args[i + 1]
-                    i += 2
-                } else {
-                    throw IllegalArgumentException("Missing value for --farms")
-                }
+                require(i + 1 < args.size)
+                farmsPath = args[i + 1]
+                i += 2
             }
 
             "--scenario" -> {
-                if (i + 1 < args.size) {
-                    scenarioPath = args[i + 1]
-                    i += 2
-                } else {
-                    throw IllegalArgumentException("Missing value for --scenario")
-                }
+                require(i + 1 < args.size)
+                scenarioPath = args[i + 1]
+                i += 2
             }
 
             "--start_year_tick" -> {
-                if (i + 1 < args.size) {
-                    startYearTick = args[i + 1].toIntOrNull()
-                        ?: throw IllegalArgumentException("Invalid value for --start_year_tick")
-                    if (startYearTick !in 1..24) {
-                        throw IllegalArgumentException("--start_year_tick must be between 1 and 24 inclusive")
-                    }
-                    i += 2
-                } else {
-                    throw IllegalArgumentException("Missing value for --start_year_tick")
-                }
+                require(i + 1 < args.size)
+                startYearTick = args[i + 1].toIntOrNull()
+                    ?: throw IllegalArgumentException("Invalid value for --start_year_tick")
+                require(startYearTick in 1..24)
+                i += 2
             }
 
             "--max_ticks" -> {

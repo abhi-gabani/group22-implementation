@@ -25,8 +25,9 @@ abstract class Tile(
     }
 
     fun reduceMoisture(diff: Int) {
-        if (moisture != null)
+        if (moisture != null) {
             moisture = max(moisture!! - diff, 0)
+        }
     }
 
     fun increaseMoisture(diff: Int) {
@@ -42,8 +43,9 @@ abstract class Tile(
     }
 
     fun resetSunlight(month: Month) {
-        if (this is PlantationTile || this is FieldTile)
+        if (this is PlantationTile || this is FieldTile) {
             this.sunlight = month.sunlightHours
+        }
     }
 
     // Equals: just check by id

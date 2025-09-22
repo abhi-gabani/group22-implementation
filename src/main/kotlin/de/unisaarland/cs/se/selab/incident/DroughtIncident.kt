@@ -1,6 +1,5 @@
 package de.unisaarland.cs.se.selab.incident
 
-import de.unisaarland.cs.se.selab.entity.Cloud
 import de.unisaarland.cs.se.selab.simulation.Environment
 
 class DroughtIncident(

@@ -1,7 +1,6 @@
 package de.unisaarland.cs.se.selab.parser
 
 import com.github.erosb.jsonsKema.FormatValidationPolicy
-import com.github.erosb.jsonsKema.IJsonObject
 import com.github.erosb.jsonsKema.IJsonValue
 import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader

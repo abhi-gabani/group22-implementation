@@ -27,8 +27,9 @@ object HarvestingAction {
         val harvestOnTile = plant?.harvestPerTile
 
         // loading the Harvest on the Machine
-        if (harvestOnTile != null)
+        if (harvestOnTile != null) {
             machine.increaseTotalHarvest(harvestOnTile)
+        }
 
         // logging about the Harvest collected by Machine
         Logger.getInstance().logFarmMachineHarvested(machine.id, harvestOnTile!!.toInt(), tile.plant?.plantType!!.name)
@@ -40,10 +41,12 @@ object HarvestingAction {
         tile.plant = null
 
         // setting the fallowTick since the field will be fallow for 4 ticks
-        if (tile is FieldTile) tile.fallowUntilTick =
-            Tick(tick.simulationTick + FALLOW_TIME,
-                tick.currentTick + FALLOW_TIME,
-                ((tick.currentYearTick + C3) % C24) + 1)
+        if (tile is FieldTile) {
+            tile.fallowUntilTick =
+                Tick(tick.simulationTick + FALLOW_TIME,
+                    tick.currentTick + FALLOW_TIME,
+                    ((tick.currentYearTick + C3) % C24) + 1)
+        }
 
 
     }

@@ -1,12 +1,12 @@
 package de.unisaarland.cs.se.selab.simulation
 
 import de.unisaarland.cs.se.selab.logger.Logger
-import de.unisaarland.cs.se.selab.tile.Tick
-import de.unisaarland.cs.se.selab.tile.Month
-import de.unisaarland.cs.se.selab.tile.PlantationTile
-import de.unisaarland.cs.se.selab.tile.Tile
 import de.unisaarland.cs.se.selab.tile.BasicTile
+import de.unisaarland.cs.se.selab.tile.Month
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
+import de.unisaarland.cs.se.selab.tile.PlantationTile
+import de.unisaarland.cs.se.selab.tile.Tick
+import de.unisaarland.cs.se.selab.tile.Tile
 
 
 const val REDUCTION_WITH_PLANT = 100
