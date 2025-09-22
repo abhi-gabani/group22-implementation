@@ -17,7 +17,7 @@ class AnimalAttackIncident(
     override fun tick(e: Environment) {
 
         // first we extract all the tiles within the radius and the respective tick from the environment
-        val tiles = BFS.tilesInRadius(p.location!!, p.radius!!).filter { it.plant != null }
+        val tiles = BFS.tilesInRadius(requireNotNull(p.location), requireNotNull(p.radius)).filter { it.plant != null }
         val tick = e.tick
 
         /** we keep a list of affectedTiles to store their IDs for logging and loop over every Tile to update the
@@ -25,7 +25,7 @@ class AnimalAttackIncident(
          */
         val affectedTiles = mutableListOf<Int>()
         for (tile in tiles) {
-            tile.plant!!.lastAnimalAttack = tick
+            tile.plant?.lastAnimalAttack = tick
             affectedTiles.add(tile.id)
         }
         // Logging the incident

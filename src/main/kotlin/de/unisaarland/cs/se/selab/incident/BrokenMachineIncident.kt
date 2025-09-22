@@ -20,23 +20,20 @@ class BrokenMachineIncident(
 
     /**a*/
     override fun tick(e: Environment) {
-
         // current tick from the environment
         val tick = e.tick
 
-        if (tick.currentTick == p.tick){
+        if (tick.currentTick == p.tick) {
             // we remove the machine from the farm and log the incident
             farm.unregisterOwnedMachine(machine)
-            val affectedTiles =  mutableListOf(machine.location.id)
-            Logger.getInstance().logIncidentTriggered(p.id,NAME,affectedTiles)
+            val affectedTiles = mutableListOf(machine.location.id)
+            Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTiles)
 
-            // incase the machine cannot be repaired we remove the incident from environment
-            if(duration == -1) e.removeIncident(this)
-
-        }else if(tick.currentTick == p.tick + p.duration && duration != -1){
-
-            // Incase the tile turn into a village simply remove the incident
-            if((machine.location as BasicTile).type == BasicTileType.VILLAGE){
+            // In case the machine cannot be repaired we remove the incident from environment
+            if (duration == -1) e.removeIncident(this)
+        } else if (tick.currentTick == p.tick + p.duration && duration != -1) {
+            // In case the tile turn into a village simply remove the incident
+            if ((machine.location as BasicTile).type == BasicTileType.VILLAGE) {
                 e.removeIncident(this)
                 return
             }
@@ -44,8 +41,6 @@ class BrokenMachineIncident(
             // when the time period is up, machine added back to the environment and the incident is removed
             farm.registerOwnedMachine(machine)
             e.removeIncident(this)
-
-        }else {return}
-
+        }
     }
 }

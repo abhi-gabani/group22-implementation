@@ -12,7 +12,6 @@ import de.unisaarland.cs.se.selab.tile.BasicTileType
 class CityExpansionIncident(
     private val p: BasicIncidentProperties
 ) : Incident(p.id, p.tick, p.duration) {
-
     /**
      * static NAME
      */
@@ -25,22 +24,22 @@ class CityExpansionIncident(
      */
     override fun tick(e: Environment) {
         // get the current tile at the location
-        val tile = e.getTileById(p.location!!.id)
+        val tile = requireNotNull(e.getTileById(requireNotNull(p.location).id))
 
         // create new Village Tile with the same properties
-        val tileProperties = BasicTileProperties(tile!!.id,tile.coordinate,tile.basicProperties.shape)
-        val basicTile = BasicTile(tileProperties, BasicTileType.VILLAGE,false,tile.airflow)
+        val tileProperties = BasicTileProperties(tile.id, tile.coordinate, tile.basicProperties.shape)
+        val basicTile = BasicTile(tileProperties, BasicTileType.VILLAGE, false, tile.airflow)
 
         // MUST CHECK val neighbours = tile.getNeighbours()
 
         // MUST CHECK basicTile.setNeighbours(neighbours)
 
         // add the Tile to the Environment
-        e.addTile(tile.coordinate,basicTile)
+        e.addTile(tile.coordinate, basicTile)
 
         // Logging the incident
         val affectedTiles = mutableListOf(p.location.id)
-        Logger.getInstance().logIncidentTriggered(p.id,NAME,affectedTiles)
+        Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTiles)
 
         //removing the incident from the Environment
         e.removeIncident(this)
