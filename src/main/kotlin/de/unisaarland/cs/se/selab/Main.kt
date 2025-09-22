@@ -54,89 +54,102 @@ data class ProgramArguments(
     val outPath: String? = null
 )
 
+/** holds intermediate parsed arguments */
+private data class InternalArgs(
+    var mapPath: String? = null,
+    var farmsPath: String? = null,
+    var scenarioPath: String? = null,
+    var startYearTick: Int = 1,
+    var maxTicks: Int? = null,
+    var logLevel: String? = null,
+    var outPath: String? = null
+)
+
 /** retrieves next val or throws excetpion */
 private fun Iterator<String>.nextValue(currentArg: String): String {
     require(hasNext()) { "$currentArg requires a value." }
     return next()
 }
 
-/** parses cli arguments for simulation */
-fun parseArguments(iterator: Iterator<String>): ProgramArguments? {
-    var mapPath: String? = null
-    var farmsPath: String? = null
-    var scenarioPath: String? = null
-    var startYearTick = 1
-    var maxTicks: Int? = null
-    var logLevel: String? = null
-    var outPath: String? = null
+/** processes a single argument */
+private fun processArg(arg: String, iterator: Iterator<String>, parsedArgs: InternalArgs) {
+    when (arg) {
+        "--map" -> {
+            parsedArgs.mapPath = iterator.nextValue(arg)
+        }
 
-    while (iterator.hasNext()) {
-        when (val arg = iterator.next()) {
-            "--map" -> {
-                mapPath = iterator.nextValue(arg)
-            }
+        "--farms" -> {
+            parsedArgs.farmsPath = iterator.nextValue(arg)
+        }
 
-            "--farms" -> {
-                farmsPath = iterator.nextValue(arg)
-            }
+        "--scenario" -> {
+            parsedArgs.scenarioPath = iterator.nextValue(arg)
+        }
 
-            "--scenario" -> {
-                scenarioPath = iterator.nextValue(arg)
-            }
+        "--out" -> {
+            parsedArgs.outPath = iterator.nextValue(arg)
+        }
 
-            "--out" -> {
-                outPath = iterator.nextValue(arg)
-            }
+        "--log_level" -> {
+            parsedArgs.logLevel = iterator.nextValue(arg)
+            val valid = listOf("DEBUG", "INFO", "IMPORTANT")
+            require(parsedArgs.logLevel in valid) { "$arg must be one of $valid." }
+        }
 
-            "--log_level" -> {
-                logLevel = iterator.nextValue(arg)
-                val valid = listOf("DEBUG", "INFO", "IMPORTANT")
-                require(logLevel in valid) { "$arg must be one of $valid." }
-            }
+        "--start_year_tick" -> {
+            val tick = iterator.nextValue(arg).toIntOrNull()
+                ?: throw IllegalArgumentException("Invalid value for $arg")
+            require(tick in 1..MAX_YEAR_TICK) { "$arg must be 1..$MAX_YEAR_TICK." }
+            parsedArgs.startYearTick = tick
+        }
 
-            "--start_year_tick" -> {
-                startYearTick = iterator.nextValue(arg).toIntOrNull()
-                    ?: throw IllegalArgumentException("Invalid value for $arg")
-                require(startYearTick in 1..MAX_YEAR_TICK) { "$arg must be 1..$MAX_YEAR_TICK." }
-            }
+        "--max_ticks" -> {
+            val ticks = iterator.nextValue(arg).toIntOrNull()
+                ?: throw IllegalArgumentException("Invalid value for $arg")
+            require(ticks in 0..KURWA) { "$arg must be 0..$KURWA." }
+            parsedArgs.maxTicks = ticks
+        }
 
-            "--max_ticks" -> {
-                maxTicks = iterator.nextValue(arg).toIntOrNull()
-                    ?: throw IllegalArgumentException("Invalid value for $arg")
-                require(maxTicks in 0..KURWA) { "$arg must be 0..$KURWA." }
-            }
-
-            "--help" -> {
-                println(USAGE_INFO)
-                return null
-            }
-
-            else -> {
-                throw IllegalArgumentException("Unknown argument: $arg")
-            }
+        else -> {
+            throw IllegalArgumentException("Unknown argument: $arg")
         }
     }
+}
 
-    listOf(
-        "--map" to mapPath, "--farms" to farmsPath, "--scenario" to scenarioPath,
-        "--max_ticks" to maxTicks, "--log_level" to logLevel
-    ).forEach { (arg, value) -> require(value != null) { "Missing required argument: $arg" } }
+/** parses cli arguments for simulation */
+fun parseArguments(args: Array<String>): ProgramArguments? {
+    if ("--help" in args) {
+        println(USAGE_INFO)
+        return null
+    }
+
+    val parsedArgs = InternalArgs()
+    val iterator = args.iterator()
+    while (iterator.hasNext()) {
+        processArg(iterator.next(), iterator, parsedArgs)
+    }
+
+    // These checks now satisfy the ArgumentListWrapping rule.
+    require(parsedArgs.mapPath != null) { "Missing required argument: --map" }
+    require(parsedArgs.farmsPath != null) { "Missing required argument: --farms" }
+    require(parsedArgs.scenarioPath != null) { "Missing required argument: --scenario" }
+    require(parsedArgs.maxTicks != null) { "Missing required argument: --max_ticks" }
+    require(parsedArgs.logLevel != null) { "Missing required argument: --log_level" }
 
     return ProgramArguments(
-        mapPath = mapPath!!,
-        farmsPath = farmsPath!!,
-        scenarioPath = scenarioPath!!,
-        startYearTick = startYearTick,
-        maxTicks = maxTicks!!,
-        logLevel = logLevel!!,
-        outPath = outPath
+        mapPath = parsedArgs.mapPath!!,
+        farmsPath = parsedArgs.farmsPath!!,
+        scenarioPath = parsedArgs.scenarioPath!!,
+        startYearTick = parsedArgs.startYearTick,
+        maxTicks = parsedArgs.maxTicks!!,
+        logLevel = parsedArgs.logLevel!!,
+        outPath = parsedArgs.outPath
     )
 }
 
 /**a*/
 fun main(args: Array<String>) {
-    val iterator = args.iterator()
-    val parsedArguments = parseArguments(iterator) ?: return
+    val parsedArguments = parseArguments(args) ?: return
 
     // Configure the logger.
     LogLevel.valueOf(parsedArguments.logLevel).let { level ->
