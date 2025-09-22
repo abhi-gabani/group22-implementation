@@ -219,10 +219,16 @@ class Farm (
                               tile : Tile) : Machine? {
         for (machine in availableMachines) {
             if (machine.availableActions.contains(action) &&
-                // for example for irrigation plant type doesn't matter
-                (plant == null || machine.availablePlantTypes.contains(plant)) &&
                 BFS.isReachable(machine.location, tile)) {
-                return machine
+                when (action) {
+                    ActionType.SOWING -> if (machine.availablePlantTypes.contains(plant) && FieldPlant.isSowTime(plant))
+
+                    ActionType.CUTTING -> if (machine.availablePlantTypes.contains(plant)) return machine
+                    ActionType.MOWING -> if (machine.availablePlantTypes.contains(plant)) return machine
+                    ActionType.WEEDING -> if (machine.availablePlantTypes.contains(plant)) return machine
+                    ActionType.HARVESTING -> TODO()
+                    ActionType.IRRIGATING -> return machine
+                }
             }
         }
         return null
