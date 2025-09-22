@@ -78,7 +78,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
     override fun updateHarvestEstimate(parentTile: Tile, tick: Tick) {
         // apply extra sunlight
         val tileSunlight = parentTile.sunlight
-        val sunlightDiff = tileSunlight!! - sunLightOptimal     // since the tile is a plantation !! is ok
+        val sunlightDiff = tileSunlight!! - sunLightOptimal // since the tile is a plantation !! is ok
         this.applyExtraSunLightPenalty(sunlightDiff)
 
         // apply moisture damage

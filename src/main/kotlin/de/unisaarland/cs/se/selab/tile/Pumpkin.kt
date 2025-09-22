@@ -32,17 +32,27 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
         var actionRequired = false
         val currentTick = tick.currentTick
         when (action) {
-            ActionType.SOWING -> if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2)
-                actionRequired = true
-            ActionType.WEEDING -> if (weedingWeeks.contains(currentTick)) actionRequired = true
+            ActionType.SOWING -> {
+                if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
+                    actionRequired = true
+                }
+            }
+            ActionType.WEEDING -> {
+                if (weedingWeeks.contains(currentTick)) {
+                    actionRequired = true
+                }
+            }
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
                 if (plant != null && parentTile.moisture!! < plant.moistureRequired) {
                     actionRequired = true
                 }
             }
-            ActionType.HARVESTING -> if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max())
-                actionRequired = true
+            ActionType.HARVESTING -> {
+                if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max()) {
+                    actionRequired = true
+                }
+            }
             else -> {}
         }
         return actionRequired

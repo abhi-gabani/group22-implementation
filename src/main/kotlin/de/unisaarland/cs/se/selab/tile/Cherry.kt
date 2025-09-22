@@ -4,16 +4,21 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Cherry : PlantationPlant(PlantType.CHERRY) {
     override var cuttingWeeks: List<Int> = listOf(
-        Month.NOVEMBER.firstTick, Month.NOVEMBER.secondTick,
-        Month.FEBRUARY.firstTick, Month.FEBRUARY.secondTick)
+        Month.NOVEMBER.firstTick,
+        Month.NOVEMBER.secondTick,
+        Month.FEBRUARY.firstTick,
+        Month.FEBRUARY.secondTick
+    )
     override var mowingWeeks: List<Int> = listOf(
         Month.JUNE.firstTick
     )
     override var bloomingWeeks: List<Int> = listOf(
-        Month.APRIL.secondTick, Month.MAY.firstTick
+        Month.APRIL.secondTick,
+        Month.MAY.firstTick
     )
     override var harvestWeeks: List<Int> = listOf(
-        Month.JULY.firstTick, Month.JULY.secondTick
+        Month.JULY.firstTick,
+        Month.JULY.secondTick
     )
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false

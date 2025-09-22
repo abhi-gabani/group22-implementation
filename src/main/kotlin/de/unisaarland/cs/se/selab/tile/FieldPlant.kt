@@ -42,7 +42,7 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
             lastEstimateHarvestChange = tick
             estimateChanged = true
         }
-        if (currentTick == lastSowingTick + 2){
+        if (currentTick == lastSowingTick + 2) {
             this.harvestPerTile = (this.harvestPerTile * SOWING_FACTOR2).toLong()
             lastEstimateHarvestChange = tick
             estimateChanged = true
@@ -102,22 +102,25 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
                 PlantType.WHEAT -> {
                     val wheat = Wheat()
                     val currentTick = tick.currentYearTick
-                    if (currentTick >= wheat.sowingWeeks.min() && currentTick <= wheat.sowingWeeks.max() + 2)
+                    if (currentTick >= wheat.sowingWeeks.min() && currentTick <= wheat.sowingWeeks.max() + 2) {
                         return true
+                    }
                     return false
                 }
                 PlantType.POTATO -> {
                     val potato = Potato()
                     val currentTick = tick.currentYearTick
-                    if (currentTick >= potato.sowingWeeks.min() && currentTick <= potato.sowingWeeks.max() + 2)
+                    if (currentTick >= potato.sowingWeeks.min() && currentTick <= potato.sowingWeeks.max() + 2) {
                         return true
+                    }
                     return false
                 }
                 PlantType.OAT -> {
                     val oat = Oat()
                     val currentTick = tick.currentYearTick
-                    if (currentTick >= oat.sowingWeeks.min() && currentTick <= oat.sowingWeeks.max() + 2)
+                    if (currentTick >= oat.sowingWeeks.min() && currentTick <= oat.sowingWeeks.max() + 2) {
                         return true
+                    }
                     return false
                 }
                 PlantType.PUMPKIN -> {
@@ -126,7 +129,9 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
                     if (currentTick >= pumpkin.sowingWeeks.min() && currentTick <= pumpkin.sowingWeeks.max() + 2) return true
                     return false
                 }
-                else -> return false
+                else -> {
+                    return false
+                }
             }
         }
     }

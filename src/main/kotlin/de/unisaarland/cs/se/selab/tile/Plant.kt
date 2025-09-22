@@ -19,7 +19,7 @@ abstract class Plant(val plantType: PlantType) {
     var lastEstimateHarvestChange = Tick(0, 0, 0)
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
-        harvestPerTile = (harvestPerTile * 0.9.pow(((sunLightOptimal - hours) / C25))).toLong()
+        harvestPerTile = (harvestPerTile * 0.9.pow((sunLightOptimal - hours) / C25)).toLong()
     }
 
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
