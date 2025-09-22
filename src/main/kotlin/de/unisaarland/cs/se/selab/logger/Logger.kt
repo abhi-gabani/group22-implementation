@@ -92,8 +92,8 @@ class Logger {
     fun logTickStart(tick: Tick) {
         log(
             LogLevel.INFO,
-                "Simulation Info:" +
-                    " Tick ${tick.simulationTick} started at tick ${tick.currentYearTick} within the year."
+            "Simulation Info:" +
+                " Tick ${tick.simulationTick} started at tick ${tick.currentYearTick} within the year."
         )
     }
 
@@ -103,8 +103,8 @@ class Logger {
     fun logSoilMoistureBelowThreshold(fieldTiles: Int, plantationTiles: Int) {
         log(
             LogLevel.INFO,
-                "Soil Moisture: " +
-                    "The soil moisture is below threshold in $fieldTiles FIELD and $plantationTiles PLANTATION tiles."
+            "Soil Moisture: " +
+                "The soil moisture is below threshold in $fieldTiles FIELD and $plantationTiles PLANTATION tiles."
         )
     }
 
@@ -121,8 +121,8 @@ class Logger {
     fun logCloudMoved(cloudId: Int, cloudWaterContent: Int, fromTileId: Int, toTileId: Int) {
         log(
             LogLevel.INFO,
-                "Cloud Movement: " +
-                    "Cloud $cloudId with $cloudWaterContent L water moved from tile $fromTileId to tile $toTileId."
+            "Cloud Movement: " +
+                "Cloud $cloudId with $cloudWaterContent L water moved from tile $fromTileId to tile $toTileId."
         )
     }
 
@@ -145,9 +145,10 @@ class Logger {
         tileId: Int
     ) {
         log(
-            LogLevel.IMPORTANT, "Cloud Union: " +
-                    "Clouds $cloudIDFromTile and $cloudIDMovingToTile united to cloud " +
-                    "$cloudIDNew with $amountOfWater L water and duration $duration on tile $tileId."
+            LogLevel.IMPORTANT,
+            "Cloud Union: " +
+                "Clouds $cloudIDFromTile and $cloudIDMovingToTile united to cloud " +
+                "$cloudIDNew with $amountOfWater L water and duration $duration on tile $tileId."
         )
     }
 
@@ -170,8 +171,9 @@ class Logger {
      */
     fun logCloudPosition(cloudId: Int, tileId: Int, sunLight: Int) {
         log(
-            LogLevel.DEBUG, "Cloud Position: " +
-                    "Cloud $cloudId is on tile $tileId, where the amount of sunlight is $sunLight."
+            LogLevel.DEBUG,
+            "Cloud Position: " +
+                "Cloud $cloudId is on tile $tileId, where the amount of sunlight is $sunLight."
         )
     }
 
@@ -187,9 +189,10 @@ class Logger {
      */
     fun logFarmSowingPlans(farmId: Int, planId: List<Int>) {
         log(
-            LogLevel.DEBUG, "Farm: Farm " +
-                    "$farmId has the following active sowing plans it intends to pursue in this " +
-                    "tick: ${planId.joinToString(", ")}."
+            LogLevel.DEBUG,
+            "Farm: Farm " +
+                "$farmId has the following active sowing plans it intends to pursue in this " +
+                "tick: ${planId.joinToString(", ")}."
         )
     }
 
@@ -207,7 +210,7 @@ class Logger {
         log(
             LogLevel.IMPORTANT,
             "Farm Sowing: " +
-                    "Machine $machineId has sowed $plantType according to sowing plan $planId."
+                "Machine $machineId has sowed $plantType according to sowing plan $planId."
         )
     }
 
@@ -262,8 +265,9 @@ class Logger {
      */
     fun logRequiredActionsNotPerformed(tileId: Int, missing: Set<String>) {
         log(
-            LogLevel.DEBUG, "Harvest Estimate:" +
-                 " Required actions on tile $tileId were not performed: ${missing.joinToString(", ")}."
+            LogLevel.DEBUG,
+            "Harvest Estimate:" +
+                " Required actions on tile $tileId were not performed: ${missing.joinToString(", ")}."
         )
     }
 

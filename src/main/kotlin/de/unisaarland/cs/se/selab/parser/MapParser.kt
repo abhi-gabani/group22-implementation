@@ -133,7 +133,7 @@ class MapParser(
     }
 
     /**a*/
-    fun fixUpFarms(environment: Environment): Unit {
+    fun fixUpFarms(environment: Environment) {
         // for each farm: set tiles
         for (f in environment.farms) {
             val farmTiles = tileIdToFarmId.filter { it.value == f.id }.map { it.key }
@@ -163,7 +163,7 @@ class MapParser(
         val result = validator.validate(instanceJsonValue)
         if (result != null) {
             Logger.getInstance().logFileInvalid(path)
-            return;
+            return
         }
 
         try {
