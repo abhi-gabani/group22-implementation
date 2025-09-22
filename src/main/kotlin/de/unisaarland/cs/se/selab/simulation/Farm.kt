@@ -12,7 +12,6 @@ import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 import kotlin.comparisons.compareBy
 
-
 const val WEEKDAYS = 14
 
 class Farm(
@@ -22,7 +21,6 @@ class Farm(
     override val ownedMachines: MutableList<Machine> = mutableListOf()
     override val consideredSowingPlans: MutableList<SowingPlan> = mutableListOf()
     override val recordedHarvest: MutableMap<PlantType, Int> = mutableMapOf()
-
 
     /**
      * given the actions cutting,  harvesting
@@ -55,7 +53,6 @@ class Farm(
         return null
     }
 
-
     private fun moveMachineIrrigation(
         tick: Tick, availableMachines: MutableList<Machine>,
         mainTile: MutableList<Tile>, secondaryTile: MutableList<Tile>
@@ -80,12 +77,11 @@ class Farm(
         }
     }
 
-
     /**
      * find the best machines from the list of available machines and move the machine for sowing
      */
     private fun moveMachineSowing(e: Environment, availableMachines: MutableList<Machine>) {
-        //Sowing
+        // Sowing
 
         // plans is already sorted
         val plans = getSowingPlans(e.tick)
@@ -140,7 +136,6 @@ class Farm(
         )
         // pick the machine and give it a job
         for (machine in availableMachines) {
-
             val machineSingleList = mutableListOf(machine)
 
             var irrigatingFieldTiles = getActionFieldTiles(ActionType.IRRIGATING, e.tick)
@@ -172,11 +167,9 @@ class Farm(
 
     }
 
-
     fun tick(e: Environment) {
         return moveMachines(e)
     }
-
 
     /**
      * return the available list of sowing plans sorted by first simulation tick and then by id
@@ -201,7 +194,7 @@ class Farm(
         val sowingTiles = plan.fieldTiles
         val sowableTiles: MutableList<Tile> = mutableListOf()
         for (tile in sowingTiles) {
-            val fieldTile = tile   // tiles in the plan must be fields
+            val fieldTile = tile // tiles in the plan must be fields
             if (fieldTile.canSow(tick)) {
                 sowableTiles.add(fieldTile as Tile)
             }
@@ -269,7 +262,6 @@ class Farm(
         return result
     }
 
-
     /**
      * given and action and tick return the list of field tiles that the action can be done (sorted by id)
      * ( doesn't work with IRRIGATION and SOWING)
@@ -291,6 +283,4 @@ class Farm(
         result.sortedBy { it.id }
         return result
     }
-
-
 }

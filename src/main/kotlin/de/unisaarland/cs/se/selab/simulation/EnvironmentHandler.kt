@@ -3,7 +3,6 @@ package de.unisaarland.cs.se.selab.simulation
 import de.unisaarland.cs.se.selab.entity.Cloud
 import de.unisaarland.cs.se.selab.incident.Incident
 import de.unisaarland.cs.se.selab.tile.Coordinate
-import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
 abstract class EnvironmentHandler {

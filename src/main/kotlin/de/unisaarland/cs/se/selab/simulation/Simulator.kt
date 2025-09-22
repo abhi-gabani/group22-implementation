@@ -8,14 +8,11 @@ import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
-
 const val REDUCTION_WITH_PLANT = 100
 const val REDUCTION_WITHOUT_PLANT = 70
 const val SUNLIGHT_REDUCTION = 50
 
 class Simulator(private var environment: Environment, private val startTick: Tick) {
-
-
     /**
      * reset sunlight for all the tiles depending on the month
      * by calling resetSunlight in tiles
