@@ -15,8 +15,8 @@ import kotlin.comparisons.compareBy
 const val WEEKDAYS = 14
 class Farm (
     val id : Int,
-) {
-    private val ownedTiles: MutableList<Tile> = mutableListOf()
+): FarmHandler(){
+    override val ownedTiles: MutableList<Tile> = mutableListOf()
     val ownedMachines: MutableList<Machine> = mutableListOf()
     private val consideredSowingPlans: MutableList<SowingPlan> = mutableListOf()
     private val recordedHarvest: MutableMap<PlantType, Int> = mutableMapOf()
