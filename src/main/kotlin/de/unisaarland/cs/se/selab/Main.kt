@@ -130,11 +130,11 @@ fun parseArguments(args: Array<String>): ProgramArguments? {
     }
 
     // These checks now satisfy the ArgumentListWrapping rule.
-    require(parsedArgs.mapPath != null) { "Missing required argument: --map" }
-    require(parsedArgs.farmsPath != null) { "Missing required argument: --farms" }
-    require(parsedArgs.scenarioPath != null) { "Missing required argument: --scenario" }
-    require(parsedArgs.maxTicks != null) { "Missing required argument: --max_ticks" }
-    require(parsedArgs.logLevel != null) { "Missing required argument: --log_level" }
+    requireNotNull(parsedArgs.mapPath) { "Missing required argument: --map" }
+    requireNotNull(parsedArgs.farmsPath) { "Missing required argument: --farms" }
+    requireNotNull(parsedArgs.scenarioPath) { "Missing required argument: --scenario" }
+    requireNotNull(parsedArgs.maxTicks) { "Missing required argument: --max_ticks" }
+    requireNotNull(parsedArgs.logLevel) { "Missing required argument: --log_level" }
 
     return ProgramArguments(
         mapPath = parsedArgs.mapPath!!,

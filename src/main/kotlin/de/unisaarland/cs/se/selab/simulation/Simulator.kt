@@ -161,8 +161,11 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             if (environment.tick.currentYearTick == Month.NOVEMBER.firstTick) {
                 val tiles = environment.getAllTiles()
                 // get all the plantation tiles and type cast to PlantationTile
-                val plantationTiles = tiles.filter { it is PlantationTile }
-                    .map { it as PlantationTile }
+                val plantationTiles = tiles.filter(fun(x: Tile): Boolean {
+                    return x is PlantationTile
+                }).map(fun(x: Tile): PlantationTile {
+                    return x as PlantationTile
+                })
                 for (tile in plantationTiles) {
                     // call reset on each plant in the plantation Tile
                     val plant = tile.plant as? PlantationPlant

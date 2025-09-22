@@ -76,7 +76,7 @@ class Oat : FieldPlant(PlantType.OAT) {
     }
 
     override fun sowingApplied(tick: Tick) {
-        var currentTick = tick.currentTick
+        val currentTick = tick.currentTick
         this.lastActionTick[ActionType.SOWING] = currentTick
         this.weedingWeeks = listOf<Int>(currentTick + 1, currentTick + 2, currentTick + C3)
     }
