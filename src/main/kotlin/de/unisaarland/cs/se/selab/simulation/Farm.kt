@@ -245,7 +245,7 @@ class Farm(
      * (doesn't work with IRRIGATION)
      */
     private fun getActionPlantationTiles(action: ActionType, tick: Tick): MutableList<Tile> {
-        val ownedTiles = getOwnedTiles()
+        val ownedTiles = ownedTiles
         // get all the plantation Tiles
         val plantationTiles: List<PlantationTile> = ownedTiles
             .filter { it is PlantationTile }
@@ -267,7 +267,7 @@ class Farm(
      * ( doesn't work with IRRIGATION and SOWING)
      */
     private fun getActionFieldTiles(action: ActionType, tick: Tick): MutableList<Tile> {
-        val ownedTiles = getOwnedTiles()
+        val ownedTiles = ownedTiles
         // get all the field Tiles
         val fieldTiles: List<FieldTile> = ownedTiles
             .filter { it is FieldTile }

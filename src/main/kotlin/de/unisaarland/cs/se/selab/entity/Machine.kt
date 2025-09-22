@@ -106,7 +106,7 @@ class Machine(
             } else {
                 // in case the latest shed is not reachable,
                 // loop through all tiles of farm and filter for tiles with shed
-                val shedTiles = farm.getOwnedTiles().sortedBy { it.id }.filter { it.hasShed }
+                val shedTiles = farm.ownedTiles.sortedBy { it.id }.filter { it.hasShed }
 
                 // log if no shed is reachable
                 if (!hasShedAvailable(shedTiles)) {
