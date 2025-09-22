@@ -243,37 +243,23 @@ class Farm(
         plant: PlantType?,
         tile: Tile,
         tick: Tick
-    ): Machine? {
-        var machineRes: Machine? = null
-        for (machine in availableMachines) {
-            if (machine.availableActions.contains(action) &&
-                BFS.isReachable(machine.location, tile) && machineRes == null
-            ) {
-                when (action) {
-                    ActionType.IRRIGATING -> {
-                        machineRes = machine
-                    }
+    ): Machine? =
+        availableMachines.firstOrNull { m ->
+            if (action !in m.availableActions) return@firstOrNull false
+            if (!BFS.isReachable(m.location, tile)) return@firstOrNull false
 
-                    ActionType.SOWING -> {
-                        if (machine.availablePlantTypes.contains(plant) &&
-                            FieldPlant.isSowingTime(plant!!, tick)
-                        ) {
-                            machineRes = machine
-                        }
-                    }
-
-                    else -> {
-                        if (machine.availablePlantTypes.contains(plant) &&
+            when (action) {
+                ActionType.IRRIGATING -> true
+                ActionType.SOWING ->
+                    plant != null &&
+                            plant in m.availablePlantTypes &&
+                            FieldPlant.isSowingTime(plant, tick)
+                else ->
+                    plant in m.availablePlantTypes &&
                             tile.plant?.isActionRequired(action, tile, tick) == true
-                        ) {
-                            machineRes = machine
-                        }
-                    }
-                }
             }
         }
-        return machineRes
-    }
+
 
     /**
      * given and action and tick return the list of plantation tiles that the action can be done (sorted by id)
