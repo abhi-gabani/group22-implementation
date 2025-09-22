@@ -24,6 +24,10 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
     override var harvestWeeks: List<Int> = listOf(
         Month.SEPTEMBER.firstTick
     )
+    override val initialHarvest: Long = C1200000
+    override var harvestPerTile: Long = initialHarvest
+    override var moistureRequired = C250
+    override var sunLightOptimal = C150
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick

@@ -5,13 +5,29 @@ import kotlin.math.pow
 
 const val C25 = 25
 const val C50 = 50
+const val C90 = 90
 const val C100 = 100
+const val C120 = 120
+const val C130 = 130
+const val C150 = 150
+const val C250 = 250
+const val C300 = 300
+const val C400 = 400
+const val C450 = 450
+const val C500 = 500
+const val C600 = 600
 const val C03 = 0.3
 const val C08 = 0.8
 const val C09 = 0.9
 const val C095 = 0.95
 const val C3 = 3
 const val C9 = 9
+const val C500000: Long = 500000
+const val C800000: Long = 800000
+const val C1000000: Long = 1000000
+const val C1200000: Long = 1200000
+const val C1500000: Long = 1500000
+const val C1700000: Long = 1700000
 
 /**
  * Abstract base class for all the plants in the simulation.
@@ -23,9 +39,9 @@ const val C9 = 9
  * (damages - extra sunlight and moisture)
  */
 abstract class Plant(val plantType: PlantType) {
-    var moistureRequired = 0
-    protected var sunLightOptimal = 0
-    var harvestPerTile: Long = 0
+    abstract var moistureRequired: Int
+    abstract var sunLightOptimal: Int
+    abstract var harvestPerTile: Long
     abstract var bloomingWeeks: List<Int>
     abstract var harvestWeeks: List<Int>
     var lastPollination = Tick(0, 0, 0)
