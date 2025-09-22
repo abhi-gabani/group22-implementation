@@ -8,6 +8,10 @@ import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 const val LAST_TICK = 24
+
+/**
+ * The environment contains all the tiles, farms, clouds, incidents and the current tick of the simulation
+ */
 class Environment {
     val tiles: MutableMap<Coordinate, Tile> = HashMap()
     val farms: MutableList<Farm> = ArrayList()
@@ -24,35 +28,41 @@ class Environment {
         return tiles.getOrDefault(c, null)
     }
 
-
+    /**a*/
     fun nextTick() {
         val yearTick = if (tick.currentYearTick == LAST_TICK) 1 else tick.currentYearTick + 1
         tick = Tick(tick.simulationTick + 1, tick.currentTick + 1, yearTick)
     }
 
 
+    /**a*/
     fun addTile(tile: Tile) {
         val c: Coordinate = tile.coordinate
         tiles[c] = tile
     }
 
+    /**a*/
     fun addFarm(farm: Farm) {
         farms.add(farm)
     }
 
+    /**a*/
     fun addCloud(cloud: Cloud) {
         clouds.add(cloud)
     }
 
+    /**a*/
     fun addIncident(inc: Incident) {
         incidents.add(inc)
     }
 
+    /**a*/
     fun removeIncident(inc: Incident) {
         assert(incidents.contains(inc), ({ "incident doesn't exist" }))
         incidents.remove(inc)
     }
 
+    /**a*/
     fun removeCloud(cloud: Cloud) {
         assert(clouds.contains(cloud), ({ "cloud doesn't exist" }))
     }

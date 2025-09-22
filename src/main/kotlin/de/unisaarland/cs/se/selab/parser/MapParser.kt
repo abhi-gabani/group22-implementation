@@ -51,7 +51,8 @@ class MapParser(
         val direction = jsonObject.get("direction")?.requireString()
         val capacity = jsonObject.get("capacity")?.requireInt()
         val plant = jsonObject.get("plant")?.requireString()
-        val possiblePlants = jsonObject.get("possiblePlants")?.requireArray()?.elements?.map { it.requireString() } ?: listOf()
+        val possiblePlants = jsonObject.get("possiblePlants")?.requireArray()?.
+                                elements?.map { it.requireString() } ?: listOf()
         val shed = jsonObject.get("shed")?.requireBoolean()
         var flow: Direction? = null
         if (airflow != null && airflow.value) {

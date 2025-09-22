@@ -136,21 +136,11 @@ fun main(args: Array<String>) {
         }
     }
 
-    if (mapPath == null) {
-        throw IllegalArgumentException("Missing required argument --map")
-    }
-    if (farmsPath == null) {
-        throw IllegalArgumentException("Missing required argument --farms")
-    }
-    if (scenarioPath == null) {
-        throw IllegalArgumentException("Missing required argument --scenario")
-    }
-    if (maxTicks == null) {
-        throw IllegalArgumentException("Missing required argument --max_ticks")
-    }
-    if (logLevel == null) {
-        throw IllegalArgumentException("Missing required argument --log_level")
-    }
+    require(mapPath != null)
+    require(farmsPath != null)
+    require(scenarioPath != null)
+    require(maxTicks != null)
+    require(logLevel != null)
 
     // Configure the logger.
     LogLevel.valueOf(logLevel).let { level ->

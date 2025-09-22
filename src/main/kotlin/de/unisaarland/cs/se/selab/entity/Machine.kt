@@ -16,6 +16,9 @@ import de.unisaarland.cs.se.selab.simulation.Farm
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.logger.Logger
 
+/**
+ * A machine that can perform specific actions on the farm and tiles.
+ */
 class Machine(
     val id: Int,
     val availableActions: Set<ActionType>,
