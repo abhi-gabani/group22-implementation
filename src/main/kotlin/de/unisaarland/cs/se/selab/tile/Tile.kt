@@ -37,6 +37,14 @@ open class Tile(
     }
 
     /**
+     * @param newNeighbours: newNeigbours
+     * assign the Neighbours to new Tile created in City expansion
+     */
+    fun setNeighbours(newNeighbours:Map<Direction,Tile>){
+        neighbours.putAll(newNeighbours)
+    }
+
+    /**
      * @param diff : difference, that should be deducted
      * reduces the moisture of tile, given the difference
      */
