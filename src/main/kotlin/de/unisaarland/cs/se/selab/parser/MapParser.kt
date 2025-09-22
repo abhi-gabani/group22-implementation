@@ -63,7 +63,7 @@ class MapParser(
             jsonObject.get("possiblePlants")?.requireArray()?.elements?.map { it.requireString() } ?: listOf()
         val shed = jsonObject.get("shed")?.requireBoolean()
 
-        var flow = airflow?.value?.let {
+        val flow = airflow?.value?.let {
             when (direction?.value) {
                 "0" -> Direction.DEG_0
                 "45" -> Direction.DEG_45
@@ -112,7 +112,7 @@ class MapParser(
     }
 
     private fun parseAllowedPlants(possiblePlants: List<IJsonString>): Set<PlantType>? {
-        val allowedPlants = possiblePlants.map {
+        val allowedPlants = possiblePlants.mapNotNull {
             when (it.value) {
                 "POTATO" -> PlantType.POTATO
                 "WHEAT" -> PlantType.WHEAT
@@ -120,11 +120,9 @@ class MapParser(
                 "PUMPKIN" -> PlantType.PUMPKIN
                 else -> null
             }
-        }
-            .toSet()
-            .takeIf { null !in it }
+        }.toSet()
 
-        return allowedPlants as? Set<PlantType>
+        return allowedPlants.takeIf { it.isNotEmpty() }
     }
 
     private fun initializeTile(
@@ -156,7 +154,7 @@ class MapParser(
                 val plantationPlant =
                     parsePlantationPlant(plant) ?: throw IllegalArgumentException("Unknown plant type: $plant")
 
-                PlantationTile(basicProperties, plantationPlant as Plant, flow, capacity!!)
+                PlantationTile(basicProperties, plantationPlant, flow, capacity!!)
             }
 
             "MEADOW" -> {
