@@ -145,15 +145,15 @@ class FarmParser(
         val sowingPlans = jsonObject.get("sowingPlans")!!.requireArray()
         val farm = Farm(id)
         farmsteads.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            if (it == null) throw IllegalArgumentException("Farmstead tile with id $it does not exist")
+            require(it != null)
             farm.registerOwnedTile(it)
         }
         fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            if (it == null) throw IllegalArgumentException("Field tile with id $it does not exist")
+            require(it != null)
             farm.registerOwnedTile(it)
         }
         plantations.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            if (it == null) throw IllegalArgumentException("Plantation tile with id $it does not exist")
+            require(it != null)
             farm.registerOwnedTile(it)
         }
         parseMachines(machines, environment).forEach { farm.registerOwnedMachine(it) }
