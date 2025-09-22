@@ -92,8 +92,11 @@ class Farm(
             // satisfy the plan
             do {
                 val machine = chooseMachineAndPerform(
-                    e.tick, availableMachines,
-                    sowableTiles, ActionType.SOWING, plantType
+                    e.tick,
+                    availableMachines,
+                    sowableTiles,
+                    ActionType.SOWING,
+                    plantType
                 )
                 // if a machine was actually picked so the action is performed
                 if (machine != null) {
@@ -102,7 +105,8 @@ class Farm(
                     // logging that the action is done
                     Logger.getInstance().logFarmMachineSowed(
                         machine.id,
-                        plan.plantType.toString(), plan.id
+                        plan.plantType.toString(),
+                        plan.id
                     )
                 }
             } while (machine != null)
@@ -119,8 +123,11 @@ class Farm(
 
         val harvestingPlantationTile = getActionPlantationTiles(ActionType.HARVESTING, e.tick)
         chooseMachineAndPerform(
-            e.tick, availableMachines, harvestingPlantationTile,
-            ActionType.HARVESTING, null
+            e.tick,
+            availableMachines,
+            harvestingPlantationTile,
+            ActionType.HARVESTING,
+            null
         )
 
         val harvestingFieldTile = getActionFieldTiles(ActionType.HARVESTING, e.tick)
@@ -180,7 +187,6 @@ class Farm(
                 null
             )
         }
-
     }
 
     fun tick(e: Environment) {
@@ -240,7 +246,9 @@ class Farm(
                     ActionType.SOWING -> {
                         if (machine.availablePlantTypes.contains(plant) &&
                             FieldPlant.isSowingTime(plant!!, tick)
-                        ) machineRes = machine
+                        ) {
+                            machineRes = machine
+                        }
                     }
 
                     else -> {
