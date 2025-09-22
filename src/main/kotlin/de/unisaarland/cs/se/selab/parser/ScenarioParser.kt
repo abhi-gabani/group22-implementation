@@ -22,9 +22,11 @@ import de.unisaarland.cs.se.selab.simulation.Farm
 import java.nio.file.Files
 import java.nio.file.Paths
 
+/**a*/
 class ScenarioParser(
     private val path: String
 ) {
+    /**a*/
     fun parseClouds(json: IJsonValue, e: Environment): List<Cloud> {
         val jsonArray = json.requireArray()
         val clouds = mutableListOf<Cloud>()
@@ -34,6 +36,8 @@ class ScenarioParser(
         }
         return clouds
     }
+
+    /**a*/
     fun parseIncidents(json: IJsonValue, e: Environment): List<Incident> {
         val jsonArray = json.requireArray()
         val incidents = mutableListOf<Incident>()
@@ -43,6 +47,8 @@ class ScenarioParser(
         }
         return incidents
     }
+
+    /**a*/
     fun parseCloud(json: IJsonValue, e: Environment): Cloud {
         // id location duration amount
         val jsonObject = json.requireObject()
@@ -52,6 +58,8 @@ class ScenarioParser(
         val amount = jsonObject.get("amount")!!.requireInt()
         return Cloud(e.getTileById(location)!!, duration, amount, id, 0)
     }
+
+    /**a*/
     fun parseIncident(json: IJsonValue, e: Environment): Incident {
         //  id, type, tick
         val jsonObject = json.requireObject()
@@ -91,13 +99,11 @@ class ScenarioParser(
             else -> throw IllegalArgumentException("Unknown incident type: ${type.value}")
         }
     }
+
+    /**a*/
     fun parse(e: Environment) {
         // load schema text
-        val schemaText = Files.readString(
-            Paths.get(ClassLoader.getSystemResource("schema/scenario.schema").toURI())
-        )
-        val schemaJsonValue = JsonParser(schemaText).parse()
-        val schema = SchemaLoader(schemaJsonValue).load()
+        val schema = SchemaLoader.forURL("classpath://schema/scenario.schema").load()
 
         // load instance JSON
         val instanceText = Files.readString(

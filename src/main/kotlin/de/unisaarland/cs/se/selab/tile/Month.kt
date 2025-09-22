@@ -1,4 +1,5 @@
 package de.unisaarland.cs.se.selab.tile
+
 const val JANSUNLIGHT = 98
 const val FEBSUNLIGHT = 98
 const val MARSUNLIGHT = 98

@@ -4,14 +4,14 @@ import kotlin.math.max
 import kotlin.math.min
 
 abstract class Tile(
-    val id: Int,
-    val coordinate: Coordinate,
+    val basicProperties: BasicTileProperties,
     var airflow: Direction?,
     val capacity: Int?,
     var plant: Plant?,
-    val shape: TileShape,
     val hasShed: Boolean,
 ) {
+    val id = basicProperties.id
+    val coordinate = basicProperties.coordinate
     var neighbours: HashMap<Direction, Tile> = HashMap()
     var moisture: Int? = capacity
     var sunlight: Int? = null
@@ -25,8 +25,9 @@ abstract class Tile(
     }
 
     fun reduceMoisture(diff: Int) {
-        if (moisture != null)
+        if (moisture != null) {
             moisture = max(moisture!! - diff, 0)
+        }
     }
 
     fun increaseMoisture(diff: Int) {
@@ -42,8 +43,9 @@ abstract class Tile(
     }
 
     fun resetSunlight(month: Month) {
-        if (this is PlantationTile || this is FieldTile)
+        if (this is PlantationTile || this is FieldTile) {
             this.sunlight = month.sunlightHours
+        }
     }
 
     // Equals: just check by id
@@ -51,5 +53,10 @@ abstract class Tile(
         if (this === other) return true
         if (other !is Tile) return false
         return id == other.id
+    }
+
+    // HashCode: ID
+    override fun hashCode(): Int {
+        return id
     }
 }

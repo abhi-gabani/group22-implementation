@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
+import de.unisaarland.cs.se.selab.logger.Logger
 
 const val C09 = 0.9
 
@@ -15,19 +16,22 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
      * @return void
      *
      */
-    fun applyCuttingDelayDamage(tick: Tick) {
+    fun applyCuttingDelayDamage(tick: Tick): Boolean {
         val lastCut: Int? = this.lastActionTick[ActionType.CUTTING]
         val firstCuttingTick = cuttingWeeks.min()
         val lastCuttingTick = cuttingWeeks.max()
+        var estimateChanged = false
         // if we haven't performed cutting, or it was for the last iteration
         if (lastCut == null || lastCut < firstCuttingTick) {
             val currentTick = tick.currentTick
             // if currentTick == lastCuttingTick then we missed the cutting
             if (currentTick == lastCuttingTick) {
-                this.harvestPerTile /= 2        // apply 50% damage
+                this.harvestPerTile /= 2 // apply 50% damage
                 lastEstimateHarvestChange = tick
+                estimateChanged = true
             }
         }
+        return estimateChanged
     }
 
     /**
@@ -36,17 +40,20 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
      * @return void
      * in case of no delay no damage is applied
      */
-    fun applyMowingDelayDamage(tick: Tick) {
+    fun applyMowingDelayDamage(tick: Tick): Boolean {
         val currentTick = tick.currentTick
+        var estimateChanged = false
         // if the current tick is in the mowing tick
         if (mowingWeeks.contains(currentTick)) {
             val lastMow = this.lastActionTick[ActionType.MOWING]
             // if we didn't do cutting this tick even though we had to
             if (lastMow != null && currentTick != lastMow) {
-                this.harvestPerTile = (this.harvestPerTile * C09).toLong()  // apply 10% damage
+                this.harvestPerTile = (this.harvestPerTile * C09).toLong() // apply 10% damage
                 lastEstimateHarvestChange = tick
+                estimateChanged = true
             }
         }
+        return estimateChanged
     }
 
     /**
@@ -71,19 +78,29 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
     override fun updateHarvestEstimate(parentTile: Tile, tick: Tick) {
         // apply extra sunlight
         val tileSunlight = parentTile.sunlight
-        val sunlightDiff = tileSunlight!! - sunLightOptimal     // since the tile is a plantation !! is ok
+        val sunlightDiff = tileSunlight!! - sunLightOptimal // since the tile is a plantation !! is ok
         this.applyExtraSunLightPenalty(sunlightDiff)
 
         // apply moisture damage
         val tileMoisture = parentTile.moisture
-        this.applyMoistureDamage(tileMoisture!!)    // since tile is a plantation !! is ok
+        val irrigatingDelayed = this.applyMoistureDamage(tileMoisture!!) // since tile is a plantation !! is ok
 
-        applyCuttingDelayDamage(tick)
-        applyMowingDelayDamage(tick)
-        this.applyHarvestDelayDamage(tick)
+        // delayed actions damages
+        val cuttingDelayed = applyCuttingDelayDamage(tick)
+        val mowingDelayed = applyMowingDelayDamage(tick)
+        val harvestDelayed = this.applyHarvestDelayDamage(tick)
 
+        // incidents
         this.applyAnimalAttackDamage(tick)
         this.applyPollinationBonus(tick)
+
+        // Logging
+        val actionDelayed = mutableSetOf<String>()
+        if (cuttingDelayed) actionDelayed.add("CUTTING")
+        if (mowingDelayed) actionDelayed.add("MOWING")
+        if (irrigatingDelayed) actionDelayed.add("IRRIGATING")
+        if (harvestDelayed) actionDelayed.add("HARVESTING")
+        Logger.getInstance().logRequiredActionsNotPerformed(parentTile.id, actionDelayed)
     }
 
     /**

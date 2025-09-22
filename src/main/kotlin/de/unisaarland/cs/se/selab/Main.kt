@@ -27,6 +27,7 @@ INFO or IMPORTANT) String11
 
  */
 
+/**a*/
 fun main(args: Array<String>) {
     var mapPath: String? = null
     var farmsPath: String? = null
@@ -40,55 +41,38 @@ fun main(args: Array<String>) {
     while (i < args.size) {
         when (args[i]) {
             "--map" -> {
-                if (i + 1 < args.size) {
-                    mapPath = args[i + 1]
-                    i += 2
-                } else {
-                    throw IllegalArgumentException("Missing value for --map")
-                }
+                require(i + 1 < args.size)
+                mapPath = args[i + 1]
+                i += 2
             }
 
             "--farms" -> {
-                if (i + 1 < args.size) {
-                    farmsPath = args[i + 1]
-                    i += 2
-                } else {
-                    throw IllegalArgumentException("Missing value for --farms")
-                }
+                require(i + 1 < args.size)
+                farmsPath = args[i + 1]
+                i += 2
             }
 
             "--scenario" -> {
-                if (i + 1 < args.size) {
-                    scenarioPath = args[i + 1]
-                    i += 2
-                } else {
-                    throw IllegalArgumentException("Missing value for --scenario")
-                }
+                require(i + 1 < args.size)
+                scenarioPath = args[i + 1]
+                i += 2
             }
 
             "--start_year_tick" -> {
-                if (i + 1 < args.size) {
-                    startYearTick = args[i + 1].toIntOrNull()
-                        ?: throw IllegalArgumentException("Invalid value for --start_year_tick")
-                    if (startYearTick !in 1..24) {
-                        throw IllegalArgumentException("--start_year_tick must be between 1 and 24 inclusive")
-                    }
-                    i += 2
-                } else {
-                    throw IllegalArgumentException("Missing value for --start_year_tick")
-                }
+                require(i + 1 < args.size)
+                startYearTick = args[i + 1].toIntOrNull()
+                    ?: throw IllegalArgumentException("Invalid value for --start_year_tick")
+                require(startYearTick in 1..24)
+                i += 2
             }
 
             "--max_ticks" -> {
+                require(i + 1 < args.size)
                 if (i + 1 < args.size) {
                     maxTicks = args[i + 1].toIntOrNull()
                         ?: throw IllegalArgumentException("Invalid value for --max_ticks")
-                    if (maxTicks < 0 || maxTicks > 1000) {
-                        throw IllegalArgumentException("--max_ticks must be between 0 and 1000 inclusive")
-                    }
+                    require(maxTicks >= 0 && maxTicks <= 1000)
                     i += 2
-                } else {
-                    throw IllegalArgumentException("Missing value for --max_ticks")
                 }
             }
 
@@ -136,21 +120,11 @@ fun main(args: Array<String>) {
         }
     }
 
-    if (mapPath == null) {
-        throw IllegalArgumentException("Missing required argument --map")
-    }
-    if (farmsPath == null) {
-        throw IllegalArgumentException("Missing required argument --farms")
-    }
-    if (scenarioPath == null) {
-        throw IllegalArgumentException("Missing required argument --scenario")
-    }
-    if (maxTicks == null) {
-        throw IllegalArgumentException("Missing required argument --max_ticks")
-    }
-    if (logLevel == null) {
-        throw IllegalArgumentException("Missing required argument --log_level")
-    }
+    require(mapPath != null)
+    require(farmsPath != null)
+    require(scenarioPath != null)
+    require(maxTicks != null)
+    require(logLevel != null)
 
     // Configure the logger.
     LogLevel.valueOf(logLevel).let { level ->
