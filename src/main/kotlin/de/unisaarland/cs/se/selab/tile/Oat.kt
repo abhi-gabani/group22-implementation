@@ -10,8 +10,10 @@ class Oat : FieldPlant(PlantType.OAT) {
     override var sowingWeeks: List<Int> = listOf(Month.MARCH.secondTick)
     override var weedingWeeks: List<Int> = listOf()
     override var bloomingWeeks: List<Int> = listOf()
-    override var harvestWeeks: List<Int> = listOf(Month.JULY.firstTick, Month.JULY.secondTick,
-        Month.AUGUST.firstTick, Month.AUGUST.secondTick)
+    override var harvestWeeks: List<Int> = listOf(
+        Month.JULY.firstTick, Month.JULY.secondTick,
+        Month.AUGUST.firstTick, Month.AUGUST.secondTick
+    )
 
     override fun applyPollinationBonus(tick: Tick) {
         TODO()
@@ -22,13 +24,13 @@ class Oat : FieldPlant(PlantType.OAT) {
         val currentTick = tick.currentTick
 
         val harvestingAppliedTick = lastActionTick[ActionType.HARVESTING]
-        if(harvestingAppliedTick == null) {
-            if(currentTick == harvestWeeks.max() || currentTick == harvestWeeks.max() + 1) {
+        if (harvestingAppliedTick == null) {
+            if (currentTick == harvestWeeks.max() || currentTick == harvestWeeks.max() + 1) {
                 this.harvestPerTile = (this.harvestPerTile * C08).toLong()
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
-            if(currentTick > harvestWeeks.max() + 1) {
+            if (currentTick > harvestWeeks.max() + 1) {
                 this.harvestPerTile = 0
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
@@ -40,24 +42,24 @@ class Oat : FieldPlant(PlantType.OAT) {
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         var actionRequired = false
         val currentTick = tick.currentTick
-        if(action == ActionType.SOWING) {
-            if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
+        if (action == ActionType.SOWING) {
+            if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
                 actionRequired = true
             }
         }
-        if(action == ActionType.WEEDING) {
-            if(weedingWeeks.contains(currentTick)) {
+        if (action == ActionType.WEEDING) {
+            if (weedingWeeks.contains(currentTick)) {
                 actionRequired = true
             }
         }
-        if(action == ActionType.IRRIGATING) {
+        if (action == ActionType.IRRIGATING) {
             val plant = parentTile?.plant
-            if(plant != null && parentTile.moisture!! < plant.moistureRequired) {
+            if (plant != null && parentTile.moisture!! < plant.moistureRequired) {
                 actionRequired = true
             }
         }
-        if(action == ActionType.HARVESTING) {
-            if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
+        if (action == ActionType.HARVESTING) {
+            if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
                 actionRequired = true
             }
         }

@@ -12,7 +12,7 @@ class CloudFormationIncident(
     companion object {
         const val NAME = "CLOUD_FORMATION"
     }
-    
+
     override fun tick(e: Environment) {
         TODO("Not yet implemented")
     }

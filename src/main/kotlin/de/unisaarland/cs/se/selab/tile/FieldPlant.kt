@@ -14,9 +14,9 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     protected fun applyWeedingDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick
-        if(weedingWeeks.contains(currentTick)) {
+        if (weedingWeeks.contains(currentTick)) {
             val lastWeedingTick = lastActionTick[ActionType.WEEDING]
-            if(lastWeedingTick != currentTick) {
+            if (lastWeedingTick != currentTick) {
                 this.harvestPerTile = (this.harvestPerTile * WEEDING_FACTOR).toLong()
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
@@ -31,15 +31,15 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
 
         // if it is not a current tick, a damage should not be applied
         val sowingAppliedTick = lastActionTick[ActionType.SOWING]
-        if(sowingAppliedTick != currentTick) return estimateChanged
+        if (sowingAppliedTick != currentTick) return estimateChanged
 
         val lastSowingTick = sowingWeeks.max()
-        if(currentTick == lastSowingTick + 1) {
+        if (currentTick == lastSowingTick + 1) {
             this.harvestPerTile = (this.harvestPerTile * SOWING_FACTOR1).toLong()
             lastEstimateHarvestChange = tick
             estimateChanged = true
         }
-        if(currentTick == lastSowingTick + 2){
+        if (currentTick == lastSowingTick + 2) {
             this.harvestPerTile = (this.harvestPerTile * SOWING_FACTOR2).toLong()
             lastEstimateHarvestChange = tick
             estimateChanged = true
@@ -72,9 +72,9 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
 
         //Logging
         val actionDelayed = mutableSetOf<String>()
-        if(weedingDelayed) actionDelayed.add("WEEDING")
-        if(irrigatingDelayed) actionDelayed.add("IRRIGATING")
-        if(harvestDelayed) actionDelayed.add("HARVESTING")
+        if (weedingDelayed) actionDelayed.add("WEEDING")
+        if (irrigatingDelayed) actionDelayed.add("IRRIGATING")
+        if (harvestDelayed) actionDelayed.add("HARVESTING")
         Logger.getInstance().logRequiredActionsNotPerformed(parentTile.id, actionDelayed)
     }
 

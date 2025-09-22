@@ -67,15 +67,12 @@ fun main(args: Array<String>) {
             }
 
             "--max_ticks" -> {
+                require(i + 1 < args.size)
                 if (i + 1 < args.size) {
                     maxTicks = args[i + 1].toIntOrNull()
                         ?: throw IllegalArgumentException("Invalid value for --max_ticks")
-                    if (maxTicks < 0 || maxTicks > 1000) {
-                        throw IllegalArgumentException("--max_ticks must be between 0 and 1000 inclusive")
-                    }
+                    require(maxTicks >= 0 && maxTicks <= 1000)
                     i += 2
-                } else {
-                    throw IllegalArgumentException("Missing value for --max_ticks")
                 }
             }
 

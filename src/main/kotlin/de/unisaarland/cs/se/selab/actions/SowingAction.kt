@@ -20,7 +20,7 @@ object SowingAction {
             PlantType.POTATO -> tile.plant = Potato()
             PlantType.WHEAT -> tile.plant = Wheat()
             PlantType.OAT -> tile.plant = Oat()
-            PlantType.PUMPKIN ->  tile.plant = Pumpkin()
+            PlantType.PUMPKIN -> tile.plant = Pumpkin()
             else -> return
         }
         val newPlant = tile.plant as FieldPlant

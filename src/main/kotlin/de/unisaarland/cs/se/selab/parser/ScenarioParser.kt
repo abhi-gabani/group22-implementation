@@ -36,6 +36,7 @@ class ScenarioParser(
         }
         return clouds
     }
+
     /**a*/
     fun parseIncidents(json: IJsonValue, e: Environment): List<Incident> {
         val jsonArray = json.requireArray()
@@ -46,6 +47,7 @@ class ScenarioParser(
         }
         return incidents
     }
+
     /**a*/
     fun parseCloud(json: IJsonValue, e: Environment): Cloud {
         // id location duration amount
@@ -56,6 +58,7 @@ class ScenarioParser(
         val amount = jsonObject.get("amount")!!.requireInt()
         return Cloud(e.getTileById(location)!!, duration, amount, id, 0)
     }
+
     /**a*/
     fun parseIncident(json: IJsonValue, e: Environment): Incident {
         //  id, type, tick
@@ -96,6 +99,7 @@ class ScenarioParser(
             else -> throw IllegalArgumentException("Unknown incident type: ${type.value}")
         }
     }
+
     /**a*/
     fun parse(e: Environment) {
         // load schema text

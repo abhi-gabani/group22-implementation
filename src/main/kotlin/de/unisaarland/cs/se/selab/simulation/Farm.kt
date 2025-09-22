@@ -13,15 +13,16 @@ import kotlin.comparisons.compareBy
 
 
 const val WEEKDAYS = 14
-class Farm (
-    val id : Int,
-    ) {
+
+class Farm(
+    val id: Int,
+) {
     private val ownedTiles: MutableList<Tile> = mutableListOf()
     val ownedMachines: MutableList<Machine> = mutableListOf()
     private val consideredSowingPlans: MutableList<SowingPlan> = mutableListOf()
     private val recordedHarvest: MutableMap<PlantType, Int> = mutableMapOf()
 
-    private fun moveMachineSowing(e: Environment, availableMachines: MutableList<Machine>){
+    private fun moveMachineSowing(e: Environment, availableMachines: MutableList<Machine>) {
         //Sowing
         val plans = getSowingPlans(e.tick)
         val plansClone = plans.toMutableList()
@@ -42,18 +43,21 @@ class Farm (
                     Pair(e.tick, WEEKDAYS)
                 )
                 availableMachines.remove(machine)
-                if(machine != null) {
+                if (machine != null) {
                     plan.fulfilled = true
-                    Logger.getInstance().logFarmMachineSowed(machine.id,
-                        plan.plantType.toString(), plan.id)
+                    Logger.getInstance().logFarmMachineSowed(
+                        machine.id,
+                        plan.plantType.toString(), plan.id
+                    )
                 }
-            } while(machine != null)
+            } while (machine != null)
         }
     }
-    private fun moveMachines(e : Environment) {
+
+    private fun moveMachines(e: Environment) {
         val availableMachinesUnsorted = ownedMachines
         val availableMachines = availableMachinesUnsorted
-            .sortedWith(compareBy<Machine>{ it.usageDuration }.thenBy { it.id }).toMutableList()
+            .sortedWith(compareBy<Machine> { it.usageDuration }.thenBy { it.id }).toMutableList()
         moveMachineSowing(e, availableMachines)
         // remove the plans that are fulfilled
         consideredSowingPlans.removeIf { !it.fulfilled }
@@ -62,13 +66,13 @@ class Farm (
         moveMachinesCuttingPlantationTiles(e, availableMachines)
         //Harvesting FieldTiles
         // pick the machine and give it a job
-        for (machine in availableMachines){
+        for (machine in availableMachines) {
             moveMachineIrrigationField(e, machine)
             // if the machine is not used
-            if (machine.usageDuration != WEEKDAYS){
+            if (machine.usageDuration != WEEKDAYS) {
                 moveMachineWeeding(e, machine)
             }
-            if (machine.usageDuration != WEEKDAYS){
+            if (machine.usageDuration != WEEKDAYS) {
                 moveMachineIrrigationPlantation(e, machine)
             }
             if (machine.usageDuration != WEEKDAYS) {
@@ -78,20 +82,21 @@ class Farm (
 
     }
 
-    private fun moveMachineWeeding(e: Environment, machine: Machine){
+    private fun moveMachineWeeding(e: Environment, machine: Machine) {
         val availableActions = machine.availableActions
-        if (availableActions.contains(ActionType.WEEDING)){
+        if (availableActions.contains(ActionType.WEEDING)) {
             val weedingTiles = getWeedingFieldTiles(e.tick)
             for (tile in weedingTiles) {
                 machine.performAction(
                     ActionType.WEEDING,
                     tile.plant!!, Pair(tile, weedingTiles),
-                    this, Pair(e.tick, WEEKDAYS))
+                    this, Pair(e.tick, WEEKDAYS)
+                )
             }
         }
     }
 
-    private fun moveMachineIrrigationPlantation(e: Environment, machine: Machine){
+    private fun moveMachineIrrigationPlantation(e: Environment, machine: Machine) {
         val availableActions = machine.availableActions
         if (availableActions.contains(ActionType.IRRIGATING)) {
             val irrigatingTiles = getIrrigationPlantationTiles()
@@ -99,14 +104,16 @@ class Farm (
             val irrigationAll = irrigationPlantationClone.union(getIrrigationFieldTiles()).toMutableList()
             for (tile in irrigatingTiles) {
                 if (!irrigationPlantationClone.contains(tile)) continue
-                machine.performAction(ActionType.IRRIGATING, tile.plant!!,
+                machine.performAction(
+                    ActionType.IRRIGATING, tile.plant!!,
                     Pair(tile, irrigationAll), this,
-                    Pair(e.tick,WEEKDAYS))
+                    Pair(e.tick, WEEKDAYS)
+                )
             }
         }
     }
 
-    private fun moveMachineIrrigationField(e: Environment, machine: Machine){
+    private fun moveMachineIrrigationField(e: Environment, machine: Machine) {
         val availableActions = machine.availableActions
         if (availableActions.contains(ActionType.IRRIGATING)) {
             val irrigatingTiles = getIrrigationFieldTiles()
@@ -114,19 +121,21 @@ class Farm (
             val irrigationAll = irrigationFieldClone.union(getIrrigationPlantationTiles()).toMutableList()
             for (tile in irrigatingTiles) {
                 if (!irrigationFieldClone.contains(tile)) continue
-                machine.performAction(ActionType.IRRIGATING, tile.plant!!,
+                machine.performAction(
+                    ActionType.IRRIGATING, tile.plant!!,
                     Pair(tile, irrigationAll), this,
-                    Pair(e.tick,WEEKDAYS))
+                    Pair(e.tick, WEEKDAYS)
+                )
             }
         }
     }
 
-    private fun moveMachineMowing(e: Environment, machine: Machine){
+    private fun moveMachineMowing(e: Environment, machine: Machine) {
         val availableActions = machine.availableActions
-        if (availableActions.contains(ActionType.MOWING)){
+        if (availableActions.contains(ActionType.MOWING)) {
             val mowingTiles = getMowingPlantationTiles(e.tick)
             val mowingClone = mowingTiles.toMutableList()
-            for (tile in mowingTiles){
+            for (tile in mowingTiles) {
                 if (!mowingClone.contains(tile)) continue
                 machine.performAction(
                     ActionType.MOWING,
@@ -139,7 +148,7 @@ class Farm (
         }
     }
 
-    private fun moveMachineHarvestingPlantationTiles(e : Environment, availableMachines: MutableList<Machine>) {
+    private fun moveMachineHarvestingPlantationTiles(e: Environment, availableMachines: MutableList<Machine>) {
         //Harvesting PlantationTiles
         val harvestablePlantationTiles = getHarvestablePlantationTiles(e.tick)
         val harvestableTileClone = harvestablePlantationTiles.toMutableList()
@@ -157,7 +166,7 @@ class Farm (
         }
     }
 
-    private fun moveMachineHarvestingFieldTiles(e : Environment, availableMachines: MutableList<Machine>) {
+    private fun moveMachineHarvestingFieldTiles(e: Environment, availableMachines: MutableList<Machine>) {
         val harvestableFieldTiles = getHarvestableFieldTiles(e.tick)
         val harvestableClone = getHarvestableFieldTiles(e.tick).toMutableList()
         for (tile in harvestableFieldTiles) {
@@ -175,7 +184,7 @@ class Farm (
         }
     }
 
-    private fun moveMachinesCuttingPlantationTiles(e: Environment, availableMachines: MutableList<Machine>){
+    private fun moveMachinesCuttingPlantationTiles(e: Environment, availableMachines: MutableList<Machine>) {
         //Cutting Plantation Tiles
         val cuttablePlantationTiles = getCuttablePlantationTiles(e.tick)
         val cuttableClone = cuttablePlantationTiles.toMutableList()
@@ -193,11 +202,11 @@ class Farm (
         }
     }
 
-    fun tick(e : Environment) {
+    fun tick(e: Environment) {
         return moveMachines(e)
     }
 
-    fun getOwnedTiles() : List<Tile> {
+    fun getOwnedTiles(): List<Tile> {
         return ownedTiles
     }
 
@@ -205,11 +214,11 @@ class Farm (
         ownedTiles.add(tile)
     }
 
-    fun registerOwnedMachine(machine : Machine) {
+    fun registerOwnedMachine(machine: Machine) {
         ownedMachines.add(machine)
     }
 
-    fun getTotalRecordedHarvest(plant : PlantType) : Int {
+    fun getTotalRecordedHarvest(plant: PlantType): Int {
         return recordedHarvest[plant] ?: 0
     }
 
@@ -217,7 +226,7 @@ class Farm (
         consideredSowingPlans.add(sowingPlan)
     }
 
-    fun updateRecordedHarvest(plant: PlantType, amount : Int) {
+    fun updateRecordedHarvest(plant: PlantType, amount: Int) {
         if (recordedHarvest.contains(plant))
             recordedHarvest[plant] = amount
         else
@@ -229,12 +238,12 @@ class Farm (
      * @param tick
      * @return sorted available sowing plans
      */
-    private fun getSowingPlans(tick : Tick) : MutableList<SowingPlan>  {
+    private fun getSowingPlans(tick: Tick): MutableList<SowingPlan> {
         // get the plans that can be done in this tick
-        val availableSowingPlans = consideredSowingPlans.filter { it.simulationTick <= tick.simulationTick}
+        val availableSowingPlans = consideredSowingPlans.filter { it.simulationTick <= tick.simulationTick }
         // sort the plans first by their tick and then by their id
         val sortedSowingPlans = availableSowingPlans.sortedWith(
-                    compareBy<SowingPlan> { it.simulationTick }.thenBy { it.id })
+            compareBy<SowingPlan> { it.simulationTick }.thenBy { it.id })
         return sortedSowingPlans.toMutableList()
     }
 
@@ -243,10 +252,10 @@ class Farm (
      * @param: plan, tick
      * @return: sowable tiles in the plan
      */
-    private fun sowableTiles(plan : SowingPlan, tick: Tick) : MutableList<Tile> {
+    private fun sowableTiles(plan: SowingPlan, tick: Tick): MutableList<Tile> {
         val sowingTiles = plan.fieldTiles
         val sowableTiles: MutableList<Tile> = mutableListOf()
-        for (tile in sowingTiles){
+        for (tile in sowingTiles) {
             val fieldTile = tile as FieldTile  // tiles in the plan must be fields
             if (fieldTile.canSow(tick)) {
                 sowableTiles.add(fieldTile as Tile)
@@ -256,14 +265,17 @@ class Farm (
         return sowableTiles
     }
 
-    private fun chooseMachine(action : ActionType,
-                              availableMachines : MutableList<Machine>,
-                              plant: PlantType,
-                              tile : Tile) : Machine? {
+    private fun chooseMachine(
+        action: ActionType,
+        availableMachines: MutableList<Machine>,
+        plant: PlantType,
+        tile: Tile
+    ): Machine? {
         for (machine in availableMachines) {
             if (machine.availableActions.contains(action) &&
                 machine.availablePlantTypes.contains(plant) &&
-                BFS.isReachable(machine.location, tile)) {
+                BFS.isReachable(machine.location, tile)
+            ) {
                 return machine
             }
         }
@@ -274,17 +286,17 @@ class Farm (
      * given and action and tick return the list of plantation tiles that the action can be done (sorted by id)
      * (doesn't work with IRRIGATION)
      */
-    private fun getActionPlantationTiles(action: ActionType, tick: Tick): MutableList<Tile>{
+    private fun getActionPlantationTiles(action: ActionType, tick: Tick): MutableList<Tile> {
         val ownedTiles = getOwnedTiles()
         // get all the plantation Tiles
         val plantationTiles: List<PlantationTile> = ownedTiles
-            .filter{ it is PlantationTile }
-            .map{ it as PlantationTile }
+            .filter { it is PlantationTile }
+            .map { it as PlantationTile }
         val result: MutableList<Tile> = mutableListOf()
         for (tile in plantationTiles) {
             val plant = tile.plant
             // if we can harvest the plant add the tile to the result
-            if (plant?.isActionRequired(action, null,tick) == true){
+            if (plant?.isActionRequired(action, null, tick) == true) {
                 result.add(tile)
             }
         }
@@ -297,17 +309,17 @@ class Farm (
      * given and action and tick return the list of field tiles that the action can be done (sorted by id)
      * ( doesn't work with IRRIGATION and SOWING)
      */
-    private fun getActionFieldTiles(action: ActionType, tick: Tick): MutableList<Tile>{
+    private fun getActionFieldTiles(action: ActionType, tick: Tick): MutableList<Tile> {
         val ownedTiles = getOwnedTiles()
         // get all the field Tiles
         val fieldTiles: List<FieldTile> = ownedTiles
-            .filter{ it is FieldTile }
-            .map{ it as FieldTile }
+            .filter { it is FieldTile }
+            .map { it as FieldTile }
         val result: MutableList<Tile> = mutableListOf()
         for (tile in fieldTiles) {
             val plant = tile.plant
             // if we can harvest the plant add the tile to the result
-            if (plant?.isActionRequired(action, null,tick) == true){
+            if (plant?.isActionRequired(action, null, tick) == true) {
                 result.add(tile)
             }
         }
@@ -318,53 +330,53 @@ class Farm (
     /**
      * return the list of tiles that have a plant that can be harvested now (sorted by id)
      */
-    private fun getHarvestablePlantationTiles(tick : Tick) : MutableList<Tile> {
+    private fun getHarvestablePlantationTiles(tick: Tick): MutableList<Tile> {
         return getActionPlantationTiles(ActionType.HARVESTING, tick)
     }
 
     /**
      * return the list of field tiles that can be harvested now (sorted by id)
      */
-    private fun getHarvestableFieldTiles(tick : Tick) : MutableList<Tile> {
+    private fun getHarvestableFieldTiles(tick: Tick): MutableList<Tile> {
         return getActionFieldTiles(ActionType.HARVESTING, tick)
     }
 
-    private fun getCuttablePlantationTiles(tick : Tick) : MutableList<Tile> {
+    private fun getCuttablePlantationTiles(tick: Tick): MutableList<Tile> {
         return getActionPlantationTiles(ActionType.CUTTING, tick)
     }
 
-    private fun getIrrigationPlantationTiles() : MutableList<Tile> {
+    private fun getIrrigationPlantationTiles(): MutableList<Tile> {
         val ownedTiles = getOwnedTiles()
         // get all the plantation Tiles
         val plantationTiles: List<PlantationTile> = ownedTiles
-            .filter{ it is PlantationTile }
-            .map{ it as PlantationTile }
+            .filter { it is PlantationTile }
+            .map { it as PlantationTile }
 
         val result: MutableList<PlantationTile> = mutableListOf()
-        for (tile in plantationTiles){
+        for (tile in plantationTiles) {
             val plant = tile.plant
             val moisture = tile.moisture!!  // moisture for plantationTiles mustn't be null
             // if the tile has a plant and the plant needs more water
-            if (plant != null && plant.moistureRequired > moisture){
+            if (plant != null && plant.moistureRequired > moisture) {
                 result.add(tile)
             }
         }
         return result.sortedBy { it.id }.toMutableList()
     }
 
-    private fun getIrrigationFieldTiles() : MutableList<Tile> {
+    private fun getIrrigationFieldTiles(): MutableList<Tile> {
         val ownedTiles = getOwnedTiles()
         // get all field tiles
         val fieldTile: List<FieldTile> = ownedTiles
-            .filter{ it is FieldTile }
+            .filter { it is FieldTile }
             .map { it as FieldTile }
 
         val result: MutableList<FieldTile> = mutableListOf()
-        for (tile in fieldTile){
+        for (tile in fieldTile) {
             val plant = tile.plant
             val moisture = tile.moisture!!  // moisture for FieldTile mustn't be null
             // if the tile has a plant and the plant needs more water
-            if (plant != null && plant.moistureRequired > moisture){
+            if (plant != null && plant.moistureRequired > moisture) {
                 result.add(tile)
             }
         }
@@ -375,14 +387,14 @@ class Farm (
     /**
      * return the list of fields that weeding action can be performed
      */
-    private fun getWeedingFieldTiles(tick : Tick) : MutableList<Tile> {
+    private fun getWeedingFieldTiles(tick: Tick): MutableList<Tile> {
         return getActionFieldTiles(ActionType.WEEDING, tick)
     }
 
     /**
      * return the list of plantation tiles that mowing can be performed
      */
-    private fun getMowingPlantationTiles(tick : Tick) : MutableList<Tile> {
+    private fun getMowingPlantationTiles(tick: Tick): MutableList<Tile> {
         return getActionPlantationTiles(ActionType.MOWING, tick)
     }
 

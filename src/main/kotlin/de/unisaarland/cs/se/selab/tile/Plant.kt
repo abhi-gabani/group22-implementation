@@ -2,6 +2,7 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 import kotlin.math.pow
+
 const val C25 = 25
 const val C50 = 50
 const val C100 = 100
@@ -11,7 +12,7 @@ abstract class Plant(val plantType: PlantType) {
     protected var sunLightOptimal = 0
     var harvestPerTile: Long = 0
     abstract var bloomingWeeks: List<Int>
-    abstract var harvestWeeks:List<Int>
+    abstract var harvestWeeks: List<Int>
     var lastPollination = Tick(0, 0, 0)
     var lastAnimalAttack = Tick(0, 0, 0)
     var pollinationEffect = 0.0

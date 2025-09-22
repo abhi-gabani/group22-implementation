@@ -22,7 +22,7 @@ import java.nio.file.Paths
 class FarmParser(
     private val path: String
 ) {
-    private fun parseMachines(json: IJsonValue, environment: Environment) : List<Machine> {
+    private fun parseMachines(json: IJsonValue, environment: Environment): List<Machine> {
         val jsonArray = json.requireArray()
         val machines = mutableListOf<Machine>()
         for (jsonValue in jsonArray.elements) {
@@ -32,7 +32,7 @@ class FarmParser(
         return machines
     }
 
-    private fun parseMachine(json: IJsonValue, environment: Environment) : Machine {
+    private fun parseMachine(json: IJsonValue, environment: Environment): Machine {
         // "id", "name", "actions", "plants", "duration", "location"
         val jsonObject = json.requireObject()
         val id = jsonObject.get("id")!!.requireInt()
@@ -70,7 +70,7 @@ class FarmParser(
         return Machine(id, actionTypes, plantTypes, duration, tile)
     }
 
-    private fun parseSowingPlans(json: IJsonValue, environment: Environment) : List<SowingPlan> {
+    private fun parseSowingPlans(json: IJsonValue, environment: Environment): List<SowingPlan> {
         val jsonArray = json.requireArray()
         val sowingPlans = mutableListOf<SowingPlan>()
         for (jsonValue in jsonArray.elements) {
@@ -80,7 +80,7 @@ class FarmParser(
         return sowingPlans
     }
 
-    private fun parseSowingPlan(json: IJsonValue, environment: Environment) : SowingPlan {
+    private fun parseSowingPlan(json: IJsonValue, environment: Environment): SowingPlan {
         /*
         "anyOf": [
         { "required": ["id", "tick", "plant", "fields"] },
@@ -102,12 +102,14 @@ class FarmParser(
             else -> throw IllegalArgumentException("Unknown plant type: ${plant.value}")
         }
         if (fields != null) {
-            val fieldTiles = fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }.filterIsInstance<FieldTile>().toMutableList()
+            val fieldTiles = fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }
+                .filterIsInstance<FieldTile>().toMutableList()
             return SowingPlan(id, tick, plantType, fieldTiles)
         } else if (location != null && radius != null) {
             val x = location.get("x")!!.requireInt()
             val y = location.get("y")!!.requireInt()
-            val tiles = BFS.tilesInRadius(environment.getTileByCoordinate(Coordinate(x, y))!!, radius).filterIsInstance<FieldTile>().toMutableList()
+            val tiles = BFS.tilesInRadius(environment.getTileByCoordinate(Coordinate(x, y))!!, radius)
+                .filterIsInstance<FieldTile>().toMutableList()
             return SowingPlan(id, tick, plantType, tiles)
         } else {
             throw IllegalArgumentException("Sowing plan $id must have either fields or location and radius")
@@ -144,7 +146,7 @@ class FarmParser(
         val sowingPlans = jsonObject.get("sowingPlans")!!.requireArray()
         val farm = Farm(id)
         farmsteads.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            if(it == null) throw IllegalArgumentException("Farmstead tile with id ${it} does not exist")
+            if (it == null) throw IllegalArgumentException("Farmstead tile with id ${it} does not exist")
             farm.registerOwnedTile(it)
         }
         fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {

@@ -56,8 +56,8 @@ class MapParser(
         val direction = jsonObject.get("direction")?.requireString()
         val capacity = jsonObject.get("capacity")?.requireInt()
         val plant = jsonObject.get("plant")?.requireString()
-        val possiblePlants = jsonObject.get("possiblePlants")?.requireArray()?.
-                                elements?.map { it.requireString() } ?: listOf()
+        val possiblePlants =
+            jsonObject.get("possiblePlants")?.requireArray()?.elements?.map { it.requireString() } ?: listOf()
         val shed = jsonObject.get("shed")?.requireBoolean()
         var flow: Direction? = null
         if (airflow != null && airflow.value) {
@@ -93,9 +93,9 @@ class MapParser(
                     if (farm != null) tileIdToFarmId[id] = farm
                     val p = when (plant!!.value) {
                         "ALMOND" -> Almond()
-                        "APPLE"  -> Apple()
+                        "APPLE" -> Apple()
                         "CHERRY" -> Cherry()
-                        "GRAPE"  -> Grape()
+                        "GRAPE" -> Grape()
                         else -> throw IllegalArgumentException("Unknown plant type: $plant")
                     }
                     PlantationTile(basicProperties, p, flow, capacity!!)
@@ -112,9 +112,9 @@ class MapParser(
                     val allowed = possiblePlants.map {
                         when (it.value) {
                             "POTATO" -> PlantType.POTATO
-                            "WHEAT"  -> PlantType.WHEAT
-                            "OAT"    -> PlantType.OAT
-                            "PUMPKIN"-> PlantType.PUMPKIN
+                            "WHEAT" -> PlantType.WHEAT
+                            "OAT" -> PlantType.OAT
+                            "PUMPKIN" -> PlantType.PUMPKIN
                             else -> throw IllegalArgumentException("Unknown plant type: $it")
                         }
                     }.toSet()
