@@ -31,7 +31,8 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
         }
         return estimateChanged
     }
-    override var harvestPerTile: Long = C500000
+    override val initialHarvest: Long = C500000
+    override var harvestPerTile: Long = initialHarvest
     override var moistureRequired = C600
     override var sunLightOptimal = C120
 

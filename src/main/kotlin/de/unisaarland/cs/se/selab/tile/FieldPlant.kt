@@ -78,7 +78,7 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         this.applyPollinationBonus(tick)
 
         // recording the harvest estimate for the current tick
-        lastTickHarvestEstimate[tick.currentTick] = parentTile.plant!!.harvestPerTile
+        lastTickHarvestEstimate[tick.simulationTick] = parentTile.plant!!.harvestPerTile
 
         // Logging
         val actionDelayed = mutableSetOf<String>()
@@ -86,6 +86,16 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         if (irrigatingDelayed) actionDelayed.add("IRRIGATING")
         if (harvestDelayed) actionDelayed.add("HARVESTING")
         Logger.getInstance().logRequiredActionsNotPerformed(parentTile.id, actionDelayed)
+
+        val lastHarvestEstimateChanged = lastTickHarvestEstimate
+            .getOrDefault(tick.simulationTick - 1, if(tick.simulationTick == 0) /*gotta fix and come up with something (case where we sow with the delay and during the tick, estimate changes)*/initialHarvest) == lastTickHarvestEstimate[tick.simulationTick]
+        if (!lastHarvestEstimateChanged) {
+            Logger.getInstance().logHarvestEstimateChanged(
+                parentTile.id,
+                plantType.toString(),
+                harvestPerTile
+            )
+        }
     }
 
     override fun applyAnimalAttackDamage(tick: Tick) {
