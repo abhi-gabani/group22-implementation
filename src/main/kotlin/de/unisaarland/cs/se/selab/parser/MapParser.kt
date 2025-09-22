@@ -191,7 +191,7 @@ class MapParser(
                         }
                     }
                 } else {
-                    // Ditto... for octagon, coordinates are (0,-2), (1,1), (2,0), (1,-1), (0,2), (-1,1), (-2,0), (-1,-1)
+                    //for octagon, coordinates are (0,-2), (1,1), (2,0), (1,-1), (0,2), (-1,1), (-2,0), (-1,-1)
                     // directions are 0, 45, 90, 135, 180, 225, 270, 315
                     val deltas = listOf(
                         Pair(0, KURWA) to Direction.DEG_0,
@@ -214,8 +214,15 @@ class MapParser(
                 }
             }
             Logger.getInstance().logFileParsedAndValidated(path)
-        } catch (e: Exception) {
+        } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
+            throw e
+        } catch (e: IllegalStateException) {
+            Logger.getInstance().logFileInvalid(path)
+            throw e
+        } catch (e: NoSuchElementException) {
+            Logger.getInstance().logFileInvalid(path)
+            throw e
         }
     }
 }
