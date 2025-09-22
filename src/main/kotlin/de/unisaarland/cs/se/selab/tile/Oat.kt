@@ -1,9 +1,8 @@
 package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
-
-const val C08 = 0.8
-const val C3 = 3
+import kotlin.compareTo
+import kotlin.text.compareTo
 
 
 class Oat : FieldPlant(PlantType.OAT) {
@@ -40,26 +39,17 @@ class Oat : FieldPlant(PlantType.OAT) {
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         var actionRequired = false
         val currentTick = tick.currentTick
-        if(action == ActionType.SOWING) {
-            if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
-                actionRequired = true
-            }
-        }
-        if(action == ActionType.WEEDING) {
-            if(weedingWeeks.contains(currentTick)) {
-                actionRequired = true
-            }
-        }
-        if(action == ActionType.IRRIGATING) {
-            val plant = parentTile?.plant
-            if(plant != null && parentTile.moisture!! < plant.moistureRequired) {
-                actionRequired = true
-            }
-        }
-        if(action == ActionType.HARVESTING) {
-            if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
-                actionRequired = true
-            }
+        when(action) {
+            ActionType.SOWING -> if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) actionRequired = true
+            ActionType.WEEDING -> if(weedingWeeks.contains(currentTick)) actionRequired = true
+            ActionType.IRRIGATING -> {
+                 val plant = parentTile?.plant
+                 if(plant != null && parentTile.moisture!! < plant.moistureRequired) {
+                     actionRequired = true
+                 }
+             }
+            ActionType.HARVESTING -> if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) actionRequired = true
+            else -> {}
         }
         return actionRequired
     }

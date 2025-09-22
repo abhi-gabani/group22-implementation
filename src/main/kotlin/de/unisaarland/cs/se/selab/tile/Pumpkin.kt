@@ -9,12 +9,6 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
     override var harvestWeeks: List<Int> = listOf(Month.SEPTEMBER.firstTick, Month.SEPTEMBER.secondTick,
         Month.OCTOBER.firstTick, Month.OCTOBER.secondTick)
 
-    override var sowingWeeks: List<Int> = listOf()
-    override var weedingWeeks: List<Int> = listOf()
-    override var harvestWeeks: List<Int> = listOf()
-    override var bloomingWeeks: List<Int> = listOf()
-
-
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false

@@ -6,6 +6,9 @@ import de.unisaarland.cs.se.selab.logger.Logger
 const val WEEDING_FACTOR = 0.9
 const val SOWING_FACTOR1 = 0.8
 const val SOWING_FACTOR2 = 0.64
+const val C08 = 0.8
+const val C3 = 3
+const val C9 = 9
 
 abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     abstract var sowingWeeks: List<Int>

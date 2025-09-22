@@ -28,26 +28,17 @@ class Potato : FieldPlant(PlantType.POTATO) {
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         var actionRequired = false
         val currentTick = tick.currentTick
-        if(action == ActionType.SOWING) {
-            if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
-                actionRequired = true
+        when(action) {
+            ActionType.SOWING -> if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) actionRequired = true
+            ActionType.WEEDING -> if(weedingWeeks.contains(currentTick)) actionRequired = true
+            ActionType.IRRIGATING -> {
+                val plant = parentTile?.plant
+                if(plant != null && parentTile.moisture!! < plant.moistureRequired) {
+                    actionRequired = true
+                }
             }
-        }
-        if(action == ActionType.WEEDING) {
-            if(weedingWeeks.contains(currentTick)) {
-                actionRequired = true
-            }
-        }
-        if(action == ActionType.IRRIGATING) {
-            val plant = parentTile?.plant
-            if(plant != null && parentTile.moisture!! < plant.moistureRequired) {
-                actionRequired = true
-            }
-        }
-        if(action == ActionType.HARVESTING) {
-            if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max()) {
-                actionRequired = true
-            }
+            ActionType.HARVESTING -> if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max()) actionRequired = true
+            else -> {}
         }
         return actionRequired
     }

@@ -2,8 +2,6 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-const val C9 = 9
-
 class Wheat : FieldPlant(PlantType.WHEAT) {
     override var sowingWeeks: List<Int> = listOf(Month.OCTOBER.firstTick, Month.OCTOBER.secondTick)
     override var weedingWeeks: List<Int> = listOf()
