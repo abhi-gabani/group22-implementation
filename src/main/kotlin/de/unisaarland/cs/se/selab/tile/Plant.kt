@@ -28,6 +28,7 @@ const val C1000000: Long = 1000000
 const val C1200000: Long = 1200000
 const val C1500000: Long = 1500000
 const val C1700000: Long = 1700000
+const val YEAR = 24
 
 /**
  * Abstract base class for all the plants in the simulation.

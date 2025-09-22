@@ -9,8 +9,8 @@ import de.unisaarland.cs.se.selab.actions.ActionType
  */
 class Cherry : PlantationPlant(PlantType.CHERRY) {
     override var cuttingWeeks: List<Int> = listOf(
-        Month.NOVEMBER.firstTick,
-        Month.NOVEMBER.secondTick,
+        Month.NOVEMBER.firstTick - YEAR,
+        Month.NOVEMBER.secondTick - YEAR,
         Month.FEBRUARY.firstTick,
         Month.FEBRUARY.secondTick
     )
@@ -73,9 +73,5 @@ class Cherry : PlantationPlant(PlantType.CHERRY) {
             }
         }
         return actionRequired
-    }
-
-    override fun reset(tick: Tick) {
-        TODO("Not yet implemented")
     }
 }

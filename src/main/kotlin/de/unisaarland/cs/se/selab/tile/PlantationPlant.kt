@@ -151,5 +151,10 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
      * this method is called in every year tick 21 to reset everything and also set the ticks
      * to the new year
      */
-    abstract fun reset(tick: Tick)
+    fun nextYearReset() {
+        harvestPerTile = initialHarvest
+        cuttingWeeks = cuttingWeeks.map { it + YEAR }
+        mowingWeeks = mowingWeeks.map { it + YEAR }
+        harvestWeeks = harvestWeeks.map { it + YEAR }
+    }
 }

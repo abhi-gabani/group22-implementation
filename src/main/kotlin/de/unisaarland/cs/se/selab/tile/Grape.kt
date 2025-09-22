@@ -77,8 +77,4 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
     override fun applyAnimalAttackDamage(tick: Tick) {
         super.applyAnimalAttackDamage(tick)
     }
-
-    override fun reset(tick: Tick) {
-        TODO("Not yet implemented")
-    }
 }

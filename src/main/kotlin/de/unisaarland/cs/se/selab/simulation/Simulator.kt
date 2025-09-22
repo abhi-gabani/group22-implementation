@@ -154,6 +154,8 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         log.logSimulationStart(environment.tick.currentYearTick)
         environment.tick = startTick
 
+        // TODO right next year reset fix (check if the currentYearTick >= 21 && currentYearTick <= 24 then do a reset)
+
         repeat(maxTicks) {
             log.logTickStart(environment.tick)
             if (environment.tick.currentYearTick == Month.NOVEMBER.firstTick) {
@@ -164,7 +166,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
                 for (tile in plantationTiles) {
                     // call reset on each plant in the plantation Tile
                     val plant = tile.plant as? PlantationPlant
-                    plant?.reset(environment.tick)
+                    plant?.nextYearReset()
                 }
             }
             tick()
