@@ -93,11 +93,7 @@ class ScenarioParser(
     }
     fun parse(e: Environment) {
         // load schema text
-        val schemaText = Files.readString(
-            Paths.get(ClassLoader.getSystemResource("schema/scenario.schema").toURI())
-        )
-        val schemaJsonValue = JsonParser(schemaText).parse()
-        val schema = SchemaLoader(schemaJsonValue).load()
+        val schema = SchemaLoader.forURL("classpath://schema/scenario.schema").load()
 
         // load instance JSON
         val instanceText = Files.readString(

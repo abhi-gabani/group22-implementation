@@ -134,7 +134,7 @@ class MapParser(
     }
 
     fun parse(environment: Environment) {
-        val schema = SchemaLoader.forURL("classpath:///schema/map.schema").load()
+        val schema = SchemaLoader.forURL("classpath://schema/map.schema").load()
 
         // load instance JSON
         val instanceText = Files.readString(

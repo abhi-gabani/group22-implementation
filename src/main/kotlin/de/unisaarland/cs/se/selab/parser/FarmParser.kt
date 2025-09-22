@@ -163,7 +163,7 @@ class FarmParser(
 
     fun parse(environment: Environment) {
         // load schema text
-        val schema = SchemaLoader.forURL("classpath:///schema/tile.schema").load()
+        val schema = SchemaLoader.forURL("classpath://schema/farms.schema").load()
 
         // load instance JSON
         val instanceText = Files.readString(
