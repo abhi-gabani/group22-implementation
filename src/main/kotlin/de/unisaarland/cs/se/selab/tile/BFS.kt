@@ -50,7 +50,7 @@ object BFS {
         val neighbours = center.neighbours.values.toList()
         val result = mutableSetOf<Tile>()
         result.add(center)
-        var currentLayer = neighbours.toMutableList()
+        val currentLayer = neighbours.toMutableList()
         for (r in 1..radius) {
             MagicGobbler.gobble(r)
             val nextLayer = mutableListOf<Tile>()
@@ -60,7 +60,8 @@ object BFS {
                     nextLayer.addAll(tile.neighbours.values.filter { it !in result })
                 }
             }
-            currentLayer = nextLayer
+            currentLayer.clear()
+            currentLayer.addAll(nextLayer)
         }
         return result.toList()
     }

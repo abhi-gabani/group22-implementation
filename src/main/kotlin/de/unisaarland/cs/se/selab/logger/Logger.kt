@@ -20,7 +20,7 @@ class Logger : Logger1() {
             if (instance == null) {
                 instance = Logger()
             }
-            return instance!!
+            return requireNotNull(instance)
         }
     }
 
