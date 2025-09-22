@@ -38,6 +38,7 @@ const val NOV2 = 22
 const val DEC1 = 23
 const val DEC2 = 24
 
+/**a*/
 enum class Month(val firstTick: Int, val secondTick: Int, val sunlightHours: Int) {
     JANUARY(JAN1, JAN2, JANSUNLIGHT),
     FEBRUARY(FEB1, FEB2, FEBSUNLIGHT),
@@ -53,6 +54,7 @@ enum class Month(val firstTick: Int, val secondTick: Int, val sunlightHours: Int
     DECEMBER(DEC1, DEC2, DECSUNLIGHT);
 
     companion object {
+        /**a*/
         fun fromTick(t: Tick): Month {
             return entries.first { t.currentYearTick == it.firstTick || t.currentYearTick == it.secondTick }
         }

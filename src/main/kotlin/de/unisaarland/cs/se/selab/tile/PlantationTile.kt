@@ -6,8 +6,11 @@ class PlantationTile(
     airflow: Direction?,
     capacity: Int
 ) : Tile(
-    b, airflow = airflow, capacity = capacity,
-    plant, hasShed = false
+    b,
+    airflow = airflow,
+    capacity = capacity,
+    plant,
+    hasShed = false
 ) {
     var permanentlyDead: Boolean = false
 

@@ -77,24 +77,18 @@ fun main(args: Array<String>) {
             }
 
             "--log_level" -> {
-                if (i + 1 < args.size) {
-                    logLevel = args[i + 1]
-                    if (logLevel !in listOf("DEBUG", "INFO", "IMPORTANT")) {
-                        throw IllegalArgumentException("--log_level must be either DEBUG, INFO or IMPORTANT")
-                    }
-                    i += 2
-                } else {
-                    throw IllegalArgumentException("Missing value for --log_level")
+                require(i + 1 < args.size)
+                logLevel = args[i + 1]
+                if (logLevel !in listOf("DEBUG", "INFO", "IMPORTANT")) {
+                    throw IllegalArgumentException("--log_level must be either DEBUG, INFO or IMPORTANT")
                 }
+                i += 2
             }
 
             "--out" -> {
-                if (i + 1 < args.size) {
-                    outPath = args[i + 1]
-                    i += 2
-                } else {
-                    throw IllegalArgumentException("Missing value for --out")
-                }
+                require(i + 1 < args.size)
+                outPath = args[i + 1]
+                i += 2
             }
 
             "--help" -> {
