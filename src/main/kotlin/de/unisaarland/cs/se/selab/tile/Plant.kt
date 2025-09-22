@@ -35,7 +35,7 @@ abstract class Plant(val plantType: PlantType) {
     var lastTickHarvestEstimate: MutableMap<Int, Long> = HashMap()
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
-        harvestPerTile = (harvestPerTile * 0.9.pow((sunLightOptimal - hours) / C25)).toLong()
+        harvestPerTile = (harvestPerTile * C09.pow((sunLightOptimal - hours) / C25)).toLong()
     }
 
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
