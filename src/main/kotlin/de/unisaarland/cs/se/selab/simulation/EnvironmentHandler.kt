@@ -15,23 +15,38 @@ abstract class EnvironmentHandler {
         tiles[c] = tile
     }
 
+    /**
+     * add farm
+     */
     fun addFarm(farm: Farm) {
         farms.add(farm)
     }
 
+    /**
+     * add cloud
+     */
     fun addCloud(cloud: Cloud) {
         clouds.add(cloud)
     }
 
+    /**
+     * add incident
+     */
     fun addIncident(inc: Incident) {
         incidents.add(inc)
     }
 
+    /**
+     * remove incident
+     */
     fun removeIncident(inc: Incident) {
         assert(incidents.contains(inc), { "incident doesn't exist" })
         incidents.remove(inc)
     }
 
+    /**
+     * remove cloud
+     */
     fun removeCloud(cloud: Cloud) {
         assert(clouds.contains(cloud), { "cloud doesn't exist" })
     }
