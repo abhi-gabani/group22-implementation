@@ -28,6 +28,13 @@ abstract class FarmHandler {
     }
 
     /**
+     * remove machine from the ownedMachines
+     */
+    fun unregisterOwnedMachine(machine: Machine){
+        ownedMachines.remove(machine)
+    }
+
+    /**
      * get total harvest based on the plant
      */
     fun getTotalRecordedHarvest(plant: PlantType): Int {
