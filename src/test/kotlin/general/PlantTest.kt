@@ -3,11 +3,11 @@ package general
 import de.unisaarland.cs.se.selab.tile.Almond
 import de.unisaarland.cs.se.selab.tile.BasicTileProperties
 import de.unisaarland.cs.se.selab.tile.Coordinate
+import de.unisaarland.cs.se.selab.tile.Month
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.TileShape
 import kotlin.test.Test
-import de.unisaarland.cs.se.selab.tile.Month
 
 const val NOVEMBER = 22
 

@@ -27,7 +27,6 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
         val currentTick = tick.currentTick
         if (currentTick == harvestWeeks.max() && lastActionTick[ActionType.HARVESTING] == null) {
             harvestPerTile = 0
-            lastEstimateHarvestChange = tick
             estimateChanged = true
         }
         return estimateChanged

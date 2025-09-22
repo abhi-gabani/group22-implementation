@@ -19,6 +19,7 @@ import de.unisaarland.cs.se.selab.tile.PlantType
 import java.nio.file.Files
 import java.nio.file.Paths
 
+/**a*/
 class FarmParser(
     private val path: String
 ) {
@@ -36,7 +37,6 @@ class FarmParser(
         // "id", "name", "actions", "plants", "duration", "location"
         val jsonObject = json.requireObject()
         val id = jsonObject.get("id")!!.requireInt()
-        val name = jsonObject.get("name")!!.requireString()
         val actions = jsonObject.get("actions")!!.requireArray()
         val plants = jsonObject.get("plants")!!.requireArray()
         val duration = jsonObject.get("duration")!!.requireInt()
@@ -138,7 +138,6 @@ class FarmParser(
          */
         val jsonObject = json.requireObject()
         val id = jsonObject.get("id")!!.requireInt()
-        val name = jsonObject.get("name")!!.requireString()
         val farmsteads = jsonObject.get("farmsteads")!!.requireArray()
         val fields = jsonObject.get("fields")!!.requireArray()
         val plantations = jsonObject.get("plantations")!!.requireArray()
@@ -162,6 +161,7 @@ class FarmParser(
         return farm
     }
 
+    /**a*/
     fun parse(environment: Environment) {
         // load schema text
         val schema = SchemaLoader.forURL("classpath://schema/farms.schema").load()

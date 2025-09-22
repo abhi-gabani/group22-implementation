@@ -21,7 +21,7 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
     )
 
     override fun applyPollinationBonus(tick: Tick) {
-        TODO()
+        // does not do anything and is not dependent on the Bee Happy incident
     }
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
@@ -32,12 +32,10 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
         if (harvestingAppliedTick == null) {
             if (currentTick == harvestWeeks.max() || currentTick == harvestWeeks.max() + 1) {
                 this.harvestPerTile = (this.harvestPerTile * C08).toLong()
-                lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
             if (currentTick == harvestWeeks.max() + 2) {
                 this.harvestPerTile = 0
-                lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
         }

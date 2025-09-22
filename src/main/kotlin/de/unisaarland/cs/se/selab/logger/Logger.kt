@@ -83,7 +83,7 @@ class Logger {
      * Logs the end of the simulation.
      */
     fun logSimulationEnd(simulationTick: Int) {
-        log(LogLevel.IMPORTANT, "Simulation Info: Simulation ended at tick ${simulationTick}.")
+        log(LogLevel.IMPORTANT, "Simulation Info: Simulation ended at tick $simulationTick.")
     }
 
     /**

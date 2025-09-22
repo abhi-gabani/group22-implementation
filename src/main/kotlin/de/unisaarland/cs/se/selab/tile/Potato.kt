@@ -24,7 +24,7 @@ class Potato : FieldPlant(PlantType.POTATO) {
     )
 
     override fun applyPollinationBonus(tick: Tick) {
-        TODO()
+        // does not do anything and is not dependent on the Bee Happy incident
     }
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
@@ -32,7 +32,6 @@ class Potato : FieldPlant(PlantType.POTATO) {
         val currentTick = tick.currentTick
         if (currentTick == harvestWeeks.max() && lastActionTick[ActionType.HARVESTING] == null) {
             harvestPerTile = 0
-            lastEstimateHarvestChange = tick
             estimateChanged = true
         }
         return estimateChanged

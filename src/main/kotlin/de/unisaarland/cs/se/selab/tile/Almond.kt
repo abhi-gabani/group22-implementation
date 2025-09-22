@@ -38,12 +38,10 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
         if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
             if (currentTick == harvestWeeks.max()) {
                 this.harvestPerTile = (this.harvestPerTile * C09).toLong()
-                lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
             if (currentTick == harvestWeeks.max() + 1) {
                 this.harvestPerTile = 0
-                lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
         }
