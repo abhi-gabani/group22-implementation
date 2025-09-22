@@ -6,6 +6,9 @@ import de.unisaarland.cs.se.selab.logger.Logger
 const val WEEDING_FACTOR = 0.9
 const val SOWING_FACTOR1 = 0.8
 const val SOWING_FACTOR2 = 0.64
+const val C08 = 0.8
+const val C3 = 3
+const val C9 = 9
 
 abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     abstract var sowingWeeks: List<Int>
@@ -60,17 +63,17 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         val tileMoisture = parentTile.moisture
         val irrigatingDelayed = this.applyMoistureDamage(tileMoisture!!)
 
-        //weeding delay damage
+        // weeding delay damage
         val weedingDelayed = this.applyWeedingDelayDamage(tick)
 
-        //harvest delay damage
+        // harvest delay damage
         val harvestDelayed = this.applyHarvestDelayDamage(tick)
 
-        //incidents applied
+        // incidents applied
         this.applyAnimalAttackDamage(tick)
         this.applyPollinationBonus(tick)
 
-        //Logging
+        // Logging
         val actionDelayed = mutableSetOf<String>()
         if(weedingDelayed) actionDelayed.add("WEEDING")
         if(irrigatingDelayed) actionDelayed.add("IRRIGATING")
@@ -91,5 +94,37 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
 
     fun weedingApplied(tick: Tick) {
         this.lastActionTick[ActionType.WEEDING] = tick.currentTick
+    }
+
+    companion object {
+        fun isSowingTime(plantType: PlantType, tick: Tick): Boolean {
+            when (plantType) {
+                PlantType.WHEAT -> {
+                    val wheat = Wheat()
+                    val currentTick = tick.currentYearTick
+                    if (currentTick >= wheat.sowingWeeks.min() && currentTick <= wheat.sowingWeeks.max() + 2) return true
+                    return false
+                }
+                PlantType.POTATO -> {
+                    val potato = Potato()
+                    val currentTick = tick.currentYearTick
+                    if (currentTick >= potato.sowingWeeks.min() && currentTick <= potato.sowingWeeks.max() + 2) return true
+                    return false
+                }
+                PlantType.OAT -> {
+                    val oat = Oat()
+                    val currentTick = tick.currentYearTick
+                    if (currentTick >= oat.sowingWeeks.min() && currentTick <= oat.sowingWeeks.max() + 2) return true
+                    return false
+                }
+                PlantType.PUMPKIN -> {
+                    val pumpkin = Pumpkin()
+                    val currentTick = tick.currentYearTick
+                    if (currentTick >= pumpkin.sowingWeeks.min() && currentTick <= pumpkin.sowingWeeks.max() + 2) return true
+                    return false
+                }
+                else -> return false
+            }
+        }
     }
 }

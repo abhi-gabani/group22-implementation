@@ -2,8 +2,6 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-const val C9 = 9
-
 class Wheat : FieldPlant(PlantType.WHEAT) {
     override var sowingWeeks: List<Int> = listOf(Month.OCTOBER.firstTick, Month.OCTOBER.secondTick)
     override var weedingWeeks: List<Int> = listOf()
@@ -25,7 +23,7 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
-            if(currentTick > harvestWeeks.max() + 1) {
+            if(currentTick == harvestWeeks.max() + 2) {
                 this.harvestPerTile = 0
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
@@ -37,26 +35,17 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         var actionRequired = false
         val currentTick = tick.currentTick
-        if(action == ActionType.SOWING) {
-            if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
-                actionRequired = true
+        when(action) {
+            ActionType.SOWING -> if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) actionRequired = true
+            ActionType.WEEDING -> if(weedingWeeks.contains(currentTick)) actionRequired = true
+            ActionType.IRRIGATING -> {
+                val plant = parentTile?.plant
+                if(plant != null && parentTile.moisture!! < plant.moistureRequired) {
+                    actionRequired = true
+                }
             }
-        }
-        if(action == ActionType.WEEDING) {
-            if(weedingWeeks.contains(currentTick)) {
-                actionRequired = true
-            }
-        }
-        if(action == ActionType.IRRIGATING) {
-            val plant = parentTile?.plant
-            if(plant != null && parentTile.moisture!! < plant.moistureRequired) {
-                actionRequired = true
-            }
-        }
-        if(action == ActionType.HARVESTING) {
-            if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
-                actionRequired = true
-            }
+            ActionType.HARVESTING -> if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) actionRequired = true
+            else -> {}
         }
         return actionRequired
     }
