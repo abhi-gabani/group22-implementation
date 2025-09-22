@@ -2,6 +2,11 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
+/**
+ * Represents an apple plant and defines its life cycle,
+ * includes all the needed information and functions
+ * for the classes Machine and Farm
+ */
 class Apple : PlantationPlant(PlantType.APPLE) {
     override var cuttingWeeks: List<Int> = listOf(
         Month.NOVEMBER.firstTick,
@@ -28,7 +33,7 @@ class Apple : PlantationPlant(PlantType.APPLE) {
 
         // if it is not a current tick, a damage should not be applied
         val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
-        if (lastHarvestAppliedTick == null ||  lastHarvestAppliedTick < harvestWeeks.min()) {
+        if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
             if (currentTick == harvestWeeks.max()) {
                 this.harvestPerTile /= 2
                 lastEstimateHarvestChange = tick
@@ -40,7 +45,7 @@ class Apple : PlantationPlant(PlantType.APPLE) {
                 estimateChanged = true
             }
         }
-        return  estimateChanged
+        return estimateChanged
     }
 
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {

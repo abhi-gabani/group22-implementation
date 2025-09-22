@@ -8,10 +8,20 @@ const val C50 = 50
 const val C100 = 100
 const val C03 = 0.3
 const val C08 = 0.8
+const val C09 = 0.9
 const val C095 = 0.95
 const val C3 = 3
 const val C9 = 9
 
+/**
+ * Abstract base class for all the plants in the simulation.
+ *
+ * Handles basic properties like moisture, sunlight, pollination,
+ * and current estimated harvest.
+ *
+ * Has default functions common for all the plants in the simulation
+ * (damages - extra sunlight and moisture)
+ */
 abstract class Plant(val plantType: PlantType) {
     var moistureRequired = 0
     protected var sunLightOptimal = 0
@@ -42,8 +52,39 @@ abstract class Plant(val plantType: PlantType) {
         harvestPerTile = (harvestPerTile * pollinationEffect).toLong()
     }
 
+    /**
+     * Updates the estimated harvest amount based on current conditions,
+     * such as sunlight, moisture, or delayed actions.
+     *
+     * Is different for plantation and filed plants but the same for the
+     * subclasses (particular plants), so there has to be only two implementations.
+     *
+     * @param parentTile The tile the plant is on.
+     * @param tick The current simulation tick.
+     */
     abstract fun updateHarvestEstimate(parentTile: Tile, tick: Tick)
+
+    /**
+     * Checks if a specific action is required for this plant at the given time.
+     *
+     * Needs to be abstract, because is specific for all the plants in the simulation
+     * (different actions might be required depending on the conditions)
+     *
+     * @param action The type of the action  (e.g., SOWING, WEEDING, HARVESTING).
+     * @param parentTile The tile the plant is on (might be null for IRRIGATION action).
+     * @param tick The current simulation tick.
+     * @return True if the action should be performed now.
+     */
     abstract fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean
+
+    /**
+     * Marks the plant as harvested for the current tick.
+     *
+     * Needs to be abstract since is different for
+     * plantation and field plants
+     *
+     * @param tick The current game tick.
+     */
     abstract fun harvestApplied(tick: Tick)
     protected abstract fun applyHarvestDelayDamage(tick: Tick): Boolean
     protected abstract fun applyAnimalAttackDamage(tick: Tick)

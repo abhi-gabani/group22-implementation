@@ -2,6 +2,11 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
+/**
+ * Represents a cherry plant and defines its life cycle,
+ * includes all the needed information and functions
+ * for the classes Machine and Farm
+ */
 class Cherry : PlantationPlant(PlantType.CHERRY) {
     override var cuttingWeeks: List<Int> = listOf(
         Month.NOVEMBER.firstTick,

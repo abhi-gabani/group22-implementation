@@ -2,6 +2,11 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
+/**
+ * Represents a wheat plant and defines its life cycle,
+ * includes all the needed information and functions
+ * for the classes Machine and Farm
+ */
 class Wheat : FieldPlant(PlantType.WHEAT) {
     override var sowingWeeks: List<Int> = listOf(
         Month.OCTOBER.firstTick,
