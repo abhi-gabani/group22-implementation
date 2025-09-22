@@ -24,7 +24,7 @@ class Potato : FieldPlant(PlantType.POTATO) {
     )
 
     override fun applyPollinationBonus(tick: Tick) {
-        // does not do anything and is not dependent on the incidents
+        // does not do anything and is not dependent on the Bee Happy incident
     }
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
