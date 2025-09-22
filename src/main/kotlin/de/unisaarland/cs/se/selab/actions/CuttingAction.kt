@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
 object CuttingAction {
-    fun execute(machine: Machine, tile: Tile, tick: Tick): Unit {
+    fun execute(machine: Machine, tile: Tile, tick: Tick){
         Logger.getInstance().logFarmMachineAction(machine.id, "CUTTING",
             tile.id, machine.usageDuration)
         val plant = tile.plant!! as PlantationPlant

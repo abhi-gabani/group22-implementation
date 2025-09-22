@@ -49,12 +49,12 @@ class Environment {
     }
 
     fun removeIncident(inc: Incident) {
-        assert(incidents.contains(inc), { "incident doesn't exist" })
+        assert(incidents.contains(inc), ({ "incident doesn't exist" }))
         incidents.remove(inc)
     }
 
     fun removeCloud(cloud: Cloud) {
-        assert(clouds.contains(cloud), { "cloud doesn't exist" })
+        assert(clouds.contains(cloud), ({ "cloud doesn't exist" }))
     }
 
     /**
@@ -98,5 +98,4 @@ class Environment {
         val plantableTiles = allTiles.filter { it is PlantationTile || it is FieldTile }
         return plantableTiles
     }
-
 }

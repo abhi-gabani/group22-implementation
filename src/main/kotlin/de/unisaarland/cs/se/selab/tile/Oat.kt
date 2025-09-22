@@ -2,14 +2,20 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-class Oat (): FieldPlant(PlantType.OAT) {
+const val C08 = 0.8
+const val C3 = 3
 
-    override var sowingWeeks: List<Int> = listOf()
+
+class Oat : FieldPlant(PlantType.OAT) {
+    override var sowingWeeks: List<Int> = listOf(Month.MARCH.secondTick)
     override var weedingWeeks: List<Int> = listOf()
-    override var harvestWeeks: List<Int> = listOf()
     override var bloomingWeeks: List<Int> = listOf()
+    override var harvestWeeks: List<Int> = listOf(Month.JULY.firstTick, Month.JULY.secondTick,
+        Month.AUGUST.firstTick, Month.AUGUST.secondTick)
 
-    override fun applyPollinationBonus(tick: Tick) {}
+    override fun applyPollinationBonus(tick: Tick) {
+        TODO()
+    }
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
@@ -18,7 +24,7 @@ class Oat (): FieldPlant(PlantType.OAT) {
         val harvestingAppliedTick = lastActionTick[ActionType.HARVESTING]
         if(harvestingAppliedTick == null) {
             if(currentTick == harvestWeeks.max() || currentTick == harvestWeeks.max() + 1) {
-                this.harvestPerTile = (this.harvestPerTile * 0.8).toLong()
+                this.harvestPerTile = (this.harvestPerTile * C08).toLong()
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
@@ -61,6 +67,6 @@ class Oat (): FieldPlant(PlantType.OAT) {
     override fun sowingApplied(tick: Tick) {
         var currentTick = tick.currentTick
         this.lastActionTick[ActionType.SOWING] = currentTick
-        this.weedingWeeks = listOf<Int>(currentTick + 1, currentTick + 2, currentTick + 3)
+        this.weedingWeeks = listOf<Int>(currentTick + 1, currentTick + 2, currentTick + C3)
     }
 }

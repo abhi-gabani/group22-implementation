@@ -2,6 +2,9 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 import kotlin.math.pow
+const val C25 = 25
+const val C50 = 50
+const val C100 = 100
 
 abstract class Plant(val plantType: PlantType) {
     var moistureRequired = 0
@@ -16,13 +19,13 @@ abstract class Plant(val plantType: PlantType) {
     var lastEstimateHarvestChange = Tick(0, 0, 0)
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
-        harvestPerTile = (harvestPerTile * 0.9.pow(((sunLightOptimal - hours) / 25))).toLong()
+        harvestPerTile = (harvestPerTile * 0.9.pow(((sunLightOptimal - hours) / C25))).toLong()
     }
 
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
         var estimateChanged = false
-        if (moistureLevel <= moistureRequired - 100) {
-            harvestPerTile -= (50 * ((moistureLevel - moistureRequired) / 100))
+        if (moistureLevel <= moistureRequired - C100) {
+            harvestPerTile -= (C50 * ((moistureLevel - moistureRequired) / C100))
             estimateChanged = true
         }
         return estimateChanged

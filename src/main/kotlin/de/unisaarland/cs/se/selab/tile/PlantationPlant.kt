@@ -3,6 +3,8 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.logger.Logger
 
+const val C09 = 0.9
+
 abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
     abstract  var cuttingWeeks: List<Int>
     abstract var mowingWeeks: List<Int>
@@ -46,8 +48,8 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         if (mowingWeeks.contains(currentTick)) {
             val lastMow = this.lastActionTick[ActionType.MOWING]
             // if we didn't do cutting this tick even though we had to
-            if (lastMow != null && currentTick != lastMow!!) {
-                this.harvestPerTile = (this.harvestPerTile * 0.9).toLong()  // apply 10% damage
+            if (lastMow != null && currentTick != lastMow) {
+                this.harvestPerTile = (this.harvestPerTile * C09).toLong()  // apply 10% damage
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
@@ -65,7 +67,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         val currentTick = tick.currentTick
         val bearAttackTime = this.lastAnimalAttack.currentTick
         if (currentTick == bearAttackTime) {
-            this.harvestPerTile = (this.harvestPerTile * 0.9).toLong()
+            this.harvestPerTile = (this.harvestPerTile * C09).toLong()
             lastEstimateHarvestChange = tick
         }
     }

@@ -142,7 +142,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         tickFarms()
         applyIncidents()
         updateHarvestEstimates()
-
+        environment.nextTick()
     }
 
     /**
