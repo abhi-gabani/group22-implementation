@@ -41,10 +41,12 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         val allTiles = environment.getAllTiles()
         for (tile in allTiles) {
             val plant = tile.plant
-            if (plant != null)
-            // reduce by moisture if plant exists
+            if (plant != null) {
                 tile.reduceMoisture(REDUCTION_WITH_PLANT)
-            else tile.reduceMoisture(REDUCTION_WITHOUT_PLANT) // reduce by 70 if no plant exists
+            }
+            else {
+                tile.reduceMoisture(REDUCTION_WITHOUT_PLANT)
+            } // reduce by 70 if no plant exists
 
             // Logic to count the number of Field and Plantation Tiles where the moisture is below Threshold
             if (tile.plant!!.moistureRequired > tile.moisture!!) {
@@ -130,7 +132,6 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             if (plant != null && plant.harvestPerTile != 0.toLong())
                 plant.updateHarvestEstimate(plantableTile, environment.tick)
         }
-
     }
 
     /** Method is responsible for running one Tick in the Simulation */
@@ -173,6 +174,4 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         }
         log.logSimulationEnd(maxTicks)
     }
-
-
 }

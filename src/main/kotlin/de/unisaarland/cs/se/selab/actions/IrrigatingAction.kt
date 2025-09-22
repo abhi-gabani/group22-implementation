@@ -10,7 +10,6 @@ import de.unisaarland.cs.se.selab.tile.Tile
 object IrrigatingAction {
     /** The method is responsible for performing the Irrigating action on a Tile  */
     fun execute(machine: Machine, tile: Tile) {
-
         // logging the starting of the action
         Logger.getInstance().logFarmMachineAction(machine.id, "IRRIGATING", tile.id, machine.usageDuration)
 
@@ -19,6 +18,5 @@ object IrrigatingAction {
         val moisture = tile.moisture
         val diff = (capacity ?: 0) - (moisture ?: 0)
         tile.increaseMoisture(diff)
-
     }
 }
