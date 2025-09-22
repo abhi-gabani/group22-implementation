@@ -127,8 +127,9 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         for (plantableTile in sortedPlantableTiles) {
             val plant = plantableTile.plant
             // if the plant exists and the harvest estimate is not null
-            if (plant != null && plant.harvestPerTile != 0.toLong())
+            if (plant != null && plant.harvestPerTile != 0.toLong()) {
                 plant.updateHarvestEstimate(plantableTile, environment.tick)
+            }
         }
     }
 

@@ -203,7 +203,9 @@ class Farm(
         val availableSowingPlans = consideredSowingPlans.filter { it.simulationTick <= tick.simulationTick }
         // sort the plans first by their tick and then by their id
         val sortedSowingPlans = availableSowingPlans.sortedWith(
-            compareBy<SowingPlan> { it.simulationTick }.thenBy { it.id })
+            compareBy<SowingPlan> { it.simulationTick }.thenBy {
+                it.id
+            })
         return sortedSowingPlans.toMutableList()
     }
 
