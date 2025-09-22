@@ -9,7 +9,6 @@ import de.unisaarland.cs.se.selab.actions.MowingAction
 import de.unisaarland.cs.se.selab.actions.SowingAction
 import de.unisaarland.cs.se.selab.actions.WeedingAction
 import de.unisaarland.cs.se.selab.tile.PlantType
-import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.Tile
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.simulation.Farm
@@ -25,14 +24,12 @@ class Machine(
 ) {
     var totalHarvest: Long = 0
 
-    var plant: PlantType? = null
-
     private var latestShed: Tile = location
 
     /** performs specific action available to the machine to target location and resumes with continuous action */
     fun performAction(
         actionType: ActionType,
-        plant: Plant?,
+        plantType: PlantType?,
         mapData: Pair<Tile, MutableList<Tile>>,
         farm: Farm,
         timeData: Pair<Tick, Int>
@@ -45,7 +42,7 @@ class Machine(
         if (BFS.isReachable(location, tile) && remainingDays >= usageDuration) {
             // execute action on current tile
             when (actionType) {
-                ActionType.SOWING -> SowingAction.execute(this, tile, tick)
+                ActionType.SOWING -> SowingAction.execute(plantType as PlantType, tile, tick)
                 ActionType.HARVESTING -> HarvestingAction.execute(this, farm, tile, tick)
                 ActionType.IRRIGATING -> IrrigatingAction.execute(this, tile)
                 ActionType.MOWING -> MowingAction.execute(this, tile, tick)
@@ -69,7 +66,7 @@ class Machine(
             if (nextTile != null) {
                 performAction(
                     actionType,
-                    plant,
+                    plantType,
                     Pair(nextTile, availableTiles),
                     farm,
                     Pair(tick, remainingDays - usageDuration)
@@ -80,12 +77,12 @@ class Machine(
             }
         }
 
-        moveToShed(farm)
+        moveToShed(farm, plantType)
     }
 
     /** tries to move machine back to shed and updates latest associated.
      * unsuccessful if machine has harvest and has to travers over village tiles*/
-    private fun moveToShed(farm: Farm) {
+    private fun moveToShed(farm: Farm, plantType: PlantType?) {
 
         // check if any of the available shed tiles is reachable and move to it
         val hasShedAvailable: (availableShedTiles: List<Tile>) -> Boolean = { availableShedTiles ->
@@ -127,7 +124,7 @@ class Machine(
         // log if machine successfully returned to shed
         Logger.getInstance().logFarmMachineReturnToShed(id, latestShed.id)
 
-        unloadHarvest()
+        unloadHarvest(plantType)
     }
 
     /** updates total harvest collect */
@@ -136,13 +133,12 @@ class Machine(
     }
 
     /** logs collected harvest and resets processed harvest and plant */
-    private fun unloadHarvest() {
+    private fun unloadHarvest(plantType: PlantType?) {
         // log if we were actually able to collect harvest
-        if (totalHarvest > 0 && plant != null) {
-            Logger.getInstance().logFarmMachineUnloadedHarvest(id, totalHarvest.toInt(), plant!!.name)
+        if (totalHarvest > 0 && plantType != null) {
+            Logger.getInstance().logFarmMachineUnloadedHarvest(id, totalHarvest.toInt(), plantType.toString())
         }
 
         totalHarvest = 0
-        plant = null
     }
 }
