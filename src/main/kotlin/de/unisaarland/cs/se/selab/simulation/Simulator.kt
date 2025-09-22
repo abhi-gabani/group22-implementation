@@ -3,6 +3,7 @@ package de.unisaarland.cs.se.selab.simulation
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.Month
+import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
@@ -169,5 +170,40 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             tick()
         }
         log.logSimulationEnd(maxTicks)
+        log.logSimulationStatisticsStart()
+
+        val farms = environment.farms.sortedBy { it.id }
+        for (farm in farms) {
+            var result = 0
+            for (key in farm.recordedHarvest.keys) {
+                result += farm.recordedHarvest.getOrDefault(key, 0)
+            }
+            log.logSimulationStatisticsFarmHarvestTotal(farm.id, result)
+        }
+
+        val allPlants = mutableListOf(
+            PlantType.POTATO,
+            PlantType.WHEAT,
+            PlantType.OAT,
+            PlantType.PUMPKIN,
+            PlantType.APPLE,
+            PlantType.GRAPE,
+            PlantType.ALMOND,
+            PlantType.CHERRY
+        )
+
+        for (plant in allPlants) {
+            var result = 0
+            for (farm in farms) {
+                result += farm.recordedHarvest.getOrDefault(plant, 0)
+            }
+            log.logSimulationStatisticsFarmHarvestByPlant(plant.toString(), result)
+        }
+
+        var total = 0
+        for (tile in environment.getAllPlantableTiles()) {
+            total += (tile.plant?.harvestPerTile ?: 0).toInt()
+        }
+        log.logSimulationStatisticsTotalRemainingHarvestEstimate(total)
     }
 }

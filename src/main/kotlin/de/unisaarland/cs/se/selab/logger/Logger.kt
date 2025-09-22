@@ -285,28 +285,28 @@ class Logger {
     /**
      * Logs the calculation of simulation statistics.
      */
-    private fun logSimulationStatisticsStart() {
+    fun logSimulationStatisticsStart() {
         log(LogLevel.IMPORTANT, "Simulation Info: Simulation statistics are calculated.")
     }
 
     /**
      * Logs the the calculation of simulation statistics.
      */
-    private fun logSimulationStatisticsFarmHarvestTotal(farmId: Int, total: Int) {
+    fun logSimulationStatisticsFarmHarvestTotal(farmId: Int, total: Int) {
         log(LogLevel.IMPORTANT, "Simulation Statistics: Farm $farmId collected $total g of harvest.")
     }
 
     /**
      * Logs the the calculation of simulation statistics.
      */
-    private fun logSimulationStatisticsFarmHarvestByPlant(plantType: String, total: Int) {
+    fun logSimulationStatisticsFarmHarvestByPlant(plantType: String, total: Int) {
         log(LogLevel.IMPORTANT, "Simulation Statistics: Total amount of $plantType harvested: $total g.")
     }
 
     /**
      * Logs the the calculation of simulation statistics.
      */
-    private fun logSimulationStatisticsTotalRemainingHarvestEstimate(total: Int) {
+    fun logSimulationStatisticsTotalRemainingHarvestEstimate(total: Int) {
         log(
             LogLevel.IMPORTANT,
             "Simulation Statistics: Total harvest estimate still in fields and plantations: $total g."
