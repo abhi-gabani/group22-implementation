@@ -4,6 +4,7 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.entity.Machine
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.tile.BFS
+import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
@@ -33,7 +34,7 @@ class Farm (
         val tileClone = tiles.toList()
         for (tile in tileClone) {
             if (!tiles.contains(tile)) continue
-            val machine = chooseMachine(action, availableMachines, plantType, tile)
+            val machine = chooseMachine(action, availableMachines, plantType, tile, tick)
             machine?.performAction(
                 action,
                 // TODO plant cant be given!! do when statement in sowingAction
@@ -57,7 +58,7 @@ class Farm (
         val mainTileClone = mainTile.toList()
         for (tile in mainTileClone){
             if (!mainTile.contains(tile)) continue
-            val machine = chooseMachine(ActionType.IRRIGATING, availableMachines, null, tile)
+            val machine = chooseMachine(ActionType.IRRIGATING, availableMachines, null, tile, tick)
 
             val unionTile = mainTile.union(secondaryTile).toMutableList()
             machine?.performAction(
@@ -216,22 +217,24 @@ class Farm (
     private fun chooseMachine(action : ActionType,
                               availableMachines : MutableList<Machine>,
                               plant: PlantType?,
-                              tile : Tile) : Machine? {
+                              tile : Tile, tick: Tick) : Machine? {
+        var machineRes: Machine? = null
         for (machine in availableMachines) {
             if (machine.availableActions.contains(action) &&
-                BFS.isReachable(machine.location, tile)) {
+                BFS.isReachable(machine.location, tile) && machineRes == null) {
                 when (action) {
-                    ActionType.SOWING -> if (machine.availablePlantTypes.contains(plant) && FieldPlant.isSowTime(plant))
-
-                    ActionType.CUTTING -> if (machine.availablePlantTypes.contains(plant)) return machine
-                    ActionType.MOWING -> if (machine.availablePlantTypes.contains(plant)) return machine
-                    ActionType.WEEDING -> if (machine.availablePlantTypes.contains(plant)) return machine
-                    ActionType.HARVESTING -> TODO()
-                    ActionType.IRRIGATING -> return machine
+                    ActionType.IRRIGATING -> {machineRes = machine }
+                    ActionType.SOWING -> {if (machine.availablePlantTypes.contains(plant) &&
+                        FieldPlant.isSowingTime(plant!!, tick)) machineRes = machine }
+                    else -> {
+                         if (machine.availablePlantTypes.contains(plant) &&
+                            tile.plant?.isActionRequired(action, tile, tick) == true
+                        )  {machineRes = machine }
+                    }
                 }
             }
         }
-        return null
+        return machineRes
     }
 
     /**
