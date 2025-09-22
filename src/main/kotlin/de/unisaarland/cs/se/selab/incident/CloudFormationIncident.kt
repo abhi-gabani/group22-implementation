@@ -21,6 +21,6 @@ class CloudFormationIncident(
      */
     override fun tick(e: Environment) {
         TODO("Not yet implemented")
-        MagicGobbler.gobble(e)
+        MagicGobbler.gobble(clouds)
     }
 }

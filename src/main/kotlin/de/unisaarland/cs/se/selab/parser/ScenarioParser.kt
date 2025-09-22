@@ -84,9 +84,7 @@ class ScenarioParser(
                     break
                 }
             }
-            if (machineRef == null) {
-                throw IllegalArgumentException("Machine with id $machineId not found in any farm")
-            }
+            require(machineRef != null)
         }
         val props = BasicIncidentProperties(id, duration, tick, location, radius)
         return when (type.value) {

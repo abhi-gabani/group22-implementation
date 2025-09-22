@@ -97,11 +97,10 @@ object BFS {
         while (q.isNotEmpty()) {
             val u = q.removeFirst()
             for (v in u.getNeighbours()) {
-                if (v !in visited) {
-                    if (condition(v)) return v
-                    visited.add(v)
-                    q.addLast(v)
-                }
+                if (v in visited) continue
+                if (condition(v)) return v
+                visited.add(v)
+                q.addLast(v)
             }
         }
         return null
