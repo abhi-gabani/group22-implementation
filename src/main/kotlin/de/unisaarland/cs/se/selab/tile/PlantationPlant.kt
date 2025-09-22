@@ -35,7 +35,6 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
             // if currentTick == lastCuttingTick then we missed the cutting
             if (currentTick == lastCuttingTick) {
                 this.harvestPerTile /= 2 // apply 50% damage
-                lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
         }
@@ -58,7 +57,6 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
             // if we didn't do cutting this tick even though we had to
             if (lastMow != null && currentTick != lastMow) {
                 this.harvestPerTile = (this.harvestPerTile * C09).toLong() // apply 10% damage
-                lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
         }
@@ -77,7 +75,6 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         val bearAttackTime = this.lastAnimalAttack.currentTick
         if (currentTick == bearAttackTime) {
             this.harvestPerTile = (this.harvestPerTile * C09).toLong()
-            lastEstimateHarvestChange = tick
         }
     }
 
