@@ -6,9 +6,6 @@ import de.unisaarland.cs.se.selab.logger.Logger
 const val WEEDING_FACTOR = 0.9
 const val SOWING_FACTOR1 = 0.8
 const val SOWING_FACTOR2 = 0.64
-const val C08 = 0.8
-const val C3 = 3
-const val C9 = 9
 
 abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     abstract var sowingWeeks: List<Int>
@@ -98,41 +95,39 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
 
     companion object {
         fun isSowingTime(plantType: PlantType, tick: Tick): Boolean {
+            var isSowingTime = false
             when (plantType) {
                 PlantType.WHEAT -> {
                     val wheat = Wheat()
                     val currentTick = tick.currentYearTick
                     if (currentTick >= wheat.sowingWeeks.min() && currentTick <= wheat.sowingWeeks.max() + 2) {
-                        return true
+                        isSowingTime = true
                     }
-                    return false
                 }
                 PlantType.POTATO -> {
                     val potato = Potato()
                     val currentTick = tick.currentYearTick
                     if (currentTick >= potato.sowingWeeks.min() && currentTick <= potato.sowingWeeks.max() + 2) {
-                        return true
+                        isSowingTime = true
                     }
-                    return false
                 }
                 PlantType.OAT -> {
                     val oat = Oat()
                     val currentTick = tick.currentYearTick
                     if (currentTick >= oat.sowingWeeks.min() && currentTick <= oat.sowingWeeks.max() + 2) {
-                        return true
+                        isSowingTime = true
                     }
-                    return false
                 }
                 PlantType.PUMPKIN -> {
                     val pumpkin = Pumpkin()
                     val currentTick = tick.currentYearTick
-                    if (currentTick >= pumpkin.sowingWeeks.min() && currentTick <= pumpkin.sowingWeeks.max() + 2) return true
-                    return false
+                    if (currentTick >= pumpkin.sowingWeeks.min() && currentTick <= pumpkin.sowingWeeks.max() + 2) {
+                        isSowingTime = true
+                    }
                 }
-                else -> {
-                    return false
-                }
+                else -> {}
             }
+            return isSowingTime
         }
     }
 }

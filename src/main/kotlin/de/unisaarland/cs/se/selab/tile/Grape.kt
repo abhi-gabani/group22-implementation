@@ -27,7 +27,7 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
         val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
         if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
             if (currentTick >= harvestWeeks.max() && currentTick <= harvestWeeks.max() + 2) {
-                this.harvestPerTile = (this.harvestPerTile * 0.95).toLong()
+                this.harvestPerTile = (this.harvestPerTile * C095).toLong()
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }

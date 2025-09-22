@@ -28,7 +28,7 @@ class Cherry : PlantationPlant(PlantType.CHERRY) {
         val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
         if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
             if (currentTick == harvestWeeks.max()) {
-                this.harvestPerTile = (this.harvestPerTile * 0.3).toLong()
+                this.harvestPerTile = (this.harvestPerTile * C03).toLong()
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }

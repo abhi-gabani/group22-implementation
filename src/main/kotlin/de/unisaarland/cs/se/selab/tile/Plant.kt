@@ -5,6 +5,11 @@ import kotlin.math.pow
 const val C25 = 25
 const val C50 = 50
 const val C100 = 100
+const val C03 = 0.3
+const val C08 = 0.8
+const val C095 = 0.95
+const val C3 = 3
+const val C9 = 9
 
 abstract class Plant(val plantType: PlantType) {
     var moistureRequired = 0
@@ -25,7 +30,7 @@ abstract class Plant(val plantType: PlantType) {
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
         var estimateChanged = false
         if (moistureLevel <= moistureRequired - C100) {
-            harvestPerTile -= (C50 * ((moistureLevel - moistureRequired) / C100))
+            harvestPerTile -= C50 * ((moistureLevel - moistureRequired) / C100)
             estimateChanged = true
         }
         return estimateChanged
