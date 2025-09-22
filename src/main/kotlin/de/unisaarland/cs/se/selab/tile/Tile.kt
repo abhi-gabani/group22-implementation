@@ -6,7 +6,7 @@ import kotlin.math.min
 /**
  * Abstract class for Tile, has basic functions for simulation
  */
-class Tile(
+open class Tile(
     val basicProperties: BasicTileProperties,
     var airflow: Direction?,
     val capacity: Int?,
