@@ -3,7 +3,7 @@ package de.unisaarland.cs.se.selab.logger
 /**
  * log functions set 2, after dividing og Logger class
  */
-open class Logger2: Logger3() {
+open class Logger2 : Logger3() {
 
     /**
      * Logs the union of two clouds.
@@ -18,9 +18,8 @@ open class Logger2: Logger3() {
     ) {
         log(
             LogLevel.IMPORTANT,
-            "Cloud Union: " +
-                    "Clouds $cloudIDFromTile and $cloudIDMovingToTile united to cloud " +
-                    "$cloudIDNew with $amountOfWater L water and duration $duration on tile $tileId."
+            "Cloud Union: " + "Clouds $cloudIDFromTile and $cloudIDMovingToTile united to cloud " +
+                "$cloudIDNew with $amountOfWater L water and duration $duration on tile $tileId."
         )
     }
 
@@ -45,7 +44,7 @@ open class Logger2: Logger3() {
         log(
             LogLevel.DEBUG,
             "Cloud Position: " +
-                    "Cloud $cloudId is on tile $tileId, where the amount of sunlight is $sunLight."
+                "Cloud $cloudId is on tile $tileId, where the amount of sunlight is $sunLight."
         )
     }
 
@@ -63,8 +62,8 @@ open class Logger2: Logger3() {
         log(
             LogLevel.DEBUG,
             "Farm: Farm " +
-                    "$farmId has the following active sowing plans it intends to pursue in this " +
-                    "tick: ${planId.joinToString(", ")}."
+                "$farmId has the following active sowing plans it intends to pursue in this " +
+                "tick: ${planId.joinToString(", ")}."
         )
     }
 
@@ -82,7 +81,7 @@ open class Logger2: Logger3() {
         log(
             LogLevel.IMPORTANT,
             "Farm Sowing: " +
-                    "Machine $machineId has sowed $plantType according to sowing plan $planId."
+                "Machine $machineId has sowed $plantType according to sowing plan $planId."
         )
     }
 

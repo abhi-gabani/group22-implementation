@@ -1,13 +1,11 @@
 package de.unisaarland.cs.se.selab.logger
 
-import de.unisaarland.cs.se.selab.MagicGobbler
-import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.Tick
 
 /**
  * A singleton logger class for logging messages with different severity levels.
  */
-class Logger: Logger1(){
+class Logger : Logger1() {
 
     /**
      * Get the singleton instance of the Logger.
@@ -107,8 +105,4 @@ class Logger: Logger1(){
     fun logCloudSunlightChange(cloudStartingTileId: Int, newSunlight: Int) {
         log(LogLevel.DEBUG, "Cloud Movement: On tile $cloudStartingTileId, the amount of sunlight is $newSunlight.")
     }
-
-
-
-
 }

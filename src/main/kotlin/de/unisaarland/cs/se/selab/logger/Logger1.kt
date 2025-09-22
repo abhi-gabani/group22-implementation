@@ -33,7 +33,7 @@ open class Logger1 : Logger2() {
         log(
             LogLevel.IMPORTANT,
             "Incident: Incident $incidentId of " +
-                    "type $incidentName happened and affected tiles ${affectedTiles.joinToString(", ")}."
+                "type $incidentName happened and affected tiles ${affectedTiles.joinToString(", ")}."
         )
     }
 
@@ -44,7 +44,7 @@ open class Logger1 : Logger2() {
         log(
             LogLevel.DEBUG,
             "Harvest Estimate:" +
-                    " Required actions on tile $tileId were not performed: ${missing.joinToString(", ")}."
+                " Required actions on tile $tileId were not performed: ${missing.joinToString(", ")}."
         )
     }
 
@@ -55,7 +55,7 @@ open class Logger1 : Logger2() {
         log(
             LogLevel.INFO,
             "Harvest Estimate:" +
-                    " Harvest estimate on tile $tileId changed to $newEstimate g of $plantType."
+                " Harvest estimate on tile $tileId changed to $newEstimate g of $plantType."
         )
     }
 
