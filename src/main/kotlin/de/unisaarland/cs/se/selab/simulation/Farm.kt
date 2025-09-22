@@ -251,12 +251,9 @@ class Farm(
             when (action) {
                 ActionType.IRRIGATING -> true
                 ActionType.SOWING ->
-                    plant != null &&
-                            plant in m.availablePlantTypes &&
-                            FieldPlant.isSowingTime(plant, tick)
+                    plant != null && plant in m.availablePlantTypes && FieldPlant.isSowingTime(plant, tick)
                 else ->
-                    plant in m.availablePlantTypes &&
-                            tile.plant?.isActionRequired(action, tile, tick) == true
+                    plant in m.availablePlantTypes && tile.plant?.isActionRequired(action, tile, tick) == true
             }
         }
 
