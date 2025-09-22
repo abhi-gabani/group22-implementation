@@ -145,7 +145,8 @@ class Logger {
         tileId: Int
     ) {
         log(
-            LogLevel.IMPORTANT, "Cloud Union: " +
+            LogLevel.IMPORTANT,
+            "Cloud Union: " +
                     "Clouds $cloudIDFromTile and $cloudIDMovingToTile united to cloud " +
                     "$cloudIDNew with $amountOfWater L water and duration $duration on tile $tileId."
         )
