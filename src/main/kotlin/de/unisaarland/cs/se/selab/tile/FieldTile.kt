@@ -16,6 +16,7 @@ class FieldTile(
 ) {
     var fallowUntilTick: Tick = Tick(0, 0, 0)
 
+    // TODO add isSowTime
     fun canSow(tick: Tick): Boolean {
         return fallowUntilTick.simulationTick <= tick.simulationTick && plant == null
     }

@@ -4,14 +4,14 @@ import kotlin.math.max
 import kotlin.math.min
 
 abstract class Tile(
-    val id: Int,
-    val coordinate: Coordinate,
+    val basicProperties: BasicTileProperties,
     var airflow: Direction?,
     val capacity: Int?,
     var plant: Plant?,
-    val shape: TileShape,
     val hasShed: Boolean,
 ) {
+    val id = basicProperties.id
+    val coordinate = basicProperties.coordinate
     var neighbours: HashMap<Direction, Tile> = HashMap()
     var moisture: Int? = capacity
     var sunlight: Int? = null
