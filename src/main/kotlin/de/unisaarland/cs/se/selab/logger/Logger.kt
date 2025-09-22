@@ -6,9 +6,7 @@ import de.unisaarland.cs.se.selab.tile.Tick
 /**
  * A singleton logger class for logging messages with different severity levels.
  */
-class Logger {
-    private var logLevel: LogLevel = LogLevel.DEBUG
-    private var output = java.io.PrintWriter(System.out, true)
+class Logger: Logger1(){
 
     /**
      * Get the singleton instance of the Logger.
@@ -28,34 +26,10 @@ class Logger {
     }
 
     /**
-     * Sets the log level for the logger.
-     */
-    fun setLogLevel(level: LogLevel) {
-        this.logLevel = level
-    }
-
-    /**
-     * Sets the output destination for the logger.
-     */
-    fun setOutput(pw: java.io.PrintWriter) {
-        this.output = pw
-    }
-
-    /**
      * Displays the collected statistics at the end of the simulation.
      */
-    fun displayStatistics(e: Environment) {
+    fun displayStatistics() {
         throw NotImplementedError("Method not implemented yet")
-    }
-
-    /**
-     * Logs a message if its level is at or above the current log level.
-     */
-    private fun log(level: LogLevel, message: String) {
-        val levels = listOf(LogLevel.DEBUG, LogLevel.INFO, LogLevel.IMPORTANT)
-        if (levels.indexOf(level) >= levels.indexOf(this.logLevel)) {
-            output.println("[${level.name}] $message")
-        }
     }
 
     /**
@@ -133,183 +107,7 @@ class Logger {
         log(LogLevel.DEBUG, "Cloud Movement: On tile $cloudStartingTileId, the amount of sunlight is $newSunlight.")
     }
 
-    /**
-     * Logs the union of two clouds.
-     */
-    fun logCloudUnion(
-        cloudIDFromTile: Int,
-        cloudIDMovingToTile: Int,
-        cloudIDNew: Int,
-        amountOfWater: Int,
-        duration: Int,
-        tileId: Int
-    ) {
-        log(
-            LogLevel.IMPORTANT,
-            "Cloud Union: " +
-                "Clouds $cloudIDFromTile and $cloudIDMovingToTile united to cloud " +
-                "$cloudIDNew with $amountOfWater L water and duration $duration on tile $tileId."
-        )
-    }
 
-    /**
-     * Logs the dissipation of a cloud.
-     */
-    fun logCloudStuckDissipated(cloudId: Int, tileId: Int) {
-        log(LogLevel.INFO, "Cloud Dissipation: Cloud $cloudId got stuck on tile $tileId.")
-    }
 
-    /**
-     * Logs the dissipation of a cloud.
-     */
-    fun logCloudDurationDissipated(cloudId: Int, tileId: Int) {
-        log(LogLevel.INFO, "Cloud Dissipation: Cloud $cloudId dissipates on tile $tileId.")
-    }
 
-    /**
-     * Logs the position of a cloud.
-     */
-    fun logCloudPosition(cloudId: Int, tileId: Int, sunLight: Int) {
-        log(
-            LogLevel.DEBUG,
-            "Cloud Position: " +
-                "Cloud $cloudId is on tile $tileId, where the amount of sunlight is $sunLight."
-        )
-    }
-
-    /**
-     * Logs the start of farm actions.
-     */
-    fun logFarmActionStarted(farmId: Int) {
-        log(LogLevel.IMPORTANT, "Farm: Farm $farmId started its actions.")
-    }
-
-    /**
-     * Logs the sowing plans of a farm.
-     */
-    fun logFarmSowingPlans(farmId: Int, planId: List<Int>) {
-        log(
-            LogLevel.DEBUG,
-            "Farm: Farm " +
-                "$farmId has the following active sowing plans it intends to pursue in this " +
-                "tick: ${planId.joinToString(", ")}."
-        )
-    }
-
-    /**
-     * Logs the actions of a farm machine.
-     */
-    fun logFarmMachineAction(machineId: Int, action: String, tileId: Int, duration: Int) {
-        log(LogLevel.IMPORTANT, "Farm Action: Machine $machineId performs $action on tile $tileId for $duration days.")
-    }
-
-    /**
-     * Logs the sowing action of a farm machine.
-     */
-    fun logFarmMachineSowed(machineId: Int, plantType: String, planId: Int) {
-        log(
-            LogLevel.IMPORTANT,
-            "Farm Sowing: " +
-                "Machine $machineId has sowed $plantType according to sowing plan $planId."
-        )
-    }
-
-    /**
-     * Logs the fertilizing action of a farm machine.
-     */
-    fun logFarmMachineHarvested(machineId: Int, amount: Int, plantType: String) {
-        log(LogLevel.IMPORTANT, "Farm Harvest: Machine $machineId has collected $amount g of $plantType harvest.")
-    }
-
-    /**
-     * Logs the fertilizing action of a farm machine.
-     */
-    fun logFarmMachineReturnToShed(machineId: Int, shedTileId: Int) {
-        log(LogLevel.IMPORTANT, "Farm Machine: Machine $machineId is finished and returns to the shed at $shedTileId.")
-    }
-
-    /**
-     * Logs the failure of a farm machine to return to the shed.
-     */
-    fun logFarmMachineFailedToReturnToShed(machineId: Int) {
-        log(LogLevel.IMPORTANT, "Farm Machine: Machine $machineId is finished but failed to return.")
-    }
-
-    /**
-     * Logs the unloading of harvest by a farm machine.
-     */
-    fun logFarmMachineUnloadedHarvest(machineId: Int, amount: Int, plantType: String) {
-        log(LogLevel.IMPORTANT, "Farm Machine: Machine $machineId unloads $amount g of $plantType harvest in the shed.")
-    }
-
-    /**
-     * Farm finished its actions.
-     */
-    fun logFarmActionEnded(farmId: Int) {
-        log(LogLevel.IMPORTANT, "Farm: Farm $farmId finished its actions.")
-    }
-
-    /**
-     * Logs an incident being triggered.
-     */
-    fun logIncidentTriggered(incidentId: Int, incidentName: String, affectedTiles: List<Int>) {
-        log(
-            LogLevel.IMPORTANT,
-            "Incident: Incident $incidentId of " +
-                "type $incidentName happened and affected tiles ${affectedTiles.joinToString(", ")}."
-        )
-    }
-
-    /**
-     * Logs required actions not performed on a tile.
-     */
-    fun logRequiredActionsNotPerformed(tileId: Int, missing: Set<String>) {
-        log(
-            LogLevel.DEBUG,
-            "Harvest Estimate:" +
-                " Required actions on tile $tileId were not performed: ${missing.joinToString(", ")}."
-        )
-    }
-
-    /**
-     * Logs a change in the harvest estimate of a tile.
-     */
-    fun logHarvestEstimateChanged(tileId: Int, plantType: String, newEstimate: Int) {
-        log(
-            LogLevel.INFO,
-            "Harvest Estimate:" +
-                " Harvest estimate on tile $tileId changed to $newEstimate g of $plantType."
-        )
-    }
-
-    /**
-     * Logs the calculation of simulation statistics.
-     */
-    fun logSimulationStatisticsStart() {
-        log(LogLevel.IMPORTANT, "Simulation Info: Simulation statistics are calculated.")
-    }
-
-    /**
-     * Logs the the calculation of simulation statistics.
-     */
-    fun logSimulationStatisticsFarmHarvestTotal(farmId: Int, total: Int) {
-        log(LogLevel.IMPORTANT, "Simulation Statistics: Farm $farmId collected $total g of harvest.")
-    }
-
-    /**
-     * Logs the the calculation of simulation statistics.
-     */
-    fun logSimulationStatisticsFarmHarvestByPlant(plantType: String, total: Int) {
-        log(LogLevel.IMPORTANT, "Simulation Statistics: Total amount of $plantType harvested: $total g.")
-    }
-
-    /**
-     * Logs the the calculation of simulation statistics.
-     */
-    fun logSimulationStatisticsTotalRemainingHarvestEstimate(total: Int) {
-        log(
-            LogLevel.IMPORTANT,
-            "Simulation Statistics: Total harvest estimate still in fields and plantations: $total g."
-        )
-    }
 }

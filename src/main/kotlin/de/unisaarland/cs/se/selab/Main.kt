@@ -124,13 +124,13 @@ fun main(args: Array<String>) {
 
     // Configure the logger.
     LogLevel.valueOf(logLevel).let { level ->
-        Logger.getInstance().setLogLevel(level)
+        Logger.getInstance().logLevel = level
     }
 
     // Create print-writer for path
     if (outPath != null && outPath != "stdout") {
         val pw = java.io.PrintWriter(java.io.File(outPath))
-        Logger.getInstance().setOutput(pw)
+        Logger.getInstance().output = pw
     }
 
     val env = Environment()
