@@ -121,9 +121,6 @@ object BFS {
     ): Boolean {
         if (start == goal) return true
 
-        val visited = mutableSetOf<Tile>().apply { add(start) }
-        val q = ArrayDeque<Tile>().apply { addLast(start) }
-
         val visited = hashSetOf(start)
         val q = ArrayDeque<Tile>().apply { add(start) }
 
