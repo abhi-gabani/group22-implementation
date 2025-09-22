@@ -54,8 +54,10 @@ class Farm(
     }
 
     private fun moveMachineIrrigation(
-        tick: Tick, availableMachines: MutableList<Machine>,
-        mainTile: MutableList<Tile>, secondaryTile: MutableList<Tile>
+        tick: Tick,
+        availableMachines: MutableList<Machine>,
+        mainTile: MutableList<Tile>,
+        secondaryTile: MutableList<Tile>
     ) {
         val mainTileClone = mainTile.toList()
         for (tile in mainTileClone) {
@@ -233,7 +235,8 @@ class Farm(
         action: ActionType,
         availableMachines: MutableList<Machine>,
         plant: PlantType?,
-        tile: Tile, tick: Tick
+        tile: Tile,
+        tick: Tick
     ): Machine? {
         var machineRes: Machine? = null
         for (machine in availableMachines) {
