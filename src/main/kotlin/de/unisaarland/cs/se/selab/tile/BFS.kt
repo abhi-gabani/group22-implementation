@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.tile
 
+import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.simulation.Farm
 
 /**
@@ -56,6 +57,7 @@ class BFS {
             result.add(center)
             var currentLayer = neighbours.toMutableList()
             for (r in 1..radius) {
+                MagicGobbler.gobble(r)
                 val nextLayer = mutableListOf<Tile>()
                 for (tile in currentLayer) {
                     if (tile !in result) {
