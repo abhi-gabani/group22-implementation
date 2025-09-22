@@ -9,10 +9,11 @@ import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
 const val LAST_TICK = 24
+
 /**
  * The environment contains all the tiles, farms, clouds, incidents and the current tick of the simulation
  */
-class Environment: EnvironmentHandler() {
+class Environment : EnvironmentHandler() {
     override val tiles: MutableMap<Coordinate, Tile> = HashMap()
     override val farms: MutableList<Farm> = ArrayList()
     override val clouds: MutableList<Cloud> = ArrayList()
@@ -34,7 +35,7 @@ class Environment: EnvironmentHandler() {
         tick = Tick(tick.simulationTick + 1, tick.currentTick + 1, yearTick)
     }
 
-     /**
+    /**
      * return the farm by a given id if exists otherwise null
      * @param: farmId
      * return: Farm?

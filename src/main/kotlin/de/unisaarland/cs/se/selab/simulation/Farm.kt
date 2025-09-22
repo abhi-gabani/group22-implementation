@@ -54,8 +54,10 @@ class Farm(
     }
 
     private fun moveMachineIrrigation(
-        tick: Tick, availableMachines: MutableList<Machine>,
-        mainTile: MutableList<Tile>, secondaryTile: MutableList<Tile>
+        tick: Tick,
+        availableMachines: MutableList<Machine>,
+        mainTile: MutableList<Tile>,
+        secondaryTile: MutableList<Tile>
     ) {
         val mainTileClone = mainTile.toList()
         for (tile in mainTileClone) {
@@ -181,7 +183,8 @@ class Farm(
         val availableSowingPlans = consideredSowingPlans.filter { it.simulationTick <= tick.simulationTick }
         // sort the plans first by their tick and then by their id
         val sortedSowingPlans = availableSowingPlans.sortedWith(
-            compareBy<SowingPlan> { it.simulationTick }.thenBy { it.id })
+            compareBy<SowingPlan> { it.simulationTick }.thenBy { it.id }
+        )
         return sortedSowingPlans.toMutableList()
     }
 
