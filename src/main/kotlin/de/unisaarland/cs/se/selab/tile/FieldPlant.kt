@@ -92,4 +92,42 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     fun weedingApplied(tick: Tick) {
         this.lastActionTick[ActionType.WEEDING] = tick.currentTick
     }
+
+    companion object {
+        fun isSowingTime(plantType: PlantType, tick: Tick): Boolean {
+            var isSowingTime = false
+            when (plantType) {
+                PlantType.WHEAT -> {
+                    val wheat = Wheat()
+                    val currentTick = tick.currentYearTick
+                    if (currentTick >= wheat.sowingWeeks.min() && currentTick <= wheat.sowingWeeks.max() + 2) {
+                        isSowingTime = true
+                    }
+                }
+                PlantType.POTATO -> {
+                    val potato = Potato()
+                    val currentTick = tick.currentYearTick
+                    if (currentTick >= potato.sowingWeeks.min() && currentTick <= potato.sowingWeeks.max() + 2) {
+                        isSowingTime = true
+                    }
+                }
+                PlantType.OAT -> {
+                    val oat = Oat()
+                    val currentTick = tick.currentYearTick
+                    if (currentTick >= oat.sowingWeeks.min() && currentTick <= oat.sowingWeeks.max() + 2) {
+                        isSowingTime = true
+                    }
+                }
+                PlantType.PUMPKIN -> {
+                    val pumpkin = Pumpkin()
+                    val currentTick = tick.currentYearTick
+                    if (currentTick >= pumpkin.sowingWeeks.min() && currentTick <= pumpkin.sowingWeeks.max() + 2) {
+                        isSowingTime = true
+                    }
+                }
+                else -> {}
+            }
+            return isSowingTime
+        }
+    }
 }

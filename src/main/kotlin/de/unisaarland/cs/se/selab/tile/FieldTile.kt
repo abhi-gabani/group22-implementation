@@ -1,6 +1,5 @@
 package de.unisaarland.cs.se.selab.tile
 
-
 class FieldTile(
     b: BasicTileProperties,
     val possiblePlants: Set<PlantType>,

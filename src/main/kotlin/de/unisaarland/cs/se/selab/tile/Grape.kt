@@ -4,26 +4,74 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Grape : PlantationPlant(PlantType.GRAPE) {
     override var cuttingWeeks: List<Int> = listOf(
-        Month.JULY.secondTick, Month.AUGUST.firstTick,
+        Month.JULY.secondTick,
+        Month.AUGUST.firstTick,
         Month.AUGUST.secondTick
     )
-    override var mowingWeeks: List<Int> = listOf(Month.APRIL.firstTick, Month.JULY.firstTick)
-    override var bloomingWeeks: List<Int> = listOf(Month.JUNE.secondTick, Month.JULY.firstTick)
-    override var harvestWeeks: List<Int> = listOf(Month.SEPTEMBER.firstTick)
+    override var mowingWeeks: List<Int> = listOf(
+        Month.APRIL.firstTick,
+        Month.JULY.firstTick
+    )
+    override var bloomingWeeks: List<Int> = listOf(
+        Month.JUNE.secondTick,
+        Month.JULY.firstTick
+    )
+    override var harvestWeeks: List<Int> = listOf(
+        Month.SEPTEMBER.firstTick
+    )
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
-        TODO("Not yet implemented")
+        var estimateChanged = false
+        val currentTick = tick.currentTick
+
+        // if it is not a current tick, a damage should not be applied
+        val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
+        if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
+            if (currentTick >= harvestWeeks.max() && currentTick <= harvestWeeks.max() + 2) {
+                this.harvestPerTile = (this.harvestPerTile * C095).toLong()
+                lastEstimateHarvestChange = tick
+                estimateChanged = true
+            }
+            if (currentTick == harvestWeeks.max() + 3) {
+                this.harvestPerTile = 0
+                lastEstimateHarvestChange = tick
+                estimateChanged = true
+            }
+        }
+        return estimateChanged
     }
 
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
-        TODO("Not yet implemented")
-    }
-
-    override fun reset(tick: Tick) {
-        TODO("Not yet implemented")
+        var actionRequired = false
+        val currentTick = tick.currentTick
+        if (action == ActionType.CUTTING) {
+            if (cuttingWeeks.contains(currentTick)) {
+                actionRequired = true
+            }
+        }
+        if (action == ActionType.MOWING) {
+            if (mowingWeeks.contains(currentTick)) {
+                actionRequired = true
+            }
+        }
+        if (action == ActionType.HARVESTING) {
+            if (currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 3) {
+                actionRequired = true
+            }
+        }
+        if (action == ActionType.IRRIGATING) {
+            val plant = parentTile?.plant
+            if (plant != null && parentTile.moisture!! < plant.moistureRequired) {
+                actionRequired = true
+            }
+        }
+        return actionRequired
     }
 
     override fun applyAnimalAttackDamage(tick: Tick) {
         super.applyAnimalAttackDamage(tick)
     }
 
+    override fun reset(tick: Tick) {
+        TODO("Not yet implemented")
+    }
 }
