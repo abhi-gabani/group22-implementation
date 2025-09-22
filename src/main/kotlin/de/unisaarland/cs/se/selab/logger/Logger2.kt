@@ -1,5 +1,8 @@
 package de.unisaarland.cs.se.selab.logger
 
+/**
+ * log functions set 2, after dividing og Logger class
+ */
 open class Logger2: Logger3() {
 
     /**
