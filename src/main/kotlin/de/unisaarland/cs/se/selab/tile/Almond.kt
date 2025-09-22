@@ -3,26 +3,34 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 
 class Almond : PlantationPlant(PlantType.ALMOND) {
-    override var cuttingWeeks: List<Int> = listOf(Month.NOVEMBER.firstTick,
-        Month.NOVEMBER.secondTick, Month.FEBRUARY.firstTick, Month.FEBRUARY.secondTick)
-    override var mowingWeeks: List<Int> = listOf(Month.JULY.firstTick, Month.SEPTEMBER.firstTick,
-        Month.SEPTEMBER.secondTick)
-    override var bloomingWeeks: List<Int> = listOf(Month.FEBRUARY.secondTick, Month.MARCH.firstTick)
-    override var harvestWeeks: List<Int> = listOf(Month.AUGUST.secondTick, Month.SEPTEMBER.firstTick,
-        Month.SEPTEMBER.secondTick, Month.OCTOBER.firstTick)
+    override var cuttingWeeks: List<Int> = listOf(
+        Month.NOVEMBER.firstTick,
+        Month.NOVEMBER.secondTick, Month.FEBRUARY.firstTick, Month.FEBRUARY.secondTick
+    )
+    override var mowingWeeks: List<Int> = listOf(
+        Month.JULY.firstTick, Month.SEPTEMBER.firstTick,
+        Month.SEPTEMBER.secondTick
+    )
+    override var bloomingWeeks: List<Int> = listOf(
+        Month.FEBRUARY.secondTick, Month.MARCH.firstTick
+    )
+    override var harvestWeeks: List<Int> = listOf(
+        Month.AUGUST.secondTick, Month.SEPTEMBER.firstTick,
+        Month.SEPTEMBER.secondTick, Month.OCTOBER.firstTick
+    )
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick
 
         // if it is not a current tick, a damage should not be applied
         val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
-        if(lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
-            if(currentTick == harvestWeeks.max()) {
+        if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
+            if (currentTick == harvestWeeks.max()) {
                 this.harvestPerTile = (this.harvestPerTile * 0.9).toLong()
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
-            if(currentTick == harvestWeeks.max() + 1) {
+            if (currentTick == harvestWeeks.max() + 1) {
                 this.harvestPerTile = 0
                 lastEstimateHarvestChange = tick
                 estimateChanged = true
@@ -34,24 +42,24 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         var actionRequired = false
         val currentTick = tick.currentTick
-        if(action == ActionType.CUTTING) {
-            if(cuttingWeeks.contains(currentTick)) {
+        if (action == ActionType.CUTTING) {
+            if (cuttingWeeks.contains(currentTick)) {
                 actionRequired = true
             }
         }
-        if(action == ActionType.MOWING) {
-            if(mowingWeeks.contains(currentTick)) {
+        if (action == ActionType.MOWING) {
+            if (mowingWeeks.contains(currentTick)) {
                 actionRequired = true
             }
         }
-        if(action == ActionType.HARVESTING) {
-            if(currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 1) {
+        if (action == ActionType.HARVESTING) {
+            if (currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 1) {
                 actionRequired = true
             }
         }
-        if(action == ActionType.IRRIGATING) {
+        if (action == ActionType.IRRIGATING) {
             val plant = parentTile?.plant
-            if(plant != null && parentTile.moisture!! < plant.moistureRequired) {
+            if (plant != null && parentTile.moisture!! < plant.moistureRequired) {
                 actionRequired = true
             }
         }
