@@ -1,5 +1,8 @@
 package de.unisaarland.cs.se.selab.tile
 
+/**
+ * plant types
+ */
 enum class PlantType {
     POTATO,
     WHEAT,

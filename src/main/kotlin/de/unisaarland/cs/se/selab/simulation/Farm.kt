@@ -14,6 +14,9 @@ import kotlin.comparisons.compareBy
 
 const val WEEKDAYS = 14
 
+/**
+ * farm logic
+ */
 class Farm(
     val id: Int,
 ) : FarmHandler() {

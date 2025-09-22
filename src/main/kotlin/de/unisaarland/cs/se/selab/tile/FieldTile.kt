@@ -1,5 +1,8 @@
 package de.unisaarland.cs.se.selab.tile
 
+/**
+ * field tile logic
+ */
 class FieldTile(
     b: BasicTileProperties,
     val possiblePlants: Set<PlantType>,
@@ -15,7 +18,9 @@ class FieldTile(
 ) {
     var fallowUntilTick: Tick = Tick(0, 0, 0)
 
-    // TODO add isSowTime
+    /**
+     * return true if the field is fallow enough and no plant there
+     */
     fun canSow(tick: Tick): Boolean {
         return fallowUntilTick.simulationTick <= tick.simulationTick && plant == null
     }
