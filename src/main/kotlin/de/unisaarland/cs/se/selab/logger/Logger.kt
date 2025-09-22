@@ -205,7 +205,8 @@ class Logger {
      */
     fun logFarmMachineSowed(machineId: Int, plantType: String, planId: Int) {
         log(
-            LogLevel.IMPORTANT, "Farm Sowing: " +
+            LogLevel.IMPORTANT,
+            "Farm Sowing: " +
                     "Machine $machineId has sowed $plantType according to sowing plan $planId."
         )
     }
@@ -250,7 +251,8 @@ class Logger {
      */
     fun logIncidentTriggered(incidentId: Int, incidentName: String, affectedTiles: List<Int>) {
         log(
-            LogLevel.IMPORTANT, "Incident: Incident $incidentId of " +
+            LogLevel.IMPORTANT,
+            "Incident: Incident $incidentId of " +
                 "type $incidentName happened and affected tiles ${affectedTiles.joinToString(", ")}."
         )
     }
@@ -270,7 +272,8 @@ class Logger {
      */
     fun logHarvestEstimateChanged(tileId: Int, plantType: String, newEstimate: Int) {
         log(
-            LogLevel.INFO, "Harvest Estimate:" +
+            LogLevel.INFO,
+            "Harvest Estimate:" +
                 " Harvest estimate on tile $tileId changed to $newEstimate g of $plantType."
         )
     }
