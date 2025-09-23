@@ -1,0 +1,21 @@
+{
+  "clouds": [
+    {
+      "id": 7,
+      "location": 7,
+      "duration": -1,
+      "amount": 300
+    }
+  ],
+  "incidents": [
+    {
+      "id": 3,
+      "type": "CLOUD_CREATION",
+      "tick": 143,
+      "duration": -1,
+      "location": 7,
+      "radius": 0,
+      "amount": 400
+    }
+  ]
+}
