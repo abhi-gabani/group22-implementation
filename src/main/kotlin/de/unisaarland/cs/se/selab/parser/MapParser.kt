@@ -41,10 +41,10 @@ val DELTAS_OCTAGON = listOf(
 )
 
 val DELTAS_SQUARE = listOf(
-    Pair(-1, -1) to Direction.DEG_225,
-    Pair(-1, 1) to Direction.DEG_135,
-    Pair(1, -1) to Direction.DEG_315,
-    Pair(1, 1) to Direction.DEG_45
+    Pair(-1, -1) to Direction.DEG_315,
+    Pair(-1, 1) to Direction.DEG_225,
+    Pair(1, -1) to Direction.DEG_45,
+    Pair(1, 1) to Direction.DEG_135
 )
 
 /**a*/
