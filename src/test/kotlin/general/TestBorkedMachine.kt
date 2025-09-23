@@ -9,18 +9,17 @@ import de.unisaarland.cs.se.selab.simulation.Farm
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.Tick
-import java.io.PrintWriter
-import java.io.StringWriter
-import kotlin.test.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
+import java.io.PrintWriter
+import java.io.StringWriter
+import kotlin.test.assertTrue
 
 class TestBorkedMachine {
-
     private lateinit var machine: Machine
     private lateinit var farm: Farm
     private lateinit var env: Environment
