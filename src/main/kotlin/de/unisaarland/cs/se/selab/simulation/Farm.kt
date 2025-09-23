@@ -6,6 +6,7 @@ import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.FieldTile
+import de.unisaarland.cs.se.selab.tile.Month
 import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
@@ -36,9 +37,14 @@ class Farm(
         plantType: PlantType?
     ): Machine? {
         val tileClone = tiles.toList()
+
+        if (tick.currentYearTick == Month.JUNE.firstTick) {
+            this
+        }
+
         for (tile in tileClone) {
             if (!tiles.contains(tile)) continue
-            val machine = chooseMachine(action, availableMachines, plantType, tile, tick)
+            val machine = chooseMachine(action, availableMachines, plantType ?: tile.plant?.plantType, tile, tick)
             machine?.performAction(
                 action,
                 // plantType is needed instead
@@ -129,6 +135,10 @@ class Farm(
         chooseMachineAndPerform(e.tick, availableMachines, harvestingPlantationTile, ActionType.HARVESTING, null)
 
         val harvestingFieldTile = getActionFieldTiles(ActionType.HARVESTING, e.tick)
+        if (e.tick.currentYearTick == Month.JUNE.firstTick) {
+            this
+        }
+
         chooseMachineAndPerform(e.tick, availableMachines, harvestingFieldTile, ActionType.HARVESTING, null)
 
         val cuttingTiles = getActionPlantationTiles(ActionType.CUTTING, e.tick)
@@ -143,6 +153,7 @@ class Farm(
         for (machine in availableMachines) {
             val machineSingleList = mutableListOf(machine)
 
+            // TODO dont irrigate if some other action is performed
             val irrigatingFieldTiles = getActionFieldTiles(ActionType.IRRIGATING, e.tick)
             val irrigationPlantationTile = getActionPlantationTiles(ActionType.IRRIGATING, e.tick)
             moveMachineIrrigation(
@@ -181,7 +192,10 @@ class Farm(
 
     /** tick machine */
     fun tick(e: Environment) {
-        return moveMachines(e)
+        Logger.getInstance().logFarmActionStarted(this.id)
+        Logger.getInstance().logFarmSowingPlans(this.id, consideredSowingPlans.map { it.id })
+        moveMachines(e)
+        Logger.getInstance().logFarmActionEnded(this.id)
     }
 
     /**
@@ -254,7 +268,7 @@ class Farm(
         for (tile in plantationTiles) {
             val plant = tile.plant
             // if we can harvest the plant add the tile to the result
-            if (plant?.isActionRequired(action, null, tick) == true) {
+            if (plant?.isActionRequired(action, tile, tick) == true) {
                 result.add(tile)
             }
         }
@@ -276,11 +290,16 @@ class Farm(
         for (tile in fieldTiles) {
             val plant = tile.plant
             // if we can harvest the plant add the tile to the result
-            if (plant?.isActionRequired(action, null, tick) == true) {
+            if (plant?.isActionRequired(action, tile, tick) == true) {
                 result.add(tile)
             }
         }
         result.sortedBy { it.id }
+
+        if (tick.currentYearTick == Month.JUNE.firstTick) {
+            this
+        }
+
         return result
     }
 }

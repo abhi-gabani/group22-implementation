@@ -62,7 +62,7 @@ class Potato : FieldPlant(PlantType.POTATO) {
                 }
             }
             ActionType.HARVESTING -> {
-                if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max()) {
+                if (tick.currentYearTick >= harvestWeeks.min() && tick.currentYearTick <= harvestWeeks.max()) {
                     actionRequired = true
                 }
             }

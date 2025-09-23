@@ -88,7 +88,12 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         if (weedingDelayed) actionDelayed.add("WEEDING")
         if (irrigatingDelayed) actionDelayed.add("IRRIGATING")
         if (harvestDelayed) actionDelayed.add("HARVESTING")
-        Logger.getInstance().logRequiredActionsNotPerformed(parentTile.id, actionDelayed)
+        if (actionDelayed.isNotEmpty()) {
+            Logger.getInstance().logRequiredActionsNotPerformed(
+                parentTile.id,
+                actionDelayed
+            )
+        }
 
         val lastHarvestEstimateChanged = lastTickHarvestEstimate
             .getOrDefault(tick.simulationTick - 1, initialHarvest) == lastTickHarvestEstimate[tick.simulationTick]
@@ -110,7 +115,7 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     }
 
     override fun applyAnimalAttackDamage(tick: Tick) {
-        this.harvestPerTile /= 2
+        if (tick.currentTick == lastAnimalAttack.currentTick) { this.harvestPerTile /= 2 }
     }
 
     /**

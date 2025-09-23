@@ -19,7 +19,7 @@
           "id": 2,
           "name": "machine2",
           "actions": ["HARVESTING"],
-          "plants": ["OAT", "PUMPKIN"],
+          "plants": ["OAT", "PUMPKIN", "WHEAT"],
           "duration": 10,
           "location": 12
         },

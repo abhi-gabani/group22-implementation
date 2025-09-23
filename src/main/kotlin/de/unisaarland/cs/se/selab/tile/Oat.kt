@@ -67,7 +67,7 @@ class Oat : FieldPlant(PlantType.OAT) {
                 }
             }
             ActionType.HARVESTING -> {
-                if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
+                if (tick.currentYearTick >= harvestWeeks.min() && tick.currentYearTick <= harvestWeeks.max() + 2) {
                     actionRequired = true
                 }
             }

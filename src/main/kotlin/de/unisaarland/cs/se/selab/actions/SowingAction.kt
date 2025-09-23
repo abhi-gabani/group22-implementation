@@ -1,5 +1,7 @@
 package de.unisaarland.cs.se.selab.actions
 
+import de.unisaarland.cs.se.selab.entity.Machine
+import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.tile.Oat
 import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.Potato
@@ -11,7 +13,14 @@ import de.unisaarland.cs.se.selab.tile.Wheat
 /** Sowing action as described in the specs. Defined by dedicated sowing plan */
 object SowingAction {
     /** creates a new plant and sets it on the tile */
-    fun execute(plantType: PlantType, tile: Tile, tick: Tick) {
+    fun execute(machine: Machine, plantType: PlantType, tile: Tile, tick: Tick) {
+        Logger.getInstance().logFarmMachineAction(
+            machine.id,
+            "SOWING",
+            tile.id,
+            machine.usageDuration,
+        )
+
         val plant = when (plantType) {
             PlantType.POTATO -> Potato()
             PlantType.WHEAT -> Wheat()
@@ -20,7 +29,7 @@ object SowingAction {
             else -> return
         }
 
-        // marking the associated plan as complete as well as logging actually happens in the farm class so that we
+        // marking the associated plan as complete actually happens in the farm class so that we
         // don't need to pass the plan here
 
         // set the plant on the tile and record the sowing tick

@@ -55,22 +55,26 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
                     actionRequired = true
                 }
             }
+
             ActionType.WEEDING -> {
                 if (weedingWeeks.contains(currentTick)) {
                     actionRequired = true
                 }
             }
+
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
                 if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired) {
                     actionRequired = true
                 }
             }
+
             ActionType.HARVESTING -> {
-                if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
+                if (tick.currentYearTick >= harvestWeeks.min() && tick.currentYearTick <= harvestWeeks.max() + 2) {
                     actionRequired = true
                 }
             }
+
             else -> {}
         }
         return actionRequired
