@@ -178,7 +178,7 @@ class FarmParser(
     }
 
     /**a*/
-    fun parse(environment: Environment) {
+    fun parse(environment: Environment): Boolean {
         // load schema text
         val schema = SchemaLoader.forURL("classpath://schema/farms.schema").load()
 
@@ -195,7 +195,7 @@ class FarmParser(
         val result = validator.validate(instanceJsonValue)
         if (result != null) {
             Logger.getInstance().logFileInvalid(path)
-            return
+            return false
         }
 
         try {
@@ -204,15 +204,14 @@ class FarmParser(
                 environment.addFarm(f)
             }
             Logger.getInstance().logFileParsedAndValidated(path)
+            return true
         } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
-            throw e
         } catch (e: IllegalStateException) {
             Logger.getInstance().logFileInvalid(path)
-            throw e
         } catch (e: NoSuchElementException) {
             Logger.getInstance().logFileInvalid(path)
-            throw e
         }
+        return false
     }
 }
