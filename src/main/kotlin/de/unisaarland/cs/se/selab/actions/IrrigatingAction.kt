@@ -10,6 +10,13 @@ import de.unisaarland.cs.se.selab.tile.Tile
 object IrrigatingAction {
     /** The method is responsible for performing the Irrigating action on a Tile  */
     fun execute(machine: Machine, tile: Tile) {
+        Logger.getInstance().logFarmMachineAction(
+            machine.id,
+            "IRRIGATING",
+            tile.id,
+            machine.usageDuration
+        )
+
         // logging the starting of the action
         Logger.getInstance().logFarmMachineAction(machine.id, "IRRIGATING", tile.id, machine.usageDuration)
 

@@ -16,6 +16,7 @@ object MowingAction {
             tile.id,
             machine.usageDuration
         )
+
         val plant = requireNotNull(tile.plant) as PlantationPlant
         plant.mowingApplied(tick)
     }
