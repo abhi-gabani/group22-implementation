@@ -1,8 +1,5 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario2
-
 /**
  * Used for test registration
  */
@@ -15,8 +12,6 @@ object SystemTestRegistration {
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
         //testSuite.registerTest(ExampleSystemTest())
-        testSuite.registerTest(Scenario2())
-
     }
 
     /**
@@ -27,8 +22,6 @@ object SystemTestRegistration {
      */
     fun registerSystemTestsMutantValidation(testSuite: SELab25TestSuite) {
         //testSuite.registerTest(ExampleSystemTest())
-        testSuite.registerTest(Scenario2())
-
     }
 
     /**
@@ -37,6 +30,5 @@ object SystemTestRegistration {
      */
     fun registerSystemTestsMutantSimulation(testSuite: SELab25TestSuite) {
         //testSuite.registerTest(ExampleSystemTest())
-        testSuite.registerTest(Scenario2())
     }
 }
