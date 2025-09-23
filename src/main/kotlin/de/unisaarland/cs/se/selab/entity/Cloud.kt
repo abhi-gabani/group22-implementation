@@ -155,4 +155,12 @@ class Cloud(
 
         if (duration != -1) duration -= 1
     }
+
+    override fun equals(other: Any?): Boolean {
+        if (other is Cloud){
+            val c = other
+            return c.id == this.id
+        }
+        return false
+    }
 }

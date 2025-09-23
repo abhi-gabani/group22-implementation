@@ -61,10 +61,15 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      */
     private fun moveClouds() {
         // to avoid concurrent modification exception
-        val cloudsClone = environment.clouds.toList().sortedBy { it.id }
-        for (cloud in cloudsClone) {
-            cloud.tick(environment)
-        }
+        var cloudsClone = environment.clouds.toList().sortedBy { it.id }
+        do {
+            for (cloud in cloudsClone) {
+                if (!environment.clouds.contains(cloud)) continue
+                cloud.tick(environment)
+            }
+            cloudsClone = environment.clouds.minus(cloudsClone)
+        }while(cloudsClone.isNotEmpty())
+
         finalReduceSunlight()
     }
 
