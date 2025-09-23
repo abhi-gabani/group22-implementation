@@ -215,6 +215,5 @@ class FarmParser(
             Logger.getInstance().logFileInvalid(path)
             throw e
         }
-        return false
     }
 }

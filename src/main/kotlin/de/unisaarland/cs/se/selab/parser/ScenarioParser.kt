@@ -139,6 +139,5 @@ class ScenarioParser(
             Logger.getInstance().logFileInvalid(path)
             throw e
         }
-        return true
     }
 }
