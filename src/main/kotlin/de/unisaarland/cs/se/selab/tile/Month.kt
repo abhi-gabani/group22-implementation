@@ -1,13 +1,13 @@
 package de.unisaarland.cs.se.selab.tile
 
 const val JANSUNLIGHT = 98
-const val FEBSUNLIGHT = 98
-const val MARSUNLIGHT = 98
-const val APRSUNLIGHT = 98
-const val MAYSUNLIGHT = 98
-const val JUNSUNLIGHT = 98
-const val JULSUNLIGHT = 98
-const val AUGSUNLIGHT = 98
+const val FEBSUNLIGHT = 112
+const val MARSUNLIGHT = 126
+const val APRSUNLIGHT = 140
+const val MAYSUNLIGHT = 168
+const val JUNSUNLIGHT = 168
+const val JULSUNLIGHT = 168
+const val AUGSUNLIGHT = 154
 const val SEPSUNLIGHT = 126
 const val OCTSUNLIGHT = 112
 const val NOVSUNLIGHT = 98
