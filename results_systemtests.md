@@ -1,10 +1,10 @@
 # Test Results
 
-**Commit:** dd4d369146389d1715a48ba45bdff08bde044ba9
+**Commit:** fd68454d3e527679a18db3267783926c8b5c0fec
 
 ## Mandatory Tests
 
-### Mandatory Validation Tests (0/30)
+### Mandatory Validation Tests (2/30)
 
 <table style="width: 33%; text-align: center;">
     <thead>
@@ -15,7 +15,7 @@
         </tr>
     </thead>
     <tbody>
-        <tr><td>DontGrowOnSquare</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>NoHomeAdvantage</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>NotOneDirection</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>NotANiceNeighbor</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>NotMyType</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>NoWildlifeNearMyCity</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>OneBrainCell</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>WeDontSpeakNegative</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>WeHaveCompassAtHome</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>DespicableMachine</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>GoFindMe</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>LostInSpace</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>SheIsMine</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>SowItEnds</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>StupidNeighbors</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>WeAreNotTheSameBro</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>WhoCanSawMySaws</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>Imposteads</td><td>❌ (Failure)</td><td>Tests interplay between farms and map.</td></tr><tr><td>WhoDoesItBelongTo</td><td>❌ (Failure)</td><td>Tests interplay between farms and map.</td></tr><tr><td>BeNoLikeyCity</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>CloudKeeper</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>DoubleRainbow</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>ForestGrump</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>Streets</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>ThatsWhatChiSaid</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>TooDarkInHere</td><td>☠ (Server Fail)</td><td>Tests scenario validation.</td></tr><tr><td>WhereShouldWeLive</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>AhhWildBoarInCity</td><td>❌ (Failure)</td><td>Tests interplay between scenario and map.</td></tr><tr><td>ShortCutCity</td><td>❌ (Failure)</td><td>Tests interplay between scenario and map.</td></tr><tr><td>WrongAddress</td><td>☠ (Server Fail)</td><td>Tests interplay between scenario and map.</td></tr>
+        <tr><td>DontGrowOnSquare</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>NoHomeAdvantage</td><td>✅ (Success)</td><td>Tests map validation.</td></tr><tr><td>NotOneDirection</td><td>✅ (Success)</td><td>Tests map validation.</td></tr><tr><td>NotANiceNeighbor</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>NotMyType</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>NoWildlifeNearMyCity</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>OneBrainCell</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>WeDontSpeakNegative</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>WeHaveCompassAtHome</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>DespicableMachine</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>GoFindMe</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>LostInSpace</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>SheIsMine</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>SowItEnds</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>StupidNeighbors</td><td>❌ (Failure)</td><td>Tests map validation.</td></tr><tr><td>WeAreNotTheSameBro</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>WhoCanSawMySaws</td><td>❌ (Failure)</td><td>Tests farm validation.</td></tr><tr><td>Imposteads</td><td>❌ (Failure)</td><td>Tests interplay between farms and map.</td></tr><tr><td>WhoDoesItBelongTo</td><td>❌ (Failure)</td><td>Tests interplay between farms and map.</td></tr><tr><td>BeNoLikeyCity</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>CloudKeeper</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>DoubleRainbow</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>ForestGrump</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>Streets</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>ThatsWhatChiSaid</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>TooDarkInHere</td><td>☠ (Server Fail)</td><td>Tests scenario validation.</td></tr><tr><td>WhereShouldWeLive</td><td>❌ (Failure)</td><td>Tests scenario validation.</td></tr><tr><td>AhhWildBoarInCity</td><td>❌ (Failure)</td><td>Tests interplay between scenario and map.</td></tr><tr><td>ShortCutCity</td><td>❌ (Failure)</td><td>Tests interplay between scenario and map.</td></tr><tr><td>WrongAddress</td><td>☠ (Server Fail)</td><td>Tests interplay between scenario and map.</td></tr>
     </tbody>
 </table>
 
@@ -53,49 +53,20 @@
 
 ### Optional Validation Tests (0/0)
 
-<table style="width: 33%; text-align: center;">
-    <thead>
-        <tr>
-            <th>Test</th>
-            <th>Result</th>
-            <th>Description</th>
-        </tr>
-    </thead>
-    <tbody>
-        
-    </tbody>
-</table>
+<p>No tests were run.</p>
 
 ### Optional Component Tests (0/0)
 
-<table style="width: 33%; text-align: center;">
-    <thead>
-        <tr>
-            <th>Test</th>
-            <th>Result</th>
-            <th>Description</th>
-        </tr>
-    </thead>
-    <tbody>
-        
-    </tbody>
-</table>
+<p>No tests were run.</p>
 
 ### Optional Full Tests (0/0)
 
-<table style="width: 33%; text-align: center;">
-    <thead>
-        <tr>
-            <th>Test</th>
-            <th>Result</th>
-            <th>Description</th>
-        </tr>
-    </thead>
-    <tbody>
-        
-    </tbody>
-</table>
+<p>No tests were run.</p>
 
 ## Group Tests
+
+### Group Tests (Runs Against Reference) (0/0)
+
+<p>No tests were run.</p>
 
 
