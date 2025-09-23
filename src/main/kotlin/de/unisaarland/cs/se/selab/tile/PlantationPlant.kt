@@ -182,6 +182,6 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         cuttingWeeks = cuttingWeeks.map { it + YEAR }
         mowingWeeks = mowingWeeks.map { it + YEAR }
         harvestWeeks = harvestWeeks.map { it + YEAR }
-        lastTickHarvestEstimate = hashMapOf()
+        lastTickHarvestEstimate.clear()
     }
 }
