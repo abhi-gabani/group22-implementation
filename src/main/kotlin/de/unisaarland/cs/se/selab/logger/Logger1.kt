@@ -51,7 +51,7 @@ open class Logger1 : Logger2() {
     /**
      * Logs a change in the harvest estimate of a tile.
      */
-    fun logHarvestEstimateChanged(tileId: Int, plantType: String, newEstimate: Int) {
+    fun logHarvestEstimateChanged(tileId: Int, plantType: String, newEstimate: Long) {
         log(
             LogLevel.INFO,
             "Harvest Estimate:" +
