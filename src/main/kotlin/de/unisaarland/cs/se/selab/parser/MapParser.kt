@@ -234,83 +234,6 @@ class MapParser(
         }
     }
 
-    private fun checkVillageForest(environment: Environment): Boolean {
-        // No village neighbours a forest
-        val villages = environment.getAllTiles().filter { it is BasicTile }.filter {
-            (it as BasicTile).type == BasicTileType.VILLAGE
-        }
-        villages.forEach { village ->
-            village.neighbours.values.forEach { neighbor ->
-                if (neighbor is BasicTile && neighbor.type == BasicTileType.FOREST) {
-                    return false
-                }
-            }
-        }
-        return true
-    }
-
-    private fun validateFarmstead(tile: BasicTile): Boolean {
-        if (tile.basicProperties.shape != TileShape.SQUARE) {
-            return false
-        }
-        tile.neighbours.values.forEach { neighbor ->
-            if (neighbor is BasicTile) {
-                if (neighbor.type == BasicTileType.FARMSTEAD || neighbor.type == BasicTileType.MEADOW) {
-                    return false
-                }
-            }
-        }
-        return true
-    }
-
-    private fun checkFarmsteads(environment: Environment): Boolean {
-        // Tile must be square and adjoin anything but farmstead and meadow
-        val farmsteads = environment.getAllTiles().filter { it is BasicTile }.filter {
-            (it as BasicTile).type == BasicTileType.FARMSTEAD
-        }
-        farmsteads.forEach { farmstead ->
-            if (!validateFarmstead(farmstead as BasicTile)) {
-                return false
-            }
-        }
-        // ensure that each farmstead is owned by only one farm
-        val alreadyOwnedFarmsteads = mutableSetOf<Int>()
-        environment.farms.forEach { farm ->
-            val ownedFarmsteads = farm.ownedTiles.filter { it is BasicTile && it.type == BasicTileType.FARMSTEAD }
-            ownedFarmsteads.forEach { farmstead ->
-                if (alreadyOwnedFarmsteads.contains(farmstead.basicProperties.id)) {
-                    return false
-                } else {
-                    alreadyOwnedFarmsteads.add(farmstead.basicProperties.id)
-                }
-            }
-        }
-        return true
-    }
-
-    private fun checkFields(environment: Environment): Boolean {
-        // always octagonal
-        val fields = environment.getAllTiles().filter { it is FieldTile }
-        fields.forEach { field ->
-            if (field.basicProperties.shape != TileShape.OCTAGON) {
-                return false
-            }
-        }
-        // and owned by exactly one farm
-        val alreadyOwnedFields = mutableSetOf<Int>()
-        environment.farms.forEach { farm ->
-            val ownedFields = farm.ownedTiles.filter { it is FieldTile }
-            ownedFields.forEach { field ->
-                if (alreadyOwnedFields.contains(field.basicProperties.id)) {
-                    return false
-                } else {
-                    alreadyOwnedFields.add(field.basicProperties.id)
-                }
-            }
-        }
-        return true
-    }
-
     /**a*/
     fun parse(environment: Environment): Boolean {
         val schema = SchemaLoader.forURL("classpath://schema/map.schema").load()
@@ -337,7 +260,7 @@ class MapParser(
                 environment.addTile(tile)
             }
             fillInTiles(tiles, environment)
-            if (checkVillageForest(environment) && checkFarmsteads(environment) && checkFields(environment)) {
+            if (MapStuffChecker.checkStuff(environment)) {
                 Logger.getInstance().logFileParsedAndValidated(path)
                 return true
             } else {
