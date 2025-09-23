@@ -42,14 +42,13 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             val plant = tile.plant
             if (plant != null) {
                 tile.reduceMoisture(REDUCTION_WITH_PLANT)
+                // Logic to count the number of Field and Plantation Tiles where the moisture is below Threshold
+                if (requireNotNull(tile.plant).moistureRequired > requireNotNull(tile.moisture)) {
+                    if (tile is PlantationTile) plantationBelowThreshold += 1 else fieldBelowThreshold += 1
+                }
             } else {
                 tile.reduceMoisture(REDUCTION_WITHOUT_PLANT)
             } // reduce by 70 if no plant exists
-
-            // Logic to count the number of Field and Plantation Tiles where the moisture is below Threshold
-            if (requireNotNull(tile.plant).moistureRequired > requireNotNull(tile.moisture)) {
-                if (tile is PlantationTile) plantationBelowThreshold += 1 else fieldBelowThreshold += 1
-            }
         }
         // Logging the number of Tiles below required Moisture
         Logger.getInstance().logSoilMoistureBelowThreshold(fieldBelowThreshold, plantationBelowThreshold)
