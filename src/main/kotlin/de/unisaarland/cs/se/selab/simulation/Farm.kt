@@ -42,7 +42,7 @@ class Farm(
             machine?.performAction(
                 action,
                 // plantType is needed instead
-                null,
+                plantType,
                 Pair(tile, tiles),
                 this,
                 Pair(tick, WEEKDAYS)
@@ -124,6 +124,7 @@ class Farm(
         moveMachineSowing(e, availableMachines)
         // remove the plans that are fulfilled
         consideredSowingPlans.removeIf { !it.fulfilled }
+        Logger.getInstance().logFarmSowingPlans(this.id, consideredSowingPlans.map { it.id })
 
         val harvestingPlantationTile = getActionPlantationTiles(ActionType.HARVESTING, e.tick)
         chooseMachineAndPerform(e.tick, availableMachines, harvestingPlantationTile, ActionType.HARVESTING, null)
@@ -143,6 +144,7 @@ class Farm(
         for (machine in availableMachines) {
             val machineSingleList = mutableListOf(machine)
 
+            // TODO dont irrigate if some other action is performed
             val irrigatingFieldTiles = getActionFieldTiles(ActionType.IRRIGATING, e.tick)
             val irrigationPlantationTile = getActionPlantationTiles(ActionType.IRRIGATING, e.tick)
             moveMachineIrrigation(
@@ -181,7 +183,9 @@ class Farm(
 
     /** tick machine */
     fun tick(e: Environment) {
-        return moveMachines(e)
+        Logger.getInstance().logFarmActionStarted(this.id)
+        moveMachines(e)
+        Logger.getInstance().logFarmActionEnded(this.id)
     }
 
     /**
@@ -230,7 +234,6 @@ class Farm(
         availableMachines.firstOrNull { m ->
             if (action !in m.availableActions) return@firstOrNull false
             if (!BFS.isReachable(m.location, tile)) return@firstOrNull false
-
             when (action) {
                 ActionType.IRRIGATING -> true
                 ActionType.SOWING ->
@@ -255,7 +258,7 @@ class Farm(
         for (tile in plantationTiles) {
             val plant = tile.plant
             // if we can harvest the plant add the tile to the result
-            if (plant?.isActionRequired(action, null, tick) == true) {
+            if (plant?.isActionRequired(action, tile, tick) == true) {
                 result.add(tile)
             }
         }
@@ -277,7 +280,7 @@ class Farm(
         for (tile in fieldTiles) {
             val plant = tile.plant
             // if we can harvest the plant add the tile to the result
-            if (plant?.isActionRequired(action, null, tick) == true) {
+            if (plant?.isActionRequired(action, tile, tick) == true) {
                 result.add(tile)
             }
         }

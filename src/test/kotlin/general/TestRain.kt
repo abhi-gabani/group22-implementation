@@ -85,7 +85,6 @@ class TestRain {
         env.addTile(tile1)
         val cloud = Cloud(tile1, -1, 5000, 1, 0)
         env.addCloud(cloud)
-        /** CHECK THIS TEST AGAIN SINCE THE CLOUD SHOULD NOT LOG THE RAIN IN THIS CASE */
         cloud.tick(env)
         assertEquals(5000, cloud.amount, "Cloud does not rain since moisture is max")
     }

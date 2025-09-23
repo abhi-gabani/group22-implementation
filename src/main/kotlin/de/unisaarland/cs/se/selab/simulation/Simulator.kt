@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.simulation
 
+import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.Month
@@ -32,7 +33,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
     /**
      * reduce the soil moisture by 70 if no plant and 100 otherwise
      */
-    private fun reduceSoilMoisture() {
+    fun reduceSoilMoisture() {
         /** variables to store the number of Field and plantation Tiles with Moisture below Threshold. */
         var fieldBelowThreshold = 0
         var plantationBelowThreshold = 0
@@ -155,7 +156,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
 
         // TODO right next year reset fix (check if the currentYearTick >= 21 && currentYearTick <= 24 then do a reset)
 
-        repeat(maxTicks) {
+        for (k in 0 until maxTicks + 1) {
             log.logTickStart(environment.tick)
             if (environment.tick.currentYearTick == Month.NOVEMBER.firstTick) {
                 val tiles = environment.getAllTiles()
@@ -172,6 +173,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
                 }
             }
             tick()
+            MagicGobbler.gobble(k)
         }
         log.logSimulationEnd(maxTicks)
         log.logSimulationStatisticsStart()

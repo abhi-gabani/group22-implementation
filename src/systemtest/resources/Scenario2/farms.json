@@ -19,14 +19,14 @@
           "id": 2,
           "name": "machine2",
           "actions": ["HARVESTING"],
-          "plants": ["OAT", "PUMPKIN"],
+          "plants": ["OAT", "PUMPKIN", "WHEAT"],
           "duration": 10,
           "location": 12
         },
         {
           "id": 3,
           "name": "machine3",
-          "actions": ["WEEDING", "IRRIGATION"],
+          "actions": ["WEEDING", "IRRIGATING"],
           "plants": ["PUMPKIN"],
           "duration": 4,
           "location": 12
@@ -35,7 +35,7 @@
       "sowingPlans": [
         {
           "id": 3,
-          "tick": 8,
+          "tick": 0,
           "plant": "WHEAT",
           "fields": [40, 43, 44, 48, 52]
         }
