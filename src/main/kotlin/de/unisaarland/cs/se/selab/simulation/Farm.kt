@@ -228,9 +228,9 @@ class Farm(
         tick: Tick
     ): Machine? =
         availableMachines.firstOrNull { m ->
+            print(m.availableActions)
             if (action !in m.availableActions) return@firstOrNull false
             if (!BFS.isReachable(m.location, tile)) return@firstOrNull false
-
             when (action) {
                 ActionType.IRRIGATING -> true
                 ActionType.SOWING ->
