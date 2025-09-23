@@ -112,7 +112,8 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         if (mowingDelayed) actionDelayed.add("MOWING")
         if (irrigatingDelayed) actionDelayed.add("IRRIGATING")
         if (harvestDelayed) actionDelayed.add("HARVESTING")
-        Logger.getInstance().logRequiredActionsNotPerformed(parentTile.id, actionDelayed)
+        if(actionDelayed.isNotEmpty())
+            Logger.getInstance().logRequiredActionsNotPerformed(parentTile.id, actionDelayed)
 
         val lastHarvestEstimateChanged = lastTickHarvestEstimate
             .getOrDefault(tick.simulationTick - 1, initialHarvest) == lastTickHarvestEstimate[tick.simulationTick]

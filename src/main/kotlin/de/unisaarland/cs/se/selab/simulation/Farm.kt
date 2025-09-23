@@ -254,7 +254,7 @@ class Farm(
         for (tile in plantationTiles) {
             val plant = tile.plant
             // if we can harvest the plant add the tile to the result
-            if (plant?.isActionRequired(action, null, tick) == true) {
+            if (plant?.isActionRequired(action, tile, tick) == true) {
                 result.add(tile)
             }
         }
@@ -276,7 +276,7 @@ class Farm(
         for (tile in fieldTiles) {
             val plant = tile.plant
             // if we can harvest the plant add the tile to the result
-            if (plant?.isActionRequired(action, null, tick) == true) {
+            if (plant?.isActionRequired(action, tile, tick) == true) {
                 result.add(tile)
             }
         }
