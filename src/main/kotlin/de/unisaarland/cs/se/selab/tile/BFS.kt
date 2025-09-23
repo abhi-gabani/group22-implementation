@@ -129,7 +129,10 @@ object BFS {
             val u = q.removeFirst()
             for (v in u.getNeighbours()) {
                 // single guard combining ownership and blocked checks
-                if ((owningFarm != null && !owningFarm.ownedTiles.contains(v)) || isBlocked(v)) {
+
+                // ownership only relevant for FIELD, PLANTATION and FARMSTEAD (spec 22:9)
+                val ownershipRelevant = owningFarm != null && (v is FieldTile || v is PlantationTile || v.hasShed)
+                if ((ownershipRelevant && !owningFarm.ownedTiles.contains(v)) || isBlocked(v)) {
                     continue
                 } else if (v == goal) {
                     return true

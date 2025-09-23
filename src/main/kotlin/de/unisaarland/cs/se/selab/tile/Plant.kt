@@ -48,7 +48,7 @@ abstract class Plant(val plantType: PlantType) {
     var lastPollination = Tick(0, 0, 0)
     var lastAnimalAttack = Tick(0, 0, 0)
     var pollinationEffect = 0.0
-    protected val lastActionTick: MutableMap<ActionType, Int> = HashMap()
+    val lastActionTick: MutableMap<ActionType, Int> = HashMap()
     val lastTickHarvestEstimate: MutableMap<Int, Long> = HashMap()
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
