@@ -90,6 +90,7 @@ class MapParser(
                 "225" -> Direction.DEG_225
                 "270" -> Direction.DEG_270
                 "315" -> Direction.DEG_315
+                null -> null
                 else -> throw IllegalArgumentException("Unknown direction.")
             }
         }
