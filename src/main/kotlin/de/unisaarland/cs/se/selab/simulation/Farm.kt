@@ -6,6 +6,7 @@ import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.FieldTile
+import de.unisaarland.cs.se.selab.tile.Month
 import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
@@ -36,9 +37,14 @@ class Farm(
         plantType: PlantType?
     ): Machine? {
         val tileClone = tiles.toList()
+
+        if (tick.currentYearTick == Month.JUNE.firstTick) {
+            this
+        }
+
         for (tile in tileClone) {
             if (!tiles.contains(tile)) continue
-            val machine = chooseMachine(action, availableMachines, plantType, tile, tick)
+            val machine = chooseMachine(action, availableMachines, plantType ?: tile.plant?.plantType, tile, tick)
             machine?.performAction(
                 action,
                 // plantType is needed instead
@@ -129,6 +135,10 @@ class Farm(
         chooseMachineAndPerform(e.tick, availableMachines, harvestingPlantationTile, ActionType.HARVESTING, null)
 
         val harvestingFieldTile = getActionFieldTiles(ActionType.HARVESTING, e.tick)
+        if (e.tick.currentYearTick == Month.JUNE.firstTick) {
+            this
+        }
+
         chooseMachineAndPerform(e.tick, availableMachines, harvestingFieldTile, ActionType.HARVESTING, null)
 
         val cuttingTiles = getActionPlantationTiles(ActionType.CUTTING, e.tick)
@@ -285,6 +295,11 @@ class Farm(
             }
         }
         result.sortedBy { it.id }
+
+        if (tick.currentYearTick == Month.JUNE.firstTick) {
+            this
+        }
+
         return result
     }
 }
