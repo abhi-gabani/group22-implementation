@@ -42,14 +42,13 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             val plant = tile.plant
             if (plant != null) {
                 tile.reduceMoisture(REDUCTION_WITH_PLANT)
+                // Logic to count the number of Field and Plantation Tiles where the moisture is below Threshold
+                if (requireNotNull(tile.plant).moistureRequired > requireNotNull(tile.moisture)) {
+                    if (tile is PlantationTile) plantationBelowThreshold += 1 else fieldBelowThreshold += 1
+                }
             } else {
                 tile.reduceMoisture(REDUCTION_WITHOUT_PLANT)
             } // reduce by 70 if no plant exists
-
-            // Logic to count the number of Field and Plantation Tiles where the moisture is below Threshold
-            if (tile.plant!!.moistureRequired > tile.moisture!!) {
-                if (tile is PlantationTile) plantationBelowThreshold += 1 else fieldBelowThreshold += 1
-            }
         }
         // Logging the number of Tiles below required Moisture
         Logger.getInstance().logSoilMoistureBelowThreshold(fieldBelowThreshold, plantationBelowThreshold)
@@ -85,7 +84,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
                 // for the tiles that clouds are staying reduce the sunlight by 50
                 tile.reduceSunlight(SUNLIGHT_REDUCTION)
                 // logging the sunlight on the tile where are the clouds are after their movement.
-                Logger.getInstance().logCloudPosition(id, tile.id, tile.sunlight!!)
+                Logger.getInstance().logCloudPosition(id, tile.id, requireNotNull(tile.sunlight))
             }
         }
     }
@@ -161,8 +160,11 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             if (environment.tick.currentYearTick == Month.NOVEMBER.firstTick) {
                 val tiles = environment.getAllTiles()
                 // get all the plantation tiles and type cast to PlantationTile
-                val plantationTiles = tiles.filter { it is PlantationTile }
-                    .map { it as PlantationTile }
+                val plantationTiles = tiles.filter(fun(x: Tile): Boolean {
+                    return x is PlantationTile
+                }).map(fun(x: Tile): PlantationTile {
+                    return x as PlantationTile
+                })
                 for (tile in plantationTiles) {
                     // call reset on each plant in the plantation Tile
                     val plant = tile.plant as? PlantationPlant

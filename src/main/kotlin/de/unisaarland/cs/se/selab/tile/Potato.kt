@@ -14,8 +14,8 @@ class Potato : FieldPlant(PlantType.POTATO) {
         Month.MAY.firstTick,
         Month.MAY.secondTick
     )
-    override var weedingWeeks: List<Int> = listOf()
-    override var bloomingWeeks: List<Int> = listOf()
+    override var weedingWeeks: List<Int> = emptyList()
+    override var bloomingWeeks: List<Int> = emptyList()
     override var harvestWeeks: List<Int> = listOf(
         Month.SEPTEMBER.firstTick,
         Month.SEPTEMBER.secondTick,
@@ -57,7 +57,7 @@ class Potato : FieldPlant(PlantType.POTATO) {
             }
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
-                if (plant != null && parentTile.moisture!! < plant.moistureRequired) {
+                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired) {
                     actionRequired = true
                 }
             }

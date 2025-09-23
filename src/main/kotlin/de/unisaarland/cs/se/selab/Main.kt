@@ -27,7 +27,7 @@ INFO or IMPORTANT) String11
 
  */
 
-const val KURWA = 1000
+const val MAX_TICK = 1000
 
 const val MAX_YEAR_TICK = 24
 
@@ -36,7 +36,7 @@ val USAGE_INFO = """
     --map <path>           Path to the map. (Required)
     --farms <path>         Path to the file with farm information. (Required)
     --scenario <path>      Path to the scenario file. (Required)
-    --max_ticks <int>      Maximum simulation ticks. (Required, 0-$KURWA)
+    --max_ticks <int>      Maximum simulation ticks. (Required, 0-$MAX_TICK)
     --log_level <level>    Log detail level: DEBUG, INFO, or IMPORTANT. (Required)
     --start_year_tick <int> The tick to start with (Optional, 1-$MAX_YEAR_TICK, default: 1)
     --out <path>           Path to output file. (Optional, defaults to stdout)
@@ -106,7 +106,7 @@ private fun processArg(arg: String, iterator: Iterator<String>, parsedArgs: Inte
         "--max_ticks" -> {
             val ticks = iterator.nextValue(arg).toIntOrNull()
                 ?: throw IllegalArgumentException("Invalid value for $arg")
-            require(ticks in 0..KURWA) { "$arg must be 0..$KURWA." }
+            require(ticks in 0..MAX_TICK) { "$arg must be 0..$MAX_TICK." }
             parsedArgs.maxTicks = ticks
         }
 
@@ -119,7 +119,7 @@ private fun processArg(arg: String, iterator: Iterator<String>, parsedArgs: Inte
 /** parses cli arguments for simulation */
 fun parseArguments(args: Array<String>): ProgramArguments? {
     if ("--help" in args) {
-        println(USAGE_INFO)
+        System.out.println(USAGE_INFO)
         return null
     }
 
@@ -130,19 +130,13 @@ fun parseArguments(args: Array<String>): ProgramArguments? {
     }
 
     // These checks now satisfy the ArgumentListWrapping rule.
-    require(parsedArgs.mapPath != null) { "Missing required argument: --map" }
-    require(parsedArgs.farmsPath != null) { "Missing required argument: --farms" }
-    require(parsedArgs.scenarioPath != null) { "Missing required argument: --scenario" }
-    require(parsedArgs.maxTicks != null) { "Missing required argument: --max_ticks" }
-    require(parsedArgs.logLevel != null) { "Missing required argument: --log_level" }
-
     return ProgramArguments(
-        mapPath = parsedArgs.mapPath!!,
-        farmsPath = parsedArgs.farmsPath!!,
-        scenarioPath = parsedArgs.scenarioPath!!,
+        mapPath = requireNotNull(parsedArgs.mapPath) { "Missing required argument: --map" },
+        farmsPath = requireNotNull(parsedArgs.farmsPath) { "Missing required argument: --farms" },
+        scenarioPath = requireNotNull(parsedArgs.scenarioPath) { "Missing required argument: --scenario" },
         startYearTick = parsedArgs.startYearTick,
-        maxTicks = parsedArgs.maxTicks!!,
-        logLevel = parsedArgs.logLevel!!,
+        maxTicks = requireNotNull(parsedArgs.maxTicks) { "Missing required argument: --max_ticks" },
+        logLevel = requireNotNull(parsedArgs.logLevel) { "Missing required argument: --log_level" },
         outPath = parsedArgs.outPath
     )
 }

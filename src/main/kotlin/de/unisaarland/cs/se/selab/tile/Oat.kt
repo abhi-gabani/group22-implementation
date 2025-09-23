@@ -11,8 +11,8 @@ import kotlin.text.compareTo
  */
 class Oat : FieldPlant(PlantType.OAT) {
     override var sowingWeeks: List<Int> = listOf(Month.MARCH.secondTick)
-    override var weedingWeeks: List<Int> = listOf()
-    override var bloomingWeeks: List<Int> = listOf()
+    override var weedingWeeks: List<Int> = emptyList()
+    override var bloomingWeeks: List<Int> = emptyList()
     override var harvestWeeks: List<Int> = listOf(
         Month.JULY.firstTick,
         Month.JULY.secondTick,
@@ -62,7 +62,7 @@ class Oat : FieldPlant(PlantType.OAT) {
             }
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
-                if (plant != null && parentTile.moisture!! < plant.moistureRequired) {
+                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired) {
                     actionRequired = true
                 }
             }
@@ -77,7 +77,7 @@ class Oat : FieldPlant(PlantType.OAT) {
     }
 
     override fun sowingApplied(tick: Tick) {
-        var currentTick = tick.currentTick
+        val currentTick = tick.currentTick
         this.lastActionTick[ActionType.SOWING] = currentTick
         this.weedingWeeks = listOf<Int>(currentTick + 1, currentTick + 2, currentTick + C3)
     }

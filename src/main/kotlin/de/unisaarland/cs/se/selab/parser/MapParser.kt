@@ -1,7 +1,6 @@
 package de.unisaarland.cs.se.selab.parser
 
 import com.github.erosb.jsonsKema.FormatValidationPolicy
-import com.github.erosb.jsonsKema.IJsonBoolean
 import com.github.erosb.jsonsKema.IJsonString
 import com.github.erosb.jsonsKema.IJsonValue
 import com.github.erosb.jsonsKema.JsonParser
@@ -67,18 +66,18 @@ class MapParser(
     private fun parseTile(json: IJsonValue): Tile {
         val jsonObject = json.requireObject()
         // General propreties.
-        val id = jsonObject.get("id")!!.requireInt()
-        val coordinates = jsonObject.get("coordinates")!!.requireObject()
-        val x = coordinates.get("x")!!.requireInt()
-        val y = coordinates.get("y")!!.requireInt()
-        val category = jsonObject.get("category")!!.requireString()
+        val id = requireNotNull(jsonObject.get("id")).requireInt()
+        val coordinates = requireNotNull(jsonObject.get("coordinates")).requireObject()
+        val x = requireNotNull(coordinates.get("x")).requireInt()
+        val y = requireNotNull(coordinates.get("y")).requireInt()
+        val category = requireNotNull(requireNotNull(jsonObject.get("category"))).requireString()
         val farm = jsonObject.get("farm")?.requireInt()
         val airflow = jsonObject.get("airflow")?.requireBoolean()
         val direction = jsonObject.get("direction")?.requireString()
         val capacity = jsonObject.get("capacity")?.requireInt()
         val plant = jsonObject.get("plant")?.requireString()
         val possiblePlants =
-            jsonObject.get("possiblePlants")?.requireArray()?.elements?.map { it.requireString() } ?: listOf()
+            jsonObject.get("possiblePlants")?.requireArray()?.elements?.map { it.requireString() }.orEmpty()
         val shed = jsonObject.get("shed")?.requireBoolean()
 
         val flow = airflow?.value?.let {
@@ -91,7 +90,8 @@ class MapParser(
                 "225" -> Direction.DEG_225
                 "270" -> Direction.DEG_270
                 "315" -> Direction.DEG_315
-                else -> throw IllegalArgumentException("Unknown direction: $direction")
+                null -> null
+                else -> throw IllegalArgumentException("Unknown direction.")
             }
         }
 
@@ -110,10 +110,10 @@ class MapParser(
             basicProperties,
             farm,
             flow,
-            capacity,
+            capacity ?: 0,
             plant,
             possiblePlants,
-            shed
+            shed?.value == true
         )
 
         return tile
@@ -149,10 +149,10 @@ class MapParser(
         basicProperties: BasicTileProperties,
         farm: Int?,
         flow: Direction?,
-        capacity: Int?,
+        capacity: Int,
         plant: IJsonString?,
         possiblePlants: List<IJsonString>,
-        shed: IJsonBoolean?
+        shed: Boolean
     ): Tile {
         val farmOwnedFields = listOf("PLANTATION", "FIELD", "FARMSTEAD")
         if (category.value in farmOwnedFields && farm != null) {
@@ -161,37 +161,37 @@ class MapParser(
 
         val tile = when (category.value) {
             "VILLAGE" -> {
-                BasicTile(basicProperties, BasicTileType.VILLAGE, shed!!.value, null)
+                BasicTile(basicProperties, BasicTileType.VILLAGE, shed, null)
             }
 
             "ROAD" -> {
-                BasicTile(basicProperties, BasicTileType.ROAD, shed!!.value, flow)
+                BasicTile(basicProperties, BasicTileType.ROAD, shed, flow)
             }
 
             "PLANTATION" -> {
                 val plantationPlant =
-                    parsePlantationPlant(plant) ?: throw IllegalArgumentException("Unknown plant type: $plant")
+                    parsePlantationPlant(plant) ?: throw IllegalArgumentException("Unknown plant type.")
 
-                PlantationTile(basicProperties, plantationPlant, flow, capacity!!)
+                PlantationTile(basicProperties, plantationPlant, flow, capacity)
             }
 
             "MEADOW" -> {
-                BasicTile(basicProperties, BasicTileType.MEADOW, shed!!.value, flow)
+                BasicTile(basicProperties, BasicTileType.MEADOW, shed, flow)
             }
 
             "FOREST" -> {
-                BasicTile(basicProperties, BasicTileType.FOREST, shed!!.value, flow)
+                BasicTile(basicProperties, BasicTileType.FOREST, shed, flow)
             }
 
             "FIELD" -> {
                 val allowed = parseAllowedPlants(possiblePlants)
                     ?: throw IllegalArgumentException("Field tile must allow at least one plant type")
 
-                FieldTile(basicProperties, allowed, flow, capacity!!)
+                FieldTile(basicProperties, allowed, flow, capacity)
             }
 
             "FARMSTEAD" -> {
-                BasicTile(basicProperties, BasicTileType.FARMSTEAD, shed!!.value, flow)
+                BasicTile(basicProperties, BasicTileType.FARMSTEAD, shed, flow)
             }
 
             else -> {
@@ -255,7 +255,7 @@ class MapParser(
         }
 
         try {
-            val tiles = parseTiles(instanceJsonValue.requireObject().get("tiles")!!)
+            val tiles = parseTiles(requireNotNull(instanceJsonValue.requireObject().get("tiles")))
             for (tile in tiles) {
                 environment.addTile(tile)
             }

@@ -21,7 +21,7 @@ class PlantationTile(
      * return true if the tile is harvestable
      */
     fun isHarvestable(tick: Tick): Boolean {
-        return tick.currentYearTick in plant!!.harvestWeeks
+        return tick.currentYearTick in requireNotNull(plant).harvestWeeks
     }
 
     /**

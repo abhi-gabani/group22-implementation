@@ -62,12 +62,12 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
 
         // sunlight damage
         val tileSunlight = parentTile.sunlight
-        val sunlightDiff = tileSunlight!! - sunLightOptimal
+        val sunlightDiff = requireNotNull(tileSunlight) - sunLightOptimal
         this.applyExtraSunLightPenalty(sunlightDiff)
 
         // soil moisture damage
         val tileMoisture = parentTile.moisture
-        val irrigatingDelayed = this.applyMoistureDamage(tileMoisture!!)
+        val irrigatingDelayed = this.applyMoistureDamage(requireNotNull(tileMoisture))
 
         // weeding delay damage
         val weedingDelayed = this.applyWeedingDelayDamage(tick)
@@ -81,7 +81,7 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         this.applyDroughtDamage(parentTile, tick)
 
         // recording the harvest estimate for the current tick
-        lastTickHarvestEstimate[tick.simulationTick] = parentTile.plant!!.harvestPerTile
+        lastTickHarvestEstimate[tick.currentTick] = requireNotNull(parentTile.plant).harvestPerTile
 
         // Logging
         val actionDelayed = mutableSetOf<String>()

@@ -85,12 +85,13 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
     override fun updateHarvestEstimate(parentTile: Tile, tick: Tick) {
         // apply extra sunlight
         val tileSunlight = parentTile.sunlight
-        val sunlightDiff = tileSunlight!! - sunLightOptimal // since the tile is a plantation !! is ok
+        val sunlightDiff = requireNotNull(tileSunlight) - sunLightOptimal // since the tile is a plantation !! is ok
         this.applyExtraSunLightPenalty(sunlightDiff)
 
         // apply moisture damage
         val tileMoisture = parentTile.moisture
-        val irrigatingDelayed = this.applyMoistureDamage(tileMoisture!!) // since tile is a plantation !! is ok
+        val irrigatingDelayed = this.applyMoistureDamage(requireNotNull(tileMoisture))
+        // since tile is a plantation !! is ok
 
         // delayed actions damages
         val cuttingDelayed = applyCuttingDelayDamage(tick)
@@ -103,7 +104,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         this.applyDroughtDamage(parentTile, tick)
 
         // recording the harvest estimate for the current tick
-        lastTickHarvestEstimate[tick.currentTick] = parentTile.plant!!.harvestPerTile
+        lastTickHarvestEstimate[tick.currentTick] = requireNotNull(parentTile.plant).harvestPerTile
 
         // Logging delayed actions
         val actionDelayed = mutableSetOf<String>()
