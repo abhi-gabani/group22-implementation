@@ -48,14 +48,15 @@ class Cloud(
         rain(environment)
 
         if (!isDissipated) {
+
+            // move cloud to next tile and log
+            Logger.getInstance().logCloudMoved(id, amount, location.id, nextTile.id)
+
             // reduce sunlight on field and plantation tiles only by 3 hours
             if (location !is BasicTile) {
                 location.reduceSunlight(TRAVERSING_SUNLIGHT_REDUCTION)
                 Logger.getInstance().logCloudSunlightChange(location.id, requireNotNull(location.sunlight))
             }
-
-            // move cloud to next tile and log
-            Logger.getInstance().logCloudMoved(id, amount, location.id, nextTile.id)
             location = nextTile
 
             // immediately dissipate if we are on a village tile
