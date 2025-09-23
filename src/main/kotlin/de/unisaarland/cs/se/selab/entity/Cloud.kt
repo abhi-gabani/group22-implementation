@@ -11,7 +11,8 @@ const val TRAVERSING_SUNLIGHT_REDUCTION = 3
 const val MIN_RAIN_AMOUNT = 5000
 const val MAX_TRAVERSING_TILES = 10
 
-
+/** Cloud class handle all the logic for the clouds. The Parser create multiple instances of Clouds
+ * and every cloud has its own tick method where it handles a Tick of simulation  */
 class Cloud(
     var location: Tile,
     var duration: Int,
@@ -21,6 +22,8 @@ class Cloud(
 ) {
     private var isDissipated = false
 
+    /**Every cloud is given a static max id field, While creating a new cloud we pass null as id and the maxid plus
+     * one is assigned as ID  */
     companion object {
         private var maxId = 0
     }
@@ -41,7 +44,6 @@ class Cloud(
 
         if (nextTile == null) return
 
-
         // rain and eventually dissipate if possible
         rain(environment)
 
@@ -49,13 +51,12 @@ class Cloud(
             // reduce sunlight on field and plantation tiles only by 3 hours
             if (location !is BasicTile) {
                 location.reduceSunlight(TRAVERSING_SUNLIGHT_REDUCTION)
-                Logger.getInstance().logCloudSunlightChange(location.id, location.sunlight!!)
+                Logger.getInstance().logCloudSunlightChange(location.id, requireNotNull(location.sunlight))
             }
 
             // move cloud to next tile and log
             Logger.getInstance().logCloudMoved(id, amount, location.id, nextTile.id)
             location = nextTile
-
 
             // immediately dissipate if we are on a village tile
             if ((location as? BasicTile)?.type === BasicTileType.VILLAGE) {
@@ -80,7 +81,7 @@ class Cloud(
             }
             // if we are on a field or plantation, only rain as much as the tile can take
             else {
-                min(location.capacity!! - location.moisture!!, amount)
+                min(requireNotNull(location.capacity) - requireNotNull(location.moisture), amount)
             }
 
         location.increaseMoisture(amountToRain)

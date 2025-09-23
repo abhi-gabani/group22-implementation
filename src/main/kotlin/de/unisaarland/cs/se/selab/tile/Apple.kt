@@ -2,20 +2,83 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-class Apple() : PlantationPlant(PlantType.APPLE) {
-    override fun applyHarvestDelayDamage(tick: Tick) {
-        TODO("Not yet implemented")
+/**
+ * Represents an apple plant and defines its life cycle,
+ * includes all the needed information and functions
+ * for the classes Machine and Farm
+ */
+class Apple : PlantationPlant(PlantType.APPLE) {
+    override var cuttingWeeks: List<Int> = listOf(
+        Month.NOVEMBER.firstTick - YEAR,
+        Month.NOVEMBER.secondTick - YEAR,
+        Month.FEBRUARY.firstTick,
+        Month.FEBRUARY.secondTick
+    )
+    override var mowingWeeks: List<Int> = listOf(
+        Month.JUNE.firstTick,
+        Month.SEPTEMBER.firstTick
+    )
+    override var bloomingWeeks: List<Int> = listOf(
+        Month.APRIL.secondTick,
+        Month.MAY.firstTick
+    )
+    override var harvestWeeks: List<Int> = listOf(
+        Month.SEPTEMBER.firstTick,
+        Month.SEPTEMBER.secondTick,
+        Month.OCTOBER.firstTick
+    )
+    override var initialHarvest: Long = C1700000
+    override var harvestPerTile: Long = initialHarvest
+    override var moistureRequired = C100
+    override var sunLightOptimal = C50
+    override fun applyHarvestDelayDamage(tick: Tick): Boolean {
+        var estimateChanged = false
+        val currentTick = tick.currentTick
+
+        // if it is not a current tick, a damage should not be applied
+        val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
+        if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
+            if (currentTick == harvestWeeks.max()) {
+                this.harvestPerTile /= 2
+                estimateChanged = true
+            }
+            if (currentTick == harvestWeeks.max() + 1) {
+                this.harvestPerTile = 0
+                estimateChanged = true
+            }
+        }
+        return estimateChanged
     }
 
-    override fun isActionRequired(action: ActionType, tick: Tick): Boolean {
-        TODO("Not yet implemented")
-    }
-
-    override fun isActionDelayed(action: ActionType, tick: Tick) {
-        TODO("Not yet implemented")
-    }
-
-    override fun reset(tick: Tick) {
-        TODO("Not yet implemented")
+    override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
+        val plantationTile = requireNotNull(parentTile as? PlantationTile)
+        if (plantationTile.permanentlyDead) return false
+        var actionRequired = false
+        val currentTick = tick.currentTick
+        when (action) {
+            ActionType.CUTTING -> {
+                if (cuttingWeeks.contains(currentTick)) {
+                    actionRequired = true
+                }
+            }
+            ActionType.MOWING -> {
+                if (mowingWeeks.contains(currentTick)) {
+                    actionRequired = true
+                }
+            }
+            ActionType.HARVESTING -> {
+                if (currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 1) {
+                    actionRequired = true
+                }
+            }
+            ActionType.IRRIGATING -> {
+                val plant = parentTile?.plant
+                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired) {
+                    actionRequired = true
+                }
+            }
+            else -> {}
+        }
+        return actionRequired
     }
 }

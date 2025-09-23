@@ -1,5 +1,8 @@
 package de.unisaarland.cs.se.selab.tile
 
+/**
+ * directions
+ */
 enum class Direction {
     DEG_0,
     DEG_45,

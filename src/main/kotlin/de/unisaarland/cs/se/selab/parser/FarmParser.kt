@@ -1,7 +1,6 @@
 package de.unisaarland.cs.se.selab.parser
 
 import com.github.erosb.jsonsKema.FormatValidationPolicy
-import com.github.erosb.jsonsKema.IJsonObject
 import com.github.erosb.jsonsKema.IJsonValue
 import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader
@@ -20,10 +19,13 @@ import de.unisaarland.cs.se.selab.tile.PlantType
 import java.nio.file.Files
 import java.nio.file.Paths
 
+const val IDEE = "id"
+
+/**a*/
 class FarmParser(
     private val path: String
 ) {
-    private fun parseMachines(json: IJsonValue, environment: Environment) : List<Machine> {
+    private fun parseMachines(json: IJsonValue, environment: Environment): List<Machine> {
         val jsonArray = json.requireArray()
         val machines = mutableListOf<Machine>()
         for (jsonValue in jsonArray.elements) {
@@ -33,15 +35,14 @@ class FarmParser(
         return machines
     }
 
-    private fun parseMachine(json: IJsonValue, environment: Environment) : Machine {
+    private fun parseMachine(json: IJsonValue, environment: Environment): Machine {
         // "id", "name", "actions", "plants", "duration", "location"
         val jsonObject = json.requireObject()
-        val id = jsonObject.get("id")!!.requireInt()
-        val name = jsonObject.get("name")!!.requireString()
-        val actions = jsonObject.get("actions")!!.requireArray()
-        val plants = jsonObject.get("plants")!!.requireArray()
-        val duration = jsonObject.get("duration")!!.requireInt()
-        val location = jsonObject.get("location")!!.requireInt()
+        val id = requireNotNull(jsonObject.get(IDEE)).requireInt()
+        val actions = requireNotNull(jsonObject.get("actions")).requireArray()
+        val plants = requireNotNull(jsonObject.get("plants")).requireArray()
+        val duration = requireNotNull(jsonObject.get("duration")).requireInt()
+        val location = requireNotNull(jsonObject.get("location")).requireInt()
         val actionTypes = actions.elements.map { it.requireString() }.map { actionStr ->
             when (actionStr.value) {
                 "SOWING" -> ActionType.SOWING
@@ -71,7 +72,7 @@ class FarmParser(
         return Machine(id, actionTypes, plantTypes, duration, tile)
     }
 
-    private fun parseSowingPlans(json: IJsonValue, environment: Environment) : List<SowingPlan> {
+    private fun parseSowingPlans(json: IJsonValue, environment: Environment): List<SowingPlan> {
         val jsonArray = json.requireArray()
         val sowingPlans = mutableListOf<SowingPlan>()
         for (jsonValue in jsonArray.elements) {
@@ -81,7 +82,7 @@ class FarmParser(
         return sowingPlans
     }
 
-    private fun parseSowingPlan(json: IJsonValue, environment: Environment) : SowingPlan {
+    private fun parseSowingPlan(json: IJsonValue, environment: Environment): SowingPlan {
         /*
         "anyOf": [
         { "required": ["id", "tick", "plant", "fields"] },
@@ -89,29 +90,48 @@ class FarmParser(
       ]
          */
         val jsonObject = json.requireObject()
-        val id = jsonObject.get("id")!!.requireInt()
-        val tick = jsonObject.get("tick")!!.requireInt()
-        val plant = jsonObject.get("plant")!!.requireString()
+        val id = requireNotNull(jsonObject.get(IDEE)).requireInt()
+        val tick = requireNotNull(jsonObject.get("tick")).requireInt()
+        val plant = requireNotNull(jsonObject.get("plant")).requireString()
         val fields = jsonObject.get("fields")?.requireArray()
-        val location = jsonObject.get("location")?.requireObject()
+        var location = jsonObject.get("location")?.requireObject()
         val radius = jsonObject.get("radius")?.requireInt()
-        val plantType = when (plant.value) {
-            "POTATO" -> PlantType.POTATO
-            "WHEAT" -> PlantType.WHEAT
-            "OAT" -> PlantType.OAT
-            "PUMPKIN" -> PlantType.PUMPKIN
-            else -> throw IllegalArgumentException("Unknown plant type: ${plant.value}")
+        val plantType = run {
+            require(PlantType.entries.any { it.name == plant.value }) {
+                "Unknown plant type: ${plant.value}"
+            }
+            PlantType.valueOf(plant.value)
         }
-        if (fields != null) {
-            val fieldTiles = fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }.filterIsInstance<FieldTile>().toMutableList()
-            return SowingPlan(id, tick, plantType, fieldTiles)
-        } else if (location != null && radius != null) {
-            val x = location.get("x")!!.requireInt()
-            val y = location.get("y")!!.requireInt()
-            val tiles = BFS.tilesInRadius(environment.getTileByCoordinate(Coordinate(x, y))!!, radius).filterIsInstance<FieldTile>().toMutableList()
-            return SowingPlan(id, tick, plantType, tiles)
+
+        val hasFields = fields != null
+        val hasArea = location != null && radius != null
+        require(hasFields.xor(hasArea)) {
+            "Sowing plan $id must have either fields or location and radius"
+        }
+
+        return if (hasFields) {
+            val fieldTiles = fields.elements
+                .map { it.requireInt() }
+                .map { environment.getTileById(it) }
+                .filterIsInstance<FieldTile>()
+                .toMutableList()
+
+            SowingPlan(id, tick, plantType, fieldTiles)
         } else {
-            throw IllegalArgumentException("Sowing plan $id must have either fields or location and radius")
+            location = requireNotNull(location)
+            val xEl = requireNotNull(location.get("x")) { "location.x required" }
+            val yEl = requireNotNull(location.get("y")) { "location.y required" }
+            val r = requireNotNull(radius) { "radius required" }
+
+            val origin = requireNotNull(
+                environment.getTileByCoordinate(Coordinate(xEl.requireInt(), yEl.requireInt()))
+            ) { "No tile at given location" }
+
+            val tiles = BFS.tilesInRadius(origin, r)
+                .filterIsInstance<FieldTile>()
+                .toMutableList()
+
+            SowingPlan(id, tick, plantType, tiles)
         }
     }
 
@@ -136,38 +156,31 @@ class FarmParser(
         "sowingPlans"
          */
         val jsonObject = json.requireObject()
-        val id = jsonObject.get("id")!!.requireInt()
-        val name = jsonObject.get("name")!!.requireString()
-        val farmsteads = jsonObject.get("farmsteads")!!.requireArray()
-        val fields = jsonObject.get("fields")!!.requireArray()
-        val plantations = jsonObject.get("plantations")!!.requireArray()
-        val machines = jsonObject.get("machines")!!.requireArray()
-        val sowingPlans = jsonObject.get("sowingPlans")!!.requireArray()
+        val id = requireNotNull(jsonObject.get(IDEE)).requireInt()
+        val farmsteads = requireNotNull(jsonObject.get("farmsteads")).requireArray()
+        val fields = requireNotNull(jsonObject.get("fields")).requireArray()
+        val plantations = requireNotNull(jsonObject.get("plantations")).requireArray()
+        val machines = requireNotNull(jsonObject.get("machines")).requireArray()
+        val sowingPlans = requireNotNull(jsonObject.get("sowingPlans")).requireArray()
         val farm = Farm(id)
         farmsteads.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            if(it == null) throw IllegalArgumentException("Farmstead tile with id ${it} does not exist")
-            farm.registerOwnedTile(it)
+            farm.registerOwnedTile(requireNotNull(it))
         }
         fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            if (it == null) throw IllegalArgumentException("Field tile with id ${it} does not exist")
-            farm.registerOwnedTile(it)
+            farm.registerOwnedTile(requireNotNull(it))
         }
         plantations.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            if (it == null) throw IllegalArgumentException("Plantation tile with id ${it} does not exist")
-            farm.registerOwnedTile(it)
+            farm.registerOwnedTile(requireNotNull(it))
         }
         parseMachines(machines, environment).forEach { farm.registerOwnedMachine(it) }
         parseSowingPlans(sowingPlans, environment).forEach { farm.addSowingPlan(it) }
         return farm
     }
 
-    fun parse(environment: Environment) {
+    /**a*/
+    fun parse(environment: Environment): Boolean {
         // load schema text
-        val schemaText = Files.readString(
-            Paths.get(ClassLoader.getSystemResource("schema/farms.schema").toURI())
-        )
-        val schemaJsonValue = JsonParser(schemaText).parse()
-        val schema = SchemaLoader(schemaJsonValue).load()
+        val schema = SchemaLoader.forURL("classpath://schema/farms.schema").load()
 
         // load instance JSON
         val instanceText = Files.readString(
@@ -182,11 +195,25 @@ class FarmParser(
         val result = validator.validate(instanceJsonValue)
         if (result != null) {
             Logger.getInstance().logFileInvalid(path)
+            return false
         }
 
-        val farms = parseFarms(instanceJsonValue.requireObject().get("farms")!!, environment)
-        for (f in farms) {
-            environment.addFarm(f)
+        try {
+            val farms = parseFarms(requireNotNull(instanceJsonValue.requireObject().get("farms")), environment)
+            for (f in farms) {
+                environment.addFarm(f)
+            }
+            Logger.getInstance().logFileParsedAndValidated(path)
+            return true
+        } catch (e: IllegalArgumentException) {
+            Logger.getInstance().logFileInvalid(path)
+            throw e
+        } catch (e: IllegalStateException) {
+            Logger.getInstance().logFileInvalid(path)
+            throw e
+        } catch (e: NoSuchElementException) {
+            Logger.getInstance().logFileInvalid(path)
+            throw e
         }
     }
 }

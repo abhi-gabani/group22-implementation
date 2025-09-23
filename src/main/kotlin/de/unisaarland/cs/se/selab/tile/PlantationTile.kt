@@ -1,21 +1,32 @@
 package de.unisaarland.cs.se.selab.tile
 
+/**
+ * plantation tile
+ */
 class PlantationTile(
-    val b: BasicTileProperties,
+    b: BasicTileProperties,
     plant: Plant,
     airflow: Direction?,
     capacity: Int
 ) : Tile(
-    b.id, b.coordinate, airflow = airflow, capacity = capacity,
-    plant, shape = TileShape.OCTAGON, hasShed = false
+    b,
+    airflow = airflow,
+    capacity = capacity,
+    plant,
+    hasShed = false
 ) {
     var permanentlyDead: Boolean = false
 
+    /**
+     * return true if the tile is harvestable
+     */
     fun isHarvestable(tick: Tick): Boolean {
-        if (tick.currentYearTick in plant!!.harvestWeeks)
-            return true else return false
+        return tick.currentYearTick in requireNotNull(plant).harvestWeeks
     }
 
+    /**
+     * set permanently dead to true
+     */
     fun markDead() {
         permanentlyDead = true
     }

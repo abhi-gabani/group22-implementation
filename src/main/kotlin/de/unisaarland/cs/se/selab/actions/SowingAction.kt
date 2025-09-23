@@ -1,20 +1,30 @@
 package de.unisaarland.cs.se.selab.actions
 
-import de.unisaarland.cs.se.selab.tile.FieldPlant
-import de.unisaarland.cs.se.selab.tile.Plant
+import de.unisaarland.cs.se.selab.tile.Oat
+import de.unisaarland.cs.se.selab.tile.PlantType
+import de.unisaarland.cs.se.selab.tile.Potato
+import de.unisaarland.cs.se.selab.tile.Pumpkin
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
+import de.unisaarland.cs.se.selab.tile.Wheat
 
+/** Sowing action as described in the specs. Defined by dedicated sowing plan */
 object SowingAction {
-    fun execute(tile: Tile, plant: Plant, tick: Tick) {
-        // assuming the tile we get is sowable
-        val fieldPlant = plant as FieldPlant
-        fieldPlant.sowingApplied(tick)
+    /** creates a new plant and sets it on the tile */
+    fun execute(plantType: PlantType, tile: Tile, tick: Tick) {
+        val plant = when (plantType) {
+            PlantType.POTATO -> Potato()
+            PlantType.WHEAT -> Wheat()
+            PlantType.OAT -> Oat()
+            PlantType.PUMPKIN -> Pumpkin()
+            else -> return
+        }
 
-        // marking the associated plan as complete as well as loggin actually happens in the farm class so that we don't
-        // need to pass the plan here
+        // marking the associated plan as complete as well as logging actually happens in the farm class so that we
+        // don't need to pass the plan here
 
-        // set the plant on the tile
+        // set the plant on the tile and record the sowing tick
         tile.plant = plant
+        plant.sowingApplied(tick)
     }
 }

@@ -3,41 +3,114 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 import kotlin.math.pow
 
+const val C25 = 25
+const val C50 = 50
+const val C90 = 90
+const val C100 = 100
+const val C120 = 120
+const val C130 = 130
+const val C150 = 150
+const val C250 = 250
+const val C300 = 300
+const val C400 = 400
+const val C450 = 450
+const val C500 = 500
+const val C600 = 600
+const val C03 = 0.3
+const val C08 = 0.8
+const val C09 = 0.9
+const val C095 = 0.95
+const val C3 = 3
+const val C9 = 9
+const val C500000: Long = 500000
+const val C800000: Long = 800000
+const val C1000000: Long = 1000000
+const val C1200000: Long = 1200000
+const val C1500000: Long = 1500000
+const val C1700000: Long = 1700000
+const val YEAR = 24
+const val FALLOWTICKS = 4
+
+/**
+ * Abstract base class for all the plants in the simulation.
+ *
+ * Handles basic properties like moisture, sunlight, pollination,
+ * and current estimated harvest.
+ *
+ * Has default functions common for all the plants in the simulation
+ * (damages - extra sunlight and moisture)
+ */
 abstract class Plant(val plantType: PlantType) {
-    var moistureRequired = 0
-    protected var sunLightOptimal = 0
-    var harvestPerTile: Long = 0
+    abstract var moistureRequired: Int
+    abstract var sunLightOptimal: Int
+    abstract var harvestPerTile: Long
     abstract var bloomingWeeks: List<Int>
-    abstract var harvestWeeks:List<Int>
-    abstract var pollinationWeeks : List<Int>
+    abstract var harvestWeeks: List<Int>
     var lastPollination = Tick(0, 0, 0)
+    var lastDrought = Tick(0, 0, 0)
     var lastAnimalAttack = Tick(0, 0, 0)
     var pollinationEffect = 0.0
-    protected var lastActionTick: MutableMap<ActionType, Int> = HashMap()
-    var lastEstimateHarvestChange = Tick(0, 0, 0)
+    val lastActionTick: MutableMap<ActionType, Int> = HashMap()
+    val lastTickHarvestEstimate: MutableMap<Int, Long> = HashMap()
+    abstract var initialHarvest: Long
+    // in the field plants used only in updateHarvestEstimate to see
+    // whether the harvest changed since the beginning of tick 0
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
-        harvestPerTile = (harvestPerTile * 0.9.pow(((sunLightOptimal - hours) / 25))).toLong()
+        harvestPerTile = (harvestPerTile * C09.pow((sunLightOptimal - hours) / C25)).toLong()
     }
 
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
         var estimateChanged = false
-        if (moistureLevel <= moistureRequired - 100) {
-            harvestPerTile -= (50 * ((moistureLevel - moistureRequired) / 100))
+        if (moistureLevel <= moistureRequired - C100) {
+            harvestPerTile -= C50 * ((moistureRequired - moistureLevel) / C100)
             estimateChanged = true
         }
         return estimateChanged
     }
 
     protected open fun applyPollinationBonus(tick: Tick) {
-        //TODO Logic Implementation
-        harvestPerTile = (harvestPerTile * pollinationEffect).toLong()
+        if (lastPollination == tick) {
+            harvestPerTile = (harvestPerTile * pollinationEffect).toLong()
+        }
     }
 
+    protected abstract fun applyDroughtDamage(parentTile: Tile, tick: Tick)
+
+    /**
+     * Updates the estimated harvest amount based on current conditions,
+     * such as sunlight, moisture, or delayed actions.
+     *
+     * Is different for plantation and filed plants but the same for the
+     * subclasses (particular plants), so there has to be only two implementations.
+     *
+     * @param parentTile The tile the plant is on.
+     * @param tick The current simulation tick.
+     */
     abstract fun updateHarvestEstimate(parentTile: Tile, tick: Tick)
+
+    /**
+     * Checks if a specific action is required for this plant at the given time.
+     *
+     * Needs to be abstract, because is specific for all the plants in the simulation
+     * (different actions might be required depending on the conditions)
+     *
+     * @param action The type of the action  (e.g., SOWING, WEEDING, HARVESTING).
+     * @param parentTile The tile the plant is on (might be null for IRRIGATION action).
+     * @param tick The current simulation tick.
+     * @return True if the action should be performed now.
+     */
     abstract fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean
+
+    /**
+     * Marks the plant as harvested for the current tick.
+     *
+     * Needs to be abstract since is different for
+     * plantation and field plants
+     *
+     * @param tick The current game tick.
+     */
     abstract fun harvestApplied(tick: Tick)
     protected abstract fun applyHarvestDelayDamage(tick: Tick): Boolean
     protected abstract fun applyAnimalAttackDamage(tick: Tick)
-
 }

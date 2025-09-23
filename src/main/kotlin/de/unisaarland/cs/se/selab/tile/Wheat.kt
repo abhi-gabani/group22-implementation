@@ -2,52 +2,76 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-class Wheat() : FieldPlant(PlantType.WHEAT) {
-    override fun applyPollinationBonus(tick: Tick) {}
+/**
+ * Represents a wheat plant and defines its life cycle,
+ * includes all the needed information and functions
+ * for the classes Machine and Farm
+ */
+class Wheat : FieldPlant(PlantType.WHEAT) {
+    override var sowingWeeks: List<Int> = listOf(
+        Month.OCTOBER.firstTick,
+        Month.OCTOBER.secondTick
+    )
+    override var weedingWeeks: List<Int> = emptyList()
+    override var bloomingWeeks: List<Int> = emptyList()
+    override var harvestWeeks: List<Int> = listOf(
+        Month.JUNE.firstTick,
+        Month.JUNE.secondTick,
+        Month.JULY.firstTick
+    )
+    override var initialHarvest: Long = C1500000
+    override var harvestPerTile: Long = initialHarvest
+    override var moistureRequired = C450
+    override var sunLightOptimal = C90
+
+    override fun applyPollinationBonus(tick: Tick) {
+        // does not do anything and is not dependent on the Bee Happy incident
+    }
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick
 
         val harvestingAppliedTick = lastActionTick[ActionType.HARVESTING]
-        if(harvestingAppliedTick == null) {
-            if(currentTick == harvestWeeks.max() || currentTick == harvestWeeks.max() + 1) {
-                this.harvestPerTile = (this.harvestPerTile * 0.8).toLong()
-                lastEstimateHarvestChange = tick
+        if (harvestingAppliedTick == null) {
+            if (currentTick == harvestWeeks.max() || currentTick == harvestWeeks.max() + 1) {
+                this.harvestPerTile = (this.harvestPerTile * C08).toLong()
                 estimateChanged = true
             }
-            if(currentTick > harvestWeeks.max() + 1) {
+            if (currentTick == harvestWeeks.max() + 2) {
                 this.harvestPerTile = 0
-                lastEstimateHarvestChange = tick
                 estimateChanged = true
             }
         }
         return estimateChanged
     }
 
-    override fun isActionRequired(action: ActionType, parentTile: Tile, tick: Tick): Boolean {
+    override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         var actionRequired = false
         val currentTick = tick.currentTick
-        if(action == ActionType.SOWING) {
-            if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
-                actionRequired = true
+        when (action) {
+            ActionType.SOWING -> {
+                if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
+                    actionRequired = true
+                }
             }
-        }
-        if(action == ActionType.WEEDING) {
-            if(weedingWeeks.contains(currentTick)) {
-                actionRequired = true
+            ActionType.WEEDING -> {
+                if (weedingWeeks.contains(currentTick)) {
+                    actionRequired = true
+                }
             }
-        }
-        if(action == ActionType.IRRIGATING) {
-            val plant = parentTile.plant
-            if(plant != null && parentTile.moisture!! < plant.moistureRequired) {
-                actionRequired = true
+            ActionType.IRRIGATING -> {
+                val plant = parentTile?.plant
+                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired) {
+                    actionRequired = true
+                }
             }
-        }
-        if(action == ActionType.HARVESTING) {
-            if(currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
-                actionRequired = true
+            ActionType.HARVESTING -> {
+                if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
+                    actionRequired = true
+                }
             }
+            else -> {}
         }
         return actionRequired
     }
@@ -55,6 +79,6 @@ class Wheat() : FieldPlant(PlantType.WHEAT) {
     override fun sowingApplied(tick: Tick) {
         val currentTick = tick.currentTick
         this.lastActionTick[ActionType.SOWING] = currentTick
-        this.weedingWeeks = listOf<Int>(currentTick + 3, currentTick + 9)
+        this.weedingWeeks = listOf<Int>(currentTick + C3, currentTick + C9)
     }
 }

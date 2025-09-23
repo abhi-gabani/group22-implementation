@@ -7,17 +7,26 @@ import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
 import de.unisaarland.cs.se.selab.entity.Cloud
+import de.unisaarland.cs.se.selab.entity.Machine
+import de.unisaarland.cs.se.selab.incident.AnimalAttackIncident
 import de.unisaarland.cs.se.selab.incident.BasicIncidentProperties
+import de.unisaarland.cs.se.selab.incident.BeeHappyIncident
+import de.unisaarland.cs.se.selab.incident.BrokenMachineIncident
 import de.unisaarland.cs.se.selab.incident.CityExpansionIncident
+import de.unisaarland.cs.se.selab.incident.CloudFormationIncident
+import de.unisaarland.cs.se.selab.incident.DroughtIncident
 import de.unisaarland.cs.se.selab.incident.Incident
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
+import de.unisaarland.cs.se.selab.simulation.Farm
 import java.nio.file.Files
 import java.nio.file.Paths
 
+/**a*/
 class ScenarioParser(
     private val path: String
 ) {
+    /**a*/
     fun parseClouds(json: IJsonValue, e: Environment): List<Cloud> {
         val jsonArray = json.requireArray()
         val clouds = mutableListOf<Cloud>()
@@ -27,6 +36,8 @@ class ScenarioParser(
         }
         return clouds
     }
+
+    /**a*/
     fun parseIncidents(json: IJsonValue, e: Environment): List<Incident> {
         val jsonArray = json.requireArray()
         val incidents = mutableListOf<Incident>()
@@ -36,34 +47,64 @@ class ScenarioParser(
         }
         return incidents
     }
+
+    /**a*/
     fun parseCloud(json: IJsonValue, e: Environment): Cloud {
         // id location duration amount
         val jsonObject = json.requireObject()
-        val id = jsonObject.get("id")!!.requireInt()
-        val location = jsonObject.get("location")!!.requireInt()
-        val duration = jsonObject.get("duration")!!.requireInt()
-        val amount = jsonObject.get("amount")!!.requireInt()
-        return Cloud(e.getTileById(location)!!, duration, amount, id, 0)
+        val id = requireNotNull(jsonObject.get("id")).requireInt()
+        val location = requireNotNull(jsonObject.get("location")).requireInt()
+        val duration = requireNotNull(jsonObject.get("duration")).requireInt()
+        val amount = requireNotNull(jsonObject.get("amount")).requireInt()
+        return Cloud(requireNotNull(e.getTileById(location)), duration, amount, id, 0)
     }
+
+    /**a*/
     fun parseIncident(json: IJsonValue, e: Environment): Incident {
-        //  id, type, tick
+        // id, type, tick
         val jsonObject = json.requireObject()
-        val id = jsonObject.get("id")!!.requireInt()
-        val type = jsonObject.get("type")!!.requireString()
-        val tick = jsonObject.get("tick")!!.requireInt()
+        val id = requireNotNull(jsonObject.get("id")).requireInt()
+        val type = requireNotNull(jsonObject.get("type")).requireString()
+        val tick = requireNotNull(jsonObject.get("tick")).requireInt()
         val duration = jsonObject.get("duration")?.requireInt() ?: 0
         val location = jsonObject.get("location")?.requireInt()?.let { e.getTileById(it) }
         val radius = jsonObject.get("radius")?.requireInt()
+        val effect = jsonObject.get("effect")?.requireInt()
+        val amount = jsonObject.get("amount")?.requireInt()
+        val machineId = jsonObject.get("machineId")?.requireInt()
+        // find machine with this id in a farm in e.farms
+        var machineRef: Machine? = null
+        var farmRef: Farm? = null
+        if (machineId != null) {
+            for (f in e.farms) {
+                val m = f.ownedMachines.find { it.id == machineId }
+                if (m != null) {
+                    machineRef = m
+                    farmRef = f
+                    break
+                }
+            }
+        }
         val props = BasicIncidentProperties(id, duration, tick, location, radius)
-        TODO("extend with other incident types")
+        return when (type.value) {
+            AnimalAttackIncident.NAME -> AnimalAttackIncident(props)
+            BeeHappyIncident.NAME -> BeeHappyIncident(props, requireNotNull(effect).toFloat())
+            BrokenMachineIncident.NAME -> BrokenMachineIncident(
+                props,
+                requireNotNull(machineRef),
+                requireNotNull(farmRef)
+            )
+            CityExpansionIncident.NAME -> CityExpansionIncident(props)
+            DroughtIncident.NAME -> DroughtIncident(props)
+            CloudFormationIncident.NAME -> CloudFormationIncident(props, requireNotNull(amount))
+            else -> throw IllegalArgumentException("Unknown incident type: ${type.value}")
+        }
     }
-    fun parse(e: Environment) {
+
+    /**a*/
+    fun parse(e: Environment): Boolean {
         // load schema text
-        val schemaText = Files.readString(
-            Paths.get(ClassLoader.getSystemResource("schema/scenario.schema").toURI())
-        )
-        val schemaJsonValue = JsonParser(schemaText).parse()
-        val schema = SchemaLoader(schemaJsonValue).load()
+        val schema = SchemaLoader.forURL("classpath://schema/scenario.schema").load()
 
         // load instance JSON
         val instanceText = Files.readString(
@@ -78,11 +119,25 @@ class ScenarioParser(
         val result = validator.validate(instanceJsonValue)
         if (result != null) {
             Logger.getInstance().logFileInvalid(path)
+            return true
         }
 
-        val clouds = parseClouds(instanceJsonValue.requireObject().get("clouds")!!, e)
-        e.clouds.addAll(clouds)
-        val incidents = parseIncidents(instanceJsonValue.requireObject().get("incidents")!!, e)
-        e.incidents.addAll(incidents)
+        try {
+            val clouds = parseClouds(requireNotNull(instanceJsonValue.requireObject().get("clouds")), e)
+            e.clouds.addAll(clouds)
+            val incidents = parseIncidents(requireNotNull(instanceJsonValue.requireObject().get("incidents")), e)
+            e.incidents.addAll(incidents)
+            Logger.getInstance().logFileParsedAndValidated(path)
+            return false
+        } catch (e: IllegalArgumentException) {
+            Logger.getInstance().logFileInvalid(path)
+            throw e
+        } catch (e: IllegalStateException) {
+            Logger.getInstance().logFileInvalid(path)
+            throw e
+        } catch (e: NoSuchElementException) {
+            Logger.getInstance().logFileInvalid(path)
+            throw e
+        }
     }
 }

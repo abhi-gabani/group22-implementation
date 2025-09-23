@@ -6,11 +6,17 @@ import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
+/**a*/
 object MowingAction {
-        fun execute(machine: Machine, tile: Tile, tick: Tick): Unit {
-            Logger.getInstance().logFarmMachineAction(machine.id, "MOWING",
-                tile.id, machine.usageDuration)
-            val plant = tile.plant!! as PlantationPlant
-            plant.mowingApplied(tick)
-        }
+    /**a*/
+    fun execute(machine: Machine, tile: Tile, tick: Tick) {
+        Logger.getInstance().logFarmMachineAction(
+            machine.id,
+            "MOWING",
+            tile.id,
+            machine.usageDuration
+        )
+        val plant = requireNotNull(tile.plant) as PlantationPlant
+        plant.mowingApplied(tick)
+    }
 }

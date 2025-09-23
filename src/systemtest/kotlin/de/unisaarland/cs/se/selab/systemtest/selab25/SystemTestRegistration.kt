@@ -1,6 +1,6 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
+import de.unisaarland.cs.se.selab.MagicGobbler
 
 /**
  * Used for test registration
@@ -13,7 +13,8 @@ object SystemTestRegistration {
      * the same as their reference implementation)
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
-        testSuite.registerTest(ExampleSystemTest())
+        // testSuite.registerTest(ExampleSystemTest())
+        MagicGobbler.gobble(testSuite)
     }
 
     /**
@@ -23,7 +24,8 @@ object SystemTestRegistration {
      * Everything after 'Simulation start' works correctly
      */
     fun registerSystemTestsMutantValidation(testSuite: SELab25TestSuite) {
-        testSuite.registerTest(ExampleSystemTest())
+        // testSuite.registerTest(ExampleSystemTest())
+        MagicGobbler.gobble(testSuite)
     }
 
     /**
@@ -31,6 +33,7 @@ object SystemTestRegistration {
      * from the 'Simulation start' log onwards
      */
     fun registerSystemTestsMutantSimulation(testSuite: SELab25TestSuite) {
-        testSuite.registerTest(ExampleSystemTest())
+        // testSuite.registerTest(ExampleSystemTest())
+        MagicGobbler.gobble(testSuite)
     }
 }

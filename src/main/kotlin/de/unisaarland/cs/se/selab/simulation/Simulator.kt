@@ -1,21 +1,21 @@
 package de.unisaarland.cs.se.selab.simulation
 
 import de.unisaarland.cs.se.selab.logger.Logger
-import de.unisaarland.cs.se.selab.tile.Tick
-import de.unisaarland.cs.se.selab.tile.Month
-import de.unisaarland.cs.se.selab.tile.PlantationTile
-import de.unisaarland.cs.se.selab.tile.Tile
 import de.unisaarland.cs.se.selab.tile.BasicTile
+import de.unisaarland.cs.se.selab.tile.Month
+import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationPlant
-
+import de.unisaarland.cs.se.selab.tile.PlantationTile
+import de.unisaarland.cs.se.selab.tile.Tick
+import de.unisaarland.cs.se.selab.tile.Tile
 
 const val REDUCTION_WITH_PLANT = 100
 const val REDUCTION_WITHOUT_PLANT = 70
 const val SUNLIGHT_REDUCTION = 50
 
+/** Class Simulator is responsible for implementing the Simulation before, making sure we perform
+ *  all the action one after the other */
 class Simulator(private var environment: Environment, private val startTick: Tick) {
-
-
     /**
      * reset sunlight for all the tiles depending on the month
      * by calling resetSunlight in tiles
@@ -33,7 +33,6 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      * reduce the soil moisture by 70 if no plant and 100 otherwise
      */
     private fun reduceSoilMoisture() {
-
         /** variables to store the number of Field and plantation Tiles with Moisture below Threshold. */
         var fieldBelowThreshold = 0
         var plantationBelowThreshold = 0
@@ -41,19 +40,18 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         val allTiles = environment.getAllTiles()
         for (tile in allTiles) {
             val plant = tile.plant
-            if (plant != null)
-            // reduce by moisture if plant exists
-                tile.reduceMoisture(REDUCTION_WITH_PLANT)
-            else tile.reduceMoisture(REDUCTION_WITHOUT_PLANT) // reduce by 70 if no plant exists
-
+            if (plant == null) {
+                tile.reduceMoisture(REDUCTION_WITHOUT_PLANT)
+                continue
+            }
+            tile.reduceMoisture(REDUCTION_WITH_PLANT)
             // Logic to count the number of Field and Plantation Tiles where the moisture is below Threshold
-            if (tile.plant!!.moistureRequired > tile.moisture!!) {
+            if (requireNotNull(tile.plant).moistureRequired > requireNotNull(tile.moisture)) {
                 if (tile is PlantationTile) plantationBelowThreshold += 1 else fieldBelowThreshold += 1
             }
         }
         // Logging the number of Tiles below required Moisture
         Logger.getInstance().logSoilMoistureBelowThreshold(fieldBelowThreshold, plantationBelowThreshold)
-
     }
 
     /**
@@ -67,7 +65,6 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             cloud.tick(environment)
         }
         finalReduceSunlight()
-
     }
 
     /**
@@ -87,7 +84,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
                 // for the tiles that clouds are staying reduce the sunlight by 50
                 tile.reduceSunlight(SUNLIGHT_REDUCTION)
                 // logging the sunlight on the tile where are the clouds are after their movement.
-                Logger.getInstance().logCloudPosition(id, tile.id, tile.sunlight!!)
+                Logger.getInstance().logCloudPosition(id, tile.id, requireNotNull(tile.sunlight))
             }
         }
     }
@@ -127,10 +124,10 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         for (plantableTile in sortedPlantableTiles) {
             val plant = plantableTile.plant
             // if the plant exists and the harvest estimate is not null
-            if (plant != null && plant.harvestPerTile != 0.toLong())
+            if (plant != null && plant.harvestPerTile != 0.toLong()) {
                 plant.updateHarvestEstimate(plantableTile, environment.tick)
+            }
         }
-
     }
 
     /** Method is responsible for running one Tick in the Simulation */
@@ -142,7 +139,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         tickFarms()
         applyIncidents()
         updateHarvestEstimates()
-
+        environment.nextTick()
     }
 
     /**
@@ -156,23 +153,61 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         log.logSimulationStart(environment.tick.currentYearTick)
         environment.tick = startTick
 
+        // TODO right next year reset fix (check if the currentYearTick >= 21 && currentYearTick <= 24 then do a reset)
+
         repeat(maxTicks) {
             log.logTickStart(environment.tick)
             if (environment.tick.currentYearTick == Month.NOVEMBER.firstTick) {
                 val tiles = environment.getAllTiles()
                 // get all the plantation tiles and type cast to PlantationTile
-                val plantationTiles = tiles.filter { it is PlantationTile }
-                    .map { it as PlantationTile }
+                val plantationTiles = tiles.filter(fun(x: Tile): Boolean {
+                    return x is PlantationTile
+                }).map(fun(x: Tile): PlantationTile {
+                    return x as PlantationTile
+                })
                 for (tile in plantationTiles) {
                     // call reset on each plant in the plantation Tile
                     val plant = tile.plant as? PlantationPlant
-                    plant?.reset(environment.tick)
+                    plant?.nextYearReset()
                 }
             }
             tick()
         }
         log.logSimulationEnd(maxTicks)
+        log.logSimulationStatisticsStart()
+
+        val farms = environment.farms.sortedBy { it.id }
+        for (farm in farms) {
+            var result = 0
+            for (key in farm.recordedHarvest.keys) {
+                result += farm.recordedHarvest.getOrDefault(key, 0)
+            }
+            log.logSimulationStatisticsFarmHarvestTotal(farm.id, result)
+        }
+
+        val allPlants = mutableListOf(
+            PlantType.POTATO,
+            PlantType.WHEAT,
+            PlantType.OAT,
+            PlantType.PUMPKIN,
+            PlantType.APPLE,
+            PlantType.GRAPE,
+            PlantType.ALMOND,
+            PlantType.CHERRY
+        )
+
+        for (plant in allPlants) {
+            var result = 0
+            for (farm in farms) {
+                result += farm.recordedHarvest.getOrDefault(plant, 0)
+            }
+            log.logSimulationStatisticsFarmHarvestByPlant(plant.toString(), result)
+        }
+
+        var total = 0
+        for (tile in environment.getAllPlantableTiles()) {
+            total += (tile.plant?.harvestPerTile ?: 0).toInt()
+        }
+        log.logSimulationStatisticsTotalRemainingHarvestEstimate(total)
     }
-
-
 }
