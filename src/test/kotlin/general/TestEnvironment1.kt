@@ -19,5 +19,5 @@ class TestEnvironment {
         e.tick = Tick(2, 3, 24)
         e.nextTick()
         assertEquals(Tick(3, 4, 1), e.tick, "Problem changing yearTick 24 -> 1")
-    }
+    }-m
 }
