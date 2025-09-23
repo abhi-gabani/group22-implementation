@@ -157,10 +157,14 @@ class Cloud(
     }
 
     override fun equals(other: Any?): Boolean {
-        if (other is Cloud){
+        if (other is Cloud) {
             val c = other
             return c.id == this.id
         }
         return false
+    }
+
+    override fun hashCode(): Int {
+        return id.hashCode()
     }
 }

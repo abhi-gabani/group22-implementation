@@ -66,7 +66,13 @@ class TestUnitEnvironment {
         verify(mockTile4).reduceMoisture(70)
 
         val logOutput = sw.toString()
-        assertTrue(logOutput.contains("[INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 1 PLANTATION tiles."))
+        assertTrue(
+            logOutput
+                .contains(
+                    "[INFO] Soil Moisture: " +
+                        "The soil moisture is below threshold in 1 FIELD and 1 PLANTATION tiles."
+                )
+        )
     }
 
     @Test

@@ -53,7 +53,7 @@ class BeeHappyIncident(
                 if (tile.plant != null) {
                     val plant = requireNotNull(tile.plant)
                     plant.lastPollination = e.tick
-                    plant.pollinationEffect = effect.toDouble();
+                    plant.pollinationEffect = effect.toDouble()
                 }
             }
         }
