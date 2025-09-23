@@ -10,7 +10,7 @@ import kotlin.test.Test
 
 class TestBFS {
     @Test
-    fun test() {
+    fun testShortestPathStraightLine() {
         // Create a simple straight-line map.
         val t1 =
             BasicTile(BasicTileProperties(1, Coordinate(0, 0), TileShape.SQUARE), BasicTileType.MEADOW, false, null)
@@ -28,5 +28,31 @@ class TestBFS {
         assert(reachable[0] == t1)
         assert(reachable[1] == t2)
         assert(reachable[2] == t3)
+    }
+
+    // create a map with one tile outside of the radius and test BFS.tilesInRadius
+    @Test
+    fun testTilesInRadiusCircular() {
+        val tiles: MutableList<BasicTile> = mutableListOf()
+        for (i in 0..7) {
+            tiles.add(
+                BasicTile(
+                    BasicTileProperties(i + 1, Coordinate(i, 0), TileShape.SQUARE),
+                    BasicTileType.MEADOW,
+                    false,
+                    null
+                )
+            )
+        }
+        for (i in 0..6) {
+            tiles[i].neighbours[Direction.DEG_90] = tiles[i + 1]
+            tiles[i + 1].neighbours[Direction.DEG_270] = tiles[i]
+        }
+        // Connect the last tile to the first to form a circle, just for fun.
+        tiles[7].neighbours[Direction.DEG_90] = tiles[0]
+        tiles[0].neighbours[Direction.DEG_270] = tiles[7]
+        val inRadius = de.unisaarland.cs.se.selab.tile.BFS.tilesInRadius(tiles[0], 3)
+        assert(inRadius.size == 7)
+        assert(!inRadius.contains(tiles[4]))
     }
 }
