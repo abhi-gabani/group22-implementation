@@ -42,7 +42,7 @@ class Farm(
             machine?.performAction(
                 action,
                 // plantType is needed instead
-                null,
+                plantType,
                 Pair(tile, tiles),
                 this,
                 Pair(tick, WEEKDAYS)
