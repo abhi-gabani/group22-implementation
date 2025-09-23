@@ -61,7 +61,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      */
     private fun moveClouds() {
         // to avoid concurrent modification exception
-        val cloudsClone = environment.clouds.toList()
+        val cloudsClone = environment.clouds.toList().sortedBy { it.id }
         for (cloud in cloudsClone) {
             cloud.tick(environment)
         }
@@ -156,7 +156,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
 
         // TODO right next year reset fix (check if the currentYearTick >= 21 && currentYearTick <= 24 then do a reset)
 
-        for (k in 0 until maxTicks + 1) {
+        for (k in 0 until maxTicks) {
             log.logTickStart(environment.tick)
             if (environment.tick.currentYearTick == Month.NOVEMBER.firstTick) {
                 val tiles = environment.getAllTiles()
