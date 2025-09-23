@@ -165,7 +165,7 @@
     {
       "id": 120,
       "coordinates": { "x": -4,  "y": 4 },
-      "category": "MEADOW",
+      "category": "ROAD",
       "airflow": false
     },
     {
