@@ -4,8 +4,10 @@ import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.FieldTile
+import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.TileShape
 
+/**a*/
 object MapStuffChecker {
     private fun checkVillageForest(environment: Environment): Boolean {
         // No village neighbours a forest
@@ -112,10 +114,37 @@ object MapStuffChecker {
         return true
     }
 
-    public fun checkStuff(environment: Environment): Boolean {
+    private fun checkPlantations(environment: Environment): Boolean {
+        // always octagonal
+        val plantations = environment.getAllTiles().filter { it is BasicTile }.filter {
+            it is PlantationTile
+        }
+        plantations.forEach { plantation ->
+            if (plantation.basicProperties.shape != TileShape.OCTAGON) {
+                return false
+            }
+        }
+        // and owned by exactly one farm
+        val alreadyOwnedPlantations = mutableSetOf<Int>()
+        environment.farms.forEach { farm ->
+            val ownedPlantations = farm.ownedTiles.filter { it is PlantationTile }
+            ownedPlantations.forEach { plantation ->
+                if (alreadyOwnedPlantations.contains(plantation.basicProperties.id)) {
+                    return false
+                } else {
+                    alreadyOwnedPlantations.add(plantation.basicProperties.id)
+                }
+            }
+        }
+        return true
+    }
+
+    /**a*/
+    fun checkStuff(environment: Environment): Boolean {
         return checkVillageForest(environment) &&
             checkFarmsteads(environment) &&
             checkFields(environment) &&
-            checkMeadows(environment)
+            checkMeadows(environment) &&
+            checkPlantations(environment)
     }
 }
