@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.simulation
 
 import de.unisaarland.cs.se.selab.MagicGobbler
+import de.unisaarland.cs.se.selab.entity.Cloud
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.Month
@@ -61,13 +62,15 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      */
     private fun moveClouds() {
         // to avoid concurrent modification exception
+        var maxId = Cloud.maxId
         var cloudsClone = environment.clouds.toList().sortedBy { it.id }
         do {
             for (cloud in cloudsClone) {
                 if (!environment.clouds.contains(cloud)) continue
                 cloud.tick(environment)
             }
-            cloudsClone = environment.clouds.minus(cloudsClone)
+            cloudsClone = environment.clouds.filter { it.id > maxId}
+            maxId = Cloud.maxId
         }while(cloudsClone.isNotEmpty())
 
         finalReduceSunlight()
