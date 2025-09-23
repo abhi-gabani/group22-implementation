@@ -5,7 +5,7 @@ import de.unisaarland.cs.se.selab.tile.Tick
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class TestEnvironment {
+class TestEnvironment1 {
     @Test
     fun testnextTick() {
         val e = Environment()

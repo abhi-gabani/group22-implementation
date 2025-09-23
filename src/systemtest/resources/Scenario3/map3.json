@@ -26,7 +26,7 @@
       "capacity": 1000,
       "plant": "CHERRY",
       "airflow": true,
-      "direction": "180"
+      "direction": "270"
     },
     {
       "id": 18,
@@ -36,7 +36,7 @@
       "capacity": 1000,
       "plant": "CHERRY",
       "airflow": true,
-      "direction": "180"
+      "direction": "270"
     },
     {
       "id": 10,
@@ -65,7 +65,7 @@
       "capacity": 1000,
       "possiblePlants": ["PUMPKIN", "WHEAT", "OAT", "POTATO"],
       "airflow": true,
-      "direction": "180"
+      "direction": "270"
     },
     {
       "id": 13,
@@ -83,7 +83,7 @@
       "farm": 2,
       "capacity": 1000,
       "airflow": true,
-      "direction": "180"
+      "direction": "270"
     },
     {
       "id": 21,
@@ -92,7 +92,7 @@
       "farm": 2,
       "capacity": 1000,
       "airflow": true,
-      "direction": "180"
+      "direction": "270"
     },
     {
       "id": 22,
@@ -101,7 +101,7 @@
       "farm": 2,
       "capacity": 1000,
       "airflow": true,
-      "direction": "180"
+      "direction": "270"
     },
     {
       "id": 23,
@@ -110,7 +110,7 @@
       "farm": 2,
       "capacity": 1000,
       "airflow": true,
-      "direction": "135"
+      "direction": "315"
     },
     {
       "id": 3,
@@ -147,14 +147,14 @@
       "coordinates": { "x": 1,  "y": 5 },
       "category": "ROAD",
       "airflow": true,
-      "direction": "135"
+      "direction": "315"
     },
     {
       "id": 8,
       "coordinates": { "x": 1,  "y": 5 },
       "category": "ROAD",
       "airflow": true,
-      "direction": "180"
+      "direction": "270"
     },
     {
       "id": 6,

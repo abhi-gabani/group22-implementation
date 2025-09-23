@@ -21,7 +21,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      * reset sunlight for all the tiles depending on the month
      * by calling resetSunlight in tiles
      */
-    private fun resetSunLightAllTiles() {
+     fun resetSunLightAllTiles() {
         val allTiles = environment.getAllTiles()
         val currentTick = environment.tick
         val month = Month.fromTick(currentTick)
