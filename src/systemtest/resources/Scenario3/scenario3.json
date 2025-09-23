@@ -23,7 +23,7 @@
     {
       "id" : 2,
       "type": "ANIMAL_ATTACK",
-      "tick": 44,
+      "tick": 0,
       "location" : 19,
       "radius": 2,
       "duration": -1
@@ -31,11 +31,11 @@
     {
       "id" : 3,
       "type": "BEE_HAPPY",
-      "tick": 44,
+      "tick": 0,
       "location" : 120,
       "radius": 1,
       "duration": -1,
-      "effect": 20
+      "effect": 2
     }
   ]
 }
