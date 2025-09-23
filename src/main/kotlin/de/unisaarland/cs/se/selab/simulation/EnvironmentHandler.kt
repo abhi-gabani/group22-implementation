@@ -56,5 +56,6 @@ abstract class EnvironmentHandler {
      */
     fun removeCloud(cloud: Cloud) {
         assert(clouds.contains(cloud), { "cloud doesn't exist" })
+        clouds.remove(cloud)
     }
 }
