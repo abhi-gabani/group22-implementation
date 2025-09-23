@@ -25,7 +25,7 @@ class Machine(
 ) {
     var totalHarvest: Long = 0
 
-    private var latestShed: Tile = location
+    var latestShed: Tile = location
 
     /** performs specific action available to the machine to target location and resumes with continuous action */
     fun performAction(
@@ -85,18 +85,18 @@ class Machine(
      * unsuccessful if machine has harvest and has to travers over village tiles*/
     private fun moveToShed(farm: Farm, plantType: PlantType?) {
         // check if any of the available shed tiles is reachable and move to it
-        val hasShedAvailable: (availableShedTiles: List<Tile>) -> Boolean = { availableShedTiles ->
-            var foundShed = false
-            for (tile in availableShedTiles) {
+        val getNearestShed: () -> Tile? = {
+            val shedTiles = farm.ownedTiles.sortedBy { it.id }.filter { it.hasShed }
+
+            var nearestShed: Tile? = null
+            for (tile in shedTiles) {
                 if (BFS.isReachableWithoutVillageTile(location, tile, farm)) {
-                    location = tile
-                    latestShed = tile
-                    foundShed = true
+                    nearestShed = tile
                     break
                 }
             }
 
-            foundShed
+            nearestShed
         }
 
         if (totalHarvest > 0) {
@@ -106,15 +106,19 @@ class Machine(
             } else {
                 // in case the latest shed is not reachable,
                 // loop through all tiles of farm and filter for tiles with shed
-                val shedTiles = farm.ownedTiles.sortedBy { it.id }.filter { it.hasShed }
+                val nearestShed = getNearestShed()
 
                 // log if no shed is reachable
-                if (!hasShedAvailable(shedTiles)) {
+                if (nearestShed == null) {
                     // remove machine from farm because it cannot be considered for the whole simulation anymore
                     farm.ownedMachines.remove(this)
                     Logger.getInstance().logFarmMachineFailedToReturnToShed(id)
                     return
                 }
+
+                // move to nearest shed
+                location = nearestShed
+                latestShed = nearestShed
             }
         } else {
             // simply update location to latest shed if we did not collect any harvest

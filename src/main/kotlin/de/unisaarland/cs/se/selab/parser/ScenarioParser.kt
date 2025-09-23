@@ -102,7 +102,7 @@ class ScenarioParser(
     }
 
     /**a*/
-    fun parse(e: Environment) {
+    fun parse(e: Environment): Boolean {
         // load schema text
         val schema = SchemaLoader.forURL("classpath://schema/scenario.schema").load()
 
@@ -119,6 +119,7 @@ class ScenarioParser(
         val result = validator.validate(instanceJsonValue)
         if (result != null) {
             Logger.getInstance().logFileInvalid(path)
+            return true
         }
 
         try {
@@ -127,6 +128,7 @@ class ScenarioParser(
             val incidents = parseIncidents(requireNotNull(instanceJsonValue.requireObject().get("incidents")), e)
             e.incidents.addAll(incidents)
             Logger.getInstance().logFileParsedAndValidated(path)
+            return false
         } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
             throw e
