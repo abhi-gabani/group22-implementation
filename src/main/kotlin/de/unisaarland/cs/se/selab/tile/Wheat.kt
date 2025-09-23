@@ -19,7 +19,7 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
         Month.JUNE.secondTick,
         Month.JULY.firstTick
     )
-    override val initialHarvest: Long = C1500000
+    override var initialHarvest: Long = C1500000
     override var harvestPerTile: Long = initialHarvest
     override var moistureRequired = C450
     override var sunLightOptimal = C90

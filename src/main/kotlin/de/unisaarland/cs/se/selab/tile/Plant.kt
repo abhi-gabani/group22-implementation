@@ -29,6 +29,7 @@ const val C1200000: Long = 1200000
 const val C1500000: Long = 1500000
 const val C1700000: Long = 1700000
 const val YEAR = 24
+const val FALLOWTICKS = 4
 
 /**
  * Abstract base class for all the plants in the simulation.
@@ -51,7 +52,7 @@ abstract class Plant(val plantType: PlantType) {
     var pollinationEffect = 0.0
     protected var lastActionTick: MutableMap<ActionType, Int> = HashMap()
     var lastTickHarvestEstimate: MutableMap<Int, Long> = HashMap()
-    abstract val initialHarvest: Long
+    abstract var initialHarvest: Long
     // in the field plants used only in updateHarvestEstimate to see
     // whether the harvest changed since the beginning of tick 0
 

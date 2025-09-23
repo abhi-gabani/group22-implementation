@@ -22,7 +22,7 @@ class Potato : FieldPlant(PlantType.POTATO) {
         Month.OCTOBER.firstTick,
         Month.OCTOBER.secondTick
     )
-    override val initialHarvest: Long = C1000000
+    override var initialHarvest: Long = C1000000
     override var harvestPerTile: Long = initialHarvest
     override var moistureRequired = C500
     override var sunLightOptimal = C130

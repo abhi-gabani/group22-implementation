@@ -45,10 +45,12 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         val lastSowingTick = sowingWeeks.max()
         if (currentTick == lastSowingTick + 1) {
             this.harvestPerTile = (this.harvestPerTile * SOWING_FACTOR1).toLong()
+            this.initialHarvest = harvestPerTile
             estimateChanged = true
         }
         if (currentTick == lastSowingTick + 2) {
             this.harvestPerTile = (this.harvestPerTile * SOWING_FACTOR2).toLong()
+            this.initialHarvest = harvestPerTile
             estimateChanged = true
         }
         return estimateChanged
@@ -76,6 +78,7 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         // incidents applied
         this.applyAnimalAttackDamage(tick)
         this.applyPollinationBonus(tick)
+        this.applyDroughtDamage(parentTile, tick)
 
         // recording the harvest estimate for the current tick
         lastTickHarvestEstimate[tick.simulationTick] = parentTile.plant!!.harvestPerTile
@@ -88,7 +91,7 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         Logger.getInstance().logRequiredActionsNotPerformed(parentTile.id, actionDelayed)
 
         val lastHarvestEstimateChanged = lastTickHarvestEstimate
-            .getOrDefault(tick.simulationTick - 1, if(tick.simulationTick == 0) /*gotta fix and come up with something (case where we sow with the delay and during the tick estimate changes)*/initialHarvest) == lastTickHarvestEstimate[tick.simulationTick]
+            .getOrDefault(tick.simulationTick - 1, initialHarvest) == lastTickHarvestEstimate[tick.simulationTick]
         if (!lastHarvestEstimateChanged) {
             Logger.getInstance().logHarvestEstimateChanged(
                 parentTile.id,
@@ -96,16 +99,31 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
                 harvestPerTile
             )
         }
+
+        // checking if the harvest was reduced to 0 last tick,
+        // so we can set fallow period and set the plant to null
+        if (lastTickHarvestEstimate[tick.simulationTick] == 0.toLong()) {
+            val parentFieldTile = parentTile as? FieldTile
+            parentFieldTile?.settingFallowUntilTick(tick)
+            parentTile.plant = null
+        }
     }
 
     override fun applyAnimalAttackDamage(tick: Tick) {
         this.harvestPerTile /= 2
     }
 
-    override fun applyAnimalAttackDamage(parentTile: Tile, tick: Tick) {
-
+    /**
+     * handling drought inside the field plant
+     *
+     * @param parentTile, tick
+     * @return void
+     * */
+    override fun applyDroughtDamage(parentTile: Tile, tick: Tick) {
+        if (lastDrought != tick) return
+        parentTile.moisture = 0
+        this.harvestPerTile = 0
     }
-
 
     /**
      * sets the lastActionTick(sowing) to the current tick and,

@@ -24,7 +24,7 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
     override var harvestWeeks: List<Int> = listOf(
         Month.SEPTEMBER.firstTick
     )
-    override val initialHarvest: Long = C1200000
+    override var initialHarvest: Long = C1200000
     override var harvestPerTile: Long = initialHarvest
     override var moistureRequired = C250
     override var sunLightOptimal = C150
@@ -48,30 +48,33 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
     }
 
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
-        val plantationTile = parentTile as? PlantationTile ?: return false
-        if(plantationTile.permanentlyDead) return false
+        val plantationTile = requireNotNull(parentTile as? PlantationTile)
+        if (plantationTile.permanentlyDead) return false
         var actionRequired = false
         val currentTick = tick.currentTick
-        if (action == ActionType.CUTTING) {
-            if (cuttingWeeks.contains(currentTick)) {
-                actionRequired = true
+        when (action) {
+            ActionType.CUTTING -> {
+                if (cuttingWeeks.contains(currentTick)) {
+                    actionRequired = true
+                }
             }
-        }
-        if (action == ActionType.MOWING) {
-            if (mowingWeeks.contains(currentTick)) {
-                actionRequired = true
+            ActionType.MOWING -> {
+                if (mowingWeeks.contains(currentTick)) {
+                    actionRequired = true
+                }
             }
-        }
-        if (action == ActionType.HARVESTING) {
-            if (currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 3) {
-                actionRequired = true
+            ActionType.HARVESTING -> {
+                if (currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + C3) {
+                    actionRequired = true
+                }
             }
-        }
-        if (action == ActionType.IRRIGATING) {
-            val plant = parentTile?.plant
-            if (plant != null && parentTile.moisture!! < plant.moistureRequired) {
-                actionRequired = true
+            ActionType.IRRIGATING -> {
+                val plant = parentTile?.plant
+                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired) {
+                    actionRequired = true
+                }
             }
+            else -> {}
         }
         return actionRequired
     }
