@@ -69,9 +69,9 @@ class Simulator(private var environment: Environment, private val startTick: Tic
                 if (!environment.clouds.contains(cloud)) continue
                 cloud.tick(environment)
             }
-            cloudsClone = environment.clouds.filter { it.id > maxId}
+            cloudsClone = environment.clouds.filter { it.id > maxId }
             maxId = Cloud.maxId
-        }while(cloudsClone.isNotEmpty())
+        } while (cloudsClone.isNotEmpty())
 
         finalReduceSunlight()
     }
