@@ -16,7 +16,6 @@ import de.unisaarland.cs.se.selab.logger.Logger
 abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
     abstract var cuttingWeeks: List<Int>
     abstract var mowingWeeks: List<Int>
-    abstract val initialHarvest: Long
 
     /**
      * applies the damage of missing the cutting
@@ -102,6 +101,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         // incidents
         this.applyAnimalAttackDamage(tick)
         this.applyPollinationBonus(tick)
+        this.applyDroughtDamage(parentTile, tick)
 
         // recording the harvest estimate for the current tick
         lastTickHarvestEstimate[tick.currentTick] = requireNotNull(parentTile.plant).harvestPerTile
@@ -113,6 +113,16 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         if (irrigatingDelayed) actionDelayed.add("IRRIGATING")
         if (harvestDelayed) actionDelayed.add("HARVESTING")
         Logger.getInstance().logRequiredActionsNotPerformed(parentTile.id, actionDelayed)
+
+        val lastHarvestEstimateChanged = lastTickHarvestEstimate
+            .getOrDefault(tick.simulationTick - 1, initialHarvest) == lastTickHarvestEstimate[tick.simulationTick]
+        if (!lastHarvestEstimateChanged) {
+            Logger.getInstance().logHarvestEstimateChanged(
+                parentTile.id,
+                plantType.toString(),
+                harvestPerTile
+            )
+        }
     }
 
     /**
@@ -149,6 +159,21 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
     }
 
     /**
+     * handling drought inside the plantation plant
+     *
+     * @param parentTile, tick
+     * @return void
+     */
+    override fun applyDroughtDamage(parentTile: Tile, tick: Tick) {
+        if (lastDrought != tick) return
+        parentTile.moisture = 0
+        this.harvestPerTile = 0
+        val parentPlantationTile = parentTile as? PlantationTile
+        parentPlantationTile?.markDead()
+        parentTile.plant = null
+    }
+
+    /**
      * this method is called in every year tick 21 to reset everything and also set the ticks
      * to the new year
      */
@@ -157,5 +182,6 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         cuttingWeeks = cuttingWeeks.map { it + YEAR }
         mowingWeeks = mowingWeeks.map { it + YEAR }
         harvestWeeks = harvestWeeks.map { it + YEAR }
+        lastTickHarvestEstimate.clear()
     }
 }

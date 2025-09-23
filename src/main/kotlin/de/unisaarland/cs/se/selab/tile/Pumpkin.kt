@@ -22,7 +22,8 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
         Month.OCTOBER.secondTick
     )
 
-    override var harvestPerTile: Long = C500000
+    override var initialHarvest: Long = C500000
+    override var harvestPerTile: Long = initialHarvest
     override var moistureRequired = C600
     override var sunLightOptimal = C120
 

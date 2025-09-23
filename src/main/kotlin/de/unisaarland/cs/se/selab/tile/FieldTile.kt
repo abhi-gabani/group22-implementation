@@ -19,6 +19,18 @@ class FieldTile(
     var fallowUntilTick: Tick = Tick(0, 0, 0)
 
     /**
+     * adding 4 ticks to all the fields of tick
+     */
+    fun settingFallowUntilTick(tick: Tick) {
+        val tickChanged = Tick(
+            tick.simulationTick + FALLOWTICKS,
+            tick.currentTick + FALLOWTICKS,
+            (tick.currentYearTick + FALLOWTICKS) % YEAR
+        )
+        fallowUntilTick = tickChanged
+    }
+
+    /**
      * return true if the field is fallow enough and no plant there
      */
     fun canSow(tick: Tick): Boolean {
