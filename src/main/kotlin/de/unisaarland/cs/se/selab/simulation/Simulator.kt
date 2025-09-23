@@ -156,7 +156,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      */
     fun run(maxTicks: Int) {
         val log = Logger.getInstance()
-        log.logSimulationStart(environment.tick.currentYearTick)
+        log.logSimulationStart(startTick.currentYearTick)
         environment.tick = startTick
 
         // TODO right next year reset fix (check if the currentYearTick >= 21 && currentYearTick <= 24 then do a reset)
