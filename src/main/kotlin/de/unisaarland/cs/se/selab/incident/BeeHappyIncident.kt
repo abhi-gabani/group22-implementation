@@ -49,13 +49,7 @@ class BeeHappyIncident(
         }
         // Apply effect to those tiles
         affectedTiles.forEach { tile ->
-            if (tile is FieldTile) {
-                if (tile.plant != null) {
-                    val plant = requireNotNull(tile.plant)
-                    plant.lastPollination = e.tick
-                    plant.harvestPerTile = (plant.harvestPerTile * (1 + effect)).toLong()
-                }
-            } else if (tile is PlantationTile) {
+            if (tile is FieldTile || tile is PlantationTile) {
                 if (tile.plant != null) {
                     val plant = requireNotNull(tile.plant)
                     plant.lastPollination = e.tick
