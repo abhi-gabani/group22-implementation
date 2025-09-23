@@ -249,6 +249,45 @@ class MapParser(
         return true
     }
 
+    private fun validateFarmstead(tile: BasicTile): Boolean {
+        if (tile.basicProperties.shape != TileShape.SQUARE) {
+            return false
+        }
+        tile.neighbours.values.forEach { neighbor ->
+            if (neighbor is BasicTile) {
+                if (neighbor.type == BasicTileType.FARMSTEAD || neighbor.type == BasicTileType.MEADOW) {
+                    return false
+                }
+            }
+        }
+        return true
+    }
+
+    private fun checkFarmsteads(environment: Environment): Boolean {
+        // Tile must be square and adjoin anything but farmstead and meadow
+        val farmsteads = environment.getAllTiles().filter { it is BasicTile }.filter {
+            (it as BasicTile).type == BasicTileType.FARMSTEAD
+        }
+        farmsteads.forEach { farmstead ->
+            if (!validateFarmstead(farmstead as BasicTile)) {
+                return false
+            }
+        }
+        // ensure that each farmstead is owned by only one farm
+        val alreadyOwnedFarmsteads = mutableSetOf<Int>()
+        environment.farms.forEach { farm ->
+            val ownedFarmsteads = farm.ownedTiles.filter { it is BasicTile && it.type == BasicTileType.FARMSTEAD }
+            ownedFarmsteads.forEach { farmstead ->
+                if (alreadyOwnedFarmsteads.contains(farmstead.basicProperties.id)) {
+                    return false
+                } else {
+                    alreadyOwnedFarmsteads.add(farmstead.basicProperties.id)
+                }
+            }
+        }
+        return true
+    }
+
     /**a*/
     fun parse(environment: Environment): Boolean {
         val schema = SchemaLoader.forURL("classpath://schema/map.schema").load()
@@ -275,7 +314,7 @@ class MapParser(
                 environment.addTile(tile)
             }
             fillInTiles(tiles, environment)
-            if (checkVillageForest(environment)) {
+            if (checkVillageForest(environment) || checkFarmsteads(environment)) {
                 Logger.getInstance().logFileParsedAndValidated(path)
                 return true
             } else {
