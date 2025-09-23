@@ -143,6 +143,7 @@ class Farm(
         for (machine in availableMachines) {
             val machineSingleList = mutableListOf(machine)
 
+            // TODO dont irrigate if some other action is performed
             val irrigatingFieldTiles = getActionFieldTiles(ActionType.IRRIGATING, e.tick)
             val irrigationPlantationTile = getActionPlantationTiles(ActionType.IRRIGATING, e.tick)
             moveMachineIrrigation(

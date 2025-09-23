@@ -67,7 +67,7 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
                 }
             }
             ActionType.HARVESTING -> {
-                if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
+                if (currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 2) {
                     actionRequired = true
                 }
             }
