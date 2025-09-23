@@ -146,6 +146,11 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         this.lastActionTick[ActionType.MOWING] = tick.currentTick
     }
 
+
+    override fun applyAnimalAttackDamage(parentTile: Tile, tick: Tick) {
+
+    }
+
     /**
      * this method is called in every year tick 21 to reset everything and also set the ticks
      * to the new year

@@ -88,7 +88,7 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         Logger.getInstance().logRequiredActionsNotPerformed(parentTile.id, actionDelayed)
 
         val lastHarvestEstimateChanged = lastTickHarvestEstimate
-            .getOrDefault(tick.simulationTick - 1, if(tick.simulationTick == 0) /*gotta fix and come up with something (case where we sow with the delay and during the tick, estimate changes)*/initialHarvest) == lastTickHarvestEstimate[tick.simulationTick]
+            .getOrDefault(tick.simulationTick - 1, if(tick.simulationTick == 0) /*gotta fix and come up with something (case where we sow with the delay and during the tick estimate changes)*/initialHarvest) == lastTickHarvestEstimate[tick.simulationTick]
         if (!lastHarvestEstimateChanged) {
             Logger.getInstance().logHarvestEstimateChanged(
                 parentTile.id,
@@ -101,6 +101,11 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     override fun applyAnimalAttackDamage(tick: Tick) {
         this.harvestPerTile /= 2
     }
+
+    override fun applyAnimalAttackDamage(parentTile: Tile, tick: Tick) {
+
+    }
+
 
     /**
      * sets the lastActionTick(sowing) to the current tick and,

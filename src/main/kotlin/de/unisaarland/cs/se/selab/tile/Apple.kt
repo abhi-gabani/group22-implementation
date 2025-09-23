@@ -51,6 +51,8 @@ class Apple : PlantationPlant(PlantType.APPLE) {
     }
 
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
+        val plantationTile = parentTile as? PlantationTile ?: return false
+        if(plantationTile.permanentlyDead) return false
         var actionRequired = false
         val currentTick = tick.currentTick
         if (action == ActionType.CUTTING) {

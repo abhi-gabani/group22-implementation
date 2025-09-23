@@ -46,6 +46,7 @@ abstract class Plant(val plantType: PlantType) {
     abstract var bloomingWeeks: List<Int>
     abstract var harvestWeeks: List<Int>
     var lastPollination = Tick(0, 0, 0)
+    var lastDrought = Tick(0, 0, 0)
     var lastAnimalAttack = Tick(0, 0, 0)
     var pollinationEffect = 0.0
     protected var lastActionTick: MutableMap<ActionType, Int> = HashMap()
@@ -61,7 +62,7 @@ abstract class Plant(val plantType: PlantType) {
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
         var estimateChanged = false
         if (moistureLevel <= moistureRequired - C100) {
-            harvestPerTile -= C50 * ((moistureLevel - moistureRequired) / C100)
+            harvestPerTile -= C50 * ((moistureRequired - moistureLevel) / C100)
             estimateChanged = true
         }
         return estimateChanged
@@ -72,6 +73,8 @@ abstract class Plant(val plantType: PlantType) {
             harvestPerTile = (harvestPerTile * pollinationEffect).toLong()
         }
     }
+
+    protected abstract fun applyDroughtDamage(parentTile: Tile, tick: Tick)
 
     /**
      * Updates the estimated harvest amount based on current conditions,
