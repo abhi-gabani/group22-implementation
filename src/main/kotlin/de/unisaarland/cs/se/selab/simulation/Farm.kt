@@ -182,7 +182,9 @@ class Farm(
 
     /** tick machine */
     fun tick(e: Environment) {
-        return moveMachines(e)
+        Logger.getInstance().logFarmActionStarted(this.id)
+        moveMachines(e)
+        Logger.getInstance().logFarmActionEnded(this.id)
     }
 
     /**
