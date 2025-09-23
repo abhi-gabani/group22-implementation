@@ -1,12 +1,13 @@
-import org.mockito.kotlin.mock
-import org.mockito.kotlin.verify
-import org.mockito.kotlin.whenever
+package general
+
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.simulation.Simulator
-import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Grape
-import de.unisaarland.cs.se.selab.tile.Tile
+import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
+import org.mockito.Mockito.mock
+import org.mockito.kotlin.verify
+import org.mockito.kotlin.whenever
 import kotlin.test.Test
 
 class TestPlantsMockito {

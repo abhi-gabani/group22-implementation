@@ -124,6 +124,7 @@ class Farm(
         moveMachineSowing(e, availableMachines)
         // remove the plans that are fulfilled
         consideredSowingPlans.removeIf { !it.fulfilled }
+        Logger.getInstance().logFarmSowingPlans(this.id, consideredSowingPlans.map { it.id })
 
         val harvestingPlantationTile = getActionPlantationTiles(ActionType.HARVESTING, e.tick)
         chooseMachineAndPerform(e.tick, availableMachines, harvestingPlantationTile, ActionType.HARVESTING, null)

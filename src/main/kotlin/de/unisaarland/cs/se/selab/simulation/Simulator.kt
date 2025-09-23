@@ -33,7 +33,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
     /**
      * reduce the soil moisture by 70 if no plant and 100 otherwise
      */
-    private fun reduceSoilMoisture() {
+    fun reduceSoilMoisture() {
         /** variables to store the number of Field and plantation Tiles with Moisture below Threshold. */
         var fieldBelowThreshold = 0
         var plantationBelowThreshold = 0
