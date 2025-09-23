@@ -35,7 +35,7 @@
       "sowingPlans": [
         {
           "id": 3,
-          "tick": 32,
+          "tick": 8,
           "plant": "WHEAT",
           "fields": [40, 43, 44, 48, 52]
         }
