@@ -234,6 +234,21 @@ class MapParser(
         }
     }
 
+    private fun checkVillageForest(environment: Environment): Boolean {
+        // No village neighbours a forest
+        val villages = environment.getAllTiles().filter { it is BasicTile }.filter {
+            (it as BasicTile).type == BasicTileType.VILLAGE
+        }
+        villages.forEach { village ->
+            village.neighbours.values.forEach { neighbor ->
+                if (neighbor is BasicTile && neighbor.type == BasicTileType.FOREST) {
+                    return false
+                }
+            }
+        }
+        return true
+    }
+
     /**a*/
     fun parse(environment: Environment): Boolean {
         val schema = SchemaLoader.forURL("classpath://schema/map.schema").load()
@@ -260,8 +275,13 @@ class MapParser(
                 environment.addTile(tile)
             }
             fillInTiles(tiles, environment)
-            Logger.getInstance().logFileParsedAndValidated(path)
-            return true
+            if (checkVillageForest(environment)) {
+                Logger.getInstance().logFileParsedAndValidated(path)
+                return true
+            } else {
+                Logger.getInstance().logFileInvalid(path)
+                return false
+            }
         } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
             throw e
