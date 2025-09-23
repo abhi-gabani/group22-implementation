@@ -30,12 +30,14 @@ class CityExpansionIncident(
         val tileProperties = BasicTileProperties(tile.id, tile.coordinate, tile.basicProperties.shape)
         val basicTile = BasicTile(tileProperties, BasicTileType.VILLAGE, false, tile.airflow)
 
-        // MUST CHECK val neighbours = tile.getNeighbours()
+        // getting the neighbours of the existing Tile
+        val neighbours = tile.getNeighboursHashMap()
 
-        // MUST CHECK basicTile.setNeighbours(neighbours)
+        // setting the neighbours for the new Tile
+        basicTile.setNeighbours(neighbours)
 
         // add the Tile to the Environment
-        e.addTile(tile.coordinate, basicTile)
+        e.addTile(basicTile)
 
         // Logging the incident
         val affectedTiles = mutableListOf(p.location.id)
