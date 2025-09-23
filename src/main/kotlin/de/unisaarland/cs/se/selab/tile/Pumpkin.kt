@@ -58,7 +58,7 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
                 }
             }
             ActionType.HARVESTING -> {
-                if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max()) {
+                if (tick.currentYearTick >= harvestWeeks.min() && tick.currentYearTick <= harvestWeeks.max()) {
                     actionRequired = true
                 }
             }
