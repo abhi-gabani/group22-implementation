@@ -42,7 +42,7 @@ class Farm(
             machine?.performAction(
                 action,
                 // plantType is needed instead
-                null,
+                plantType,
                 Pair(tile, tiles),
                 this,
                 Pair(tick, WEEKDAYS)
@@ -228,7 +228,6 @@ class Farm(
         tick: Tick
     ): Machine? =
         availableMachines.firstOrNull { m ->
-            print(m.availableActions)
             if (action !in m.availableActions) return@firstOrNull false
             if (!BFS.isReachable(m.location, tile)) return@firstOrNull false
             when (action) {
