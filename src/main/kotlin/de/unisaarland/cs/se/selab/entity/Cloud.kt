@@ -81,6 +81,7 @@ class Cloud(
             }
             // if we are on a field or plantation, only rain as much as the tile can take
             else {
+                if (location.moisture == location.capacity) return // Tile at max Capacity no need to rain.
                 min(requireNotNull(location.capacity) - requireNotNull(location.moisture), amount)
             }
 

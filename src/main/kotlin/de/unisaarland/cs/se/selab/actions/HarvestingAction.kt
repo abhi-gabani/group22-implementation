@@ -18,7 +18,12 @@ object HarvestingAction {
     /** The method is responsible for performing the Harvesting action on a Tile  */
     fun execute(machine: Machine, farm: Farm, tile: Tile, tick: Tick) {
         // logging the starting of the action
-        Logger.getInstance().logFarmMachineAction(machine.id, "HARVESTING", tile.id, machine.usageDuration)
+        Logger.getInstance().logFarmMachineAction(
+            machine.id,
+            "HARVESTING",
+            tile.id,
+            machine.usageDuration
+        )
 
         // getting the amount of Harvest available for the plant
         val plant = tile.plant
