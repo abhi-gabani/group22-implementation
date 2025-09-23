@@ -8,7 +8,6 @@ import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
 const val FALLOW_TIME = 4
-const val C3 = 3
 const val C24 = 24
 
 /**
@@ -53,7 +52,7 @@ object HarvestingAction {
                 Tick(
                     tick.simulationTick + FALLOW_TIME,
                     tick.currentTick + FALLOW_TIME,
-                    ((tick.currentYearTick + C3) % C24) + 1
+                    ((tick.currentYearTick + FALLOW_TIME) % C24) + 1
                 )
         }
     }
