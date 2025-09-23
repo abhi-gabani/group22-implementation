@@ -128,7 +128,7 @@ class ScenarioParser(
             val incidents = parseIncidents(requireNotNull(instanceJsonValue.requireObject().get("incidents")), e)
             e.incidents.addAll(incidents)
             Logger.getInstance().logFileParsedAndValidated(path)
-            return false
+            return true
         } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
             throw e
