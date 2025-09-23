@@ -29,6 +29,7 @@ const val C1200000: Long = 1200000
 const val C1500000: Long = 1500000
 const val C1700000: Long = 1700000
 const val YEAR = 24
+const val FALLOWTICKS = 4
 
 /**
  * Abstract base class for all the plants in the simulation.
@@ -46,10 +47,14 @@ abstract class Plant(val plantType: PlantType) {
     abstract var bloomingWeeks: List<Int>
     abstract var harvestWeeks: List<Int>
     var lastPollination = Tick(0, 0, 0)
+    var lastDrought = Tick(0, 0, 0)
     var lastAnimalAttack = Tick(0, 0, 0)
     var pollinationEffect = 0.0
-    protected val lastActionTick: MutableMap<ActionType, Int> = HashMap()
+    val lastActionTick: MutableMap<ActionType, Int> = HashMap()
     val lastTickHarvestEstimate: MutableMap<Int, Long> = HashMap()
+    abstract var initialHarvest: Long
+    // in the field plants used only in updateHarvestEstimate to see
+    // whether the harvest changed since the beginning of tick 0
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
         harvestPerTile = (harvestPerTile * C09.pow((sunLightOptimal - hours) / C25)).toLong()
@@ -58,7 +63,7 @@ abstract class Plant(val plantType: PlantType) {
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
         var estimateChanged = false
         if (moistureLevel <= moistureRequired - C100) {
-            harvestPerTile -= C50 * ((moistureLevel - moistureRequired) / C100)
+            harvestPerTile -= C50 * ((moistureRequired - moistureLevel) / C100)
             estimateChanged = true
         }
         return estimateChanged
@@ -69,6 +74,8 @@ abstract class Plant(val plantType: PlantType) {
             harvestPerTile = (harvestPerTile * pollinationEffect).toLong()
         }
     }
+
+    protected abstract fun applyDroughtDamage(parentTile: Tile, tick: Tick)
 
     /**
      * Updates the estimated harvest amount based on current conditions,

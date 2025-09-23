@@ -19,7 +19,8 @@ class Oat : FieldPlant(PlantType.OAT) {
         Month.AUGUST.firstTick,
         Month.AUGUST.secondTick
     )
-    override var harvestPerTile: Long = C1200000
+    override var initialHarvest: Long = C1200000
+    override var harvestPerTile: Long = initialHarvest
     override var moistureRequired = C300
     override var sunLightOptimal = C90
 

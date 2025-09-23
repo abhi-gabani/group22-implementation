@@ -52,7 +52,7 @@ abstract class FarmHandler {
      * update recorded harvest
      */
     fun updateRecordedHarvest(plant: PlantType, amount: Int) {
-        if (recordedHarvest.contains(plant)) {
+        if (!recordedHarvest.contains(plant)) {
             recordedHarvest[plant] = amount
         } else {
             recordedHarvest[plant]?.plus(amount)

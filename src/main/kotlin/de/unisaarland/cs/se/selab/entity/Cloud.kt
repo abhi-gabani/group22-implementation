@@ -25,7 +25,7 @@ class Cloud(
     /**Every cloud is given a static max id field, While creating a new cloud we pass null as id and the maxid plus
      * one is assigned as ID  */
     companion object {
-        private var maxId = 0
+        var maxId = 0
     }
 
     // if null is passed as id, use maxId+1
@@ -96,7 +96,7 @@ class Cloud(
     }
 
     /** executes merging: creates new cloud and dissipates involved ones */
-    private fun tryMerge(environment: Environment) {
+    fun tryMerge(environment: Environment) {
         // getting all the clouds from the environment and checking if there is already a cloud on a tile
         val cloud = environment.clouds.find { it.location == location && it.id != id }
 
@@ -105,7 +105,12 @@ class Cloud(
 
         // Preparing the properties of the new Cloud
         val newAmount = cloud.amount + amount
-        val newDuration = min(cloud.duration, duration)
+        val newDuration = when {
+            cloud.duration == -1 && duration == -1 -> -1 // both unlimited → unlimited
+            cloud.duration == -1 -> duration // one unlimited → pick the finite
+            duration == -1 -> cloud.duration
+            else -> minOf(cloud.duration, duration)
+        }
         val newTraversedTiles = min(cloud.traversedTiles, traversedTiles)
 
         val mergeCloud = Cloud(location, newDuration, newAmount, null, newTraversedTiles)
