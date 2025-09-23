@@ -2,10 +2,14 @@ package de.unisaarland.cs.se.selab.incident
 
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
+import de.unisaarland.cs.se.selab.simulation.LAST_TICK
 import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantationTile
+import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
+
+const val DELAY = 4
 
 /**
  * drough incident
@@ -30,13 +34,17 @@ class DroughtIncident(
         val affectedTileIds = mutableListOf<Int>()
         BFS.tilesInRadius(requireNotNull(location), requireNotNull(radius)).forEach {
             if (it is PlantationTile) {
-                it.markDead()
-                it.moisture = 0
-                it.plant = null
+                if (it.plant != null) {
+                    requireNotNull(it.plant).lastDrought = e.tick
+                }
                 affectedTileIds.add(it.id)
             } else if (it is FieldTile) {
-                it.moisture = 0
-                it.plant = null
+                if (it.plant != null) {
+                    requireNotNull(it.plant).lastDrought = e.tick
+                }
+                val t = e.tick
+                val yearTick = (t.currentYearTick + DELAY) % LAST_TICK
+                it.fallowUntilTick = Tick(t.simulationTick + DELAY, t.currentTick + DELAY, yearTick)
                 affectedTileIds.add(it.id)
             }
         }
