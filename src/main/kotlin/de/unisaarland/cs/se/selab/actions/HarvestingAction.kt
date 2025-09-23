@@ -43,17 +43,20 @@ object HarvestingAction {
         // adding the Harvest to the Farm
         farm.updateRecordedHarvest(requireNotNull(tile.plant?.plantType), harvestOnTile.toInt())
 
-        // resetting the plant to null
-        tile.plant = null
-
         // setting the fallowTick since the field will be fallow for 4 ticks
         if (tile is FieldTile) {
+            // resetting the plant to null
+            tile.plant = null
+
             tile.fallowUntilTick =
                 Tick(
                     tick.simulationTick + FALLOW_TIME,
                     tick.currentTick + FALLOW_TIME,
                     ((tick.currentYearTick + FALLOW_TIME) % C24) + 1
                 )
+        } else {
+            // setting the harvest to 0 again for plantation Tiles
+            tile.plant?.harvestPerTile = 0
         }
     }
 }

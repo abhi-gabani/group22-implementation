@@ -193,7 +193,7 @@ class Farm(
     /** tick machine */
     fun tick(e: Environment) {
         Logger.getInstance().logFarmActionStarted(this.id)
-            Logger.getInstance().logFarmSowingPlans(this.id, consideredSowingPlans.map { it.id })
+        Logger.getInstance().logFarmSowingPlans(this.id, consideredSowingPlans.map { it.id })
         moveMachines(e)
         Logger.getInstance().logFarmActionEnded(this.id)
     }
