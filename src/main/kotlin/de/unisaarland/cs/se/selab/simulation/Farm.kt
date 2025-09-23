@@ -41,7 +41,6 @@ class Farm(
             val machine = chooseMachine(action, availableMachines, plantType, tile, tick)
             machine?.performAction(
                 action,
-                // TODO plant cant be given!! do when statement in sowingAction
                 // plantType is needed instead
                 null,
                 Pair(tile, tiles),
@@ -161,9 +160,7 @@ class Farm(
                 ActionType.WEEDING,
                 null
             )
-//            ASK AAAARRRYYAAANNNNN!!!!!!!! if we at all need to reassign
-//            irrigatingFieldTiles = getActionFieldTiles(ActionType.IRRIGATING, e.tick)
-//            irrigationPlantationTile = getActionPlantationTiles(ActionType.IRRIGATING, e.tick)
+
             moveMachineIrrigation(
                 e.tick,
                 machineSingleList,
