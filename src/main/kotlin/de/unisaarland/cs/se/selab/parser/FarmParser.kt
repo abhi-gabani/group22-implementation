@@ -195,6 +195,7 @@ class FarmParser(
         val result = validator.validate(instanceJsonValue)
         if (result != null) {
             Logger.getInstance().logFileInvalid(path)
+            return
         }
 
         try {
