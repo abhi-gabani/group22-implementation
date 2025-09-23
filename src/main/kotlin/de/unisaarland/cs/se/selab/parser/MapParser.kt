@@ -311,6 +311,34 @@ class MapParser(
         return true
     }
 
+    private fun checkMeadow(meadow: BasicTile): Boolean {
+        if (meadow.basicProperties.shape != TileShape.SQUARE) {
+            return false
+        }
+        meadow.neighbours.values.forEach { neighbor ->
+            if (neighbor is BasicTile) {
+                if (neighbor.type == BasicTileType.FARMSTEAD || neighbor.type == BasicTileType.MEADOW) {
+                    return false
+                }
+            }
+        }
+        return true
+    }
+
+    private fun checkMeadows(environment: Environment): Boolean {
+        // always square and Adjoining tiles can be any but FARMSTEAD
+        // or MEADOW tiles.
+        val meadows = environment.getAllTiles().filter { it is BasicTile }.filter {
+            (it as BasicTile).type == BasicTileType.MEADOW
+        }
+        meadows.forEach { meadow ->
+            if (!checkMeadow(meadow as BasicTile)) {
+                return false
+            }
+        }
+        return true
+    }
+
     /**a*/
     fun parse(environment: Environment): Boolean {
         val schema = SchemaLoader.forURL("classpath://schema/map.schema").load()
@@ -337,7 +365,9 @@ class MapParser(
                 environment.addTile(tile)
             }
             fillInTiles(tiles, environment)
-            if (checkVillageForest(environment) && checkFarmsteads(environment) && checkFields(environment)) {
+            var properties = checkVillageForest(environment) && checkFarmsteads(environment)
+            properties = properties && checkFields(environment) && checkMeadows(environment)
+            if (properties) {
                 Logger.getInstance().logFileParsedAndValidated(path)
                 return true
             } else {
