@@ -30,6 +30,7 @@ class DroughtIncident(
         BFS.tilesInRadius(requireNotNull(location), requireNotNull(radius)).forEach {
             if (it is PlantationTile) {
                 it.markDead()
+                it.moisture = 0
                 it.plant = null
                 affectedTileIds.add(it.id)
             }
