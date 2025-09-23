@@ -48,7 +48,6 @@ class Cloud(
         rain(environment)
 
         if (!isDissipated) {
-
             // move cloud to next tile and log
             Logger.getInstance().logCloudMoved(id, amount, location.id, nextTile.id)
 
