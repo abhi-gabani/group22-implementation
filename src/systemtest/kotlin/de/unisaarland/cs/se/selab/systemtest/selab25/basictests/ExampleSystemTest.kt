@@ -18,7 +18,7 @@ class ExampleSystemTest : ExampleSystemTestExtension() {
 
     override val logLevel = "DEBUG"
     override val maxTicks = 1
-    override val startYearTick = 20
+    override val startYearTick = 8
 
     override suspend fun run() {
 //        val expectedLine = "[IMPORTANT] Simulation Statistics: Farm 0 collected 0 g of harvest."

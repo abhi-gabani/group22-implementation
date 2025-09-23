@@ -171,25 +171,25 @@
     {
       "id": 31,
       "coordinates": { "x": 3,  "y": 7 },
-      "category": "VILLAGE",
+      "category": "FOREST",
       "airflow": false
     },
     {
       "id": 32,
       "coordinates": { "x": 5,  "y": 7 },
-      "category": "VILLAGE",
+      "category": "FOREST",
       "airflow": false
     },
     {
       "id": 33,
       "coordinates": { "x": 5,  "y": 5 },
-      "category": "VILLAGE",
+      "category": "FOREST",
       "airflow": false
     },
     {
       "id": 34,
       "coordinates": { "x": 7,  "y": 5 },
-      "category": "VILLAGE",
+      "category": "FOREST",
       "airflow": false
     },
     {
