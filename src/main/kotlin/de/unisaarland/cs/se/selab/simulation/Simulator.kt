@@ -155,7 +155,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
 
         // TODO right next year reset fix (check if the currentYearTick >= 21 && currentYearTick <= 24 then do a reset)
 
-        repeat(maxTicks) {
+        for(k in 0 until maxTicks + 1) {
             log.logTickStart(environment.tick)
             if (environment.tick.currentYearTick == Month.NOVEMBER.firstTick) {
                 val tiles = environment.getAllTiles()
