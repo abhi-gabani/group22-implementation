@@ -37,7 +37,15 @@ open class Tile(
     }
 
     /**
-     * @param newNeighbours: newNeigbours
+     * @param
+     * @return get Hashmap of the neighbours
+     */
+    fun getNeighboursHashMap(): HashMap<Direction, Tile> {
+        return neighbours
+    }
+
+    /**
+     * @param newNeighbours: newNeighbours
      * assign the Neighbours to new Tile created in City expansion
      */
     fun setNeighbours(newNeighbours: Map<Direction, Tile>) {
