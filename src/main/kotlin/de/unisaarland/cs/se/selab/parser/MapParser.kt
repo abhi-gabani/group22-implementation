@@ -288,6 +288,29 @@ class MapParser(
         return true
     }
 
+    private fun checkFields(environment: Environment): Boolean {
+        // always octagonal
+        val fields = environment.getAllTiles().filter { it is FieldTile }
+        fields.forEach { field ->
+            if (field.basicProperties.shape != TileShape.OCTAGON) {
+                return false
+            }
+        }
+        // and owned by exactly one farm
+        val alreadyOwnedFields = mutableSetOf<Int>()
+        environment.farms.forEach { farm ->
+            val ownedFields = farm.ownedTiles.filter { it is FieldTile }
+            ownedFields.forEach { field ->
+                if (alreadyOwnedFields.contains(field.basicProperties.id)) {
+                    return false
+                } else {
+                    alreadyOwnedFields.add(field.basicProperties.id)
+                }
+            }
+        }
+        return true
+    }
+
     /**a*/
     fun parse(environment: Environment): Boolean {
         val schema = SchemaLoader.forURL("classpath://schema/map.schema").load()
@@ -314,7 +337,7 @@ class MapParser(
                 environment.addTile(tile)
             }
             fillInTiles(tiles, environment)
-            if (checkVillageForest(environment) || checkFarmsteads(environment)) {
+            if (checkVillageForest(environment) && checkFarmsteads(environment) && checkFields(environment)) {
                 Logger.getInstance().logFileParsedAndValidated(path)
                 return true
             } else {
