@@ -21,14 +21,14 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      * reset sunlight for all the tiles depending on the month
      * by calling resetSunlight in tiles
      */
-     fun resetSunLightAllTiles() {
-         val allTiles = environment.getAllTiles()
-         val currentTick = environment.tick
-         val month = Month.fromTick(currentTick)
-         for (tile in allTiles) {
-             tile.resetSunlight(month)
-         }
-     }
+    fun resetSunLightAllTiles() {
+        val allTiles = environment.getAllTiles()
+        val currentTick = environment.tick
+        val month = Month.fromTick(currentTick)
+        for (tile in allTiles) {
+            tile.resetSunlight(month)
+        }
+    }
 
     /**
      * reduce the soil moisture by 70 if no plant and 100 otherwise
