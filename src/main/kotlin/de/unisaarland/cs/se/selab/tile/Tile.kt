@@ -45,6 +45,14 @@ open class Tile(
     }
 
     /**
+     * @param direction: Direction
+     * assign a single Neighbour to the Tile
+     */
+    fun setNeighbour(direction: Direction, tile: Tile) {
+        neighbours[direction] = tile
+    }
+
+    /**
      * @param diff : difference, that should be deducted
      * reduces the moisture of tile, given the difference
      */

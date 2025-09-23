@@ -37,7 +37,7 @@ class Cloud(
     }
 
     /** handles cloud traversal, triggers rain, sunlight reduction, merging, dissipation */
-    private fun move(environment: Environment) {
+    fun move(environment: Environment) {
         // get next tile or return if cloud cannot move anymore
         val airFlow = location.airflow
         val nextTile = airFlow?.let { location.getNeighbour(it) }
