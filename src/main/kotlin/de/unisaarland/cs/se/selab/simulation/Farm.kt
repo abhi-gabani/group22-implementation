@@ -193,9 +193,7 @@ class Farm(
     /** tick machine */
     fun tick(e: Environment) {
         Logger.getInstance().logFarmActionStarted(this.id)
-        if (consideredSowingPlans.isNotEmpty()) {
             Logger.getInstance().logFarmSowingPlans(this.id, consideredSowingPlans.map { it.id })
-        }
         moveMachines(e)
         Logger.getInstance().logFarmActionEnded(this.id)
     }
