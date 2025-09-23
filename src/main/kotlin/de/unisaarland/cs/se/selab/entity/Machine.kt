@@ -48,7 +48,7 @@ class Machine(
                 ActionType.IRRIGATING -> IrrigatingAction.execute(this, tile)
                 ActionType.MOWING -> MowingAction.execute(this, tile, tick)
                 ActionType.CUTTING -> CuttingAction.execute(this, tile, tick)
-                ActionType.WEEDING -> WeedingAction.execute(tile, tick)
+                ActionType.WEEDING -> WeedingAction.execute(this, tile, tick)
             }
 
             // mark tile as processed move machine to it
