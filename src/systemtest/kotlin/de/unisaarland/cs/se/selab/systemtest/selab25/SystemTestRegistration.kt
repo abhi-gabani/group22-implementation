@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmsteadJoin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
@@ -26,6 +27,7 @@ object SystemTestRegistration {
         testSuite.registerTest(SysTest1())
         testSuite.registerTest(SysTest2())
         testSuite.registerTest(ParserTest())
+        testSuite.registerTest(FarmsteadJoin())
     }
 
     /**
@@ -42,6 +44,7 @@ object SystemTestRegistration {
         testSuite.registerTest(SysTest1())
         testSuite.registerTest(SysTest2())
         testSuite.registerTest(ParserTest())
+        testSuite.registerTest(FarmsteadJoin())
     }
 
     /**
@@ -56,5 +59,6 @@ object SystemTestRegistration {
         testSuite.registerTest(SysTest1())
         testSuite.registerTest(SysTest2())
         testSuite.registerTest(ParserTest())
+        testSuite.registerTest(FarmsteadJoin())
     }
 }
