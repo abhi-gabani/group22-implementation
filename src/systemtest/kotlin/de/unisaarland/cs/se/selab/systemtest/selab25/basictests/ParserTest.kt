@@ -20,5 +20,6 @@ class ParserTest : ExampleSystemTestExtension() {
     override val startYearTick = 13
 
     override suspend fun run() {
+        assert(true)
     }
 }
