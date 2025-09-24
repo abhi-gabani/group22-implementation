@@ -1,0 +1,11 @@
+{
+  "tiles": [
+    {
+      "id": 5,
+      "coordinates": {"x": 3, "y": 1},
+      "category": "MEADOW",
+      "airflow": true,
+      "direction": "0"
+    }
+  ]
+}

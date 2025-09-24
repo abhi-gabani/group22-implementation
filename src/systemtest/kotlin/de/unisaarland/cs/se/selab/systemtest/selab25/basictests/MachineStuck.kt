@@ -20,7 +20,7 @@ class MachineStuck : ExampleSystemTestExtension() {
     override val startYearTick = 13
 
     override suspend fun run() {
-        assertNextLine("[IMPORTANT] Farm: Farm 2 started its actions.")
+        assertNextLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
 
         assertNextLine("[IMPORTANT] Farm Action: Machine 2 performs HARVESTING on tile 17 for 4 days.")
 

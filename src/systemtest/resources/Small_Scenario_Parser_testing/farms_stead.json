@@ -1,0 +1,42 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Your Farm",
+      "farmsteads": [0],
+      "fields": [],
+      "plantations": [1],
+      "machines": [
+        {
+          "id": 4,
+          "name": "Harvester",
+          "actions": ["HARVESTING"],
+          "plants": ["PUMPKIN", "WHEAT"],
+          "duration": 4,
+          "location": 0
+        }
+      ],
+      "sowingPlans": [
+      ]
+    },
+    {
+      "id": 1,
+      "name": "My Farm",
+      "farmsteads": [3],
+      "fields": [2],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 5,
+          "name": "Harvester",
+          "actions": ["HARVESTING"],
+          "plants": ["PUMPKIN", "WHEAT"],
+          "duration": 4,
+          "location": 3
+        }
+      ],
+      "sowingPlans": [
+      ]
+    }
+  ]
+}

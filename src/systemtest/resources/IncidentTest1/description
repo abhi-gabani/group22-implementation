@@ -1,0 +1,1 @@
+This test checks whether the cloud is allowed to be created on the tile where the city expansion incident happened (not the same tile, but on another tile with the radius != 0)

@@ -67,4 +67,13 @@ class TestMapParser {
 
         // Log should be invalid
     }
+
+    @Test
+    fun `square direction zero`() {
+        val parser = MapParser("src/systemtest/resources/Small_Scenario_Parser_testing/map_square_direction_zero.json")
+        val environment = Environment()
+        parser.parse(environment)
+
+        // Log should be invalid
+    }
 }

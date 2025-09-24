@@ -104,6 +104,14 @@ class MapParser(
         } else {
             error("Bad Tile.")
         }
+
+        if (direction != null && shape == TileShape.SQUARE) {
+            // Only 4 directons allowed: 45, 135, 225, 315
+            require(direction.value in listOf("45", "135", "225", "315")) {
+                "Square tiles can only have directions 45, 135, 225, or 315."
+            }
+        }
+
         val basicProperties = BasicTileProperties(id, Coordinate(x, y), shape)
 
         // switch on category
@@ -229,6 +237,9 @@ class MapParser(
 
     private fun fillInTiles(tiles: List<Tile>, environment: Environment) {
         for (tile in tiles) {
+            environment.addTile(tile)
+        }
+        for (tile in tiles) {
             val source = if (tile.basicProperties.shape == TileShape.SQUARE) {
                 DELTAS_SQUARE
             } else {
@@ -267,24 +278,7 @@ class MapParser(
 
         try {
             val tiles = parseTiles(requireNotNull(instanceJsonValue.requireObject().get("tiles")))
-            val ids = mutableSetOf<Int>()
-            val coords = mutableSetOf<Coordinate>()
-            for (tile in tiles) {
-                environment.addTile(tile)
-                if (ids.contains(tile.id) || coords.contains(tile.coordinate)) {
-                    return false
-                }
-                coords.add(tile.coordinate)
-                ids.add(tile.id)
-            }
-            fillInTiles(tiles, environment)
-            if (MapStuffChecker.checkStuff(environment)) {
-                Logger.getInstance().logFileParsedAndValidated(path)
-                return true
-            } else {
-                Logger.getInstance().logFileInvalid(path)
-                return false
-            }
+            return runChecksAndFill(tiles, environment)
         } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
             MagicGobbler.gobble(e)
@@ -296,5 +290,20 @@ class MapParser(
             MagicGobbler.gobble(e)
         }
         return false
+    }
+
+    private fun runChecksAndFill(tiles: List<Tile>, environment: Environment): Boolean {
+        if (!MapStuffChecker.preCheck(tiles, environment)) {
+            Logger.getInstance().logFileInvalid(path)
+            return false
+        }
+        fillInTiles(tiles, environment)
+        if (MapStuffChecker.checkStuff(environment, tileIdToFarmId)) {
+            Logger.getInstance().logFileParsedAndValidated(path)
+            return true
+        } else {
+            Logger.getInstance().logFileInvalid(path)
+            return false
+        }
     }
 }
