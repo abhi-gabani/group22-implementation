@@ -80,6 +80,10 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
     }
 
     override fun applyAnimalAttackDamage(tick: Tick) {
-        super.applyAnimalAttackDamage(tick)
+        val currentTick = tick.currentTick
+        val bearAttackTime = this.lastAnimalAttack.currentTick
+        if (currentTick == bearAttackTime) {
+            this.harvestPerTile /= 2
+        }
     }
 }

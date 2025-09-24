@@ -13,13 +13,14 @@ import de.unisaarland.cs.se.selab.tile.Wheat
 /** Sowing action as described in the specs. Defined by dedicated sowing plan */
 object SowingAction {
     /** creates a new plant and sets it on the tile */
-    fun execute(machine: Machine, plantType: PlantType, tile: Tile, tick: Tick) {
+    fun execute(machine: Machine, plantType: PlantType, tile: Tile, tick: Tick, planId: Int) {
         Logger.getInstance().logFarmMachineAction(
             machine.id,
             "SOWING",
             tile.id,
             machine.usageDuration,
         )
+        Logger.getInstance().logFarmMachineSowed(machine.id, plantType.toString(), planId)
 
         val plant = when (plantType) {
             PlantType.POTATO -> Potato()

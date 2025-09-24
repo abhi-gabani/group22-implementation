@@ -310,7 +310,7 @@ class TestMachine {
 
         // perform action on target tile
         machine.performAction(
-            ActionType.SOWING,
+            Pair(ActionType.SOWING, 0),
             PlantType.WHEAT,
             Pair(targetTile, fieldTiles.toMutableList()),
             farm,
@@ -342,7 +342,7 @@ class TestMachine {
 
         // perform action on target tile
         machine.performAction(
-            ActionType.HARVESTING,
+            Pair(ActionType.HARVESTING, null),
             PlantType.APPLE,
             Pair(targetTile, plantationTiles.toMutableList()),
             farm,
@@ -375,7 +375,7 @@ class TestMachine {
 
         // perform action on target tile
         machine.performAction(
-            ActionType.HARVESTING,
+            Pair(ActionType.HARVESTING, null),
             PlantType.APPLE,
             Pair(targetTile, plantationTiles.toMutableList()),
             farm,
@@ -405,7 +405,7 @@ class TestMachine {
 
         // perform action on target tile
         machine.performAction(
-            ActionType.HARVESTING,
+            Pair(ActionType.HARVESTING, null),
             PlantType.APPLE,
             Pair(targetTile, plantationTiles.toMutableList()),
             farm,
