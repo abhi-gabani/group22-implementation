@@ -18,7 +18,7 @@ import java.io.PrintWriter
 import java.io.StringWriter
 import kotlin.test.Test
 
-class TestUnitEnvironment {
+class TestUnitSimulator {
     private lateinit var mockEnvironment: Environment
     private lateinit var mockTile1: PlantationTile
     private lateinit var mockTile2: PlantationTile
