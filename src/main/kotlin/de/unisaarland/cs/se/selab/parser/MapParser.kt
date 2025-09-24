@@ -156,7 +156,7 @@ class MapParser(
     ): Tile {
         val farmOwnedFields = listOf("PLANTATION", "FIELD", "FARMSTEAD")
         if (category.value in farmOwnedFields) {
-            require(farm != null)
+            requireNotNull(farm)
             require(!tileIdToFarmId.contains(id))
             tileIdToFarmId[id] = farm
         }
