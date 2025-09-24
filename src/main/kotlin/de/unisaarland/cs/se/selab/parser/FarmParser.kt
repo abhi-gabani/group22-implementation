@@ -6,6 +6,7 @@ import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
+import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.entity.Machine
 import de.unisaarland.cs.se.selab.logger.Logger
@@ -225,13 +226,14 @@ class FarmParser(
             }
         } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
-            throw e
+            MagicGobbler.gobble(e)
         } catch (e: IllegalStateException) {
             Logger.getInstance().logFileInvalid(path)
-            throw e
+            MagicGobbler.gobble(e)
         } catch (e: NoSuchElementException) {
             Logger.getInstance().logFileInvalid(path)
-            throw e
+            MagicGobbler.gobble(e)
         }
+        return false
     }
 }
