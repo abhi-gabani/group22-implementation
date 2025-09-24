@@ -118,6 +118,8 @@ class FarmParser(
                 .filterIsInstance<FieldTile>()
                 .toMutableList()
 
+            require(!fieldTiles.isEmpty())
+
             SowingPlan(id, tick, plantType, fieldTiles)
         } else {
             location = requireNotNull(location)
@@ -132,6 +134,8 @@ class FarmParser(
             val tiles = BFS.tilesInRadius(origin, r)
                 .filterIsInstance<FieldTile>()
                 .toMutableList()
+
+            require(!tiles.isEmpty())
 
             SowingPlan(id, tick, plantType, tiles)
         }
