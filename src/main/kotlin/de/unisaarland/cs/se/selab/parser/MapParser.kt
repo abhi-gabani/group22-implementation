@@ -98,8 +98,10 @@ class MapParser(
         // if both x,y are even then it's octagon, if both are odd it's rhombus
         val shape = if (x % 2 == 0 && y % 2 == 0) {
             TileShape.OCTAGON
-        } else {
+        } else if (x % 2 != 0 && y % 2 != 0) {
             TileShape.SQUARE
+        } else {
+            error("Bad Tile.")
         }
         val basicProperties = BasicTileProperties(id, Coordinate(x, y), shape)
 

@@ -129,6 +129,8 @@ class ScenarioParser(
         // then: ensure that around the new tile there is a village tile or a neighbour is on the list.
         // add the new village tile to a list of new village tiles.
         // repeat.
+
+        // need to also check for cloudcreation after tile transmogrified, etc other conditions
         val cityExpansions = e.incidents.filterIsInstance<CityExpansionIncident>().sortedBy { it.tick }
         val newVillageTiles = mutableSetOf<Int>()
         for (ce in cityExpansions) {

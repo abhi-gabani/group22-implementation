@@ -54,9 +54,8 @@ object HarvestingAction {
                     tick.currentTick + FALLOW_TIME,
                     ((tick.currentYearTick + FALLOW_TIME) % C24) + 1
                 )
-        } else {
-            // setting the harvest to 0 again for plantation Tiles
-            tile.plant?.harvestPerTile = 0
+        } else { // calling Harvesting applied to record the Harvesting was done this Tick
+            requireNotNull(tile.plant).harvestApplied(tick)
         }
     }
 }

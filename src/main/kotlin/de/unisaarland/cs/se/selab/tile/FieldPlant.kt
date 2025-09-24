@@ -140,6 +140,7 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
      */
     abstract fun sowingApplied(tick: Tick)
 
+    // Harvesting applied is called during the HarvestingAction
     override fun harvestApplied(tick: Tick) {
         this.lastActionTick[ActionType.HARVESTING] = tick.currentTick
     }

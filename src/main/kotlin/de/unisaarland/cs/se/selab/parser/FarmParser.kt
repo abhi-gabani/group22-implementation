@@ -118,6 +118,8 @@ class FarmParser(
                 .filterIsInstance<FieldTile>()
                 .toMutableList()
 
+            require(!fieldTiles.isEmpty())
+
             SowingPlan(id, tick, plantType, fieldTiles)
         } else {
             location = requireNotNull(location)
@@ -132,6 +134,8 @@ class FarmParser(
             val tiles = BFS.tilesInRadius(origin, r)
                 .filterIsInstance<FieldTile>()
                 .toMutableList()
+
+            require(!tiles.isEmpty())
 
             SowingPlan(id, tick, plantType, tiles)
         }
@@ -212,7 +216,13 @@ class FarmParser(
                 environment.addFarm(f)
             }
             Logger.getInstance().logFileParsedAndValidated(path)
-            return true
+            if (FarmStuffChecker.checkStuff(environment)) {
+                Logger.getInstance().logFileParsedAndValidated(path)
+                return true
+            } else {
+                Logger.getInstance().logFileInvalid(path)
+                return false
+            }
         } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
             throw e
