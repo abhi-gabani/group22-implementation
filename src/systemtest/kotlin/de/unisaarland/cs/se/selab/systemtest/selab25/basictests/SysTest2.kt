@@ -9,7 +9,7 @@ const val PATH2 = "src/systemtest/kotlin/de/unisaarland/cs/se/selab/systemtest/s
  * system test
  */
 class SysTest2 : ExampleSystemTestExtension() {
-    override val name = "ExampleTest"
+    override val name = "scenario2"
     override val description = "Tests statistics after 0 ticks."
 
     // Paths are relative from the `src/systemtest/resources` directory.

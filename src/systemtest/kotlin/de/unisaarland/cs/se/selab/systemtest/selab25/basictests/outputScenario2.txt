@@ -246,12 +246,12 @@
 [IMPORTANT] Farm: Farm 2 finished its actions.
 [DEBUG] Harvest Estimate: Required actions on tile 11 were not performed: IRRIGATING.
 [INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 499400 g of PUMPKIN.
-[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
-[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199350 g of CHERRY.
-[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
-[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199350 g of CHERRY.
-[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
-[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 599500 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: MOWING, IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1079415 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: MOWING, IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1079415 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: MOWING, IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 539550 g of CHERRY.
 [INFO] Simulation Info: Tick 16 started at tick 12 within the year.
 [INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 3 PLANTATION tiles.
 [IMPORTANT] Farm: Farm 2 started its actions.
@@ -260,11 +260,11 @@
 [DEBUG] Harvest Estimate: Required actions on tile 11 were not performed: IRRIGATING.
 [INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 499100 g of PUMPKIN.
 [DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
-[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199300 g of CHERRY.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1079365 g of CHERRY.
 [DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
-[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199300 g of CHERRY.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1079365 g of CHERRY.
 [DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
-[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 599450 g of CHERRY.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 539500 g of CHERRY.
 [INFO] Simulation Info: Tick 17 started at tick 13 within the year.
 [INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 3 PLANTATION tiles.
 [IMPORTANT] Farm: Farm 2 started its actions.
@@ -273,11 +273,11 @@
 [DEBUG] Harvest Estimate: Required actions on tile 11 were not performed: IRRIGATING.
 [INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 498800 g of PUMPKIN.
 [DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
-[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199250 g of CHERRY.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1079315 g of CHERRY.
 [DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
-[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199250 g of CHERRY.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1079315 g of CHERRY.
 [DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
-[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 599400 g of CHERRY.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 539450 g of CHERRY.
 [INFO] Simulation Info: Tick 18 started at tick 14 within the year.
 [INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 3 PLANTATION tiles.
 [IMPORTANT] Farm: Farm 2 started its actions.
@@ -286,11 +286,11 @@
 [DEBUG] Harvest Estimate: Required actions on tile 11 were not performed: IRRIGATING.
 [INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 498500 g of PUMPKIN.
 [DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING, HARVESTING.
-[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 359760 g of CHERRY.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 323779 g of CHERRY.
 [DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING, HARVESTING.
-[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 359760 g of CHERRY.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 323779 g of CHERRY.
 [DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING, HARVESTING.
-[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 179805 g of CHERRY.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 161820 g of CHERRY.
 [INFO] Simulation Info: Tick 19 started at tick 15 within the year.
 [INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 3 PLANTATION tiles.
 [IMPORTANT] Farm: Farm 2 started its actions.
