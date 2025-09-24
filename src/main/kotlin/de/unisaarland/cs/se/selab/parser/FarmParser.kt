@@ -68,6 +68,8 @@ class FarmParser(
                 else -> throw IllegalArgumentException("Unknown plant type: ${plantStr.value}")
             }
         }.toSet()
+        require(!actionTypes.isEmpty())
+        require(!plantTypes.isEmpty())
         val tile = environment.getTileById(location)
             ?: throw IllegalArgumentException("Machine location with id $location does not exist")
         // Ensure that tile has a shed:
