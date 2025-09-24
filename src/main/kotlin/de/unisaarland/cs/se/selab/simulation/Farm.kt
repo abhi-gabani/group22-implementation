@@ -129,7 +129,7 @@ class Farm(
             .sortedWith(compareBy<Machine> { it.usageDuration }.thenBy { it.id }).toMutableList()
         moveMachineSowing(e, availableMachines)
         // remove the plans that are fulfilled
-        consideredSowingPlans.removeIf { !it.fulfilled }
+        consideredSowingPlans.removeIf { it.fulfilled }
 
         val harvestingPlantationTile = getActionPlantationTiles(ActionType.HARVESTING, e.tick)
         chooseMachineAndPerform(e.tick, availableMachines, harvestingPlantationTile, ActionType.HARVESTING, null)
@@ -193,7 +193,8 @@ class Farm(
     /** tick machine */
     fun tick(e: Environment) {
         Logger.getInstance().logFarmActionStarted(this.id)
-        Logger.getInstance().logFarmSowingPlans(this.id, consideredSowingPlans.map { it.id })
+        val activePlans = consideredSowingPlans.filter { it.simulationTick <= e.tick.simulationTick }
+        Logger.getInstance().logFarmSowingPlans(this.id, activePlans.map { it.id })
         moveMachines(e)
         Logger.getInstance().logFarmActionEnded(this.id)
     }
