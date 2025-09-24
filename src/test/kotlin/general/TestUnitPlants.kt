@@ -90,4 +90,3 @@ class TestUnitPlants {
         assertEquals(apple.harvestPerTile, 81000)
     }
 }
-

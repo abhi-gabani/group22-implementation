@@ -42,7 +42,8 @@ private fun assertMapInvalid(path: String, vararg expects: String) {
 class TestMapParser {
     @Test
     fun `Farmstead tile as Octagonal`() {
-        assertMapInvalid("src/systemtest/resources/Small_Scenario_Parser_testing/map.json") }
+        assertMapInvalid("src/systemtest/resources/Small_Scenario_Parser_testing/map.json")
+    }
 
     @Test
     fun `Farmstead tile bad coordinates`() {
@@ -106,6 +107,4 @@ class TestMapParser {
 
         // Log should be invalid
     }
-
-
 }
