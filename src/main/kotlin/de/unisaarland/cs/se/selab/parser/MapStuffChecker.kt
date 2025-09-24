@@ -1,8 +1,10 @@
 package de.unisaarland.cs.se.selab.parser
 
+import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
+import de.unisaarland.cs.se.selab.tile.Coordinate
 import de.unisaarland.cs.se.selab.tile.Direction
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantationTile
@@ -68,6 +70,21 @@ object MapStuffChecker {
                 return false
             }
         }
+        return true
+    }
+
+    /**a*/
+    fun preCheck(tiles: List<Tile>, environment: Environment): Boolean {
+        val ids = mutableSetOf<Int>()
+        val coords = mutableSetOf<Coordinate>()
+        for (tile in tiles) {
+            if (ids.contains(tile.id) || coords.contains(tile.coordinate)) {
+                return false
+            }
+            coords.add(tile.coordinate)
+            ids.add(tile.id)
+        }
+        MagicGobbler.gobble(environment)
         return true
     }
 }
