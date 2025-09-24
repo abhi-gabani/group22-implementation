@@ -1,8 +1,9 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25.basictests
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
-import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
-import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
+import java.io.File
+
+const val PATH = "src/systemtest/kotlin/de/unisaarland/cs/se/selab/systemtest/selab25/basictests/outputScenario1.txt"
 
 /**
  * system test
@@ -17,17 +18,14 @@ class SysTest1 : ExampleSystemTestExtension() {
     override val map = "Scenario2/map.json"
 
     override val logLevel = "DEBUG"
-    override val maxTicks = 0
-    override val startYearTick = 1
+    override val maxTicks = 17
+    override val startYearTick = 20
 
     override suspend fun run() {
-        val expectedLine = "[IMPORTANT] Simulation Statistics: Farm 0 collected 0 g of harvest."
-        assert(skipUntilLogType(LogLevel.IMPORTANT, LogType.SIMULATION_STATISTICS) == expectedLine)
-        listOf("POTATO", "WHEAT", "OAT", "PUMPKIN", "APPLE", "GRAPE", "ALMOND", "CHERRY").forEach { plant ->
-            assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of $plant harvested: 0 g.")
+        val lines = File(PATH).readLines().toMutableList()
+
+        for (line in lines) {
+            assertNextLine(line)
         }
-        assertNextLine(
-            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 1700000 g."
-        )
     }
 }

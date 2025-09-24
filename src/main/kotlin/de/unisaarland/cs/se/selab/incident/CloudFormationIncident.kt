@@ -1,15 +1,17 @@
 package de.unisaarland.cs.se.selab.incident
 
-import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.entity.Cloud
+import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
+import de.unisaarland.cs.se.selab.tile.BFS
+import de.unisaarland.cs.se.selab.tile.BasicTile
+import de.unisaarland.cs.se.selab.tile.BasicTileType
 
 /**a*/
 class CloudFormationIncident(
-    p: BasicIncidentProperties,
+    private val p: BasicIncidentProperties,
     val amount: Int
 ) : Incident(p.id, p.tick, p.duration) {
-    private val clouds = mutableListOf<Cloud>()
 
     /**a*/
     companion object {
@@ -20,7 +22,26 @@ class CloudFormationIncident(
      * tick
      */
     override fun tick(e: Environment) {
-        MagicGobbler.gobble(clouds)
-        TODO("Not yet implemented")
+        // MagicGobbler.gobble(clouds)
+
+        // first we get all the tiles which are affected
+        val affectedTiles = BFS.tilesInRadius(requireNotNull(p.location), requireNotNull(p.radius))
+        affectedTiles.filter { it is BasicTile && it.type != BasicTileType.VILLAGE }
+
+        // we store the id for logging
+        val affectedTilesID = affectedTiles.map { it.id }
+
+        // logging the incident
+        Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTilesID)
+
+        // Creating clouds on all the affected Tiles
+        for (tile in affectedTiles) {
+            val cloud = Cloud(tile, p.duration, amount, null, 0)
+            e.addCloud(cloud)
+            cloud.tryMerge(e)
+        }
+
+        // removing the incident from the Environment
+        e.removeIncident(this)
     }
 }
