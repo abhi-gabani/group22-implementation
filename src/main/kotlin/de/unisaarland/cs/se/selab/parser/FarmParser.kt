@@ -180,6 +180,8 @@ class FarmParser(
         for (m in farm.ownedMachines) {
             require(farm.ownedTiles.contains(m.location))
         }
+        // farm owns at least one machine:
+        require(farm.ownedMachines.isNotEmpty()) { "Farm $id must own at least one machine" }
         return farm
     }
 
