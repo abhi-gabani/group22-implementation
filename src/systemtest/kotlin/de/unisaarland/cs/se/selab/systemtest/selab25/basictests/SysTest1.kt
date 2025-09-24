@@ -4,6 +4,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 
+/**
+ * system test
+ */
 class SysTest1 : ExampleSystemTestExtension() {
     override val name = "ExampleTest"
     override val description = "Tests statistics after 0 ticks."

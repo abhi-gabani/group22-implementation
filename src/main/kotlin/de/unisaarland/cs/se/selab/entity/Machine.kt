@@ -49,7 +49,7 @@ class Machine(
                     plantType ?: error("not of type plant"),
                     tile,
                     tick,
-                    planId as Int
+                    planId ?: error("null assertion message")
                 )
 
                 ActionType.HARVESTING -> HarvestingAction.execute(this, farm, tile, tick)
@@ -106,7 +106,6 @@ class Machine(
 
             nearestShed
         }
-
 
         if (totalHarvest > 0) {
             // move to latest shed if reachable without traversing village

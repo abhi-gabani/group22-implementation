@@ -9,7 +9,6 @@ import de.unisaarland.cs.se.selab.tile.Pumpkin
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 import de.unisaarland.cs.se.selab.tile.Wheat
-import kotlin.toString
 
 /** Sowing action as described in the specs. Defined by dedicated sowing plan */
 object SowingAction {
