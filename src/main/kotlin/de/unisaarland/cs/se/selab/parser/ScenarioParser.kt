@@ -19,6 +19,9 @@ import de.unisaarland.cs.se.selab.incident.Incident
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.simulation.Farm
+import de.unisaarland.cs.se.selab.tile.BFS
+import de.unisaarland.cs.se.selab.tile.BasicTile
+import de.unisaarland.cs.se.selab.tile.BasicTileType
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -59,6 +62,16 @@ class ScenarioParser(
         return Cloud(requireNotNull(e.getTileById(location)), duration, amount, id, 0)
     }
 
+    private fun checkPreconditions(e: Environment, props: BasicIncidentProperties, type: String) {
+        // if bee happy, ensur ethere is at least one meadow in radius
+        if (type == BeeHappyIncident.NAME) {
+            val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
+            if (tilesInRange.none { it is BasicTile && it.type == BasicTileType.MEADOW }) {
+                error("BeeHappyIncident requires at least one meadow in radius")
+            }
+        }
+    }
+
     /**a*/
     fun parseIncident(json: IJsonValue, e: Environment): Incident {
         // id, type, tick
@@ -86,6 +99,7 @@ class ScenarioParser(
             }
         }
         val props = BasicIncidentProperties(id, duration, tick, location, radius)
+        checkPreconditions(e, props, type.value)
         return when (type.value) {
             AnimalAttackIncident.NAME -> AnimalAttackIncident(props)
             BeeHappyIncident.NAME -> BeeHappyIncident(props, requireNotNull(effect).toFloat())
