@@ -52,7 +52,7 @@ open class Logger2 : Logger3() {
      * Logs the start of farm actions.
      */
     fun logFarmActionStarted(farmId: Int) {
-        log(LogLevel.IMPORTANT, "Farm: Farm $farmId started its actions.")
+        log(LogLevel.IMPORTANT, "Farm: Farm $farmId starts its actions.")
     }
 
     /**
