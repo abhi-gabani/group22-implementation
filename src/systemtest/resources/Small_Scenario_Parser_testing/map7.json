@@ -1,0 +1,4 @@
+{"tiles":[
+  {"id":1,"coordinates":{"x":0,"y":0},"category":"FIELD",
+    "farm":1,"airflow":false,"capacity":1000,"plant":"POTATO"}
+]}

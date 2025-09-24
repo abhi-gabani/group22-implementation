@@ -40,4 +40,67 @@ class TestMapParser {
 
         // Log should be invalid since the Farmstead cannot adjoin Meadow tiles
     }
+
+    @Test
+    fun `duplicate Coordinates`() {
+        val parser = MapParser("src/systemtest/resources/Small_Scenario_Parser_testing/map5.json")
+        val environment = Environment()
+        parser.parse(environment)
+
+        // Log should be invalid
+    }
+
+    @Test
+    fun `square on even even`() {
+        val parser = MapParser("src/systemtest/resources/Small_Scenario_Parser_testing/map6.json")
+        val environment = Environment()
+        parser.parse(environment)
+
+        // Log should be invalid
+    }
+
+    @Test
+    fun `missing properties`() {
+        val parser = MapParser("src/systemtest/resources/Small_Scenario_Parser_testing/map7.json")
+        val environment = Environment()
+        parser.parse(environment)
+
+        // Log should be invalid
+    }
+
+    @Test
+    fun `invalid plant in possiblePlant`() {
+        val parser = MapParser("src/systemtest/resources/Small_Scenario_Parser_testing/map8.json")
+        val environment = Environment()
+        parser.parse(environment)
+
+        // Log should be invalid
+    }
+
+    @Test
+    fun `capacity 0 fildTile`() {
+        val parser = MapParser("src/systemtest/resources/Small_Scenario_Parser_testing/map9.json")
+        val environment = Environment()
+        parser.parse(environment)
+
+        // Log should be invalid
+    }
+
+    @Test
+    fun `capacity 0 plantation Tile`() {
+        val parser = MapParser("src/systemtest/resources/Small_Scenario_Parser_testing/map10.json")
+        val environment = Environment()
+        parser.parse(environment)
+
+        // Log should be invalid
+    }
+
+    @Test
+    fun `Missing Shed Property in Farmstead`() {
+        val parser = MapParser("src/systemtest/resources/Small_Scenario_Parser_testing/map11.json")
+        val environment = Environment()
+        parser.parse(environment)
+
+        // Log should be invalid
+    }
 }
