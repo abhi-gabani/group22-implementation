@@ -193,7 +193,10 @@ class Farm(
     /** tick machine */
     fun tick(e: Environment) {
         Logger.getInstance().logFarmActionStarted(this.id)
-        Logger.getInstance().logFarmSowingPlans(this.id, consideredSowingPlans.map { it.id })
+        val activePlans = consideredSowingPlans.filter { it.simulationTick <= e.tick.simulationTick }
+        if (consideredSowingPlans.isNotEmpty()) {
+            Logger.getInstance().logFarmSowingPlans(this.id, activePlans.map { it.id })
+        }
         moveMachines(e)
         Logger.getInstance().logFarmActionEnded(this.id)
     }
