@@ -17,9 +17,6 @@ object IrrigatingAction {
             machine.usageDuration
         )
 
-        // logging the starting of the action
-        Logger.getInstance().logFarmMachineAction(machine.id, "IRRIGATING", tile.id, machine.usageDuration)
-
         // Calculating the Difference and increasing the Moisture of the Tile
         val capacity = tile.capacity
         val moisture = tile.moisture
