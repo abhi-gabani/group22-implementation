@@ -1,5 +1,6 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25.basictests
 
+import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 
 /**
@@ -20,5 +21,6 @@ class ParserTest : ExampleSystemTestExtension() {
     override val startYearTick = 13
 
     override suspend fun run() {
+        MagicGobbler.gobble(maxTicks)
     }
 }
