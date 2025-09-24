@@ -1,9 +1,9 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25.basictests
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
-import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
-import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 import java.io.File
+
+const val PATH = "src/systemtest/kotlin/de/unisaarland/cs/se/selab/systemtest/selab25/basictests/outputScenario1.txt"
 
 /**
  * system test
@@ -22,7 +22,7 @@ class SysTest1 : ExampleSystemTestExtension() {
     override val startYearTick = 20
 
     override suspend fun run() {
-        val lines = File("src/systemtest/kotlin/de/unisaarland/cs/se/selab/systemtest/selab25/basictests/outputScenario1.txt").readLines().toMutableList()
+        val lines = File(PATH).readLines().toMutableList()
 
         for (line in lines) {
             assertNextLine(line)
