@@ -6,6 +6,7 @@ import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
+import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.entity.Cloud
 import de.unisaarland.cs.se.selab.entity.Machine
 import de.unisaarland.cs.se.selab.incident.AnimalAttackIncident
@@ -70,6 +71,14 @@ class ScenarioParser(
                 error("BeeHappyIncident requires at least one meadow in radius")
             }
         }
+        // animal attack must forest
+        if (type == AnimalAttackIncident.NAME) {
+            val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
+            if (tilesInRange.none { it is BasicTile && it.type == BasicTileType.FOREST }) {
+                error("AnimalAttackIncident requires at least one forest in radius")
+            }
+        }
+        MagicGobbler.gobble(e)
     }
 
     /**a*/
