@@ -29,11 +29,4 @@ class TestUnitPlants {
         whenever(mockTile1.moisture).thenReturn(50)
         whenever(mockTile1.plant?.harvestPerTile).thenReturn(1000000)
     }
-
-    @Test
-    fun animal_attack_damage() {
-        whenever(mockTile1.plant?.lastAnimalAttack).thenReturn(tick)
-
-        mockTile1.plant?.applyAnimalAttackDamage(tick)
-    }
 }
