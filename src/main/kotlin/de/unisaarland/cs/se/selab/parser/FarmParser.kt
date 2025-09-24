@@ -176,6 +176,10 @@ class FarmParser(
         }
         parseMachines(machines, environment).forEach { farm.registerOwnedMachine(it) }
         parseSowingPlans(sowingPlans, environment).forEach { farm.addSowingPlan(it) }
+        // for each machine ensure that it rests on a tile that we own
+        for (m in farm.ownedMachines) {
+            require(farm.ownedTiles.contains(m.location))
+        }
         return farm
     }
 
