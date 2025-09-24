@@ -176,13 +176,14 @@ class ScenarioParser(
             return true
         } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
-            throw e
+            MagicGobbler.gobble(e)
         } catch (e: IllegalStateException) {
             Logger.getInstance().logFileInvalid(path)
-            throw e
+            MagicGobbler.gobble(e)
         } catch (e: NoSuchElementException) {
             Logger.getInstance().logFileInvalid(path)
-            throw e
+            MagicGobbler.gobble(e)
         }
+        return false
     }
 }
