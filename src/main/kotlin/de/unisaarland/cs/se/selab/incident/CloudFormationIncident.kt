@@ -13,7 +13,7 @@ class CloudFormationIncident(
 
     /**a*/
     companion object {
-        const val NAME = "CLOUD_FORMATION"
+        const val NAME = "CLOUD_CREATION"
     }
 
     /**
