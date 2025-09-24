@@ -59,7 +59,7 @@ class BeeHappyIncident(
         }
 
         // Check out
-        Logger.getInstance().logIncidentTriggered(id, DroughtIncident.Companion.NAME, affectedTiles.map { it.id })
+        Logger.getInstance().logIncidentTriggered(id, BeeHappyIncident.NAME, affectedTiles.map { it.id })
         e.removeIncident(this)
     }
 }

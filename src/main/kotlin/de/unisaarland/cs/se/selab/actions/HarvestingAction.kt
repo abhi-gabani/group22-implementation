@@ -8,7 +8,6 @@ import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
 const val FALLOW_TIME = 4
-const val C3 = 3
 const val C24 = 24
 
 /**
@@ -44,17 +43,20 @@ object HarvestingAction {
         // adding the Harvest to the Farm
         farm.updateRecordedHarvest(requireNotNull(tile.plant?.plantType), harvestOnTile.toInt())
 
-        // resetting the plant to null
-        tile.plant = null
-
         // setting the fallowTick since the field will be fallow for 4 ticks
         if (tile is FieldTile) {
+            // resetting the plant to null
+            tile.plant = null
+
             tile.fallowUntilTick =
                 Tick(
                     tick.simulationTick + FALLOW_TIME,
                     tick.currentTick + FALLOW_TIME,
-                    ((tick.currentYearTick + C3) % C24) + 1
+                    ((tick.currentYearTick + FALLOW_TIME) % C24) + 1
                 )
+        } else {
+            // setting the harvest to 0 again for plantation Tiles
+            tile.plant?.harvestPerTile = 0
         }
     }
 }
