@@ -108,7 +108,7 @@ class MapParser(
             category,
             id,
             basicProperties,
-            farm,
+            farm ?: -1,
             flow,
             capacity ?: 0,
             plant,
@@ -147,7 +147,7 @@ class MapParser(
         category: IJsonString,
         id: Int,
         basicProperties: BasicTileProperties,
-        farm: Int?,
+        farm: Int,
         flow: Direction?,
         capacity: Int,
         plant: IJsonString?,
@@ -155,7 +155,8 @@ class MapParser(
         shed: Boolean
     ): Tile {
         val farmOwnedFields = listOf("PLANTATION", "FIELD", "FARMSTEAD")
-        if (category.value in farmOwnedFields && farm != null) {
+        if (category.value in farmOwnedFields) {
+            require(!tileIdToFarmId.contains(id))
             tileIdToFarmId[id] = farm
         }
 
@@ -203,17 +204,24 @@ class MapParser(
     }
 
     /**a*/
-    fun fixUpFarms(environment: Environment) {
-        // for each farm: set tiles
-        for (f in environment.farms) {
-            val farmTiles = tileIdToFarmId.filter { it.value == f.id }.map { it.key }
-            for (tileId in farmTiles) {
-                val tile = environment.getTileById(tileId)
-                if (tile != null) {
-                    f.registerOwnedTile(tile)
-                }
+    fun fixUpFarms(environment: Environment): Boolean {
+        // Ensure that all farms specified in tileIdToFarmId exist in environment.
+        val farmIds = tileIdToFarmId.values.toSet()
+        for (farmId in farmIds) {
+            if (!environment.farms.map { it.id }.contains(farmId)) {
+                return false
             }
         }
+        // Invert the mapping: assure that each key in tileIdToFarmId belongs to a
+        // tile in farm s.t. farm.id is value of tileIdToFarmId[tile.id].
+        for (farm in environment.farms) {
+            val ownedTiles = farm.ownedTiles.map { it.id }.toSet()
+            val expectedTiles = tileIdToFarmId.filter { it.value == farm.id }.keys
+            if (!ownedTiles.containsAll(expectedTiles) || !expectedTiles.containsAll(ownedTiles)) {
+                return false
+            }
+        }
+        return true
     }
 
     private fun fillInTiles(tiles: List<Tile>, environment: Environment) {
