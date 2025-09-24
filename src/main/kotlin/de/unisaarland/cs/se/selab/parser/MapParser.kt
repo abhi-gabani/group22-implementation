@@ -298,7 +298,7 @@ class MapParser(
             return false
         }
         fillInTiles(tiles, environment)
-        if (MapStuffChecker.checkStuff(environment)) {
+        if (MapStuffChecker.checkStuff(environment, tileIdToFarmId)) {
             Logger.getInstance().logFileParsedAndValidated(path)
             return true
         } else {
