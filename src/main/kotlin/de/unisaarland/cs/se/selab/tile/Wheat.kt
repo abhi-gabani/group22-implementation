@@ -30,15 +30,15 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
-        val currentTick = tick.currentTick
+        val currentYearTick = tick.currentYearTick
 
         val harvestingAppliedTick = lastActionTick[ActionType.HARVESTING]
         if (harvestingAppliedTick == null) {
-            if (currentTick == harvestWeeks.max() || currentTick == harvestWeeks.max() + 1) {
+            if (currentYearTick == harvestWeeks.max() || currentYearTick == harvestWeeks.max() + 1) {
                 this.harvestPerTile = (this.harvestPerTile * C08).toLong()
                 estimateChanged = true
             }
-            if (currentTick == harvestWeeks.max() + 2) {
+            if (currentYearTick == harvestWeeks.max() + 2) {
                 this.harvestPerTile = 0
                 estimateChanged = true
             }

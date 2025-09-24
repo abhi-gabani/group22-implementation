@@ -29,8 +29,8 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
-        val currentTick = tick.currentTick
-        if (currentTick == harvestWeeks.max() && lastActionTick[ActionType.HARVESTING] == null) {
+        val currentYearTick = tick.currentYearTick
+        if (currentYearTick == harvestWeeks.max() && lastActionTick[ActionType.HARVESTING] == null) {
             harvestPerTile = 0
             estimateChanged = true
         }
