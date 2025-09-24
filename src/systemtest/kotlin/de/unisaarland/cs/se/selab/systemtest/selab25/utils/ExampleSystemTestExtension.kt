@@ -35,7 +35,16 @@ abstract class ExampleSystemTestExtension : SystemTestSELab25() {
 enum class LogType(private val message: String) {
     INITIALIZATION_INFO("Initialization Info"),
     SIMULATION_INFO("Simulation Info"),
-    SIMULATION_STATISTICS("Simulation Statistics");
+    SIMULATION_STATISTICS("Simulation Statistics"),
+    SOIL_MOISTURE("Soil Moisture"),
+    CLOUD_MOVEMENT("Cloud Movement"),
+    CLOUD_UNION("Cloud Union"),
+    CLOUD_RAIN("Cloud Rain"),
+    CLOUD_DISSIPATION("Cloud Dissipation"),
+    FARM("Farm"),
+    INCIDENT("Incident"),
+    HARVEST_ESTIMATE("HarvestEstimate"),
+    ;
 
     override fun toString(): String {
         return message
