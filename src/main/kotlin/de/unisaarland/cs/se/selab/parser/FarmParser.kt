@@ -69,6 +69,8 @@ class FarmParser(
         }.toSet()
         val tile = environment.getTileById(location)
             ?: throw IllegalArgumentException("Machine location with id $location does not exist")
+        // Ensure that tile has a shed:
+        require(tile.hasShed) { "Machine location with id $location ia not in a shed" }
         return Machine(id, actionTypes, plantTypes, duration, tile)
     }
 
