@@ -267,8 +267,15 @@ class MapParser(
 
         try {
             val tiles = parseTiles(requireNotNull(instanceJsonValue.requireObject().get("tiles")))
+            val ids = mutableSetOf<Int>()
+            val coords = mutableSetOf<Coordinate>()
             for (tile in tiles) {
                 environment.addTile(tile)
+                if (ids.contains(tile.id) || coords.contains(tile.coordinate)) {
+                    return false
+                }
+                coords.add(tile.coordinate)
+                ids.add(tile.id)
             }
             fillInTiles(tiles, environment)
             if (MapStuffChecker.checkStuff(environment)) {

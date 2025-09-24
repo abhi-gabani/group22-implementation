@@ -3,7 +3,6 @@ package de.unisaarland.cs.se.selab.parser
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
-import de.unisaarland.cs.se.selab.tile.Coordinate
 import de.unisaarland.cs.se.selab.tile.Direction
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantationTile
@@ -61,8 +60,6 @@ object MapStuffChecker {
 
     /**a*/
     fun checkStuff(environment: Environment): Boolean {
-        val ids = mutableSetOf<Int>()
-        val coords = mutableSetOf<Coordinate>()
         environment.getAllTiles().forEach {
             if (!checkShape(it, it.basicProperties.shape)) {
                 return false
@@ -70,14 +67,6 @@ object MapStuffChecker {
             if (!checkNeighbours(it, it.neighbours)) {
                 return false
             }
-            if (ids.contains(it.id)) {
-                return false
-            }
-            if (coords.contains(it.coordinate)) {
-                return false
-            }
-            coords.add(it.coordinate)
-            ids.add(it.id)
         }
         return true
     }
