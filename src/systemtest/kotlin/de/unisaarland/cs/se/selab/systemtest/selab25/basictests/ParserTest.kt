@@ -15,11 +15,11 @@ class ParserTest : ExampleSystemTestExtension() {
     override val scenario = "Small_Scenario_Parser_testing/scenario.json"
     override val map = "Small_Scenario_Parser_testing/mymap.json"
 
-    override val logLevel = "IMPORTANT"
+    override val logLevel = "INFO"
     override val maxTicks = 1
     override val startYearTick = 13
 
     override suspend fun run() {
-        assert(true)
+        assertNextLine("[INFO] Initialization Info: mymap.json successfully parsed and validated.")
     }
 }
