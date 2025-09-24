@@ -216,7 +216,13 @@ class FarmParser(
                 environment.addFarm(f)
             }
             Logger.getInstance().logFileParsedAndValidated(path)
-            return true
+            if (FarmStuffChecker.checkStuff(environment)) {
+                Logger.getInstance().logFileParsedAndValidated(path)
+                return true
+            } else {
+                Logger.getInstance().logFileInvalid(path)
+                return false
+            }
         } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
             throw e
