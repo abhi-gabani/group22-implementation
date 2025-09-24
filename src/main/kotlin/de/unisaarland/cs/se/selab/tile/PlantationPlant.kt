@@ -55,7 +55,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         if (mowingWeeks.contains(currentTick)) {
             val lastMow = this.lastActionTick[ActionType.MOWING]
             // if we didn't do cutting this tick even though we had to
-            if (lastMow != null && currentTick != lastMow) {
+            if (lastMow == null || currentTick != lastMow) {
                 this.harvestPerTile = (this.harvestPerTile * C09).toLong() // apply 10% damage
                 estimateChanged = true
             }
