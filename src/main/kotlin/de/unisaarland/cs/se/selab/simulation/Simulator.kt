@@ -144,7 +144,6 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         resetSunLightAllTiles()
         reduceSoilMoisture()
         moveClouds()
-        finalReduceSunlight()
         tickFarms()
         applyIncidents()
         updateHarvestEstimates()
