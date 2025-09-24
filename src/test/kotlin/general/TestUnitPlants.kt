@@ -7,7 +7,6 @@ import de.unisaarland.cs.se.selab.tile.Tick
 import org.junit.jupiter.api.BeforeEach
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
-import kotlin.test.Test
 
 class TestUnitPlants {
     private lateinit var mockEnvironment: Environment
