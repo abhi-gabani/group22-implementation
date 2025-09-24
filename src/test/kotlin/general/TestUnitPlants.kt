@@ -1,21 +1,12 @@
 package general
 
-import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
-import de.unisaarland.cs.se.selab.simulation.Simulator
-import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.Grape
-import de.unisaarland.cs.se.selab.tile.Month
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
-import de.unisaarland.cs.se.selab.tile.Wheat
-import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.mockito.Mockito.mock
-import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
-import java.io.PrintWriter
-import java.io.StringWriter
 import kotlin.test.Test
 
 class TestUnitPlants {
@@ -36,5 +27,13 @@ class TestUnitPlants {
 
         whenever(mockTile1.plant).thenReturn(Grape())
         whenever(mockTile1.moisture).thenReturn(50)
+        whenever(mockTile1.plant?.harvestPerTile).thenReturn(1000000)
+    }
+
+    @Test
+    fun animal_attack_damage() {
+        whenever(mockTile1.plant?.lastAnimalAttack).thenReturn(tick)
+
+        mockTile1.plant?.applyAnimalAttackDamage(tick)
     }
 }

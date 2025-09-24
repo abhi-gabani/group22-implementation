@@ -108,9 +108,16 @@ abstract class Plant(val plantType: PlantType) {
      * Needs to be abstract since is different for
      * plantation and field plants
      *
-     * @param tick The current game tick.
+     * @param tick The current simulation tick.
      */
     abstract fun harvestApplied(tick: Tick)
     protected abstract fun applyHarvestDelayDamage(tick: Tick): Boolean
-    protected abstract fun applyAnimalAttackDamage(tick: Tick)
+
+    /**
+     * If the animal attack incident happened last tick,
+     * applies the damage depending on the plant
+     *
+     * @param tick The current simulation tick.
+     */
+    abstract fun applyAnimalAttackDamage(tick: Tick)
 }
