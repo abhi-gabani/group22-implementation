@@ -26,7 +26,6 @@ import de.unisaarland.cs.se.selab.tile.Tile
 import de.unisaarland.cs.se.selab.tile.TileShape
 import java.nio.file.Files
 import java.nio.file.Paths
-import kotlin.math.exp
 
 const val KURWA = -2
 
