@@ -216,7 +216,6 @@ class FarmParser(
             for (f in farms) {
                 environment.addFarm(f)
             }
-            Logger.getInstance().logFileParsedAndValidated(path)
             if (FarmStuffChecker.checkStuff(environment)) {
                 Logger.getInstance().logFileParsedAndValidated(path)
                 return true
