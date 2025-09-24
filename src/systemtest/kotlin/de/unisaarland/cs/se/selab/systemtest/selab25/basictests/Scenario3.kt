@@ -12,7 +12,7 @@ class Scenario3 : ExampleSystemTestExtension() {
     override val description = "Tests ordering of IMPORTANT log levels for scenario 3 of the script"
 
     // Paths are relative from the `src/systemtest/resources` directory.
-    override val farms = "Scenario3/farm3.json"
+    override val farms = "Scenario3/farms.json"
     override val scenario = "Scenario3/scenario3.json"
     override val map = "Scenario3/map3.json"
 
