@@ -3,6 +3,7 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario4
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SysTest1
 
 /**
@@ -18,6 +19,7 @@ object SystemTestRegistration {
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(ExampleSystemTest())
         testSuite.registerTest(Scenario3())
+        testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
         testSuite.registerTest(SysTest1())
     }
@@ -31,6 +33,7 @@ object SystemTestRegistration {
     fun registerSystemTestsMutantValidation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(ExampleSystemTest())
         testSuite.registerTest(Scenario3())
+        testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
         testSuite.registerTest(SysTest1())
     }
@@ -42,6 +45,7 @@ object SystemTestRegistration {
     fun registerSystemTestsMutantSimulation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(ExampleSystemTest())
         testSuite.registerTest(Scenario3())
+        testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
         testSuite.registerTest(SysTest1())
     }
