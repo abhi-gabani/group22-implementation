@@ -124,6 +124,25 @@ class ScenarioParser(
         }
     }
 
+    private fun validateCityExpansions(e: Environment) {
+        // filter e.incidents for city expansions, sort by tick.
+        // then: ensure that around the new tile there is a village tile or a neighbour is on the list.
+        // add the new village tile to a list of new village tiles.
+        // repeat.
+        val cityExpansions = e.incidents.filterIsInstance<CityExpansionIncident>().sortedBy { it.tick }
+        val newVillageTiles = mutableSetOf<Int>()
+        for (ce in cityExpansions) {
+            val tile = requireNotNull(ce.p.location)
+            val hasVillageNeighbour = tile.neighbours.values.any {
+                it is BasicTile && it.type == BasicTileType.VILLAGE
+            } || newVillageTiles.any { newTile ->
+                tile.neighbours.values.any { it.id == newTile }
+            }
+            require(hasVillageNeighbour)
+            newVillageTiles.add(tile.id)
+        }
+    }
+
     /**a*/
     fun parse(e: Environment): Boolean {
         // load schema text
@@ -142,7 +161,7 @@ class ScenarioParser(
         val result = validator.validate(instanceJsonValue)
         if (result != null) {
             Logger.getInstance().logFileInvalid(path)
-            return true
+            return false
         }
 
         try {
@@ -150,6 +169,7 @@ class ScenarioParser(
             e.clouds.addAll(clouds)
             val incidents = parseIncidents(requireNotNull(instanceJsonValue.requireObject().get("incidents")), e)
             e.incidents.addAll(incidents)
+            validateCityExpansions(e)
             Logger.getInstance().logFileParsedAndValidated(path)
             return true
         } catch (e: IllegalArgumentException) {
