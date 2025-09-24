@@ -26,16 +26,17 @@ class CloudFormationIncident(
 
         // first we get all the tiles which are affected
         val affectedTiles = BFS.tilesInRadius(requireNotNull(p.location), requireNotNull(p.radius))
-        affectedTiles.filter { it is BasicTile && it.type != BasicTileType.VILLAGE }
+        val affectedTilesWithoutVillage = affectedTiles.filter { it is BasicTile && it.type != BasicTileType.VILLAGE }
+
 
         // we store the id for logging
-        val affectedTilesID = affectedTiles.map { it.id }
+        val affectedTilesID = affectedTilesWithoutVillage.map { it.id }
 
         // logging the incident
         Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTilesID)
 
         // Creating clouds on all the affected Tiles
-        for (tile in affectedTiles) {
+        for (tile in affectedTilesWithoutVillage) {
             val cloud = Cloud(tile, p.duration, amount, null, 0)
             e.addCloud(cloud)
             cloud.tryMerge(e)
