@@ -20,5 +20,6 @@ object FarmStuffChecker {
                 machineIdsSeen.add(machine.id)
             }
         }
+        return true
     }
 }
