@@ -163,7 +163,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         log.logSimulationStart(startTick.currentYearTick)
         environment.tick = startTick
 
-        if (startTick.currentYearTick >= NOV){
+        if (startTick.currentYearTick >= NOV) {
             resetingPlantations()
         }
 
@@ -216,7 +216,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
     /**
      * reset dates and everything for plantations and prepare for the new year
      */
-    fun resetingPlantations(){
+    fun resetingPlantations() {
         val tiles = environment.getAllTiles()
         // get all the plantation tiles and type cast to PlantationTile
         val plantationTiles = tiles.filter(fun(x: Tile): Boolean {
