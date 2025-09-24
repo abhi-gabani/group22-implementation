@@ -47,8 +47,8 @@ object MapStuffChecker {
             }
 
             BasicTileType.FARMSTEAD -> {
-                anyDisallowed(neighbours, setOf(BasicTileType.FARMSTEAD, BasicTileType.MEADOW)) ||
-                    neighbours.values.any { neighbor ->
+                anyDisallowed(neighbours, setOf(BasicTileType.FARMSTEAD, BasicTileType.MEADOW)) &&
+                    !neighbours.values.any { neighbor ->
                         (neighbor is FieldTile || neighbor is PlantationTile) && q[tile.id] != q[neighbor.id]
                     }
             }
