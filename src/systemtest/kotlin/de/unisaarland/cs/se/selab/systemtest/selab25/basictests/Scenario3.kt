@@ -38,7 +38,7 @@ class Scenario3 : ExampleSystemTestExtension() {
         assert(skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_RAIN) == expectedLine4)
 
         val expectedLine5 =
-            "[IMPORTANT] Farm: Farm 2 started its actions."
+            "[IMPORTANT] Farm: Farm 2 start its actions."
         assert(skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM) == expectedLine5)
 
         val expectedLine6 =
