@@ -60,6 +60,7 @@ object MapStuffChecker {
 
     /**a*/
     fun checkStuff(environment: Environment): Boolean {
+        val ids = mutableSetOf<Int>()
         environment.getAllTiles().forEach {
             if (!checkShape(it, it.basicProperties.shape)) {
                 return false
@@ -67,6 +68,10 @@ object MapStuffChecker {
             if (!checkNeighbours(it, it.neighbours)) {
                 return false
             }
+            if (ids.contains(it.id)) {
+                return false
+            }
+            ids.add(it.id)
         }
         return true
     }
