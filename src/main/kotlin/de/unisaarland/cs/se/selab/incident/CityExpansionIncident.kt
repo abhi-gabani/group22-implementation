@@ -10,7 +10,7 @@ import de.unisaarland.cs.se.selab.tile.BasicTileType
  * city expansion
  */
 class CityExpansionIncident(
-    private val p: BasicIncidentProperties
+    val p: BasicIncidentProperties
 ) : Incident(p.id, p.tick, p.duration) {
     /**
      * static NAME

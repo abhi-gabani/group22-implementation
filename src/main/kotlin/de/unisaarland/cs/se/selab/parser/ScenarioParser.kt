@@ -6,6 +6,7 @@ import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
+import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.entity.Cloud
 import de.unisaarland.cs.se.selab.entity.Machine
 import de.unisaarland.cs.se.selab.incident.AnimalAttackIncident
@@ -19,6 +20,9 @@ import de.unisaarland.cs.se.selab.incident.Incident
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.simulation.Farm
+import de.unisaarland.cs.se.selab.tile.BFS
+import de.unisaarland.cs.se.selab.tile.BasicTile
+import de.unisaarland.cs.se.selab.tile.BasicTileType
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -59,6 +63,24 @@ class ScenarioParser(
         return Cloud(requireNotNull(e.getTileById(location)), duration, amount, id, 0)
     }
 
+    private fun checkPreconditions(e: Environment, props: BasicIncidentProperties, type: String) {
+        // if bee happy, ensur ethere is at least one meadow in radius
+        if (type == BeeHappyIncident.NAME) {
+            val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
+            if (tilesInRange.none { it is BasicTile && it.type == BasicTileType.MEADOW }) {
+                error("BeeHappyIncident requires at least one meadow in radius")
+            }
+        }
+        // animal attack must forest
+        if (type == AnimalAttackIncident.NAME) {
+            val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
+            if (tilesInRange.none { it is BasicTile && it.type == BasicTileType.FOREST }) {
+                error("AnimalAttackIncident requires at least one forest in radius")
+            }
+        }
+        MagicGobbler.gobble(e)
+    }
+
     /**a*/
     fun parseIncident(json: IJsonValue, e: Environment): Incident {
         // id, type, tick
@@ -86,6 +108,7 @@ class ScenarioParser(
             }
         }
         val props = BasicIncidentProperties(id, duration, tick, location, radius)
+        checkPreconditions(e, props, type.value)
         return when (type.value) {
             AnimalAttackIncident.NAME -> AnimalAttackIncident(props)
             BeeHappyIncident.NAME -> BeeHappyIncident(props, requireNotNull(effect).toFloat())
@@ -98,6 +121,25 @@ class ScenarioParser(
             DroughtIncident.NAME -> DroughtIncident(props)
             CloudFormationIncident.NAME -> CloudFormationIncident(props, requireNotNull(amount))
             else -> throw IllegalArgumentException("Unknown incident type: ${type.value}")
+        }
+    }
+
+    private fun validateCityExpansions(e: Environment) {
+        // filter e.incidents for city expansions, sort by tick.
+        // then: ensure that around the new tile there is a village tile or a neighbour is on the list.
+        // add the new village tile to a list of new village tiles.
+        // repeat.
+        val cityExpansions = e.incidents.filterIsInstance<CityExpansionIncident>().sortedBy { it.tick }
+        val newVillageTiles = mutableSetOf<Int>()
+        for (ce in cityExpansions) {
+            val tile = requireNotNull(ce.p.location)
+            val hasVillageNeighbour = tile.neighbours.values.any {
+                it is BasicTile && it.type == BasicTileType.VILLAGE
+            } || newVillageTiles.any { newTile ->
+                tile.neighbours.values.any { it.id == newTile }
+            }
+            require(hasVillageNeighbour)
+            newVillageTiles.add(tile.id)
         }
     }
 
@@ -119,7 +161,7 @@ class ScenarioParser(
         val result = validator.validate(instanceJsonValue)
         if (result != null) {
             Logger.getInstance().logFileInvalid(path)
-            return true
+            return false
         }
 
         try {
@@ -127,6 +169,7 @@ class ScenarioParser(
             e.clouds.addAll(clouds)
             val incidents = parseIncidents(requireNotNull(instanceJsonValue.requireObject().get("incidents")), e)
             e.incidents.addAll(incidents)
+            validateCityExpansions(e)
             Logger.getInstance().logFileParsedAndValidated(path)
             return true
         } catch (e: IllegalArgumentException) {
