@@ -38,7 +38,7 @@ object MapStuffChecker {
     }
 
     private fun checkNeighbours(tile: Tile, neighbours: HashMap<Direction, Tile>, q: Map<Int, Int>): Boolean {
-        if (tile is PlantationTile) {
+        if (tile is PlantationTile || tile is FieldTile) {
             return true
         }
         return when ((tile as BasicTile).type) {
