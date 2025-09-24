@@ -1,0 +1,31 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Very Cool Farm",
+      "farmsteads": [0],
+      "fields": [2],
+      "plantations": [1],
+      "machines": [
+        {
+          "id": 34,
+          "name": "Tractor",
+          "actions": ["SOWING"],
+          "plants": ["PUMPKIN", "WHEAT"],
+          "duration": 4,
+          "location": 0
+        },
+        {
+          "id": 36,
+          "name": "Tractor",
+          "actions": ["HARVESTING"],
+          "plants": ["PUMPKIN", "WHEAT"],
+          "duration": 5,
+          "location": 0
+        }
+      ],
+      "sowingPlans": [
+      ]
+    }
+  ]
+}
