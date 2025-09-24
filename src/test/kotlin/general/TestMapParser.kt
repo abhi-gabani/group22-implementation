@@ -40,4 +40,31 @@ class TestMapParser {
 
         // Log should be invalid since the Farmstead cannot adjoin Meadow tiles
     }
+
+    @Test
+    fun `Invalid plant type for a Plantation`() {
+        val parser = MapParser("src/systemtest/resources/Small_Scenario_Parser_testing/map5.json")
+        val environment = Environment()
+        parser.parse(environment)
+
+        // Log should be invalid
+    }
+
+    @Test
+    fun `Village with airflow + wrong Farmstead placement`() {
+        val parser = MapParser("src/systemtest/resources/Small_Scenario_Parser_testing/map6.json")
+        val environment = Environment()
+        parser.parse(environment)
+
+        // Log should be invalid since the Farmstead cannot adjoin Meadow tiles
+    }
+
+    @Test
+    fun `Wrong plant types + missing required fields`() {
+        val parser = MapParser("src/systemtest/resources/Small_Scenario_Parser_testing/map7.json")
+        val environment = Environment()
+        parser.parse(environment)
+
+        // Log should be invalid
+    }
 }
