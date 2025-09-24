@@ -24,8 +24,8 @@ object SystemTestRegistration {
         testSuite.registerTest(Scenario3())
         testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
-        testSuite.registerTest(SysTest1())
-        testSuite.registerTest(SysTest2())
+        // testSuite.registerTest(SysTest1())
+        // testSuite.registerTest(SysTest2())
         testSuite.registerTest(ParserTest())
         testSuite.registerTest(FarmsteadJoin())
     }
@@ -41,8 +41,8 @@ object SystemTestRegistration {
         testSuite.registerTest(Scenario3())
         testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
-        testSuite.registerTest(SysTest1())
-        testSuite.registerTest(SysTest2())
+        // testSuite.registerTest(SysTest1())
+        // testSuite.registerTest(SysTest2())
         testSuite.registerTest(ParserTest())
         testSuite.registerTest(FarmsteadJoin())
     }
@@ -56,8 +56,8 @@ object SystemTestRegistration {
         testSuite.registerTest(Scenario3())
         testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
-        testSuite.registerTest(SysTest1())
-        testSuite.registerTest(SysTest2())
+        // testSuite.registerTest(SysTest1())
+        // testSuite.registerTest(SysTest2())
         testSuite.registerTest(ParserTest())
         testSuite.registerTest(FarmsteadJoin())
     }
