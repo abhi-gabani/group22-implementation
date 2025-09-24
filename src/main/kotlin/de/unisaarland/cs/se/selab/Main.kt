@@ -161,7 +161,7 @@ fun main(args: Array<String>) {
     val farmParser = FarmParser(parsedArguments.farmsPath)
     val scenarioParser = ScenarioParser(parsedArguments.scenarioPath)
     val mapAndFarmValid = mapParser.parse(env) && farmParser.parse(env) && mapParser.fixUpFarms(env)
-        if (mapAndFarmValid && scenarioParser.parse(env)) {
+    if (mapAndFarmValid && scenarioParser.parse(env)) {
         val sim = Simulator(env, Tick(0, parsedArguments.startYearTick, parsedArguments.startYearTick))
         sim.run(parsedArguments.maxTicks)
     }
