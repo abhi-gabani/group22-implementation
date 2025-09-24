@@ -6,6 +6,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario4
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SysTest1
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SysTest2
 
 /**
  * Used for test registration
@@ -23,6 +24,7 @@ object SystemTestRegistration {
         testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
         testSuite.registerTest(SysTest1())
+        testSuite.registerTest(SysTest2())
         testSuite.registerTest(ParserTest())
     }
 
@@ -38,6 +40,7 @@ object SystemTestRegistration {
         testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
         testSuite.registerTest(SysTest1())
+        testSuite.registerTest(SysTest2())
         testSuite.registerTest(ParserTest())
     }
 
@@ -51,6 +54,7 @@ object SystemTestRegistration {
         testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
         testSuite.registerTest(SysTest1())
+        testSuite.registerTest(SysTest2())
         testSuite.registerTest(ParserTest())
     }
 }

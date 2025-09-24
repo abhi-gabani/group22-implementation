@@ -1,0 +1,318 @@
+[INFO] Initialization Info: map.json successfully parsed and validated.
+[INFO] Initialization Info: farms.json successfully parsed and validated.
+[INFO] Initialization Info: scenario.json successfully parsed and validated.
+[INFO] Simulation Info: Simulation started at tick 20 within the year.
+[INFO] Simulation Info: Tick 0 started at tick 20 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.
+[IMPORTANT] Cloud Rain: Cloud 3 on tile 23 rained down 6000 L water.
+[INFO] Cloud Dissipation: Cloud 3 dissipates on tile 23.
+[IMPORTANT] Cloud Rain: Cloud 5 on tile 18 rained down 100 L water.
+[INFO] Cloud Movement: Cloud 5 with 5900 L water moved from tile 18 to tile 17.
+[DEBUG] Cloud Movement: On tile 18, the amount of sunlight is 109.
+[IMPORTANT] Cloud Rain: Cloud 5 on tile 17 rained down 100 L water.
+[INFO] Cloud Movement: Cloud 5 with 5800 L water moved from tile 17 to tile 150.
+[DEBUG] Cloud Movement: On tile 17, the amount of sunlight is 109.
+[IMPORTANT] Cloud Rain: Cloud 5 on tile 150 rained down 100 L water.
+[INFO] Cloud Movement: Cloud 5 with 5700 L water moved from tile 150 to tile 16.
+[DEBUG] Cloud Movement: On tile 150, the amount of sunlight is 109.
+[INFO] Cloud Dissipation: Cloud 5 got stuck on tile 16.
+[INFO] Cloud Movement: Cloud 9 with 4500 L water moved from tile 12 to tile 10.
+[DEBUG] Cloud Movement: On tile 12, the amount of sunlight is 109.
+[INFO] Cloud Movement: Cloud 9 with 4500 L water moved from tile 10 to tile 9.
+[DEBUG] Cloud Movement: On tile 10, the amount of sunlight is 109.
+[INFO] Cloud Movement: Cloud 9 with 4500 L water moved from tile 9 to tile 8.
+[INFO] Cloud Movement: Cloud 9 with 4500 L water moved from tile 8 to tile 6.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1, 2.
+[IMPORTANT] Farm Action: Machine 4 performs SOWING on tile 10 for 4 days.
+[IMPORTANT] Farm Sowing: Machine 4 has sowed WHEAT according to sowing plan 2.
+[IMPORTANT] Farm Action: Machine 4 performs SOWING on tile 12 for 4 days.
+[IMPORTANT] Farm Sowing: Machine 4 has sowed WHEAT according to sowing plan 2.
+[IMPORTANT] Farm Machine: Machine 4 is finished and returns to the shed at 30.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 18, 17.
+[IMPORTANT] Incident: Incident 3 of type BEE_HAPPY happened and affected tiles 150.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1080000 g of CHERRY.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1080000 g of CHERRY.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 2400000 g of CHERRY.
+[INFO] Simulation Info: Tick 1 started at tick 21 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm Action: Machine 2 performs CUTTING on tile 17 for 6 days.
+[IMPORTANT] Farm Action: Machine 2 performs CUTTING on tile 18 for 6 days.
+[IMPORTANT] Farm Machine: Machine 2 is finished and returns to the shed at 30.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[INFO] Simulation Info: Tick 2 started at tick 22 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm Action: Machine 2 performs CUTTING on tile 17 for 6 days.
+[IMPORTANT] Farm Action: Machine 2 performs CUTTING on tile 18 for 6 days.
+[IMPORTANT] Farm Machine: Machine 2 is finished and returns to the shed at 30.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[INFO] Simulation Info: Tick 3 started at tick 23 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 10 were not performed: WEEDING.
+[INFO] Harvest Estimate: Harvest estimate on tile 10 changed to 1350000 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 12 were not performed: WEEDING.
+[INFO] Harvest Estimate: Harvest estimate on tile 12 changed to 1350000 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199950 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199950 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 1199950 g of CHERRY.
+[INFO] Simulation Info: Tick 4 started at tick 24 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199900 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199900 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 1199900 g of CHERRY.
+[INFO] Simulation Info: Tick 5 started at tick 1 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 2 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199850 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199850 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 1199850 g of CHERRY.
+[INFO] Simulation Info: Tick 6 started at tick 2 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 2 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 10 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 10 changed to 1349950 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 12 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 12 changed to 1349950 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199800 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199800 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 1199800 g of CHERRY.
+[INFO] Simulation Info: Tick 7 started at tick 3 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 2 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm Action: Machine 2 performs CUTTING on tile 17 for 6 days.
+[IMPORTANT] Farm Action: Machine 2 performs CUTTING on tile 18 for 6 days.
+[IMPORTANT] Farm Machine: Machine 2 is finished and returns to the shed at 30.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 10 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 10 changed to 1349850 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 12 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 12 changed to 1349850 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199750 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199750 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 1199750 g of CHERRY.
+[INFO] Simulation Info: Tick 8 started at tick 4 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 2 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm Action: Machine 2 performs CUTTING on tile 17 for 6 days.
+[IMPORTANT] Farm Action: Machine 2 performs CUTTING on tile 18 for 6 days.
+[IMPORTANT] Farm Machine: Machine 2 is finished and returns to the shed at 30.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 10 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 10 changed to 1349700 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 12 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 12 changed to 1349700 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199700 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199700 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: CUTTING, IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 599850 g of CHERRY.
+[INFO] Simulation Info: Tick 9 started at tick 5 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 2 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 10 were not performed: WEEDING, IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 10 changed to 1214550 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 12 were not performed: WEEDING, IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 12 changed to 1214550 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199650 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199650 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 599800 g of CHERRY.
+[INFO] Simulation Info: Tick 10 started at tick 6 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 2 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 10 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 10 changed to 1214350 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 12 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 12 changed to 1214350 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199600 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199600 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 599750 g of CHERRY.
+[INFO] Simulation Info: Tick 11 started at tick 7 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 2 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 10 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 10 changed to 1214150 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 12 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 12 changed to 1214150 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199550 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199550 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 599700 g of CHERRY.
+[INFO] Simulation Info: Tick 12 started at tick 8 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 2 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 10 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 10 changed to 1213950 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 12 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 12 changed to 1213950 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199500 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199500 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 599650 g of CHERRY.
+[INFO] Simulation Info: Tick 13 started at tick 9 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 2 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 10 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 10 changed to 1213750 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 12 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 12 changed to 1213750 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199450 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199450 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 599600 g of CHERRY.
+[INFO] Simulation Info: Tick 14 started at tick 10 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 2 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm Action: Machine 4 performs SOWING on tile 11 for 4 days.
+[IMPORTANT] Farm Sowing: Machine 4 has sowed PUMPKIN according to sowing plan 1.
+[IMPORTANT] Farm Machine: Machine 4 is finished and returns to the shed at 30.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 10 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 10 changed to 1213550 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 11 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 499700 g of PUMPKIN.
+[DEBUG] Harvest Estimate: Required actions on tile 12 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 12 changed to 1213550 g of WHEAT.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199400 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199400 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 599550 g of CHERRY.
+[INFO] Simulation Info: Tick 15 started at tick 11 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 3 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: .
+[IMPORTANT] Farm Action: Machine 4 performs HARVESTING on tile 10 for 4 days.
+[IMPORTANT] Farm Harvest: Machine 4 has collected 1213550 g of WHEAT harvest.
+[IMPORTANT] Farm Action: Machine 4 performs HARVESTING on tile 12 for 4 days.
+[IMPORTANT] Farm Harvest: Machine 4 has collected 1213550 g of WHEAT harvest.
+[IMPORTANT] Farm Machine: Machine 4 is finished and returns to the shed at 30.
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 11 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 499400 g of PUMPKIN.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199350 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199350 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 599500 g of CHERRY.
+[INFO] Simulation Info: Tick 16 started at tick 12 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: .
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 11 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 499100 g of PUMPKIN.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199300 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199300 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 599450 g of CHERRY.
+[INFO] Simulation Info: Tick 17 started at tick 13 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: .
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 11 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 498800 g of PUMPKIN.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 1199250 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 1199250 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 599400 g of CHERRY.
+[INFO] Simulation Info: Tick 18 started at tick 14 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: .
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 11 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 498500 g of PUMPKIN.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING, HARVESTING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 359760 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING, HARVESTING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 359760 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING, HARVESTING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 179805 g of CHERRY.
+[INFO] Simulation Info: Tick 19 started at tick 15 within the year.
+[INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 3 PLANTATION tiles.
+[IMPORTANT] Farm: Farm 2 started its actions.
+[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: .
+[IMPORTANT] Farm: Farm 2 finished its actions.
+[DEBUG] Harvest Estimate: Required actions on tile 11 were not performed: IRRIGATING.
+[INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 498200 g of PUMPKIN.
+[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: IRRIGATING, HARVESTING.
+[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 0 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 18 were not performed: IRRIGATING, HARVESTING.
+[INFO] Harvest Estimate: Harvest estimate on tile 18 changed to 0 g of CHERRY.
+[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING, HARVESTING.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 0 g of CHERRY.
+[IMPORTANT] Simulation Info: Simulation ended at tick 20.
+[IMPORTANT] Simulation Info: Simulation statistics are calculated.
+[IMPORTANT] Simulation Statistics: Farm 2 collected 1213550 g of harvest.
+[IMPORTANT] Simulation Statistics: Total amount of POTATO harvested: 0 g.
+[IMPORTANT] Simulation Statistics: Total amount of WHEAT harvested: 1213550 g.
+[IMPORTANT] Simulation Statistics: Total amount of OAT harvested: 0 g.
+[IMPORTANT] Simulation Statistics: Total amount of PUMPKIN harvested: 0 g.
+[IMPORTANT] Simulation Statistics: Total amount of APPLE harvested: 0 g.
+[IMPORTANT] Simulation Statistics: Total amount of GRAPE harvested: 0 g.
+[IMPORTANT] Simulation Statistics: Total amount of ALMOND harvested: 0 g.
+[IMPORTANT] Simulation Statistics: Total amount of CHERRY harvested: 0 g.
+[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 498200 g.
