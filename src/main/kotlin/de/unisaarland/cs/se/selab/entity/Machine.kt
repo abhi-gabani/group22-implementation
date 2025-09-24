@@ -29,12 +29,13 @@ class Machine(
 
     /** performs specific action available to the machine to target location and resumes with continuous action */
     fun performAction(
-        actionType: ActionType,
+        actionData: Pair<ActionType, Int?>,
         plantType: PlantType?,
         mapData: Pair<Tile, MutableList<Tile>>,
         farm: Farm,
         timeData: Pair<Tick, Int>
     ) {
+        val (actionType, planId) = actionData
         val (tick, remainingDays) = timeData
         val (tile, availableTiles) = mapData
 
@@ -43,7 +44,14 @@ class Machine(
         if (BFS.isReachable(location, tile) && remainingDays >= usageDuration) {
             // execute action on current tile
             when (actionType) {
-                ActionType.SOWING -> SowingAction.execute(this, plantType ?: error("not of type plant"), tile, tick)
+                ActionType.SOWING -> SowingAction.execute(
+                    this,
+                    plantType ?: error("not of type plant"),
+                    tile,
+                    tick,
+                    planId as Int
+                )
+
                 ActionType.HARVESTING -> HarvestingAction.execute(this, farm, tile, tick)
                 ActionType.IRRIGATING -> IrrigatingAction.execute(this, tile)
                 ActionType.MOWING -> MowingAction.execute(this, tile, tick)
@@ -66,7 +74,7 @@ class Machine(
 
             if (nextTile != null) {
                 performAction(
-                    actionType,
+                    Pair(actionType, planId),
                     plantType,
                     Pair(nextTile, availableTiles),
                     farm,
@@ -98,6 +106,7 @@ class Machine(
 
             nearestShed
         }
+
 
         if (totalHarvest > 0) {
             // move to latest shed if reachable without traversing village
