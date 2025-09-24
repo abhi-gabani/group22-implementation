@@ -13,7 +13,7 @@ class ParserTest : ExampleSystemTestExtension() {
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "Small_Scenario_Parser_testing/farms.json"
     override val scenario = "Small_Scenario_Parser_testing/scenario.json"
-    override val map = "Small_Scenario_Parser_testing/map5.json"
+    override val map = "Small_Scenario_Parser_testing/mymap.json"
 
     override val logLevel = "IMPORTANT"
     override val maxTicks = 1
