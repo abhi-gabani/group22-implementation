@@ -1,0 +1,24 @@
+package de.unisaarland.cs.se.selab.systemtest.selab25.basictests
+
+import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
+
+/**
+ * checks Machine functionality
+ */
+class ParserTest : ExampleSystemTestExtension() {
+    override val name = "Parser test"
+    override val description =
+        "Tests parser, if it validates correctly"
+
+    // Paths are relative from the `src/systemtest/resources` directory.
+    override val farms = "Small_Scenario_Parser_testing/farms.json"
+    override val scenario = "Small_Scenario_Parser_testing/scenario.json"
+    override val map = "Small_Scenario_Parser_testing/mymap.json"
+
+    override val logLevel = "IMPORTANT"
+    override val maxTicks = 1
+    override val startYearTick = 13
+
+    override suspend fun run() {
+    }
+}
