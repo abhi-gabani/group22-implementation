@@ -34,7 +34,8 @@ class Farm(
         availableMachines: MutableList<Machine>,
         tiles: MutableList<Tile>,
         action: ActionType,
-        plantType: PlantType?
+        plantType: PlantType?,
+        planId: Int? = null
     ): Machine? {
         val tileClone = tiles.toList()
 
@@ -46,7 +47,7 @@ class Farm(
             if (!tiles.contains(tile)) continue
             val machine = chooseMachine(action, availableMachines, plantType ?: tile.plant?.plantType, tile, tick)
             machine?.performAction(
-                action,
+                Pair(action, planId),
                 // plantType is needed instead
                 plantType,
                 Pair(tile, tiles),
@@ -74,7 +75,7 @@ class Farm(
 
             val unionTile = mainTile.union(secondaryTile).toMutableList()
             machine?.performAction(
-                ActionType.IRRIGATING,
+                Pair(ActionType.IRRIGATING, null),
                 null,
                 Pair(tile, unionTile),
                 this,
@@ -106,18 +107,13 @@ class Farm(
                     availableMachines,
                     sowableTiles,
                     ActionType.SOWING,
-                    plantType
+                    plantType,
+                    plan.id
                 )
                 // if a machine was actually picked so the action is performed
                 if (machine != null) {
                     // plan is fulfilled (maybe partially)
                     plan.fulfilled = true
-                    // logging that the action is done
-                    Logger.getInstance().logFarmMachineSowed(
-                        machine.id,
-                        plan.plantType.toString(),
-                        plan.id
-                    )
                 }
             } while (machine != null)
         }
