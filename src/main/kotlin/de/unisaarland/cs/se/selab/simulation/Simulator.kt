@@ -15,6 +15,8 @@ const val REDUCTION_WITH_PLANT = 100
 const val REDUCTION_WITHOUT_PLANT = 70
 const val SUNLIGHT_REDUCTION = 50
 
+const val NOV = 21
+
 /** Class Simulator is responsible for implementing the Simulation before, making sure we perform
  *  all the action one after the other */
 class Simulator(private var environment: Environment, private val startTick: Tick) {
@@ -162,23 +164,14 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         log.logSimulationStart(startTick.currentYearTick)
         environment.tick = startTick
 
-        // TODO right next year reset fix (check if the currentYearTick >= 21 && currentYearTick <= 24 then do a reset)
+        if (startTick.currentYearTick >= NOV){
+            resetingPlantations()
+        }
 
         for (k in 0 until maxTicks) {
             log.logTickStart(environment.tick)
             if (environment.tick.currentYearTick == Month.NOVEMBER.firstTick) {
-                val tiles = environment.getAllTiles()
-                // get all the plantation tiles and type cast to PlantationTile
-                val plantationTiles = tiles.filter(fun(x: Tile): Boolean {
-                    return x is PlantationTile
-                }).map(fun(x: Tile): PlantationTile {
-                    return x as PlantationTile
-                })
-                for (tile in plantationTiles) {
-                    // call reset on each plant in the plantation Tile
-                    val plant = tile.plant as? PlantationPlant
-                    plant?.nextYearReset()
-                }
+                resetingPlantations()
             }
             tick()
             MagicGobbler.gobble(k)
@@ -219,5 +212,23 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             total += (tile.plant?.harvestPerTile ?: 0).toInt()
         }
         log.logSimulationStatisticsTotalRemainingHarvestEstimate(total)
+    }
+
+    /**
+     * reset dates and everything for plantations and prepare for the new year
+     */
+    fun resetingPlantations(){
+        val tiles = environment.getAllTiles()
+        // get all the plantation tiles and type cast to PlantationTile
+        val plantationTiles = tiles.filter(fun(x: Tile): Boolean {
+            return x is PlantationTile
+        }).map(fun(x: Tile): PlantationTile {
+            return x as PlantationTile
+        })
+        for (tile in plantationTiles) {
+            // call reset on each plant in the plantation Tile
+            val plant = tile.plant as? PlantationPlant
+            plant?.nextYearReset()
+        }
     }
 }
