@@ -188,6 +188,7 @@ class FarmParser(
         val machines = requireNotNull(jsonObject.get("machines")).requireArray()
         val sowingPlans = requireNotNull(jsonObject.get("sowingPlans")).requireArray()
         val farm = Farm(id)
+        val seenTiles = mutableSetOf<Int>()
         farmsteads.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
             val tile = requireNotNull(it)
             require(!seenTiles.contains(tile.id))
