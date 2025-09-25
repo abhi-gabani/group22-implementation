@@ -6,6 +6,7 @@ import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.FieldTile
+import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tile
 
@@ -37,6 +38,8 @@ class BeeHappyIncident(
         phase of a plant
          */
 
+        // when printing the effected tiles only the tiles containing the following plants are affected
+        val pollinatablePlants = listOf(PlantType.POTATO, PlantType.ALMOND, PlantType.APPLE, PlantType.CHERRY)
         // Get all meadows within location and radius
         val meadows = BFS.tilesInRadius(requireNotNull(location), requireNotNull(radius))
             .filter { it is BasicTile && it.type == BasicTileType.MEADOW }
@@ -44,7 +47,12 @@ class BeeHappyIncident(
         val affectedTiles = mutableSetOf<Tile>()
         meadows.forEach { meadow ->
             val nearbyTiles = BFS.tilesInRadius(meadow, 2)
-                .filter { it is FieldTile || it is PlantationTile }
+                // tiles are only affected if they have a plant that needs pollination with insects
+                // and pollination affects them
+                .filter {
+                    pollinatablePlants.contains(it.plant?.plantType) &&
+                        it.plant?.bloomingWeeks?.contains(e.tick.currentTick) == true
+                }
             affectedTiles.addAll(nearbyTiles)
         }
         // Apply effect to those tiles
