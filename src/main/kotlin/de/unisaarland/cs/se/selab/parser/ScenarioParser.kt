@@ -155,6 +155,7 @@ class ScenarioParser(
                 it is BasicTile && it.type == BasicTileType.FOREST
             }
             require(!hasForestNeighbour)
+            require(!newVillageTiles.contains(tile.id))
             newVillageTiles.add(tile.id)
         }
     }
