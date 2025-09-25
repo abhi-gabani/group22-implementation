@@ -30,6 +30,8 @@ const val C1700000: Long = 1700000
 const val YEAR = 24
 const val FALLOWTICKS = 4
 
+const val C100_0 = 100.0
+
 const val TWENTYFIVE = 25
 
 /**
@@ -58,12 +60,21 @@ abstract class Plant(val plantType: PlantType) {
     // whether the harvest changed since the beginning of tick 0
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
-        val h = hours / C25
-        harvestPerTile = (Math.pow(C09, h.toDouble()) * harvestPerTile).toLong()
+        var h = hours
+        var coef = 1.0
+        while (h >= TWENTYFIVE) {
+            coef = coef * C09
+            h -= TWENTYFIVE
+        }
+        harvestPerTile = (harvestPerTile * coef).toLong()
     }
 
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
         var estimateChanged = false
+        if (moistureLevel <= 0) {
+            harvestPerTile = 0
+            return true
+        }
         if (moistureLevel <= moistureRequired - C100) {
             harvestPerTile -= C50 * ((moistureRequired - moistureLevel) / C100)
             if (harvestPerTile < 0) harvestPerTile = 0
@@ -74,7 +85,7 @@ abstract class Plant(val plantType: PlantType) {
 
     protected open fun applyPollinationBonus(tick: Tick) {
         if (lastPollination == tick && bloomingWeeks.contains(tick.currentTick)) {
-            harvestPerTile = (harvestPerTile * pollinationEffect).toLong()
+            harvestPerTile = (harvestPerTile * (1.0 + (pollinationEffect / C100_0))).toLong()
         }
     }
 

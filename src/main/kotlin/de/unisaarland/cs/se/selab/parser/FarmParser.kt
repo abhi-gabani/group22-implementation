@@ -16,7 +16,6 @@ import de.unisaarland.cs.se.selab.simulation.SowingPlan
 import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
-import de.unisaarland.cs.se.selab.tile.Coordinate
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
@@ -117,7 +116,7 @@ class FarmParser(
         val tick = requireNotNull(jsonObject.get("tick")).requireInt()
         val plant = requireNotNull(jsonObject.get("plant")).requireString()
         val fields = jsonObject.get("fields")?.requireArray()
-        var location = jsonObject.get("location")?.requireObject()
+        val location = jsonObject.get("location")?.requireInt()
         val radius = jsonObject.get("radius")?.requireInt()
         val plantType = run {
             require(PlantType.entries.any { it.name == plant.value }) {
@@ -146,14 +145,8 @@ class FarmParser(
 
             SowingPlan(id, tick, plantType, fieldTiles)
         } else {
-            location = requireNotNull(location)
-            val xEl = requireNotNull(location.get("x")) { "location.x required" }
-            val yEl = requireNotNull(location.get("y")) { "location.y required" }
+            val origin = requireNotNull(environment.getTileById(requireNotNull(location)))
             val r = requireNotNull(radius) { "radius required" }
-
-            val origin = requireNotNull(
-                environment.getTileByCoordinate(Coordinate(xEl.requireInt(), yEl.requireInt()))
-            ) { "No tile at given location" }
 
             val tiles = BFS.tilesInRadius(origin, r)
                 .filterIsInstance<FieldTile>()

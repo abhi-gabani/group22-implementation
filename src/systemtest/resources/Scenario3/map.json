@@ -80,8 +80,6 @@
       "id": 20,
       "coordinates": { "x": 4, "y": 4 },
       "category": "FOREST",
-      "farm": 2,
-      "capacity": 1000,
       "airflow": true,
       "direction": "270"
     },
@@ -89,8 +87,6 @@
       "id": 21,
       "coordinates": { "x": 6, "y": 4 },
       "category": "FOREST",
-      "farm": 2,
-      "capacity": 1000,
       "airflow": true,
       "direction": "270"
     },
@@ -98,8 +94,6 @@
       "id": 22,
       "coordinates": { "x": 8, "y": 4 },
       "category": "FOREST",
-      "farm": 2,
-      "capacity": 1000,
       "airflow": true,
       "direction": "270"
     },
@@ -107,8 +101,6 @@
       "id": 23,
       "coordinates": { "x": 9, "y": 5 },
       "category": "FOREST",
-      "farm": 2,
-      "capacity": 1000,
       "airflow": true,
       "direction": "315"
     },
@@ -196,16 +188,12 @@
       "id": 35,
       "coordinates": { "x": 4, "y": 6 },
       "category": "FOREST",
-      "farm": 2,
-      "capacity": 1000,
       "airflow": false
     },
     {
       "id": 36,
       "coordinates": { "x": 10, "y": 4 },
       "category": "FOREST",
-      "farm": 2,
-      "capacity": 1000,
       "airflow": false
     },
     {
