@@ -181,4 +181,36 @@ class TestFarmParser {
 
         assertFalse(result, "Expected farm9.json to be invalid")
     }
+
+    @Test
+    fun `Field tile own by two farms`() {
+        val parserMap = MapParser(
+            "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/map13.json"
+        )
+        val environment = Environment()
+        parserMap.parse(environment)
+
+        val parser = FarmParser(
+            "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm13.json"
+        )
+        val result = parser.parse(environment)
+
+        assertFalse(result, "Expected farm9.json to be invalid")
+    }
+
+    @Test
+    fun `Field tile own by non existing farms`() {
+        val parserMap = MapParser(
+            "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/map14.json"
+        )
+        val environment = Environment()
+        val map = parserMap.parse(environment)
+
+        val parser = FarmParser(
+            "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm14.json"
+        )
+        val result = parser.parse(environment)
+
+        assertFalse(map, "Expected map14.json to be invalid")
+    }
 }
