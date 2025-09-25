@@ -53,7 +53,7 @@ class FarmParser(
         val plants = requireNotNull(jsonObject.get("plants")).requireArray()
         val duration = requireNotNull(jsonObject.get("duration")).requireInt()
         val location = requireNotNull(jsonObject.get("location")).requireInt()
-        val actionTypes = actions.elements.map { it.requireString() }.map { actionStr ->
+        val actionTypes = toSetUniquely(actions.elements.map { it.requireString() }.map { actionStr ->
             when (actionStr.value) {
                 "SOWING" -> ActionType.SOWING
                 "HARVESTING" -> ActionType.HARVESTING
@@ -63,8 +63,8 @@ class FarmParser(
                 "WEEDING" -> ActionType.WEEDING
                 else -> throw IllegalArgumentException("Unknown action type: ${actionStr.value}")
             }
-        }.toSet()
-        val plantTypes = plants.elements.map { it.requireString() }.map { plantStr ->
+        })
+        val plantTypes = toSetUniquely(plants.elements.map { it.requireString() }.map { plantStr ->
             when (plantStr.value) {
                 "POTATO" -> PlantType.POTATO
                 "WHEAT" -> PlantType.WHEAT
@@ -76,7 +76,7 @@ class FarmParser(
                 "GRAPE" -> PlantType.GRAPE
                 else -> throw IllegalArgumentException("Unknown plant type: ${plantStr.value}")
             }
-        }.toSet()
+        })
         require(!actionTypes.isEmpty())
         require(!plantTypes.isEmpty())
         val tile = environment.getTileById(location)
@@ -84,6 +84,12 @@ class FarmParser(
         // Ensure that tile has a shed:
         require(tile.hasShed) { "Machine location with id $location ia not in a shed" }
         return Machine(id, actionTypes, plantTypes, duration, tile)
+    }
+
+    private fun<T> toSetUniquely(a: List<T>): Set<T> {
+        val set = a.toSet()
+        require(set.size == a.size)
+        return set
     }
 
     private fun parseSowingPlans(json: IJsonValue, environment: Environment, pt: Set<PlantType>): List<SowingPlan> {
@@ -170,15 +176,6 @@ class FarmParser(
     }
 
     private fun parseFarm(json: IJsonValue, environment: Environment): Farm {
-        /*
-        "id",
-        "name",
-        "farmsteads",
-        "fields",
-        "plantations",
-        "machines",
-        "sowingPlans"
-         */
         val jsonObject = json.requireObject()
         val id = requireNotNull(jsonObject.get(IDEE)).requireInt()
         val name = requireNotNull(jsonObject.get("name")).requireString().value
