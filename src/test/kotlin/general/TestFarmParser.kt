@@ -213,4 +213,20 @@ class TestFarmParser {
 
         assertFalse(map, "Expected map14.json to be invalid")
     }
+
+    @Test
+    fun `farm Farmstead id is actually Field Tile`() {
+        val parserMap = MapParser(
+            "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/map15.json"
+        )
+        val environment = Environment()
+        val map = parserMap.parse(environment)
+
+        val parser = FarmParser(
+            "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm15.json"
+        )
+        val result = parser.parse(environment)
+
+        assertFalse(result, "Expected map14.json to be invalid")
+    }
 }
