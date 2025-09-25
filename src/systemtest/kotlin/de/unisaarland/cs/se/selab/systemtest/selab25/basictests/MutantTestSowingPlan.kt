@@ -18,7 +18,7 @@ class MutantTestSowingPlan : ExampleSystemTestExtension() {
     override val startYearTick = 20
 
     override suspend fun run() {
-        skipUntilLogType(LogLevel.INFO, LogType.INITIALIZATION_INFO)
-        assertNextLine("[INFO] Initialization Info: farms.json is invalid")
+        kipUntilLogType(LogLevel.INFO, LogType.INITIALIZATION_INFO)
+        assertNextLine("[INFO] Initialization Info: farms.json successfully parsed and validated.")
     }
 }
