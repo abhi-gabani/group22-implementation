@@ -10,7 +10,8 @@ The "implemented components" column should only include major contributions to t
 | Kamila   | BeeHappyIncident, CityExpansionIncident, DroughtIncident, Main   | Broken machine, BFS (unit). | Fixing detekt issues, implementation report,    |
 |          | Logger, FarmParser, MapParser, ScenarioParser, FarmValidator,    | Debugging system tests.     | set up off-site project structure before impl.  |
 |          | MapValidator, ScenarioValidator, data classes, BFS, MagicGobbler |                             | Git repo management (clean up branches, resolve |
-| Abhi     |                                                                  |                             | merge conflicts, etc).                          |
+|          |                                                                  |                             | merge conflicts, etc).                          |
+| Abhi     |                                                                  |                             |                                                 |
 | Abhijeet |                                                                  |                             |                                                 |
 | Aryan    |                                                                  |                             |                                                 |
 | Denys    |                                                                  |                             |                                                 |
@@ -20,7 +21,8 @@ The "implemented components" column should only include major contributions to t
 
 ## Adjustments from the Implementation Plan
 
-- [Describe adjustment here, e.g., which tasks took more time or were reassigned]
+- Some of the incidents got reassigned to other group members due to their greater involvement with certain simulation components.
+- Implementation was finished late, but enough time was reserved in the days 5-7 of the implementation plan to deal with it.
 
 ---
 
@@ -28,12 +30,33 @@ The "implemented components" column should only include major contributions to t
 
 For each student, this section should provide a detailed day-by-day timeline of their activities and progress.
 
-### Alice
+### Kamila
 
-- **Day 1:**
+- **Day -1**: Fulfill day -1 of the implementation plan.
+- **Day 1**: Move the repo to the SE gitlab. Implement Main.kt, set up the development environment. Implement MapParser.
+- **Day 2**: Work on MapParser and ScenarioParser.
+- **Day 3**: Finalize the basic parser with minimum validation. Fixing 600 detekt issues. Debug schema validator.
+- **Day 4**: Fixing detekt issues in the whole codebase all day. Implement MagicGobbler.
+- **Day 5**: Bug fixes in the parser, implement most validation components for MapParser and FarmParser. All MapParser tests pass. Implement some incidents.
+- **Day 6**: Implement validation components for FarmParser and ScenarioParser.
+
+### Abhi
+
 - ...
 
-### Bob
+### Abhijeet
+
+- ...
+
+### Aryan
+
+- ...
+
+### Denys
+
+- ...
+
+### Mika
 
 - ...
 
