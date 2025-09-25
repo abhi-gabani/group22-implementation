@@ -134,14 +134,6 @@ class Cloud(
 
     /** handles tick logic for cloud */
     fun tick(environment: Environment) {
-        // check if we have to dissipate due to duration running out
-        // see spec page 29 line 18
-        if (duration == 0) {
-            Logger.getInstance().logCloudDurationDissipated(id, location.id)
-            dissipate(environment)
-            return
-        }
-
         traversedTiles = 0
 
         // try to move up to 10 tiles or until we dissipate
@@ -154,6 +146,14 @@ class Cloud(
         if (!isDissipated) rain(environment)
 
         if (duration != -1) duration -= 1
+
+        // check if we have to dissipate due to duration running out
+        // see spec page 29 line 18
+        if (duration == 0) {
+            Logger.getInstance().logCloudDurationDissipated(id, location.id)
+            dissipate(environment)
+            return
+        }
     }
 
     override fun equals(other: Any?): Boolean {
