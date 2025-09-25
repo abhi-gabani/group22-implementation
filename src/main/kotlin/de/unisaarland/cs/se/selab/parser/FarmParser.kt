@@ -116,7 +116,7 @@ class FarmParser(
         val tick = requireNotNull(jsonObject.get("tick")).requireInt()
         val plant = requireNotNull(jsonObject.get("plant")).requireString()
         val fields = jsonObject.get("fields")?.requireArray()
-        var location = jsonObject.get("location")?.requireInt()
+        val location = jsonObject.get("location")?.requireInt()
         val radius = jsonObject.get("radius")?.requireInt()
         val plantType = run {
             require(PlantType.entries.any { it.name == plant.value }) {
