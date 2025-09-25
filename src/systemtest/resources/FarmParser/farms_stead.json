@@ -1,0 +1,26 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Your Farm",
+      "farmsteads": [0],
+      "fields": [],
+      "plantations": [1],
+      "machines": [
+      ],
+      "sowingPlans": [
+      ]
+    },
+    {
+      "id": 1,
+      "name": "My Farm",
+      "farmsteads": [3],
+      "fields": [2],
+      "plantations": [],
+      "machines": [
+      ],
+      "sowingPlans": [
+      ]
+    }
+  ]
+}
