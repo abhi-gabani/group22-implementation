@@ -14,9 +14,12 @@ import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.simulation.Farm
 import de.unisaarland.cs.se.selab.simulation.SowingPlan
 import de.unisaarland.cs.se.selab.tile.BFS
+import de.unisaarland.cs.se.selab.tile.BasicTile
+import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.Coordinate
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantType
+import de.unisaarland.cs.se.selab.tile.PlantationTile
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -188,15 +191,28 @@ class FarmParser(
         val sowingPlans = requireNotNull(jsonObject.get("sowingPlans")).requireArray()
         val farm = Farm(id)
         val plantableTypes = mutableSetOf<PlantType>()
+        val seenTiles = mutableSetOf<Int>()
         farmsteads.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            farm.registerOwnedTile(requireNotNull(it))
+            val tile = requireNotNull(it)
+            require(!seenTiles.contains(tile.id))
+            seenTiles.add(tile.id)
+            require(tile is BasicTile && tile.type == BasicTileType.FARMSTEAD)
+            farm.registerOwnedTile(tile)
         }
         fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            farm.registerOwnedTile(requireNotNull(it))
+            val tile = requireNotNull(it)
+            require(!seenTiles.contains(tile.id))
+            seenTiles.add(tile.id)
+            require(tile is FieldTile)
+            farm.registerOwnedTile(tile)
             plantableTypes.addAll((it as FieldTile).possiblePlants)
         }
         plantations.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            farm.registerOwnedTile(requireNotNull(it))
+            val tile = requireNotNull(it)
+            require(!seenTiles.contains(tile.id))
+            seenTiles.add(tile.id)
+            require(tile is PlantationTile)
+            farm.registerOwnedTile(tile)
         }
         parseMachines(machines, environment).forEach { farm.registerOwnedMachine(it) }
         parseSowingPlans(sowingPlans, environment, plantableTypes).forEach { farm.addSowingPlan(it) }
