@@ -188,6 +188,7 @@ class ScenarioParser(
             e.incidents.addAll(incidents)
             validateCityExpansions(e)
             ScenarioStuffChecker.validateCloudFormations(e)
+            ScenarioStuffChecker.validateInitialClouds(e)
             Logger.getInstance().logFileParsedAndValidated(path)
             return true
         } catch (e: IllegalArgumentException) {
