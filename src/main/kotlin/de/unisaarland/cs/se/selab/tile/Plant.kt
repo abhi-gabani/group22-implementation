@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
+import kotlin.math.pow
 
 const val C25 = 25
 const val C50 = 50
@@ -58,8 +59,7 @@ abstract class Plant(val plantType: PlantType) {
     // whether the harvest changed since the beginning of tick 0
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
-        val h = hours / C25
-        harvestPerTile = (Math.pow(C09, h.toDouble()) * harvestPerTile).toLong()
+        harvestPerTile = (harvestPerTile * C09.pow((hours - sunLightOptimal) / C25).toInt()).toLong()
     }
 
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
