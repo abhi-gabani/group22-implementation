@@ -18,7 +18,6 @@ import org.mockito.kotlin.whenever
 import java.io.PrintWriter
 import java.io.StringWriter
 import kotlin.test.Test
-import kotlin.test.assertEquals
 
 class TestUnitSimulator {
     private lateinit var mockEnvironment: Environment
@@ -111,18 +110,16 @@ class TestUnitSimulator {
     }
 
     @Test
-    fun testFinalReduceSunlight(){
+    fun testFinalReduceSunlight() {
         tick = mock()
         whenever(tick.currentYearTick).thenReturn(7)
         whenever(tick.currentTick).thenReturn(7)
         val simulator = Simulator(mockEnvironment, tick)
         simulator.resetSunLightAllTiles()
 
-
         simulator.finalReduceSunlight()
 
         verify(mockTile1).reduceSunlight(50)
         verify(mockTile4).reduceSunlight(50)
-
     }
 }
