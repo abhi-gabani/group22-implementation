@@ -96,7 +96,6 @@ class FarmParser(
         return set
     }
     private fun parseSowingPlans(json: IJsonValue, environment: Environment): List<SowingPlan> {
-
         val jsonArray = json.requireArray()
         val sowingPlans = mutableListOf<SowingPlan>()
         for (jsonValue in jsonArray.elements) {
