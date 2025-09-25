@@ -14,6 +14,7 @@ object FarmStuffChecker {
         // ensure every farm and machine has an unique id
         val farmIdsSeen = mutableSetOf<Int>()
         val machineIdsSeen = mutableSetOf<Int>()
+        val planIdsSeen = mutableSetOf<Int>()
         for (farm in environment.farms) {
             if (farmIdsSeen.contains(farm.id) ||
                 !checkOwnsLand(farm.ownedTiles) ||
@@ -27,6 +28,12 @@ object FarmStuffChecker {
                     return false
                 }
                 machineIdsSeen.add(machine.id)
+            }
+            for (plan in farm.consideredSowingPlans) {
+                if (planIdsSeen.contains(plan.id)) {
+                    return false
+                }
+                planIdsSeen.add(plan.id)
             }
         }
         return checkOverlapOfTiles(environment)

@@ -249,6 +249,7 @@ class FarmParser(
 
         try {
             val farms = parseFarms(requireNotNull(instanceJsonValue.requireObject().get("farms")), environment)
+            require(!farms.isEmpty())
             for (f in farms) {
                 environment.addFarm(f)
             }
