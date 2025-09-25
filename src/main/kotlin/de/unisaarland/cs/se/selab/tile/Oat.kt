@@ -49,9 +49,10 @@ class Oat : FieldPlant(PlantType.OAT) {
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         var actionRequired = false
         val currentTick = tick.currentTick
+        val currentYearTick = tick.currentYearTick
         when (action) {
             ActionType.SOWING -> {
-                if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
+                if (currentYearTick >= sowingWeeks.min() && currentYearTick <= sowingWeeks.max() + 2) {
                     actionRequired = true
                 }
             }
@@ -67,7 +68,7 @@ class Oat : FieldPlant(PlantType.OAT) {
                 }
             }
             ActionType.HARVESTING -> {
-                if (tick.currentYearTick >= harvestWeeks.min() && tick.currentYearTick <= harvestWeeks.max() + 2) {
+                if (currentYearTick >= harvestWeeks.min() && currentYearTick <= harvestWeeks.max() + 2) {
                     actionRequired = true
                 }
             }
