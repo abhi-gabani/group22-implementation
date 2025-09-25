@@ -3,6 +3,7 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmsteadJoin
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestSowingPlan
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTest
@@ -30,6 +31,7 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmsteadJoin())
         testSuite.registerTest(MutantTestSowingPlan())
         testSuite.registerTest(FarmToMap())
+        testSuite.registerTest(MachineReturns())
     }
 
     /**
@@ -49,6 +51,7 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmsteadJoin())
         testSuite.registerTest(MutantTestSowingPlan())
         testSuite.registerTest(FarmToMap())
+        testSuite.registerTest(MachineReturns())
     }
 
     /**
@@ -66,5 +69,6 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmsteadJoin())
         testSuite.registerTest(MutantTestSowingPlan())
         testSuite.registerTest(FarmToMap())
+        testSuite.registerTest(MachineReturns())
     }
 }

@@ -22,6 +22,14 @@
       "shed": true,
       "farm": 2,
       "airflow": false
+    },
+    {
+      "id": 20,
+      "coordinates": { "x": -1, "y": 5 },
+      "category": "FARMSTEAD",
+      "shed": true,
+      "farm": 2,
+      "airflow": false
     }
   ]
 }

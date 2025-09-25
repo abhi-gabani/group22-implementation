@@ -3,7 +3,7 @@
     {
       "id": 2,
       "name": "Machine Farm",
-      "farmsteads": [19],
+      "farmsteads": [19,20],
       "fields": [],
       "plantations": [17],
       "machines": [
