@@ -87,7 +87,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         for (cloud in environment.clouds) {
             tileList.add(Pair(cloud.location, cloud.id))
         }
-        tileList.sortedBy { it.first.id }
+        tileList.sortBy { it.first.id }
 
         // looping over every tile and logging the change in Sunlight.
         for ((tile, id) in tileList) {

@@ -1,0 +1,40 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Sunny Acres",
+      "farmsteads": [0],
+      "fields": [2],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 0,
+          "name": "Tractor",
+          "actions": ["SOWING", "IRRIGATING"],
+          "plants": ["PUMPKIN", "WHEAT"],
+          "duration": 4,
+          "location": 0
+        }
+      ],
+      "sowingPlans": []
+    },
+    {
+      "id": 1,
+      "name": "Orchard Hill",
+      "farmsteads": [3],
+      "fields": [2],
+      "plantations": [1],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Sprayer",
+          "actions": ["IRRIGATING"],
+          "plants": ["APPLE"],
+          "duration": 3,
+          "location": 3
+        }
+      ],
+      "sowingPlans": []
+    }
+  ]
+}

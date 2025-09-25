@@ -270,7 +270,7 @@ class Farm(
                 result.add(tile)
             }
         }
-        result.sortedBy { it.id }
+        result.sortBy { it.id }
         return result
     }
 
@@ -292,7 +292,7 @@ class Farm(
                 result.add(tile)
             }
         }
-        result.sortedBy { it.id }
+        result.sortBy { it.id }
 
         if (tick.currentYearTick == Month.JUNE.firstTick) {
             this
