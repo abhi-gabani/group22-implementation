@@ -41,7 +41,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         var fieldBelowThreshold = 0
         var plantationBelowThreshold = 0
 
-        val allTiles = environment.getAllTiles()
+        val allTiles = environment.getAllPlantableTiles()
         for (tile in allTiles) {
             val plant = tile.plant
             if (plant == null) {
