@@ -5,6 +5,7 @@ import de.unisaarland.cs.se.selab.parser.FarmParser
 import de.unisaarland.cs.se.selab.parser.MapParser
 import de.unisaarland.cs.se.selab.parser.ScenarioParser
 import de.unisaarland.cs.se.selab.simulation.Environment
+import org.junit.jupiter.api.Assertions.assertFalse
 import java.io.PrintWriter
 import java.io.StringWriter
 import kotlin.test.Test
@@ -48,5 +49,37 @@ class TestScenarioParser {
 
         val logs = sw.toString()
         assert(logs.contains("[IMPORTANT] Initialization Info: $scenarioPath is invalid."))
+    }
+
+    @Test
+    fun `incidents with same id`() {
+        val parser = MapParser(
+            "src/systemtest/resources/Small_Scenario_Parser_testing/TestScenarioParserJsonFiles/streets_map.json")
+        val environment = Environment()
+        parser.parse(environment)
+
+        val scenarioParser = ScenarioParser(
+            "src/systemtest/resources/Small_Scenario_Parser_testing/TestScenarioParserJsonFiles/scenario_street.json"
+        )
+
+        scenarioParser.parse(environment)
+
+       // assertFalse(result)
+    }
+
+    @Test
+    fun `multiple city expansion`() {
+        val parser = MapParser(
+            "src/systemtest/resources/Small_Scenario_Parser_testing/TestScenarioParserJsonFiles/streets_map.json")
+        val environment = Environment()
+        parser.parse(environment)
+
+        val scenarioParser = ScenarioParser(
+            "src/systemtest/resources/Small_Scenario_Parser_testing/TestScenarioParserJsonFiles/scenario.json"
+        )
+
+        scenarioParser.parse(environment)
+
+        //assertFalse(result)
     }
 }
