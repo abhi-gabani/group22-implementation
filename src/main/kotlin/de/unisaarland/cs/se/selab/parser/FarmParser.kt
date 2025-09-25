@@ -53,30 +53,34 @@ class FarmParser(
         val plants = requireNotNull(jsonObject.get("plants")).requireArray()
         val duration = requireNotNull(jsonObject.get("duration")).requireInt()
         val location = requireNotNull(jsonObject.get("location")).requireInt()
-        val actionTypes = toSetUniquely(actions.elements.map { it.requireString() }.map { actionStr ->
-            when (actionStr.value) {
-                "SOWING" -> ActionType.SOWING
-                "HARVESTING" -> ActionType.HARVESTING
-                "IRRIGATING" -> ActionType.IRRIGATING
-                "MOWING" -> ActionType.MOWING
-                "CUTTING" -> ActionType.CUTTING
-                "WEEDING" -> ActionType.WEEDING
-                else -> throw IllegalArgumentException("Unknown action type: ${actionStr.value}")
+        val actionTypes = toSetUniquely(
+            actions.elements.map { it.requireString() }.map { actionStr ->
+                when (actionStr.value) {
+                    "SOWING" -> ActionType.SOWING
+                    "HARVESTING" -> ActionType.HARVESTING
+                    "IRRIGATING" -> ActionType.IRRIGATING
+                    "MOWING" -> ActionType.MOWING
+                    "CUTTING" -> ActionType.CUTTING
+                    "WEEDING" -> ActionType.WEEDING
+                    else -> throw IllegalArgumentException("Unknown action type: ${actionStr.value}")
+                }
             }
-        })
-        val plantTypes = toSetUniquely(plants.elements.map { it.requireString() }.map { plantStr ->
-            when (plantStr.value) {
-                "POTATO" -> PlantType.POTATO
-                "WHEAT" -> PlantType.WHEAT
-                "OAT" -> PlantType.OAT
-                "PUMPKIN" -> PlantType.PUMPKIN
-                "ALMOND" -> PlantType.ALMOND
-                "APPLE" -> PlantType.APPLE
-                "CHERRY" -> PlantType.CHERRY
-                "GRAPE" -> PlantType.GRAPE
-                else -> throw IllegalArgumentException("Unknown plant type: ${plantStr.value}")
+        )
+        val plantTypes = toSetUniquely(
+            plants.elements.map { it.requireString() }.map { plantStr ->
+                when (plantStr.value) {
+                    "POTATO" -> PlantType.POTATO
+                    "WHEAT" -> PlantType.WHEAT
+                    "OAT" -> PlantType.OAT
+                    "PUMPKIN" -> PlantType.PUMPKIN
+                    "ALMOND" -> PlantType.ALMOND
+                    "APPLE" -> PlantType.APPLE
+                    "CHERRY" -> PlantType.CHERRY
+                    "GRAPE" -> PlantType.GRAPE
+                    else -> throw IllegalArgumentException("Unknown plant type: ${plantStr.value}")
+                }
             }
-        })
+        )
         require(!actionTypes.isEmpty())
         require(!plantTypes.isEmpty())
         val tile = environment.getTileById(location)
