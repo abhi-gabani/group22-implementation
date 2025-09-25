@@ -1,5 +1,5 @@
 # Test Result
-Commit: ee4ae4abf32223c091a271bda385eec10938ca4b
+Commit: 2bdae11ebae1c9f94f644affd0c94a1ef5f2ee24
 
 The mutant detection was not run, as not all of your registered tests pass against the reference.
 
@@ -14,6 +14,7 @@ See a detailed result of your tests below.
 | MachineStuck test |❌ (Failure) | Tests if machine traverses through a village tile, and after harvesting is able to return or not |
 | Parser test |✅ (Success) | Tests parser, if it validates correctly |
 | Adjoin test: Farmstead |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
+| MutantTestSowingPlan |✅ (Success) | Tests for sowing plans containing a plant that the farm cannot plant |
 
 ## Tests registered for simulation mutants
 | Test Name | Result | Description |
@@ -24,3 +25,4 @@ See a detailed result of your tests below.
 | MachineStuck test |❌ (Failure) | Tests if machine traverses through a village tile, and after harvesting is able to return or not |
 | Parser test |✅ (Success) | Tests parser, if it validates correctly |
 | Adjoin test: Farmstead |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
+| MutantTestSowingPlan |✅ (Success) | Tests for sowing plans containing a plant that the farm cannot plant |
