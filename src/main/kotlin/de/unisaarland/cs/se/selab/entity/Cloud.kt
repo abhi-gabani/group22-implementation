@@ -118,6 +118,7 @@ class Cloud(
 
         // removing the two old Clouds from the environment and adding the new one
         dissipate(environment)
+        cloud.isDissipated = true
         environment.removeCloud(cloud)
 
         environment.addCloud(mergeCloud)
@@ -149,9 +150,10 @@ class Cloud(
 
         // check if we have to dissipate due to duration running out
         // see spec page 29 line 18
-        if (duration == 0) {
+        if (duration == 0 && !isDissipated) {
             Logger.getInstance().logCloudDurationDissipated(id, location.id)
             dissipate(environment)
+            environment.removeCloud(this)
             return
         }
     }
