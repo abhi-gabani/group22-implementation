@@ -1,5 +1,6 @@
 package general
 
+import de.unisaarland.cs.se.selab.entity.Cloud
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.simulation.Simulator
@@ -17,6 +18,7 @@ import org.mockito.kotlin.whenever
 import java.io.PrintWriter
 import java.io.StringWriter
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class TestUnitSimulator {
     private lateinit var mockEnvironment: Environment
@@ -26,6 +28,9 @@ class TestUnitSimulator {
     private lateinit var mockTile4: FieldTile
     private lateinit var tick: Tick
 
+    private lateinit var mockCloud1: Cloud
+    private lateinit var mockCloud2: Cloud
+
     @BeforeEach
     fun setup() {
         mockEnvironment = mock()
@@ -34,20 +39,36 @@ class TestUnitSimulator {
         mockTile3 = mock()
         mockTile4 = mock()
         tick = mock()
+        mockCloud1 = mock()
+        mockCloud2 = mock()
 
         whenever(mockEnvironment.getAllTiles()).thenReturn(listOf(mockTile1, mockTile2, mockTile3, mockTile4))
+        whenever(mockEnvironment.clouds).thenReturn(mutableListOf(mockCloud1, mockCloud2))
         whenever(tick.currentTick).thenReturn(1)
         whenever(tick.currentYearTick).thenReturn(1)
         whenever(mockEnvironment.tick).thenReturn(tick)
 
         whenever(mockTile1.plant).thenReturn(Grape())
+        whenever(mockTile1.id).thenReturn(1)
+        whenever(mockTile1.sunlight).thenReturn(Month.APRIL.sunlightHours)
         whenever(mockTile1.moisture).thenReturn(50)
+        whenever(mockTile2.sunlight).thenReturn(Month.APRIL.sunlightHours)
         whenever(mockTile2.plant).thenReturn(null)
+        whenever(mockTile2.id).thenReturn(2)
         whenever(mockTile2.moisture).thenReturn(50)
         whenever(mockTile3.plant).thenReturn(Wheat())
+        whenever(mockTile3.id).thenReturn(3)
+        whenever(mockTile3.sunlight).thenReturn(Month.APRIL.sunlightHours)
         whenever(mockTile3.moisture).thenReturn(50)
         whenever(mockTile4.plant).thenReturn(null)
+        whenever(mockTile4.id).thenReturn(4)
+        whenever(mockTile4.sunlight).thenReturn(Month.APRIL.sunlightHours)
         whenever(mockTile4.moisture).thenReturn(50)
+
+        whenever(mockCloud1.location).thenReturn(mockTile1)
+        whenever(mockCloud1.id).thenReturn(1)
+        whenever(mockCloud2.location).thenReturn(mockTile4)
+        whenever(mockCloud2.id).thenReturn(2)
     }
 
     @Test
@@ -82,10 +103,26 @@ class TestUnitSimulator {
         simulator.resetSunLightAllTiles()
 
         verify(mockTile1).resetSunlight(Month.JANUARY)
-        verify(mockTile1).resetSunlight(Month.JANUARY)
-        verify(mockTile1).resetSunlight(Month.JANUARY)
-        verify(mockTile1).resetSunlight(Month.JANUARY)
+        verify(mockTile2).resetSunlight(Month.JANUARY)
+        verify(mockTile3).resetSunlight(Month.JANUARY)
+        verify(mockTile4).resetSunlight(Month.JANUARY)
 
         whenever(mockTile1.sunlight).thenReturn(98)
+    }
+
+    @Test
+    fun testFinalReduceSunlight(){
+        tick = mock()
+        whenever(tick.currentYearTick).thenReturn(7)
+        whenever(tick.currentTick).thenReturn(7)
+        val simulator = Simulator(mockEnvironment, tick)
+        simulator.resetSunLightAllTiles()
+
+
+        simulator.finalReduceSunlight()
+
+        verify(mockTile1).reduceSunlight(50)
+        verify(mockTile4).reduceSunlight(50)
+
     }
 }

@@ -79,7 +79,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
     /**
      * decrease the sunlight on the tiles that the clouds are staying by 50
      */
-    private fun finalReduceSunlight() {
+    fun finalReduceSunlight() {
         // storing the Tile in ascending Order for the logging together with its CloudId
         val tileList: ArrayList<Pair<Tile, Int>> = ArrayList()
         for (cloud in environment.clouds) {
