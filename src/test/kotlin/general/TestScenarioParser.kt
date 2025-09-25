@@ -5,7 +5,6 @@ import de.unisaarland.cs.se.selab.parser.FarmParser
 import de.unisaarland.cs.se.selab.parser.MapParser
 import de.unisaarland.cs.se.selab.parser.ScenarioParser
 import de.unisaarland.cs.se.selab.simulation.Environment
-import org.junit.jupiter.api.Assertions.assertFalse
 import java.io.PrintWriter
 import java.io.StringWriter
 import kotlin.test.Test
@@ -54,7 +53,8 @@ class TestScenarioParser {
     @Test
     fun `incidents with same id`() {
         val parser = MapParser(
-            "src/systemtest/resources/Small_Scenario_Parser_testing/TestScenarioParserJsonFiles/streets_map.json")
+            "src/systemtest/resources/Small_Scenario_Parser_testing/TestScenarioParserJsonFiles/streets_map.json"
+        )
         val environment = Environment()
         parser.parse(environment)
 
@@ -64,13 +64,14 @@ class TestScenarioParser {
 
         scenarioParser.parse(environment)
 
-       // assertFalse(result)
+        // assertFalse(result)
     }
 
     @Test
     fun `multiple city expansion`() {
         val parser = MapParser(
-            "src/systemtest/resources/Small_Scenario_Parser_testing/TestScenarioParserJsonFiles/streets_map.json")
+            "src/systemtest/resources/Small_Scenario_Parser_testing/TestScenarioParserJsonFiles/streets_map.json"
+        )
         val environment = Environment()
         parser.parse(environment)
 
@@ -80,6 +81,6 @@ class TestScenarioParser {
 
         scenarioParser.parse(environment)
 
-        //assertFalse(result)
+        // assertFalse(result)
     }
 }
