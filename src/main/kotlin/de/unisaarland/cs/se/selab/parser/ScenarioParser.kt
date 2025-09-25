@@ -23,6 +23,7 @@ import de.unisaarland.cs.se.selab.simulation.Farm
 import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
+import de.unisaarland.cs.se.selab.tile.FieldTile
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -79,6 +80,13 @@ class ScenarioParser(
             val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
             if (tilesInRange.none { it is BasicTile && it.type == BasicTileType.FOREST }) {
                 error("AnimalAttackIncident requires at least one forest in radius")
+            }
+        }
+        // cloud formation: at least one tile must be non-village
+        if (type == CloudFormationIncident.NAME) {
+            val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
+            if (tilesInRange.all { it is BasicTile && it.type == BasicTileType.VILLAGE }) {
+                error("CloudFormationIncident requires at least one non-village tile in radius")
             }
         }
         MagicGobbler.gobble(e)
@@ -138,12 +146,18 @@ class ScenarioParser(
         val newVillageTiles = mutableSetOf<Int>()
         for (ce in cityExpansions) {
             val tile = requireNotNull(ce.p.location)
+            require(tile is FieldTile || (tile is BasicTile && tile.type == BasicTileType.ROAD))
             val hasVillageNeighbour = tile.neighbours.values.any {
                 it is BasicTile && it.type == BasicTileType.VILLAGE
             } || newVillageTiles.any { newTile ->
                 tile.neighbours.values.any { it.id == newTile }
             }
             require(hasVillageNeighbour)
+            val hasForestNeighbour = tile.neighbours.values.any {
+                it is BasicTile && it.type == BasicTileType.FOREST
+            }
+            require(!hasForestNeighbour)
+            require(!newVillageTiles.contains(tile.id))
             newVillageTiles.add(tile.id)
         }
     }
@@ -176,6 +190,7 @@ class ScenarioParser(
             e.incidents.addAll(incidents)
             validateCityExpansions(e)
             ScenarioStuffChecker.validateCloudFormations(e)
+            ScenarioStuffChecker.validateInitialClouds(e)
             Logger.getInstance().logFileParsedAndValidated(path)
             return true
         } catch (e: IllegalArgumentException) {
