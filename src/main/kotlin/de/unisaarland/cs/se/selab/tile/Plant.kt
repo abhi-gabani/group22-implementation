@@ -85,7 +85,7 @@ abstract class Plant(val plantType: PlantType) {
 
     protected open fun applyPollinationBonus(tick: Tick) {
         if (lastPollination == tick && bloomingWeeks.contains(tick.currentTick)) {
-            harvestPerTile = (harvestPerTile * (pollinationEffect / C100_0)).toLong()
+            harvestPerTile = (harvestPerTile * (1.0 + (pollinationEffect / C100_0))).toLong()
         }
     }
 
