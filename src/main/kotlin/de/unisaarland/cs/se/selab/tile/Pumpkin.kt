@@ -40,9 +40,10 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         var actionRequired = false
         val currentTick = tick.currentTick
+        val currentYearTick = tick.currentYearTick
         when (action) {
             ActionType.SOWING -> {
-                if (currentTick >= sowingWeeks.min() && currentTick <= sowingWeeks.max() + 2) {
+                if (currentYearTick >= sowingWeeks.min() && currentYearTick <= sowingWeeks.max() + 2) {
                     actionRequired = true
                 }
             }
@@ -58,7 +59,7 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
                 }
             }
             ActionType.HARVESTING -> {
-                if (tick.currentYearTick >= harvestWeeks.min() && tick.currentYearTick <= harvestWeeks.max()) {
+                if (currentYearTick >= harvestWeeks.min() && currentYearTick <= harvestWeeks.max()) {
                     actionRequired = true
                 }
             }
@@ -69,6 +70,7 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
 
     override fun sowingApplied(tick: Tick) {
         var currentTick = tick.currentTick
+        this.bloomingWeeks = listOf(currentTick + 2, currentTick + 3)
         this.lastActionTick[ActionType.SOWING] = currentTick
         val mutableWeedingWeeks: MutableList<Int> = mutableListOf()
         currentTick += 2
