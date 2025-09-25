@@ -175,7 +175,6 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             tick()
             MagicGobbler.gobble(k)
         }
-        log.logSimulationEnd(maxTicks)
         log.logSimulationStatisticsStart()
 
         val farms = environment.farms.sortedBy { it.id }
@@ -211,6 +210,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             total += (tile.plant?.harvestPerTile ?: 0).toInt()
         }
         log.logSimulationStatisticsTotalRemainingHarvestEstimate(total)
+        log.logSimulationEnd(maxTicks)
     }
 
     /**
