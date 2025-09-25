@@ -218,7 +218,8 @@ class Farm(
      * @return: sowable tiles in the plan
      */
     private fun sowableTiles(plan: SowingPlan, tick: Tick): MutableList<Tile> {
-        val sowingTiles = plan.fieldTiles
+        val plantToSow = plan.plantType
+        val sowingTiles = plan.fieldTiles.filter { it.possiblePlants.contains(plantToSow) }
         val sowableTiles: MutableList<Tile> = mutableListOf()
         for (tile in sowingTiles) {
             val fieldTile = tile // tiles in the plan must be fields
