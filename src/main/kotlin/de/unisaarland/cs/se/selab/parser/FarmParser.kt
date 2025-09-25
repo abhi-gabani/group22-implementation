@@ -14,9 +14,12 @@ import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.simulation.Farm
 import de.unisaarland.cs.se.selab.simulation.SowingPlan
 import de.unisaarland.cs.se.selab.tile.BFS
+import de.unisaarland.cs.se.selab.tile.BasicTile
+import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.Coordinate
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantType
+import de.unisaarland.cs.se.selab.tile.PlantationTile
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -50,30 +53,34 @@ class FarmParser(
         val plants = requireNotNull(jsonObject.get("plants")).requireArray()
         val duration = requireNotNull(jsonObject.get("duration")).requireInt()
         val location = requireNotNull(jsonObject.get("location")).requireInt()
-        val actionTypes = actions.elements.map { it.requireString() }.map { actionStr ->
-            when (actionStr.value) {
-                "SOWING" -> ActionType.SOWING
-                "HARVESTING" -> ActionType.HARVESTING
-                "IRRIGATING" -> ActionType.IRRIGATING
-                "MOWING" -> ActionType.MOWING
-                "CUTTING" -> ActionType.CUTTING
-                "WEEDING" -> ActionType.WEEDING
-                else -> throw IllegalArgumentException("Unknown action type: ${actionStr.value}")
+        val actionTypes = toSetUniquely(
+            actions.elements.map { it.requireString() }.map { actionStr ->
+                when (actionStr.value) {
+                    "SOWING" -> ActionType.SOWING
+                    "HARVESTING" -> ActionType.HARVESTING
+                    "IRRIGATING" -> ActionType.IRRIGATING
+                    "MOWING" -> ActionType.MOWING
+                    "CUTTING" -> ActionType.CUTTING
+                    "WEEDING" -> ActionType.WEEDING
+                    else -> throw IllegalArgumentException("Unknown action type: ${actionStr.value}")
+                }
             }
-        }.toSet()
-        val plantTypes = plants.elements.map { it.requireString() }.map { plantStr ->
-            when (plantStr.value) {
-                "POTATO" -> PlantType.POTATO
-                "WHEAT" -> PlantType.WHEAT
-                "OAT" -> PlantType.OAT
-                "PUMPKIN" -> PlantType.PUMPKIN
-                "ALMOND" -> PlantType.ALMOND
-                "APPLE" -> PlantType.APPLE
-                "CHERRY" -> PlantType.CHERRY
-                "GRAPE" -> PlantType.GRAPE
-                else -> throw IllegalArgumentException("Unknown plant type: ${plantStr.value}")
+        )
+        val plantTypes = toSetUniquely(
+            plants.elements.map { it.requireString() }.map { plantStr ->
+                when (plantStr.value) {
+                    "POTATO" -> PlantType.POTATO
+                    "WHEAT" -> PlantType.WHEAT
+                    "OAT" -> PlantType.OAT
+                    "PUMPKIN" -> PlantType.PUMPKIN
+                    "ALMOND" -> PlantType.ALMOND
+                    "APPLE" -> PlantType.APPLE
+                    "CHERRY" -> PlantType.CHERRY
+                    "GRAPE" -> PlantType.GRAPE
+                    else -> throw IllegalArgumentException("Unknown plant type: ${plantStr.value}")
+                }
             }
-        }.toSet()
+        )
         require(!actionTypes.isEmpty())
         require(!plantTypes.isEmpty())
         val tile = environment.getTileById(location)
@@ -83,6 +90,11 @@ class FarmParser(
         return Machine(id, actionTypes, plantTypes, duration, tile)
     }
 
+    private fun<T> toSetUniquely(a: List<T>): Set<T> {
+        val set = a.toSet()
+        require(set.size == a.size)
+        return set
+    }
     private fun parseSowingPlans(json: IJsonValue, environment: Environment): List<SowingPlan> {
         val jsonArray = json.requireArray()
         val sowingPlans = mutableListOf<SowingPlan>()
@@ -164,15 +176,6 @@ class FarmParser(
     }
 
     private fun parseFarm(json: IJsonValue, environment: Environment): Farm {
-        /*
-        "id",
-        "name",
-        "farmsteads",
-        "fields",
-        "plantations",
-        "machines",
-        "sowingPlans"
-         */
         val jsonObject = json.requireObject()
         val id = requireNotNull(jsonObject.get(IDEE)).requireInt()
         val name = requireNotNull(jsonObject.get("name")).requireString().value
@@ -184,14 +187,23 @@ class FarmParser(
         val machines = requireNotNull(jsonObject.get("machines")).requireArray()
         val sowingPlans = requireNotNull(jsonObject.get("sowingPlans")).requireArray()
         val farm = Farm(id)
+        val seenTiles = mutableSetOf<Int>()
         farmsteads.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            farm.registerOwnedTile(requireNotNull(it))
+            val tile = requireNotNull(it)
+            require(!seenTiles.contains(tile.id))
+            seenTiles.add(tile.id)
+            require(tile is BasicTile && tile.type == BasicTileType.FARMSTEAD)
+            farm.registerOwnedTile(tile)
         }
         fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
             farm.registerOwnedTile(requireNotNull(it))
         }
         plantations.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            farm.registerOwnedTile(requireNotNull(it))
+            val tile = requireNotNull(it)
+            require(!seenTiles.contains(tile.id))
+            seenTiles.add(tile.id)
+            require(tile is PlantationTile)
+            farm.registerOwnedTile(tile)
         }
         parseMachines(machines, environment).forEach { farm.registerOwnedMachine(it) }
         parseSowingPlans(sowingPlans, environment).forEach { farm.addSowingPlan(it) }
@@ -204,8 +216,28 @@ class FarmParser(
         return farm
     }
 
+    private fun fixUpFarms(environment: Environment, mapParser: MapParser): Boolean {
+        // Ensure that all farms specified in tileIdToFarmId exist in environment.
+        val farmIds = mapParser.tileIdToFarmId.values.toSet()
+        for (farmId in farmIds) {
+            if (!environment.farms.map { it.id }.contains(farmId)) {
+                return false
+            }
+        }
+        // Invert the mapping: assure that each key in tileIdToFarmId belongs to a
+        // tile in farm s.t. farm.id is value of tileIdToFarmId[tile.id].
+        for (farm in environment.farms) {
+            val ownedTiles = farm.ownedTiles.map { it.id }.toSet()
+            val expectedTiles = mapParser.tileIdToFarmId.filter { it.value == farm.id }.keys
+            if (!ownedTiles.containsAll(expectedTiles) || !expectedTiles.containsAll(ownedTiles)) {
+                return false
+            }
+        }
+        return true
+    }
+
     /**a*/
-    fun parse(environment: Environment): Boolean {
+    fun parse(environment: Environment, mapParser: MapParser): Boolean {
         // load schema text
         val schema = SchemaLoader.forURL("classpath://schema/farms.schema").load()
 
@@ -227,10 +259,11 @@ class FarmParser(
 
         try {
             val farms = parseFarms(requireNotNull(instanceJsonValue.requireObject().get("farms")), environment)
+            require(!farms.isEmpty())
             for (f in farms) {
                 environment.addFarm(f)
             }
-            if (FarmStuffChecker.checkStuff(environment)) {
+            if (FarmStuffChecker.checkStuff(environment) && fixUpFarms(environment, mapParser)) {
                 Logger.getInstance().logFileParsedAndValidated(path)
                 return true
             } else {

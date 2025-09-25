@@ -71,6 +71,7 @@ abstract class Plant(val plantType: PlantType) {
         var estimateChanged = false
         if (moistureLevel <= moistureRequired - C100) {
             harvestPerTile -= C50 * ((moistureRequired - moistureLevel) / C100)
+            if (harvestPerTile < 0) harvestPerTile = 0
             estimateChanged = true
         }
         return estimateChanged

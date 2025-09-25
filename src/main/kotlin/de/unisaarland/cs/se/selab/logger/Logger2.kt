@@ -63,7 +63,7 @@ open class Logger2 : Logger3() {
             LogLevel.DEBUG,
             "Farm: Farm " +
                 "$farmId has the following active sowing plans it intends to pursue in this " +
-                "tick: ${planId.joinToString(", ")}."
+                "tick: ${planId.sorted().joinToString(",")}."
         )
     }
 

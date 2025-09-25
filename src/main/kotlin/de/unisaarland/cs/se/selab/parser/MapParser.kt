@@ -52,7 +52,7 @@ val DELTAS_SQUARE = listOf(
 class MapParser(
     private val path: String
 ) {
-    val tileIdToFarmId = mutableMapOf<Int, Int>()
+    public val tileIdToFarmId = mutableMapOf<Int, Int>()
 
     private fun parseTiles(json: IJsonValue): List<Tile> {
         val jsonArray = json.requireArray()
@@ -212,27 +212,6 @@ class MapParser(
         }
 
         return tile
-    }
-
-    /**a*/
-    fun fixUpFarms(environment: Environment): Boolean {
-        // Ensure that all farms specified in tileIdToFarmId exist in environment.
-        val farmIds = tileIdToFarmId.values.toSet()
-        for (farmId in farmIds) {
-            if (!environment.farms.map { it.id }.contains(farmId)) {
-                return false
-            }
-        }
-        // Invert the mapping: assure that each key in tileIdToFarmId belongs to a
-        // tile in farm s.t. farm.id is value of tileIdToFarmId[tile.id].
-        for (farm in environment.farms) {
-            val ownedTiles = farm.ownedTiles.map { it.id }.toSet()
-            val expectedTiles = tileIdToFarmId.filter { it.value == farm.id }.keys
-            if (!ownedTiles.containsAll(expectedTiles) || !expectedTiles.containsAll(ownedTiles)) {
-                return false
-            }
-        }
-        return true
     }
 
     private fun fillInTiles(tiles: List<Tile>, environment: Environment) {

@@ -23,4 +23,11 @@ object ScenarioStuffChecker {
             require(allTiles.size == uniqueTiles.size)
         }
     }
+
+    /**a*/
+    fun validateInitialClouds(environment: Environment) {
+        val initialCloudTiles = environment.clouds.map { it.location }
+        val uniqueTiles = initialCloudTiles.toSet()
+        require(initialCloudTiles.size == uniqueTiles.size)
+    }
 }
