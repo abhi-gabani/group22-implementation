@@ -57,7 +57,9 @@ abstract class Plant(val plantType: PlantType) {
     // whether the harvest changed since the beginning of tick 0
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
-        harvestPerTile = (harvestPerTile * C09.pow((hours - sunLightOptimal) / C25).toInt()).toLong()
+        if (hours > 0) {
+            harvestPerTile = harvestPerTile * C09.pow(hours / C25).toInt()
+        }
     }
 
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
