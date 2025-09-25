@@ -1,5 +1,5 @@
 # Test Result
-Commit: e762a426861767d8fade141048596e592c9f1f38
+Commit: 91160f35190a41a8816e8fc5f42154c75976690b
 
 The mutant detection was not run, as not all of your registered tests pass against the reference.
 
@@ -15,8 +15,12 @@ See a detailed result of your tests below.
 | Parser test |✅ (Success) | Tests parser, if it validates correctly |
 | Adjoin test: Farmstead |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
 | MutantTestSowingPlan |✅ (Success) | Tests for sowing plans containing a plant that the farm cannot plant |
-| Farm To Map |❌ (Failure) | Tests ordering of IMPORTANT log levels for scenario 3 of the script |
+| Farm To Map |✅ (Success) | Tests nothing |
 | MachineReturns test |❌ (Failure) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
+| Farm Parser |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
+| MachineStuck1 test |❌ (Failure) | checks for farm parsing issues |
+| MachineStuck2 test |✅ (Success) | checks for maps oarsing issues, shouldn't be there, as we are passing map tetst |
+| MachineStuck3 test |❌ (Failure) | scenario is valid or not |
 
 ## Tests registered for simulation mutants
 | Test Name | Result | Description |
@@ -28,5 +32,9 @@ See a detailed result of your tests below.
 | Parser test |✅ (Success) | Tests parser, if it validates correctly |
 | Adjoin test: Farmstead |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
 | MutantTestSowingPlan |✅ (Success) | Tests for sowing plans containing a plant that the farm cannot plant |
-| Farm To Map |❌ (Failure) | Tests ordering of IMPORTANT log levels for scenario 3 of the script |
+| Farm To Map |✅ (Success) | Tests nothing |
 | MachineReturns test |❌ (Failure) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
+| Farm Parser |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
+| MachineStuck1 test |❌ (Failure) | checks for farm parsing issues |
+| MachineStuck2 test |✅ (Success) | checks for maps oarsing issues, shouldn't be there, as we are passing map tetst |
+| MachineStuck3 test |❌ (Failure) | scenario is valid or not |
