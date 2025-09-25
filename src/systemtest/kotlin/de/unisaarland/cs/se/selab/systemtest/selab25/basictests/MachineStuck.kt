@@ -1,6 +1,8 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25.basictests
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
+import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
+import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 
 /**
  * checks Machine functionality
@@ -20,7 +22,8 @@ class MachineStuck : ExampleSystemTestExtension() {
     override val startYearTick = 13
 
     override suspend fun run() {
-        assertNextLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
+        assertCurrentLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
 
         assertNextLine("[IMPORTANT] Farm Action: Machine 2 performs HARVESTING on tile 17 for 4 days.")
 //

@@ -16,7 +16,7 @@ class Scenario3 : ExampleSystemTestExtension() {
     override val scenario = "Scenario3/scenario3.json"
     override val map = "Scenario3/map3.json"
 
-    override val logLevel = "DEBUG"
+    override val logLevel = "IMPORTANT"
     override val maxTicks = 1
     override val startYearTick = 8
 
@@ -28,18 +28,15 @@ class Scenario3 : ExampleSystemTestExtension() {
 
         val expectedLine2 =
             "[IMPORTANT] Cloud Rain: Cloud 10 on tile 18 rained down 100 L water."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_RAIN)
-        assertCurrentLine(expectedLine2)
+        assertNextLine(expectedLine2)
 
         val expectedLine3 =
             "[IMPORTANT] Cloud Rain: Cloud 10 on tile 17 rained down 100 L water."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_RAIN)
-        assertCurrentLine(expectedLine3)
+        assertNextLine(expectedLine3)
 
         val expectedLine4 =
             "[IMPORTANT] Cloud Rain: Cloud 10 on tile 150 rained down 100 L water."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_RAIN)
-        assertCurrentLine(expectedLine4)
+        assertNextLine(expectedLine4)
 
 //        val expectedLine5 =
 //            "[IMPORTANT] Farm: Farm 2 starts its actions."
