@@ -95,18 +95,18 @@ class FarmParser(
         require(set.size == a.size)
         return set
     }
+    private fun parseSowingPlans(json: IJsonValue, environment: Environment): List<SowingPlan> {
 
-    private fun parseSowingPlans(json: IJsonValue, environment: Environment, pt: Set<PlantType>): List<SowingPlan> {
         val jsonArray = json.requireArray()
         val sowingPlans = mutableListOf<SowingPlan>()
         for (jsonValue in jsonArray.elements) {
-            val sowingPlan = parseSowingPlan(jsonValue, environment, pt)
+            val sowingPlan = parseSowingPlan(jsonValue, environment)
             sowingPlans.add(sowingPlan)
         }
         return sowingPlans
     }
 
-    private fun parseSowingPlan(json: IJsonValue, environment: Environment, pt: Set<PlantType>): SowingPlan {
+    private fun parseSowingPlan(json: IJsonValue, environment: Environment): SowingPlan {
         /*
         "anyOf": [
         { "required": ["id", "tick", "plant", "fields"] },
@@ -123,9 +123,6 @@ class FarmParser(
         val plantType = run {
             require(PlantType.entries.any { it.name == plant.value }) {
                 "Unknown plant type: ${plant.value}"
-            }
-            require(pt.contains(PlantType.valueOf(plant.value))) {
-                "Plant type ${plant.value} in sowing plan $id is not plantable by the farm"
             }
             PlantType.valueOf(plant.value)
         }
@@ -191,8 +188,6 @@ class FarmParser(
         val machines = requireNotNull(jsonObject.get("machines")).requireArray()
         val sowingPlans = requireNotNull(jsonObject.get("sowingPlans")).requireArray()
         val farm = Farm(id)
-        val plantableTypes = mutableSetOf<PlantType>()
-        val seenTiles = mutableSetOf<Int>()
         farmsteads.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
             val tile = requireNotNull(it)
             require(!seenTiles.contains(tile.id))
@@ -201,12 +196,7 @@ class FarmParser(
             farm.registerOwnedTile(tile)
         }
         fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            val tile = requireNotNull(it)
-            require(!seenTiles.contains(tile.id))
-            seenTiles.add(tile.id)
-            require(tile is FieldTile)
-            farm.registerOwnedTile(tile)
-            plantableTypes.addAll((it as FieldTile).possiblePlants)
+            farm.registerOwnedTile(requireNotNull(it))
         }
         plantations.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
             val tile = requireNotNull(it)
@@ -216,7 +206,7 @@ class FarmParser(
             farm.registerOwnedTile(tile)
         }
         parseMachines(machines, environment).forEach { farm.registerOwnedMachine(it) }
-        parseSowingPlans(sowingPlans, environment, plantableTypes).forEach { farm.addSowingPlan(it) }
+        parseSowingPlans(sowingPlans, environment).forEach { farm.addSowingPlan(it) }
         // for each machine ensure that it rests on a tile that we own
         for (m in farm.ownedMachines) {
             require(farm.ownedTiles.contains(m.location))
