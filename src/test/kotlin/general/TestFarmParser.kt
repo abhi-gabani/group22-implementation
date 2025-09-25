@@ -241,7 +241,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm17.json"
         )
-        val result = parser.parse(environment)
+        val result = parser.parse(environment, parserMap)
 
         assertFalse(map, "Expected map14.json to be invalid")
     }
