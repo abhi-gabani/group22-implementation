@@ -216,8 +216,28 @@ class FarmParser(
         return farm
     }
 
+    private fun fixUpFarms(environment: Environment, mapParser: MapParser): Boolean {
+        // Ensure that all farms specified in tileIdToFarmId exist in environment.
+        val farmIds = mapParser.tileIdToFarmId.values.toSet()
+        for (farmId in farmIds) {
+            if (!environment.farms.map { it.id }.contains(farmId)) {
+                return false
+            }
+        }
+        // Invert the mapping: assure that each key in tileIdToFarmId belongs to a
+        // tile in farm s.t. farm.id is value of tileIdToFarmId[tile.id].
+        for (farm in environment.farms) {
+            val ownedTiles = farm.ownedTiles.map { it.id }.toSet()
+            val expectedTiles = mapParser.tileIdToFarmId.filter { it.value == farm.id }.keys
+            if (!ownedTiles.containsAll(expectedTiles) || !expectedTiles.containsAll(ownedTiles)) {
+                return false
+            }
+        }
+        return true
+    }
+
     /**a*/
-    fun parse(environment: Environment): Boolean {
+    fun parse(environment: Environment, mapParser: MapParser): Boolean {
         // load schema text
         val schema = SchemaLoader.forURL("classpath://schema/farms.schema").load()
 
@@ -243,7 +263,7 @@ class FarmParser(
             for (f in farms) {
                 environment.addFarm(f)
             }
-            if (FarmStuffChecker.checkStuff(environment)) {
+            if (FarmStuffChecker.checkStuff(environment) && fixUpFarms(environment, mapParser)) {
                 Logger.getInstance().logFileParsedAndValidated(path)
                 return true
             } else {

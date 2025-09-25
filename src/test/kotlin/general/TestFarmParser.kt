@@ -19,7 +19,7 @@ class TestFarmParser {
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm1.json"
         )
 
-        val result = parser.parse(environment)
+        val result = parser.parse(environment, parserMap)
 
         assertFalse(result, "Expected farm1.json to be invalid")
 
@@ -37,7 +37,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm2.json"
         )
-        val result = parser.parse(environment)
+        val result = parser.parse(environment, parserMap)
 
         assertFalse(result, "Expected farm2.json to be invalid")
     }
@@ -53,7 +53,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm3.json"
         )
-        val result = parser.parse(environment)
+        val result = parser.parse(environment, parserMap)
 
         assertFalse(result, "Expected farm3.json to be invalid")
     }
@@ -69,7 +69,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm4.json"
         )
-        val result = parser.parse(environment)
+        val result = parser.parse(environment, parserMap)
 
         assertFalse(result, "Expected farm4.json to be invalid")
     }
@@ -85,7 +85,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm5.json"
         )
-        val result = parser.parse(environment)
+        val result = parser.parse(environment, parserMap)
 
         assertFalse(result, "Expected farm5.json to be invalid")
     }
@@ -101,7 +101,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm6.json"
         )
-        val result = parser.parse(environment)
+        val result = parser.parse(environment, parserMap)
 
         assertFalse(result, "Expected farm6.json to be invalid")
     }
@@ -117,7 +117,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm7.json"
         )
-        parser.parse(environment)
+        parser.parse(environment, parserMap)
     }
 
     @Test
@@ -131,7 +131,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm8.json"
         )
-        parser.parse(environment)
+        parser.parse(environment, parserMap)
     }
 
     @Test
@@ -145,7 +145,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm9.json"
         )
-        val result = parser.parse(environment)
+        val result = parser.parse(environment, parserMap)
 
         assertFalse(result, "Expected farm9.json to be invalid")
     }
@@ -161,7 +161,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm11.json"
         )
-        val result = parser.parse(environment)
+        val result = parser.parse(environment, parserMap)
 
         assertFalse(result, "Expected farm9.json to be invalid")
     }
@@ -177,7 +177,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm12.json"
         )
-        val result = parser.parse(environment)
+        val result = parser.parse(environment, parserMap)
 
         assertFalse(result, "Expected farm9.json to be invalid")
     }
@@ -193,7 +193,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm13.json"
         )
-        val result = parser.parse(environment)
+        val result = parser.parse(environment, parserMap)
 
         assertFalse(result, "Expected farm9.json to be invalid")
     }
@@ -209,7 +209,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm14.json"
         )
-        val result = parser.parse(environment)
+        val result = parser.parse(environment, parserMap)
 
         assertFalse(map, "Expected map14.json to be invalid")
     }
@@ -225,7 +225,7 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm15.json"
         )
-        val result = parser.parse(environment)
+        val result = parser.parse(environment, parserMap)
 
         assertFalse(result, "Expected map14.json to be invalid")
     }

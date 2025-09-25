@@ -41,7 +41,7 @@ class TestScenarioParser {
 
         val farmParser =
             FarmParser("src/systemtest/resources/Small_Scenario_Parser_testing/multiple_clouds_on_same_tile/farms.json")
-        farmParser.parse(environment)
+        farmParser.parse(environment, mapParser)
 
         val scenarioParser = ScenarioParser(scenarioPath)
         scenarioParser.parse(environment)
