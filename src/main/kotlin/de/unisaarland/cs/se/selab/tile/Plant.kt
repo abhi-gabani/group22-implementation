@@ -30,6 +30,8 @@ const val C1700000: Long = 1700000
 const val YEAR = 24
 const val FALLOWTICKS = 4
 
+const val C100_0 = 100.0
+
 const val TWENTYFIVE = 25
 
 /**
@@ -79,7 +81,7 @@ abstract class Plant(val plantType: PlantType) {
 
     protected open fun applyPollinationBonus(tick: Tick) {
         if (lastPollination == tick && bloomingWeeks.contains(tick.currentTick)) {
-            harvestPerTile = (harvestPerTile * pollinationEffect).toLong()
+            harvestPerTile = (harvestPerTile * (pollinationEffect / C100_0)).toLong()
         }
     }
 
