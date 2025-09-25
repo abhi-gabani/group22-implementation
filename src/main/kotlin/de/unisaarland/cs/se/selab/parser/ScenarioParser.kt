@@ -38,6 +38,9 @@ class ScenarioParser(
             val cloud = parseCloud(jsonValue, e)
             clouds.add(cloud)
         }
+        // no two clouds on the same tile:
+        val locations = clouds.map { it.location.id }.toSet()
+        require(locations.size == clouds.size)
         return clouds
     }
 

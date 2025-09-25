@@ -1,5 +1,8 @@
 package general
 
+import de.unisaarland.cs.se.selab.parser.MapParser
+import de.unisaarland.cs.se.selab.simulation.Environment
+import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileProperties
 import de.unisaarland.cs.se.selab.tile.BasicTileType
@@ -7,6 +10,7 @@ import de.unisaarland.cs.se.selab.tile.Coordinate
 import de.unisaarland.cs.se.selab.tile.Direction
 import de.unisaarland.cs.se.selab.tile.TileShape
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class TestBFS {
     @Test
@@ -54,5 +58,21 @@ class TestBFS {
         val inRadius = de.unisaarland.cs.se.selab.tile.BFS.tilesInRadius(tiles[0], 3)
         assert(inRadius.size == 7)
         assert(!inRadius.contains(tiles[4]))
+    }
+
+    @Test
+    fun `Tile in radius for cloud creation`() {
+        val env = Environment()
+        val mapParser = MapParser("src/systemtest/resources/Small_Scenario_Parser_testing/bfsMap.json")
+        mapParser.parse(env)
+
+        val centerTile = env.getTileById(9)
+        val tileInRadius = BFS.tilesInRadius(centerTile!!, 1)
+        val resultList = mutableListOf<Int>()
+        for (tile in tileInRadius) {
+            resultList.add(tile.basicProperties.id)
+        }
+        resultList.sort()
+        assertEquals(mutableListOf(4, 6, 7, 9, 10, 11, 12), resultList, "Tile in Radius")
     }
 }

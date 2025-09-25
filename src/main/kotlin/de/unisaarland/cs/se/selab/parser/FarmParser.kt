@@ -26,6 +26,9 @@ const val IDEE = "id"
 class FarmParser(
     private val path: String
 ) {
+    private val machineNamesSeen = mutableSetOf<String>()
+    private val farmNamesSeen = mutableSetOf<String>()
+
     private fun parseMachines(json: IJsonValue, environment: Environment): List<Machine> {
         val jsonArray = json.requireArray()
         val machines = mutableListOf<Machine>()
@@ -40,6 +43,9 @@ class FarmParser(
         // "id", "name", "actions", "plants", "duration", "location"
         val jsonObject = json.requireObject()
         val id = requireNotNull(jsonObject.get(IDEE)).requireInt()
+        val name = requireNotNull(jsonObject.get("name")).requireString().value
+        require(!machineNamesSeen.contains(name)) { "Machine name $name is not unique" }
+        machineNamesSeen.add(name)
         val actions = requireNotNull(jsonObject.get("actions")).requireArray()
         val plants = requireNotNull(jsonObject.get("plants")).requireArray()
         val duration = requireNotNull(jsonObject.get("duration")).requireInt()
@@ -68,6 +74,8 @@ class FarmParser(
                 else -> throw IllegalArgumentException("Unknown plant type: ${plantStr.value}")
             }
         }.toSet()
+        require(!actionTypes.isEmpty())
+        require(!plantTypes.isEmpty())
         val tile = environment.getTileById(location)
             ?: throw IllegalArgumentException("Machine location with id $location does not exist")
         // Ensure that tile has a shed:
@@ -120,6 +128,9 @@ class FarmParser(
                 .toMutableList()
 
             require(!fieldTiles.isEmpty())
+            require(fieldTiles.size == fields.elements.size) {
+                "Some tiles in fields are not FieldTiles"
+            }
 
             SowingPlan(id, tick, plantType, fieldTiles)
         } else {
@@ -164,6 +175,9 @@ class FarmParser(
          */
         val jsonObject = json.requireObject()
         val id = requireNotNull(jsonObject.get(IDEE)).requireInt()
+        val name = requireNotNull(jsonObject.get("name")).requireString().value
+        require(!farmNamesSeen.contains(name)) { "Farm name $name is not unique" }
+        farmNamesSeen.add(name)
         val farmsteads = requireNotNull(jsonObject.get("farmsteads")).requireArray()
         val fields = requireNotNull(jsonObject.get("fields")).requireArray()
         val plantations = requireNotNull(jsonObject.get("plantations")).requireArray()
