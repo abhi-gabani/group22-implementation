@@ -26,27 +26,27 @@ class MachineStuck : ExampleSystemTestExtension() {
         assertCurrentLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
 
         assertNextLine("[IMPORTANT] Farm Action: Machine 2 performs HARVESTING on tile 17 for 4 days.")
-//
-//        assertNextLine("[IMPORTANT] Farm Harvest: Machine 2 has collected 1200000 g of CHERRY harvest.")
-//
-//        assertNextLine("[IMPORTANT] Farm Machine: Machine 2 is finished but failed to return.")
 
-//        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
-//
-//        assertNextLine("[IMPORTANT] Simulation Info: Simulation ended at tick 1.")
-//
-//        assertNextLine("[IMPORTANT] Simulation Info: Simulation statistics are calculated.")
-//
-//        assertNextLine("[IMPORTANT] Simulation Statistics: Farm 2 collected 1200000 g of harvest.")
-//
-//        listOf("POTATO", "WHEAT", "OAT", "PUMPKIN", "APPLE", "GRAPE", "ALMOND").forEach { plant ->
-//            assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of $plant harvested: 0 g.")
-//        }
-//
-//        assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of CHERRY harvested: 1200000 g.")
-//
-//        assertNextLine(
-//            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 0 g."
-//        )
+        assertNextLine("[IMPORTANT] Farm Harvest: Machine 2 has collected 1200000 g of CHERRY harvest.")
+
+        assertNextLine("[IMPORTANT] Farm Machine: Machine 2 is finished but failed to return.")
+
+        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+
+        assertNextLine("[IMPORTANT] Simulation Info: Simulation ended at tick 1.")
+
+        assertNextLine("[IMPORTANT] Simulation Info: Simulation statistics are calculated.")
+
+        assertNextLine("[IMPORTANT] Simulation Statistics: Farm 2 collected 1200000 g of harvest.")
+
+        listOf("POTATO", "WHEAT", "OAT", "PUMPKIN", "APPLE", "GRAPE", "ALMOND").forEach { plant ->
+            assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of $plant harvested: 0 g.")
+        }
+
+        assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of CHERRY harvested: 1200000 g.")
+
+        assertNextLine(
+            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 0 g."
+        )
     }
 }

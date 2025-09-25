@@ -1,7 +1,11 @@
 package de.unisaarland.cs.se.selab.simulation
 
+import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.entity.Machine
+import de.unisaarland.cs.se.selab.tile.BFS
+import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.PlantType
+import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
 /**
@@ -58,4 +62,25 @@ abstract class FarmHandler {
             recordedHarvest[plant]?.plus(amount)
         }
     }
+
+    // choose machine
+    protected fun chooseMachine(
+        action: ActionType,
+        availableMachines: MutableList<Machine>,
+        plant: PlantType?,
+        tile: Tile,
+        tick: Tick
+    ): Machine? =
+        availableMachines.firstOrNull { m ->
+            if (action !in m.availableActions) return@firstOrNull false
+            if (!BFS.isReachable(m.location, tile)) return@firstOrNull false
+            when (action) {
+                ActionType.IRRIGATING -> true
+                ActionType.SOWING ->
+                    plant != null && plant in m.availablePlantTypes && FieldPlant.isSowingTime(plant, tick)
+
+                else ->
+                    plant in m.availablePlantTypes && tile.plant?.isActionRequired(action, tile, tick) == true
+            }
+        }
 }
