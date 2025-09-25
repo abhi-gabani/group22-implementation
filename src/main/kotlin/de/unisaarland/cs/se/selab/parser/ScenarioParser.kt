@@ -151,6 +151,10 @@ class ScenarioParser(
                 tile.neighbours.values.any { it.id == newTile }
             }
             require(hasVillageNeighbour)
+            val hasForestNeighbour = tile.neighbours.values.any {
+                it is BasicTile && it.type == BasicTileType.FOREST
+            }
+            require(!hasForestNeighbour)
             newVillageTiles.add(tile.id)
         }
     }
