@@ -2,5 +2,3 @@
 - implement CloudFormationIncident
 - more validation stuff
 - system tests
-- Scenario validation of Cloud being created on a Village Tile
-- a CITY_EXPANSION can only convert a ROAD or FIELD tile.

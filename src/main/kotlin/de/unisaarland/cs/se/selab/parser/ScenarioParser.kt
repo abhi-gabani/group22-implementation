@@ -23,6 +23,7 @@ import de.unisaarland.cs.se.selab.simulation.Farm
 import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
+import de.unisaarland.cs.se.selab.tile.FieldTile
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -145,6 +146,7 @@ class ScenarioParser(
         val newVillageTiles = mutableSetOf<Int>()
         for (ce in cityExpansions) {
             val tile = requireNotNull(ce.p.location)
+            require(tile is FieldTile || (tile is BasicTile && tile.type == BasicTileType.ROAD))
             val hasVillageNeighbour = tile.neighbours.values.any {
                 it is BasicTile && it.type == BasicTileType.VILLAGE
             } || newVillageTiles.any { newTile ->
