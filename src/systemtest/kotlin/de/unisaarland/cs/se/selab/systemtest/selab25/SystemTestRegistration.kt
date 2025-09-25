@@ -6,6 +6,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmsteadJoin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck1
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck2
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestSowingPlan
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
@@ -34,6 +37,9 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmToMap())
         testSuite.registerTest(MachineReturns())
         testSuite.registerTest(FarmParserTest())
+        testSuite.registerTest(MachineStuck1())
+        testSuite.registerTest(MachineStuck2())
+        testSuite.registerTest(MachineStuck3())
     }
 
     /**
@@ -55,6 +61,9 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmToMap())
         testSuite.registerTest(MachineReturns())
         testSuite.registerTest(FarmParserTest())
+        testSuite.registerTest(MachineStuck1())
+        testSuite.registerTest(MachineStuck2())
+        testSuite.registerTest(MachineStuck3())
     }
 
     /**
@@ -74,5 +83,8 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmToMap())
         testSuite.registerTest(MachineReturns())
         testSuite.registerTest(FarmParserTest())
+        testSuite.registerTest(MachineStuck1())
+        testSuite.registerTest(MachineStuck2())
+        testSuite.registerTest(MachineStuck3())
     }
 }
