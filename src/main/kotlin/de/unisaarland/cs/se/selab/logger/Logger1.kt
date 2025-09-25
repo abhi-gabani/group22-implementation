@@ -33,7 +33,7 @@ open class Logger1 : Logger2() {
         log(
             LogLevel.IMPORTANT,
             "Incident: Incident $incidentId of " +
-                "type $incidentName happened and affected tiles ${affectedTiles.joinToString(",")}."
+                "type $incidentName happened and affected tiles ${affectedTiles.sorted().joinToString(",")}."
         )
     }
 
