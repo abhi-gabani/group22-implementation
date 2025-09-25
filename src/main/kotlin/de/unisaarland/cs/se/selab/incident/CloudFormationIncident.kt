@@ -9,7 +9,7 @@ import de.unisaarland.cs.se.selab.tile.BasicTileType
 
 /**a*/
 class CloudFormationIncident(
-    private val p: BasicIncidentProperties,
+    val p: BasicIncidentProperties,
     val amount: Int
 ) : Incident(p.id, p.tick, p.duration) {
 

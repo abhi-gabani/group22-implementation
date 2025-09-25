@@ -14,6 +14,10 @@ class Apple : PlantationPlant(PlantType.APPLE) {
         Month.FEBRUARY.firstTick,
         Month.FEBRUARY.secondTick
     )
+
+    // if the simulation starts between ticks 21 and 24, we need to call reset in the simulator,
+    // so cutting weeks are current ticks and not curring year ticks
+
     override var mowingWeeks: List<Int> = listOf(
         Month.JUNE.firstTick,
         Month.SEPTEMBER.firstTick
@@ -31,6 +35,7 @@ class Apple : PlantationPlant(PlantType.APPLE) {
     override var harvestPerTile: Long = initialHarvest
     override var moistureRequired = C100
     override var sunLightOptimal = C50
+
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick

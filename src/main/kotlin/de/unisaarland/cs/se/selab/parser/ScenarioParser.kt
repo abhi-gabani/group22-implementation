@@ -81,6 +81,13 @@ class ScenarioParser(
                 error("AnimalAttackIncident requires at least one forest in radius")
             }
         }
+        // cloud formation: at least one tile must be non-village
+        if (type == CloudFormationIncident.NAME) {
+            val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
+            if (tilesInRange.all { it is BasicTile && it.type == BasicTileType.VILLAGE }) {
+                error("CloudFormationIncident requires at least one non-village tile in radius")
+            }
+        }
         MagicGobbler.gobble(e)
     }
 
@@ -144,6 +151,11 @@ class ScenarioParser(
                 tile.neighbours.values.any { it.id == newTile }
             }
             require(hasVillageNeighbour)
+            val hasForestNeighbour = tile.neighbours.values.any {
+                it is BasicTile && it.type == BasicTileType.FOREST
+            }
+            require(!hasForestNeighbour)
+            require(!newVillageTiles.contains(tile.id))
             newVillageTiles.add(tile.id)
         }
     }
@@ -175,6 +187,7 @@ class ScenarioParser(
             val incidents = parseIncidents(requireNotNull(instanceJsonValue.requireObject().get("incidents")), e)
             e.incidents.addAll(incidents)
             validateCityExpansions(e)
+            ScenarioStuffChecker.validateCloudFormations(e)
             Logger.getInstance().logFileParsedAndValidated(path)
             return true
         } catch (e: IllegalArgumentException) {

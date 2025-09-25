@@ -28,6 +28,7 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
     override var harvestPerTile: Long = initialHarvest
     override var moistureRequired = C250
     override var sunLightOptimal = C150
+
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick
@@ -85,5 +86,9 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
         if (currentTick == bearAttackTime) {
             this.harvestPerTile /= 2
         }
+    }
+
+    override fun applyPollinationBonus(tick: Tick) {
+        // does not do anything and is not dependent on the Bee Happy incident
     }
 }

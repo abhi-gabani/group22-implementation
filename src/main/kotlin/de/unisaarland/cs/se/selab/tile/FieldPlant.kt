@@ -18,8 +18,8 @@ const val SOWING_FACTOR2 = 0.64
  * action needed to be done for the field plants.
  */
 abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
-    abstract var sowingWeeks: List<Int>
-    abstract var weedingWeeks: List<Int>
+    abstract var sowingWeeks: List<Int> // currentYearTick is used here(depends on the time of the year)
+    abstract var weedingWeeks: List<Int> // currentTick is used here(depends on the time of sowing)
 
     protected fun applyWeedingDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
