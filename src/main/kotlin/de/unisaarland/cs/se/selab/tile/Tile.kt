@@ -20,6 +20,11 @@ open class Tile(
     var sunlight: Int? = null
 
     /**
+     * This is needed for the parser only. Please don't touch.
+     */
+    var becomesVillageInTick: Int? = null
+
+    /**
      * @param direction
      * @return gets neighbour tile in that direction if available
      * helper function for getNeighbours

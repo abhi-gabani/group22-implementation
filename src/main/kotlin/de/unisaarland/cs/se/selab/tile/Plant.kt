@@ -30,6 +30,8 @@ const val C1700000: Long = 1700000
 const val YEAR = 24
 const val FALLOWTICKS = 4
 
+const val TWENTYFIVE = 25
+
 /**
  * Abstract base class for all the plants in the simulation.
  *
@@ -64,6 +66,7 @@ abstract class Plant(val plantType: PlantType) {
         var estimateChanged = false
         if (moistureLevel <= moistureRequired - C100) {
             harvestPerTile -= C50 * ((moistureRequired - moistureLevel) / C100)
+            if (harvestPerTile < 0) harvestPerTile = 0
             estimateChanged = true
         }
         return estimateChanged
