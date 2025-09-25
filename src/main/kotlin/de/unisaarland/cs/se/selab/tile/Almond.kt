@@ -16,8 +16,7 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
     )
     override var mowingWeeks: List<Int> = listOf(
         Month.JULY.firstTick,
-        Month.SEPTEMBER.firstTick,
-        Month.SEPTEMBER.secondTick
+        Month.SEPTEMBER.firstTick
     )
     override var bloomingWeeks: List<Int> = listOf(
         Month.FEBRUARY.secondTick,
@@ -33,6 +32,7 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
     override var harvestPerTile: Long = initialHarvest
     override var moistureRequired = C400
     override var sunLightOptimal = C130
+
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick

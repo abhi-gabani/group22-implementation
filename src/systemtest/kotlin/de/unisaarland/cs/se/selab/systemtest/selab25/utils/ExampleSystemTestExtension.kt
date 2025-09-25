@@ -43,7 +43,7 @@ enum class LogType(private val message: String) {
     CLOUD_DISSIPATION("Cloud Dissipation"),
     FARM("Farm"),
     INCIDENT("Incident"),
-    HARVEST_ESTIMATE("HarvestEstimate"),
+    HARVEST_ESTIMATE("Harvest Estimate"),
     FARM_ACTION("Farm Action"),
     FARM_HARVEST("Farm Harvest"),
     FARM_MACHINE("Farm Machine")

@@ -134,8 +134,8 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         val sortedPlantableTiles = plantableTiles.sortedBy { it.id }
         for (plantableTile in sortedPlantableTiles) {
             val plant = plantableTile.plant
-            // if the plant exists and the harvest estimate is not null
-            if (plant != null && plant.harvestPerTile != 0.toLong()) {
+            // if the plant exists
+            if (plant != null) {
                 plant.updateHarvestEstimate(plantableTile, environment.tick)
             }
         }
@@ -175,6 +175,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             tick()
             MagicGobbler.gobble(k)
         }
+        log.logSimulationEnd(maxTicks)
         log.logSimulationStatisticsStart()
 
         val farms = environment.farms.sortedBy { it.id }
@@ -210,7 +211,6 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             total += (tile.plant?.harvestPerTile ?: 0).toInt()
         }
         log.logSimulationStatisticsTotalRemainingHarvestEstimate(total)
-        log.logSimulationEnd(maxTicks)
     }
 
     /**

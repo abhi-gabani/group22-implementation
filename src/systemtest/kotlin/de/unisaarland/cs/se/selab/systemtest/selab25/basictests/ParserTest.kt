@@ -1,6 +1,8 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25.basictests
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
+import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
+import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 
 /**
  * checks Machine functionality
@@ -21,5 +23,8 @@ class ParserTest : ExampleSystemTestExtension() {
 
     override suspend fun run() {
         assertNextLine("[INFO] Initialization Info: mymap.json successfully parsed and validated.")
+
+        skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
+        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 1115370 g of APPLE.")
     }
 }

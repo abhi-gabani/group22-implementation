@@ -29,6 +29,7 @@ class Cherry : PlantationPlant(PlantType.CHERRY) {
     override var harvestPerTile: Long = initialHarvest
     override var moistureRequired = C150
     override var sunLightOptimal = C120
+
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick
