@@ -83,17 +83,17 @@ class FarmParser(
         return Machine(id, actionTypes, plantTypes, duration, tile)
     }
 
-    private fun parseSowingPlans(json: IJsonValue, environment: Environment, plantableTypes: Set<PlantType>): List<SowingPlan> {
+    private fun parseSowingPlans(json: IJsonValue, environment: Environment, pt: Set<PlantType>): List<SowingPlan> {
         val jsonArray = json.requireArray()
         val sowingPlans = mutableListOf<SowingPlan>()
         for (jsonValue in jsonArray.elements) {
-            val sowingPlan = parseSowingPlan(jsonValue, environment, plantableTypes)
+            val sowingPlan = parseSowingPlan(jsonValue, environment, pt)
             sowingPlans.add(sowingPlan)
         }
         return sowingPlans
     }
 
-    private fun parseSowingPlan(json: IJsonValue, environment: Environment, plantableTypes: Set<PlantType>): SowingPlan {
+    private fun parseSowingPlan(json: IJsonValue, environment: Environment, pt: Set<PlantType>): SowingPlan {
         /*
         "anyOf": [
         { "required": ["id", "tick", "plant", "fields"] },
@@ -111,7 +111,7 @@ class FarmParser(
             require(PlantType.entries.any { it.name == plant.value }) {
                 "Unknown plant type: ${plant.value}"
             }
-            require(plantableTypes.contains(PlantType.valueOf(plant.value))) {
+            require(pt.contains(PlantType.valueOf(plant.value))) {
                 "Plant type ${plant.value} in sowing plan $id is not plantable by the farm"
             }
             PlantType.valueOf(plant.value)
