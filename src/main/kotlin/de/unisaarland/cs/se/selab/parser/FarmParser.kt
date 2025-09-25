@@ -16,7 +16,6 @@ import de.unisaarland.cs.se.selab.simulation.SowingPlan
 import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
-import de.unisaarland.cs.se.selab.tile.Coordinate
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
