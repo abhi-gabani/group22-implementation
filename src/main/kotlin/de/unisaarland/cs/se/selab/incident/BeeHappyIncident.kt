@@ -22,39 +22,42 @@ class BeeHappyIncident(
         const val NAME = "BEE_HAPPY"
     }
 
+    private fun execute(e: Environment): List<Int> {
+        // when printing the effected tiles only the tiles containing the following plants are affected
+        val pollinatablePlants = listOf(PlantType.POTATO, PlantType.ALMOND, PlantType.APPLE, PlantType.CHERRY)
+        // Get all meadows within location and radius
+        val meadows = BFS.incidentTilesInRadius(e, requireNotNull(location), requireNotNull(radius))
+            .filter { it is BasicTile && it.type == BasicTileType.MEADOW }
+        // Get all fields and plantations within 2 tile distance of those meadows
+        val affectedTiles = mutableSetOf<Tile>()
+        meadows.forEach { meadow ->
+            val nearbyTiles = BFS.incidentTilesInRadius(e, meadow, 2)
+                // tiles are only affected if they have a plant that needs pollination with insects
+                // and pollination affects them
+                .filter {
+                    pollinatablePlants.contains(it.plant?.plantType) &&
+                        it.plant?.bloomingWeeks?.contains(e.tick.currentTick) == true
+                }
+            affectedTiles.addAll(nearbyTiles)
+        }
+        // Apply effect to those tiles
+        affectedTiles.forEach { tile ->
+            if (tile is FieldTile || tile is PlantationTile) {
+                if (tile.plant != null && requireNotNull(tile.plant).lastPollination != e.tick) {
+                    val plant = requireNotNull(tile.plant)
+                    plant.lastPollination = e.tick
+                    plant.pollinationEffect = effect.toDouble()
+                }
+            }
+        }
+        return affectedTiles.map { it.id }
+    }
+
     /**a*/
     override fun tick(e: Environment) {
         if (e.tick.simulationTick == p.tick) {
-            // when printing the effected tiles only the tiles containing the following plants are affected
-            val pollinatablePlants = listOf(PlantType.POTATO, PlantType.ALMOND, PlantType.APPLE, PlantType.CHERRY)
-            // Get all meadows within location and radius
-            val meadows = BFS.incidentTilesInRadius(e, requireNotNull(location), requireNotNull(radius))
-                .filter { it is BasicTile && it.type == BasicTileType.MEADOW }
-            // Get all fields and plantations within 2 tile distance of those meadows
-            val affectedTiles = mutableSetOf<Tile>()
-            meadows.forEach { meadow ->
-                val nearbyTiles = BFS.incidentTilesInRadius(e, meadow, 2)
-                    // tiles are only affected if they have a plant that needs pollination with insects
-                    // and pollination affects them
-                    .filter {
-                        pollinatablePlants.contains(it.plant?.plantType) &&
-                            it.plant?.bloomingWeeks?.contains(e.tick.currentTick) == true
-                    }
-                affectedTiles.addAll(nearbyTiles)
-            }
-            // Apply effect to those tiles
-            affectedTiles.forEach { tile ->
-                if (tile is FieldTile || tile is PlantationTile) {
-                    if (tile.plant != null && requireNotNull(tile.plant).lastPollination != e.tick) {
-                        val plant = requireNotNull(tile.plant)
-                        plant.lastPollination = e.tick
-                        plant.pollinationEffect = effect.toDouble()
-                    }
-                }
-            }
-
-            // Check out
-            Logger.getInstance().logIncidentTriggered(id, BeeHappyIncident.NAME, affectedTiles.map { it.id })
+            val affectedTiles = execute(e)
+            Logger.getInstance().logIncidentTriggered(id, BeeHappyIncident.NAME, affectedTiles)
             e.removeIncident(this)
         }
     }
