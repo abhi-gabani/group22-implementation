@@ -62,7 +62,6 @@ class Apple : PlantationPlant(PlantType.APPLE) {
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         val plantationTile = requireNotNull(parentTile as? PlantationTile)
         if (plantationTile.permanentlyDead) return false
-        if (harvestPerTile == 0.toLong() && action != ActionType.IRRIGATING) return false
         var actionRequired = false
         val currentTick = tick.currentTick
         when (action) {
