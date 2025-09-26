@@ -34,6 +34,9 @@ object FarmStuffChecker {
                     return false
                 }
                 planIdsSeen.add(plan.id)
+                if (plan.fieldTiles.none { it in farm.ownedTiles }) {
+                    return false
+                }
             }
         }
         return checkOverlapOfTiles(environment)
