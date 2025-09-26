@@ -22,26 +22,27 @@ class CloudFormationIncident(
      * tick
      */
     override fun tick(e: Environment) {
-        if (e.tick.simulationTick == p.tick) {
-            // first we get all the tiles which are affected
-            val affectedTiles = BFS.incidentTilesInRadius(e, requireNotNull(p.location), requireNotNull(p.radius))
-            val affectedTilesWithoutVillage =
-                affectedTiles.filter { it is BasicTile && it.type != BasicTileType.VILLAGE }
+        // MagicGobbler.gobble(clouds)
 
-            // we store the id for logging
-            val affectedTilesID = affectedTilesWithoutVillage.map { it.id }
-
-            // Creating clouds on all the affected Tiles
-            for (tile in affectedTilesWithoutVillage) {
-                val cloud = Cloud(tile, p.duration, amount, null, 0)
-                e.addCloud(cloud)
-                cloud.tryMerge(e)
-            }
-
-            // logging the incident
-            Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTilesID)
-            // removing the incident from the Environment
-            e.removeIncident(this)
+        // first we get all the tiles which are affected
+        val affectedTiles = BFS.incidentTilesInRadius(e, requireNotNull(p.location), requireNotNull(p.radius))
+        val affectedTilesWithoutVillage = affectedTiles.filter {
+            if (it is BasicTile) it.type != BasicTileType.VILLAGE else true
         }
+
+        // we store the id for logging
+        val affectedTilesID = affectedTilesWithoutVillage.map { it.id }
+
+        // Creating clouds on all the affected Tiles
+        for (tile in affectedTilesWithoutVillage) {
+            val cloud = Cloud(tile, p.duration, amount, null, 0)
+            e.addCloud(cloud)
+            cloud.tryMerge(e)
+        }
+
+        // logging the incident
+        Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTilesID)
+        // removing the incident from the Environment
+        e.removeIncident(this)
     }
 }

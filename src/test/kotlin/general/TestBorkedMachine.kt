@@ -45,7 +45,7 @@ class TestBorkedMachine {
         val p = BasicIncidentProperties(id = 1, tick = 5, duration = 3, location = null, radius = null)
         val incident = BrokenMachineIncident(p, machine, farm)
 
-        `when`(tick.currentTick).thenReturn(5)
+        `when`(tick.simulationTick).thenReturn(5)
 
         val sw = StringWriter()
         val pw = PrintWriter(sw, true)
@@ -66,7 +66,7 @@ class TestBorkedMachine {
         val p = BasicIncidentProperties(id = 2, tick = 5, duration = 3, location = null, radius = null)
         val incident = BrokenMachineIncident(p, machine, farm)
 
-        `when`(tick.currentTick).thenReturn(8)
+        `when`(tick.simulationTick).thenReturn(8)
 
         incident.tick(env)
 
@@ -79,7 +79,7 @@ class TestBorkedMachine {
         val p = BasicIncidentProperties(id = 3, tick = 5, duration = -1, location = null, radius = null)
         val incident = BrokenMachineIncident(p, machine, farm)
 
-        `when`(tick.currentTick).thenReturn(5)
+        `when`(tick.simulationTick).thenReturn(5)
 
         incident.tick(env)
 
@@ -92,7 +92,7 @@ class TestBorkedMachine {
         val p = BasicIncidentProperties(id = 4, tick = 5, duration = 2, location = null, radius = null)
         val incident = BrokenMachineIncident(p, machine, farm)
 
-        `when`(tick.currentTick).thenReturn(7)
+        `when`(tick.simulationTick).thenReturn(7)
         `when`(tile.type).thenReturn(BasicTileType.VILLAGE)
 
         incident.tick(env)
