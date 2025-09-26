@@ -6,6 +6,7 @@ import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
+import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.entity.Cloud
 import de.unisaarland.cs.se.selab.entity.Machine
 import de.unisaarland.cs.se.selab.incident.AnimalAttackIncident
@@ -69,7 +70,7 @@ class ScenarioParser(
         return Cloud(requireNotNull(e.getTileById(location)), duration, amount, id, 0)
     }
 
-    private fun checkPreconditions(props: BasicIncidentProperties, type: String) {
+    private fun checkPreconditions(e: Environment, props: BasicIncidentProperties, type: String) {
         // if bee happy, ensur ethere is at least one meadow in radius
         if (type == BeeHappyIncident.NAME) {
             val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
@@ -91,6 +92,7 @@ class ScenarioParser(
                 error("CloudFormationIncident requires at least one non-village tile in radius")
             }
         }
+        MagicGobbler.gobble(e)
     }
 
     /**a*/
@@ -120,7 +122,7 @@ class ScenarioParser(
             }
         }
         val props = BasicIncidentProperties(id, duration, tick, location, radius)
-        checkPreconditions(props, type.value)
+        checkPreconditions(e, props, type.value)
         return when (type.value) {
             AnimalAttackIncident.NAME -> AnimalAttackIncident(props)
             BeeHappyIncident.NAME -> BeeHappyIncident(props, requireNotNull(effect).toFloat())
@@ -196,12 +198,15 @@ class ScenarioParser(
             ScenarioStuffChecker.validateInitialClouds(e)
             Logger.getInstance().logFileParsedAndValidated(path)
             return true
-        } catch (_: IllegalArgumentException) {
+        } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
-        } catch (_: IllegalStateException) {
+            MagicGobbler.gobble(e)
+        } catch (e: IllegalStateException) {
             Logger.getInstance().logFileInvalid(path)
-        } catch (_: NoSuchElementException) {
+            MagicGobbler.gobble(e)
+        } catch (e: NoSuchElementException) {
             Logger.getInstance().logFileInvalid(path)
+            MagicGobbler.gobble(e)
         }
         return false
     }
