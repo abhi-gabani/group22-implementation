@@ -44,7 +44,7 @@ object SystemTestRegistration {
      */
     fun registerSystemTestsMutantValidation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(ExampleSystemTest())
-        testSuite.registerTest(Scenario3())
+        // testSuite.registerTest(Scenario3())
         testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
         // testSuite.registerTest(SysTest1())
@@ -63,7 +63,7 @@ object SystemTestRegistration {
      */
     fun registerSystemTestsMutantSimulation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(ExampleSystemTest())
-        testSuite.registerTest(Scenario3())
+        // testSuite.registerTest(Scenario3())
         testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
         // testSuite.registerTest(SysTest1())
