@@ -2,11 +2,9 @@ package de.unisaarland.cs.se.selab.incident
 
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
-import de.unisaarland.cs.se.selab.simulation.LAST_TICK
 import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantationTile
-import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
 const val DELAY = 4
@@ -41,8 +39,8 @@ class DroughtIncident(
                     requireNotNull(it.plant).lastDrought = e.tick
                 }
                 val t = e.tick
-                val yearTick = ((t.currentYearTick + DELAY) % LAST_TICK) + 1
-                it.fallowUntilTick = Tick(t.simulationTick + DELAY, t.currentTick + DELAY, yearTick)
+                it.settingFallowUntilTick(t)
+
                 affectedTileIds.add(it.id)
             }
         }

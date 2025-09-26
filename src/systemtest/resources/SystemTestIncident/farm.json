@@ -1,0 +1,42 @@
+{
+  "farms": [
+    {
+      "id": 5,
+      "name": "Cool",
+      "farmsteads": [
+        9
+      ],
+      "fields": [
+        6,
+        7
+      ],
+      "plantations": [
+        1
+      ],
+      "machines": [
+        {
+          "id": 10,
+          "name": "SOWER",
+          "actions": [
+            "SOWING"
+          ],
+          "plants": [
+            "WHEAT"
+          ],
+          "duration": 10,
+          "location": 9
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 98,
+          "tick": 143,
+          "plant": "WHEAT",
+          "fields": [
+            7
+          ]
+        }
+      ]
+    }
+  ]
+}

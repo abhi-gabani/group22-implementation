@@ -49,7 +49,7 @@ class Scenario3 : ExampleSystemTestExtension() {
         assertCurrentLine(expectedLine6)
 
         val expectedLine7 =
-            "[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 17,18."
+            "[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 18."
         skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
         assertCurrentLine(expectedLine7)
 
@@ -77,7 +77,7 @@ class Scenario3 : ExampleSystemTestExtension() {
             assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of $plant harvested: 0 g.")
         }
         assertNextLine(
-            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 3384000 g."
+            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 3504000 g."
         )
     }
 }

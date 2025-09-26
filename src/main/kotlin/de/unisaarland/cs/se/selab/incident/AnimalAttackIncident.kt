@@ -3,6 +3,8 @@ package de.unisaarland.cs.se.selab.incident
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.BFS
+import de.unisaarland.cs.se.selab.tile.BasicTile
+import de.unisaarland.cs.se.selab.tile.BasicTileType
 
 /**a*/
 class AnimalAttackIncident(
@@ -16,24 +18,34 @@ class AnimalAttackIncident(
     /**a*/
     override fun tick(e: Environment) {
         if (e.tick.simulationTick == p.tick) {
-            // first we extract all the tiles within the radius and the respective tick from the environment
-            val tiles = BFS.incidentTilesInRadius(
+            // first we extract all the forest tiles within the radius
+            val forestTilesInRadius = BFS.incidentTilesInRadius(
                 e,
                 requireNotNull(p.location),
                 requireNotNull(p.radius)
-            ).filter { it.plant != null }
+            ).filter { it is BasicTile && it.type == BasicTileType.FOREST }
+
+            val affectedTiles = mutableSetOf<Int>()
+
             val tick = e.tick
 
             /** we keep a list of affectedTiles to store their IDs for logging and loop over every Tile to update the
              * animalAttack tick
              */
-            val affectedTiles = mutableListOf<Int>()
-            for (tile in tiles) {
-                tile.plant?.lastAnimalAttack = tick
-                affectedTiles.add(tile.id)
+            for (tile in forestTilesInRadius) {
+                for (tileWithPlant in tile.getNeighbours().filter { it.plant != null }) {
+                    affectedTiles.add(tileWithPlant.id)
+                }
             }
+
+            for (tile in affectedTiles) {
+                e.getTileById(tile)?.plant?.lastAnimalAttack = tick
+            }
+
+            val logAffectedTiles = affectedTiles.toList()
+
             // Logging the incident
-            Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTiles)
+            Logger.getInstance().logIncidentTriggered(p.id, NAME, logAffectedTiles)
 
             // removing the incident from the environment
             e.removeIncident(this)
