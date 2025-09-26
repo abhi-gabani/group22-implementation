@@ -43,7 +43,7 @@ class FieldTile(
      * return true if the field is fallow enough and no plant there
      */
     fun canSow(tick: Tick): Boolean {
-        return fallowUntilTick.simulationTick <= tick.simulationTick && plant == null
+        return fallowUntilTick.simulationTick < tick.simulationTick && plant == null
     }
 
 //    fun setFallowUntilTick(tick: Tick, value: Int): Unit {
