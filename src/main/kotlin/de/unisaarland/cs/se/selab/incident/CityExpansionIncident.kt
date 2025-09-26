@@ -34,6 +34,14 @@ class CityExpansionIncident(
             // getting the neighbours of the existing Tile
             val neighbours = tile.getNeighboursHashMap()
 
+            // for each neighbours set instances of tile to basicTile:
+            for (dir in neighbours.keys) {
+                val neighbor = neighbours[dir]
+                if (neighbor == tile) {
+                    neighbours[dir] = basicTile
+                }
+            }
+
             // setting the neighbours for the new Tile
             basicTile.setNeighbours(neighbours)
 

@@ -1,6 +1,5 @@
 package de.unisaarland.cs.se.selab.parser
 
-import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
@@ -81,7 +80,7 @@ object MapStuffChecker {
     }
 
     /**a*/
-    fun preCheck(tiles: List<Tile>, environment: Environment): Boolean {
+    fun preCheck(tiles: List<Tile>): Boolean {
         val ids = mutableSetOf<Int>()
         val coords = mutableSetOf<Coordinate>()
         for (tile in tiles) {
@@ -91,7 +90,6 @@ object MapStuffChecker {
             coords.add(tile.coordinate)
             ids.add(tile.id)
         }
-        MagicGobbler.gobble(environment)
         return true
     }
 }

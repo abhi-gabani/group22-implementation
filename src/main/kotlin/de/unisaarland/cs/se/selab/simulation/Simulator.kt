@@ -1,6 +1,5 @@
 package de.unisaarland.cs.se.selab.simulation
 
-import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.entity.Cloud
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.tile.BasicTile
@@ -163,13 +162,12 @@ class Simulator(private var environment: Environment, private val startTick: Tic
             resetingPlantations()
         }
 
-        for (k in 0 until maxTicks) {
+        repeat(maxTicks - 1) {
             log.logTickStart(environment.tick)
             if (environment.tick.currentYearTick == Month.NOVEMBER.firstTick) {
                 resetingPlantations()
             }
             tick()
-            MagicGobbler.gobble(k)
         }
         log.logSimulationEnd(maxTicks)
         log.logSimulationStatisticsStart()

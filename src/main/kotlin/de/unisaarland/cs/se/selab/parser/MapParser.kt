@@ -7,7 +7,6 @@ import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
-import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.Almond
@@ -258,21 +257,18 @@ class MapParser(
         try {
             val tiles = parseTiles(requireNotNull(instanceJsonValue.requireObject().get("tiles")))
             return runChecksAndFill(tiles, environment)
-        } catch (e: IllegalArgumentException) {
+        } catch (_: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
-            MagicGobbler.gobble(e)
-        } catch (e: IllegalStateException) {
+        } catch (_: IllegalStateException) {
             Logger.getInstance().logFileInvalid(path)
-            MagicGobbler.gobble(e)
-        } catch (e: NoSuchElementException) {
+        } catch (_: NoSuchElementException) {
             Logger.getInstance().logFileInvalid(path)
-            MagicGobbler.gobble(e)
         }
         return false
     }
 
     private fun runChecksAndFill(tiles: List<Tile>, environment: Environment): Boolean {
-        if (!MapStuffChecker.preCheck(tiles, environment)) {
+        if (!MapStuffChecker.preCheck(tiles)) {
             Logger.getInstance().logFileInvalid(path)
             return false
         }
