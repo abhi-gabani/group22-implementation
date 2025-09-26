@@ -153,8 +153,6 @@ class Cloud(
         if (duration == 0 && !isDissipated) {
             Logger.getInstance().logCloudDurationDissipated(id, location.id)
             dissipate(environment)
-            environment.removeCloud(this)
-            return
         }
     }
 
