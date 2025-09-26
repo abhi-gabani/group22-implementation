@@ -7,30 +7,18 @@ responsibilities.
 The "implemented components" column should only include major contributions to the respective components (i.e., no
 bugfixes or small additions to existing components).
 
-| Member   | Implemented Components                                                                               | Testing Contributions                                                       | Additional Work                                 |
-|----------|------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|-------------------------------------------------|
-| Kamila   | BeeHappyIncident, CityExpansionIncident, DroughtIncident, Main                                       | Broken machine, BFS (unit).                                                 | Fixing detekt issues, implementation report,    |
-|          | Logger, FarmParser, MapParser, ScenarioParser, FarmValidator,                                        | Debugging system tests.                                                     | set up off-site project structure before impl.  |
-|          | MapValidator, ScenarioValidator, data classes, BFS, MagicGobbler                                     |                                                                             | Git repo management (clean up branches, resolve |
-|          |                                                                                                      |                                                                             | merge conflicts, etc).                          |
-| Abhi     |                                                                                                      |                                                                             |                                                 |
-| Abhijeet | Clouds, Machine, AnimalAttackIncident, CloudCreation Incident, BrokenMachine, CityExpansion Incident | CloudTesting, ParserTesting                                                 | trying to find small bug in other components    |
-| Aryan    | Farm, FarmHandler, environment, Tile, parts of machine logic, PlantationPlant + help with the plant  | system tests                                                                | helping with debugging cloud, machine, plants   |
-| Denys    |                                                                                                      |                                                                             |                                                 |
-| Mika     | Machine, Cloud, SowingAction, WeedingAction, help with Farm.moveMachines                             | general system tests, integration tests for machine, unit tests for actions | small fixes in bfs and farm                     |
-| Member   | Implemented Components                                                                              | Testing Contributions       | Additional Work                                 |
-|----------|-----------------------------------------------------------------------------------------------------|-----------------------------|-------------------------------------------------|
-| Kamila   | BeeHappyIncident, CityExpansionIncident, DroughtIncident, Main                                      | Broken machine, BFS (unit). | Fixing detekt issues, implementation report,    |
-|          | Logger, FarmParser, MapParser, ScenarioParser, FarmValidator,                                       | Debugging system tests.     | set up off-site project structure before impl.  |
-|          | MapValidator, ScenarioValidator, data classes, BFS, MagicGobbler                                    |                             | Git repo management (clean up branches, resolve |
-|          |                                                                                                     |                             | merge conflicts, etc), debugging clouds.        |
-| Abhi     |                                                                                                     |                             |                                                 |
-| Abhijeet |                                                                                                     |                             |                                                 |
-| Aryan    | Farm, FarmHandler, environment, Tile, parts of machine logic, PlantationPlant + help with the plant | system tests                | helping with debugging cloud, machine, plants   |
-| Denys    | Plant, PlantationPlant, FieldPlant, Pumpkin, Oat, Wheat, Potato, Grape, Cherry, Almond, Apple, Tile | plants(unit), system tests  |                                                 |
-| Mika     |                                                                                                     |                             |                                                 |
+| Member   | Implemented Components                                                                                | Testing Contributions                                                      | Additional Work                                   |
+|----------|-------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|---------------------------------------------------|
+| Kamila   | BeeHappyIncident, CityExpansionIncident, DroughtIncident, Main                                        | Broken machine, BFS (unit).                                                | Fixing detekt issues, implementation report,      |
+|          | Logger, FarmParser, MapParser, ScenarioParser, FarmValidator,                                         | Debugging system tests.                                                    | set up off-site project structure before impl.    |
+|          | MapValidator, ScenarioValidator, data classes, BFS, MagicGobbler                                      |                                                                            | Git repo management (clean up branches, resolve   |
+|          |                                                                                                       |                                                                            | merge conflicts, etc).                            |
+| Abhi     |                                                                                                       |                                                                            |                                                   |
+| Abhijeet | Clouds, Machine, AnimalAttackIncident, CloudCreation Incident, BrokenMachine, CityExpansion Incident  | CloudTesting, ParserTesting                                                | trying to find small bug in other components      |
+| Aryan    | Farm, FarmHandler, environment, Tile, parts of machine logic, PlantationPlant + help with the plant   | system tests                                                               | helping with debugging cloud, machine, plants     |
+| Denys    | Plant, PlantationPlant, FieldPlant, Pumpkin, Oat, Wheat, Potato, Grape, Cherry, Almond, Apple, Tile   | plants(unit), system tests                                                 | small unit tests for simulator                    |
+| Mika     | Machine, Cloud, SowingAction, WeedingAction, help with Farm.moveMachines                              | general system tests, integration tests for machine, unit tests for actions | small fixes in bfs and farm                       |
 
----
 
 ## Adjustments from the Implementation Plan
 
