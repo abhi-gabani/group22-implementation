@@ -53,7 +53,7 @@ class DroughtIncident(
     override fun tick(e: Environment) {
         if (e.tick.simulationTick == p.tick) {
             val affectedTileIds = execute(e)
-            Logger.getInstance().logIncidentTriggered(id, NAME, affectedTileIds)
+            Logger.getInstance().logIncidentTriggered(id, NAME, affectedTileIds.sorted())
             e.removeIncident(this)
         }
     }
