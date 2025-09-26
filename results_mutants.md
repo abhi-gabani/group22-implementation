@@ -1,5 +1,5 @@
 # Test Result
-Commit: 91160f35190a41a8816e8fc5f42154c75976690b
+Commit: 26369bf82a8432638a4b01b579d3d539daae5ea2
 
 The mutant detection was not run, as not all of your registered tests pass against the reference.
 
@@ -9,7 +9,7 @@ See a detailed result of your tests below.
 | Test Name | Result | Description |
 | ----------- | ------- | -------- |
 | ExampleTest |✅ (Success) | Tests statistics after 0 ticks. |
-| Scenario 3 IMPORTANT test |❌ (Failure) | Tests ordering of IMPORTANT log levels for scenario 3 of the script |
+| Scenario 3 IMPORTANT test |✅ (Success) | Tests ordering of IMPORTANT log levels for scenario 3 of the script, [should pass now] |
 | Scenario 4 test |✅ (Success) |  |
 | MachineStuck test |❌ (Failure) | Tests if machine traverses through a village tile, and after harvesting is able to return or not |
 | Parser test |✅ (Success) | Tests parser, if it validates correctly |
@@ -26,7 +26,7 @@ See a detailed result of your tests below.
 | Test Name | Result | Description |
 | ----------- | ------- | -------- |
 | ExampleTest |✅ (Success) | Tests statistics after 0 ticks. |
-| Scenario 3 IMPORTANT test |❌ (Failure) | Tests ordering of IMPORTANT log levels for scenario 3 of the script |
+| Scenario 3 IMPORTANT test |✅ (Success) | Tests ordering of IMPORTANT log levels for scenario 3 of the script, [should pass now] |
 | Scenario 4 test |✅ (Success) |  |
 | MachineStuck test |❌ (Failure) | Tests if machine traverses through a village tile, and after harvesting is able to return or not |
 | Parser test |✅ (Success) | Tests parser, if it validates correctly |
