@@ -18,7 +18,6 @@ class AnimalAttackIncident(
     /**a*/
     override fun tick(e: Environment) {
         if (e.tick.simulationTick == p.tick) {
-
             // first we extract all the forest tiles within the radius
             val forestTilesInRadius = BFS.incidentTilesInRadius(
                 e,
@@ -26,24 +25,24 @@ class AnimalAttackIncident(
                 requireNotNull(p.radius)
             ).filter { it is BasicTile && it.type == BasicTileType.FOREST }
 
-            val affectedTiles =  mutableSetOf<Int>()
+            val affectedTiles = mutableSetOf<Int>()
 
             val tick = e.tick
 
             /** we keep a list of affectedTiles to store their IDs for logging and loop over every Tile to update the
              * animalAttack tick
              */
-            for (tile in forestTilesInRadius){
-                for (tileWithPlant in tile.getNeighbours().filter { it.plant != null }){
+            for (tile in forestTilesInRadius) {
+                for (tileWithPlant in tile.getNeighbours().filter { it.plant != null }) {
                     affectedTiles.add(tileWithPlant.id)
                 }
             }
 
-            for (tile in affectedTiles){
+            for (tile in affectedTiles) {
                 e.getTileById(tile)?.plant?.lastAnimalAttack = tick
             }
 
-            val logAffectedTiles =  affectedTiles.toList()
+            val logAffectedTiles = affectedTiles.toList()
 
             // Logging the incident
             Logger.getInstance().logIncidentTriggered(p.id, NAME, logAffectedTiles)
