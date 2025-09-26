@@ -14,7 +14,7 @@ The "implemented components" column should only include major contributions to t
 | Abhi     |                                                                                                     |                             |                                                 |
 | Abhijeet |                                                                                                     |                             |                                                 |
 | Aryan    | Farm, FarmHandler, environment, Tile, parts of machine logic, PlantationPlant + help with the plant | system tests                | helping with debugging cloud, machine, plants   |
-| Denys    |                                                                                                     |                             |                                                 |
+| Denys    | Plant, PlantationPlant, FieldPlant, Pumpkin, Oat, Wheat, Potato, Grape, Cherry, Almond, Apple, Tile | plants(unit), system tests  |                                                 |
 | Mika     |                                                                                                     |                             |                                                 |
 
 ---
@@ -55,11 +55,16 @@ For each student, this section should provide a detailed day-by-day timeline of 
 - **Day 3**: implementing the farm
 - **Day 4**: fixing the detekt issues and trying to get the implementation running
 - **Day 5**: debugging mostly and writing system tests
-- **Day 6**: I had and exam and also changed some part of the logic of the choose machine and perform action machine and also debugging cloud
+- **Day 6**: I had an exam and also changed some part of the logic of the choose machine and perform action machine and also debugging cloud
 
 ### Denys
 
-- ...
+- **Day 1**: Implementing basic structure of the classes, started implementing logic 
+- **Day 2**: Implementing methods used in machine logic 
+- **Day 3**: Fixing detekt issues
+- **Day 4**: Changing harvest estimate logic, writing unit tests, fixing bugs and detekt issues
+- **Day 5**: System testing, finalising plants 
+- **Day 6**: Debugging system tests, reading forum, fixing bugs related to specification, had an exam in another course
 
 ### Mika
 
