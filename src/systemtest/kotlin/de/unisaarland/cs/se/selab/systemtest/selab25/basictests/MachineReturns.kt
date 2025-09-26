@@ -31,6 +31,8 @@ class MachineReturns : ExampleSystemTestExtension() {
 
         assertNextLine("[IMPORTANT] Farm Machine: Machine 2 is finished and returns to the shed at 20.")
 
+        assertNextLine(("[IMPORTANT] Farm Machine: Machine 2 unloads 1200000 g of CHERRY harvest in the shed."))
+
         assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
 
         assertNextLine("[IMPORTANT] Simulation Info: Simulation ended at tick 1.")
