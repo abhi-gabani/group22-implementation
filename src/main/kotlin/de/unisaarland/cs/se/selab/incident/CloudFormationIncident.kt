@@ -25,14 +25,11 @@ class CloudFormationIncident(
         // MagicGobbler.gobble(clouds)
 
         // first we get all the tiles which are affected
-        val affectedTiles = BFS.tilesInRadius(requireNotNull(p.location), requireNotNull(p.radius))
+        val affectedTiles = BFS.incidentTilesInRadius(e, requireNotNull(p.location), requireNotNull(p.radius))
         val affectedTilesWithoutVillage = affectedTiles.filter { it is BasicTile && it.type != BasicTileType.VILLAGE }
 
         // we store the id for logging
         val affectedTilesID = affectedTilesWithoutVillage.map { it.id }
-
-        // logging the incident
-        Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTilesID)
 
         // Creating clouds on all the affected Tiles
         for (tile in affectedTilesWithoutVillage) {
@@ -41,6 +38,8 @@ class CloudFormationIncident(
             cloud.tryMerge(e)
         }
 
+        // logging the incident
+        Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTilesID)
         // removing the incident from the Environment
         e.removeIncident(this)
     }

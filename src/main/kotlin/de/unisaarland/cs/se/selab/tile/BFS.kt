@@ -1,6 +1,9 @@
 package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.MagicGobbler
+import de.unisaarland.cs.se.selab.parser.DELTAS_OCTAGON
+import de.unisaarland.cs.se.selab.parser.DELTAS_SQUARE
+import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.simulation.Farm
 
 /**
@@ -41,6 +44,33 @@ object BFS {
         }
         path.reverse()
         return path
+    }
+
+    private fun incidentTilesInRadiusHelper(current: Set<Coordinate>): Set<Coordinate> {
+        val new: MutableSet<Coordinate> = mutableSetOf()
+        for (coordinate in current) {
+            val map = if (coordinate.x % 2 == 0 && coordinate.y % 2 == 0) {
+                DELTAS_OCTAGON
+            } else {
+                DELTAS_SQUARE
+            }
+            new.addAll(
+                map.map {
+                    Coordinate(it.first.first + coordinate.x, it.first.second + coordinate.y)
+                }
+            )
+        }
+        return new
+    }
+
+    /** Disconnected maps */
+    fun incidentTilesInRadius(e: Environment, center: Tile, radius: Int): List<Tile> {
+        var tiles: Set<Coordinate> = setOf(center.coordinate)
+        for (i in 1..radius) {
+            MagicGobbler.gobble(i)
+            tiles = incidentTilesInRadiusHelper(tiles)
+        }
+        return tiles.mapNotNull { e.getTileByCoordinate(it) }
     }
 
     /**
