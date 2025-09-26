@@ -67,10 +67,15 @@ class Machine(
             val nextTile =
                 BFS.tilesInRadius(tile, 2)
                     .intersect(availableTiles.toSet()) // only consider available tiles
-                    .sortedBy { it.id } // sort by id first
-                    // for irrigation: sort by field tiles first
-                    .sortedBy { if (actionType == ActionType.IRRIGATING) it is FieldTile else false }
-                    .elementAtOrNull(0)
+                    .sortedWith(
+                        // for irrigation: prefer field tiles over plantation tiles as highest priority
+                        compareByDescending<Tile> {
+                            if (actionType == ActionType.IRRIGATING) it is FieldTile else true
+                        }
+                            // then sort by id
+                            .thenBy { it.id }
+                    )
+                    .firstOrNull()
 
             if (nextTile != null) {
                 performAction(
