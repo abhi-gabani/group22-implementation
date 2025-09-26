@@ -22,10 +22,19 @@ class FieldTile(
      * adding 4 ticks to all the fields of tick
      */
     fun settingFallowUntilTick(tick: Tick) {
+        val simulationTick = tick.simulationTick + FALLOWTICKS
+        val currentTick = tick.currentTick + FALLOWTICKS
+        val currentYearTick: Int
+        if (tick.currentYearTick + FALLOWTICKS > YEAR) {
+            currentYearTick = tick.currentYearTick + FALLOWTICKS - YEAR
+        } else {
+            currentYearTick = tick.currentYearTick + FALLOWTICKS
+        }
+
         val tickChanged = Tick(
-            tick.simulationTick + FALLOWTICKS,
-            tick.currentTick + FALLOWTICKS,
-            (tick.currentYearTick + FALLOWTICKS) % YEAR
+            simulationTick,
+            currentTick,
+            currentYearTick
         )
         fallowUntilTick = tickChanged
     }
