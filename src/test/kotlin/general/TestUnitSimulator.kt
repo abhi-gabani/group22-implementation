@@ -18,6 +18,7 @@ import org.mockito.kotlin.whenever
 import java.io.PrintWriter
 import java.io.StringWriter
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class TestUnitSimulator {
     private lateinit var mockEnvironment: Environment
@@ -106,7 +107,10 @@ class TestUnitSimulator {
         verify(mockTile3).resetSunlight(Month.JANUARY)
         verify(mockTile4).resetSunlight(Month.JANUARY)
 
-        whenever(mockTile1.sunlight).thenReturn(98)
+        assertEquals(mockTile1.sunlight, 98)
+        assertEquals(mockTile2.sunlight, 98)
+        assertEquals(mockTile3.sunlight, 98)
+        assertEquals(mockTile4.sunlight, 98)
     }
 
     @Test
