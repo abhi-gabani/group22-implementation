@@ -41,7 +41,7 @@ class Machine(
 
         // check preconditions first: target tile should be reachable
         // and action has to be performed completely in remaining time
-        if (BFS.isReachable(location, tile) && remainingDays >= usageDuration) {
+        if (BFS.isReachable(location, tile) && remainingDays > usageDuration) {
             // execute action on current tile
             when (actionType) {
                 ActionType.SOWING -> SowingAction.execute(
