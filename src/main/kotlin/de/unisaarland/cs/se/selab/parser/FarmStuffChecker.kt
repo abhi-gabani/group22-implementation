@@ -11,29 +11,14 @@ import de.unisaarland.cs.se.selab.tile.Tile
 object FarmStuffChecker {
     /**a*/
     fun checkStuff(environment: Environment): Boolean {
-        // ensure every farm and machine has an unique id
-        val farmIdsSeen = mutableSetOf<Int>()
-        val machineIdsSeen = mutableSetOf<Int>()
-        val planIdsSeen = mutableSetOf<Int>()
+        if (!checkUnique(environment)) return false
         for (farm in environment.farms) {
-            if (farmIdsSeen.contains(farm.id) ||
-                !checkOwnsLand(farm.ownedTiles) ||
+            if (!checkOwnsLand(farm.ownedTiles) ||
                 !checkOwnsFarmstead(farm.ownedTiles)
             ) {
                 return false
             }
-            farmIdsSeen.add(farm.id)
-            for (machine in farm.ownedMachines) {
-                if (machineIdsSeen.contains(machine.id)) {
-                    return false
-                }
-                machineIdsSeen.add(machine.id)
-            }
             for (plan in farm.consideredSowingPlans) {
-                if (planIdsSeen.contains(plan.id)) {
-                    return false
-                }
-                planIdsSeen.add(plan.id)
                 if (plan.fieldTiles.none { it in farm.ownedTiles }) {
                     return false
                 }
@@ -60,5 +45,30 @@ object FarmStuffChecker {
             }
         }
         return true
+    }
+
+    private fun checkUnique(e: Environment): Boolean {
+        val farmIdsSeen = mutableSetOf<Int>()
+        val machineIdsSeen = mutableSetOf<Int>()
+        val planIdsSeen = mutableSetOf<Int>()
+        for (farm in e.farms) {
+            if (farmIdsSeen.contains(farm.id)) {
+                return false
+            }
+            farmIdsSeen.add(farm.id)
+            for (machine in farm.ownedMachines) {
+                if (machineIdsSeen.contains(machine.id)) {
+                    return false
+                }
+                machineIdsSeen.add(machine.id)
+            }
+            for (plan in farm.consideredSowingPlans) {
+                if (planIdsSeen.contains(plan.id)) {
+                    return false
+                }
+                planIdsSeen.add(plan.id)
+            }
+        }
+        return true;
     }
 }
