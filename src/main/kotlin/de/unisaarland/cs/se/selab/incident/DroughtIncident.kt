@@ -32,10 +32,11 @@ class DroughtIncident(
      */
     override fun tick(e: Environment) {
         val affectedTileIds = mutableListOf<Int>()
-        BFS.tilesInRadius(requireNotNull(location), requireNotNull(radius)).forEach {
+        BFS.incidentTilesInRadius(e, requireNotNull(location), requireNotNull(radius)).forEach {
             if (it is PlantationTile) {
-                if (it.plant != null) {
+                if (requireNotNull(it.moisture) > 0) {
                     requireNotNull(it.plant).lastDrought = e.tick
+                    it.markDead()
                 }
                 affectedTileIds.add(it.id)
             } else if (it is FieldTile) {
@@ -43,7 +44,7 @@ class DroughtIncident(
                     requireNotNull(it.plant).lastDrought = e.tick
                 }
                 val t = e.tick
-                val yearTick = (t.currentYearTick + DELAY) % LAST_TICK
+                val yearTick = ((t.currentYearTick + DELAY) % LAST_TICK) + 1
                 it.fallowUntilTick = Tick(t.simulationTick + DELAY, t.currentTick + DELAY, yearTick)
                 affectedTileIds.add(it.id)
             }
