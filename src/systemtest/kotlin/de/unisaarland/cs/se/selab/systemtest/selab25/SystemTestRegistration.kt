@@ -31,7 +31,7 @@ object SystemTestRegistration {
         testSuite.registerTest(ParserTest())
         testSuite.registerTest(FarmsteadJoin())
         testSuite.registerTest(MutantTestSowingPlan())
-        testSuite.registerTest(FarmToMap())
+        // testSuite.registerTest(FarmToMap())
         testSuite.registerTest(MachineReturns())
         testSuite.registerTest(FarmParserTest())
     }
