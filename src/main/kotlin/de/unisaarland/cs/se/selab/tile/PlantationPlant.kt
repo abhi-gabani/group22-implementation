@@ -96,7 +96,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         var mowingDelayed = false
         var harvestDelayed = false
 
-        if(harvestPerTile != 0.toLong()) {
+        if (harvestPerTile != 0.toLong()) {
             // delayed actions damages
             cuttingDelayed = applyCuttingDelayDamage(tick)
             mowingDelayed = applyMowingDelayDamage(tick)
