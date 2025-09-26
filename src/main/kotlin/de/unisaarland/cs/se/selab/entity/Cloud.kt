@@ -38,14 +38,15 @@ class Cloud(
 
     /** handles cloud traversal, triggers rain, sunlight reduction, merging, dissipation */
     fun move(environment: Environment) {
+
+        // first try to rain and eventually dissipate if possible
+        rain(environment)
+
         // get next tile or return if cloud cannot move anymore
         val airFlow = location.airflow
         val nextTile = airFlow?.let { location.getNeighbour(it) }
 
         if (nextTile == null) return
-
-        // rain and eventually dissipate if possible
-        rain(environment)
 
         if (!isDissipated) {
             // move cloud to next tile and log
