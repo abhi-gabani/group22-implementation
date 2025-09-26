@@ -1,6 +1,6 @@
 # Test Results
 
-**Commit:** 91160f35190a41a8816e8fc5f42154c75976690b
+**Commit:** 26369bf82a8432638a4b01b579d3d539daae5ea2
 
 ## Mandatory Tests
 
@@ -65,7 +65,7 @@
 
 ## Group Tests
 
-### Group Tests (Runs Against Reference) (8/13)
+### Group Tests (Runs Against Reference) (9/13)
 
 <table style="width: 33%; text-align: center;">
     <thead>
@@ -76,7 +76,7 @@
         </tr>
     </thead>
     <tbody>
-        <tr><td>ExampleTest</td><td>✅ (Success)</td><td>Tests statistics after 0 ticks.</td></tr><tr><td>Scenario 3 IMPORTANT test</td><td>❌ (Failure)</td><td>Tests ordering of IMPORTANT log levels for scenario 3 of the script</td></tr><tr><td>Scenario 4 test</td><td>✅ (Success)</td><td></td></tr><tr><td>MachineStuck test</td><td>❌ (Failure)</td><td>Tests if machine traverses through a village tile, and after harvesting is able to return or not</td></tr><tr><td>Parser test</td><td>✅ (Success)</td><td>Tests parser, if it validates correctly</td></tr><tr><td>Adjoin test: Farmstead</td><td>✅ (Success)</td><td>Tests if a farmtead of farm can adjoin field or plantation tiles of other farm</td></tr><tr><td>MutantTestSowingPlan</td><td>✅ (Success)</td><td>Tests for sowing plans containing a plant that the farm cannot plant</td></tr><tr><td>Farm To Map</td><td>✅ (Success)</td><td>Tests nothing</td></tr><tr><td>MachineReturns test</td><td>❌ (Failure)</td><td>Tests if machine traverses through a village tile, and after harvesting is able to return to other shed</td></tr><tr><td>Farm Parser</td><td>✅ (Success)</td><td>Tests if a farmtead of farm can adjoin field or plantation tiles of other farm</td></tr><tr><td>MachineStuck1 test</td><td>❌ (Failure)</td><td>checks for farm parsing issues</td></tr><tr><td>MachineStuck2 test</td><td>✅ (Success)</td><td>checks for maps oarsing issues, shouldn&#x27;t be there, as we are passing map tetst</td></tr><tr><td>MachineStuck3 test</td><td>❌ (Failure)</td><td>scenario is valid or not</td></tr>
+        <tr><td>ExampleTest</td><td>✅ (Success)</td><td>Tests statistics after 0 ticks.</td></tr><tr><td>Scenario 3 IMPORTANT test</td><td>✅ (Success)</td><td>Tests ordering of IMPORTANT log levels for scenario 3 of the script, [should pass now]</td></tr><tr><td>Scenario 4 test</td><td>✅ (Success)</td><td></td></tr><tr><td>MachineStuck test</td><td>❌ (Failure)</td><td>Tests if machine traverses through a village tile, and after harvesting is able to return or not</td></tr><tr><td>Parser test</td><td>✅ (Success)</td><td>Tests parser, if it validates correctly</td></tr><tr><td>Adjoin test: Farmstead</td><td>✅ (Success)</td><td>Tests if a farmtead of farm can adjoin field or plantation tiles of other farm</td></tr><tr><td>MutantTestSowingPlan</td><td>✅ (Success)</td><td>Tests for sowing plans containing a plant that the farm cannot plant</td></tr><tr><td>Farm To Map</td><td>✅ (Success)</td><td>Tests nothing</td></tr><tr><td>MachineReturns test</td><td>❌ (Failure)</td><td>Tests if machine traverses through a village tile, and after harvesting is able to return to other shed</td></tr><tr><td>Farm Parser</td><td>✅ (Success)</td><td>Tests if a farmtead of farm can adjoin field or plantation tiles of other farm</td></tr><tr><td>MachineStuck1 test</td><td>❌ (Failure)</td><td>checks for farm parsing issues</td></tr><tr><td>MachineStuck2 test</td><td>✅ (Success)</td><td>checks for maps oarsing issues, shouldn&#x27;t be there, as we are passing map tetst</td></tr><tr><td>MachineStuck3 test</td><td>❌ (Failure)</td><td>scenario is valid or not</td></tr>
     </tbody>
 </table>
 
