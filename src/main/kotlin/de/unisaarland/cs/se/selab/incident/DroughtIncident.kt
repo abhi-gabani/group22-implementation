@@ -2,11 +2,9 @@ package de.unisaarland.cs.se.selab.incident
 
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
-import de.unisaarland.cs.se.selab.simulation.LAST_TICK
 import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantationTile
-import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
 const val DELAY = 4
