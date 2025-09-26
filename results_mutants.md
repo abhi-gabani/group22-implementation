@@ -1,5 +1,5 @@
 # Test Result
-Commit: 66aa7db3b5827fcaf6e70c7062f3f2866456f22b
+Commit: 0e6f20c0cb71334deb9df71c4f3730aaabefd723
 
 The mutant detection was not run, as not all of your registered tests pass against the reference.
 
