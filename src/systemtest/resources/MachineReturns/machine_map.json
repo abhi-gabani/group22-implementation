@@ -12,8 +12,7 @@
     {
       "id": 18,
       "coordinates": { "x": 2, "y": 4 },
-      "category": "VILLAGE",
-      "airflow": false
+      "category": "VILLAGE"
     },
     {
       "id": 19,
