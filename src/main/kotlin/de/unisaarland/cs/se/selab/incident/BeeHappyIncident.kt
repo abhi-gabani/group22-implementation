@@ -12,7 +12,7 @@ import de.unisaarland.cs.se.selab.tile.Tile
 
 /**a*/
 class BeeHappyIncident(
-    p: BasicIncidentProperties,
+    val p: BasicIncidentProperties,
     val effect: Float,
     val location: Tile? = p.location,
     val radius: Int? = p.radius
@@ -22,22 +22,7 @@ class BeeHappyIncident(
         const val NAME = "BEE_HAPPY"
     }
 
-    /**a*/
-    override fun tick(e: Environment) {
-        /*
-        Bee5
-        happy is an incident that impacts a tile and a specified radius around the tile (for which6
-        it has a location and radius property). It lasts for a single tick in which the bees from7
-        all MEADOW tiles within the affected tiles swarm the FIELD and PLANTATION tiles within 28
-        tile distance from those MEADOW tiles and excessively pollinate the plants. In case the plants9
-        on such a tile require pollination by insects and the plants are blooming, this leads to an10
-        increase in harvest specified in percent by the effect property. There must be at least one11
-        MEADOW tile in the affected tiles. The effects occur only once per incident and per FIELD12
-        and PLANTATION tile, no matter how many affected MEADOW tiles are within 2 tile distance.13
-        There can be multiple incidents of this type, both within a tick and within the blooming14
-        phase of a plant
-         */
-
+    private fun execute(e: Environment): List<Int> {
         // when printing the effected tiles only the tiles containing the following plants are affected
         val pollinatablePlants = listOf(PlantType.POTATO, PlantType.ALMOND, PlantType.APPLE, PlantType.CHERRY)
         // Get all meadows within location and radius
@@ -65,9 +50,15 @@ class BeeHappyIncident(
                 }
             }
         }
+        return affectedTiles.map { it.id }
+    }
 
-        // Check out
-        Logger.getInstance().logIncidentTriggered(id, BeeHappyIncident.NAME, affectedTiles.map { it.id })
-        e.removeIncident(this)
+    /**a*/
+    override fun tick(e: Environment) {
+        if (e.tick.simulationTick == p.tick) {
+            val affectedTiles = execute(e)
+            Logger.getInstance().logIncidentTriggered(id, BeeHappyIncident.NAME, affectedTiles)
+            e.removeIncident(this)
+        }
     }
 }

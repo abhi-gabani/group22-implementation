@@ -26,8 +26,10 @@ class CloudFormationIncident(
 
         // first we get all the tiles which are affected
         val affectedTiles = BFS.incidentTilesInRadius(e, requireNotNull(p.location), requireNotNull(p.radius))
-        val affectedTilesWithoutVillage =
-            affectedTiles.filter { if (it is BasicTile) it.type != BasicTileType.VILLAGE else true }
+        val affectedTilesWithoutVillage = affectedTiles.filter {
+            if (it is BasicTile) it.type != BasicTileType.VILLAGE else true
+        }
+
         // we store the id for logging
         val affectedTilesID = affectedTilesWithoutVillage.map { it.id }
 

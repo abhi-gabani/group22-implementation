@@ -15,7 +15,7 @@ const val DELAY = 4
  * drough incident
  */
 class DroughtIncident(
-    p: BasicIncidentProperties,
+    val p: BasicIncidentProperties,
     val location: Tile? = p.location,
     val radius: Int? = p.radius
 ) : Incident(p.id, p.tick, p.duration) {
@@ -27,10 +27,7 @@ class DroughtIncident(
         const val NAME = "DROUGHT"
     }
 
-    /**
-     * tick
-     */
-    override fun tick(e: Environment) {
+    private fun execute(e: Environment): List<Int> {
         val affectedTileIds = mutableListOf<Int>()
         BFS.incidentTilesInRadius(e, requireNotNull(location), requireNotNull(radius)).forEach {
             if (it is PlantationTile) {
@@ -49,7 +46,17 @@ class DroughtIncident(
                 affectedTileIds.add(it.id)
             }
         }
-        Logger.getInstance().logIncidentTriggered(id, NAME, affectedTileIds)
-        e.removeIncident(this)
+        return affectedTileIds
+    }
+
+    /**
+     * tick
+     */
+    override fun tick(e: Environment) {
+        if (e.tick.simulationTick == p.tick) {
+            val affectedTileIds = execute(e)
+            Logger.getInstance().logIncidentTriggered(id, NAME, affectedTileIds)
+            e.removeIncident(this)
+        }
     }
 }
