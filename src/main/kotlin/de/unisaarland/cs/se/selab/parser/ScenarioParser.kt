@@ -53,6 +53,9 @@ class ScenarioParser(
             val incident = parseIncident(jsonValue, e)
             incidents.add(incident)
         }
+        // ensure that no incident has duplicate id
+        val ids = incidents.map { it.id }.toSet()
+        require(ids.size == incidents.size)
         return incidents
     }
 
@@ -142,7 +145,9 @@ class ScenarioParser(
         // repeat.
 
         // need to also check for cloudcreation after tile transmogrified, etc other conditions
-        val cityExpansions = e.incidents.filterIsInstance<CityExpansionIncident>().sortedBy { it.tick }
+        val cityExpansions = e.incidents
+            .filterIsInstance<CityExpansionIncident>()
+            .sortedWith(compareBy({ it.tick }, { it.id }))
         val newVillageTiles = mutableSetOf<Int>()
         for (ce in cityExpansions) {
             val tile = requireNotNull(ce.p.location)

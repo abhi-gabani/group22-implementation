@@ -14,7 +14,7 @@ object ScenarioStuffChecker {
             .groupBy { it.tick }
         // For each tick, check if there are multiple cloud formation incidents on the same tile.
         for ((tick, incidents) in cloudFormationIncidentsByTick) {
-            val tiles = incidents.map {
+            val tiles = incidents.sortedBy { it.id }.map {
                 val incident = it as CloudFormationIncident
                 BFS.tilesInRadius(requireNotNull(incident.p.location), requireNotNull(incident.p.radius))
             }
