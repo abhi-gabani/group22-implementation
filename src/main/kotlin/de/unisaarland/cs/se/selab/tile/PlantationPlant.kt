@@ -92,16 +92,10 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         val tileMoisture = parentTile.moisture
         val irrigatingDelayed = this.applyMoistureDamage(requireNotNull(tileMoisture))
 
-        var cuttingDelayed = false
-        var mowingDelayed = false
-        var harvestDelayed = false
-
-        if (harvestPerTile != 0.toLong()) {
-            // delayed actions damages
-            cuttingDelayed = applyCuttingDelayDamage(tick)
-            mowingDelayed = applyMowingDelayDamage(tick)
-            harvestDelayed = applyHarvestDelayDamage(tick)
-        }
+        // delayed actions damages
+        val cuttingDelayed = applyCuttingDelayDamage(tick)
+        val mowingDelayed = applyMowingDelayDamage(tick)
+        val harvestDelayed = this.applyHarvestDelayDamage(tick)
 
         // incidents
         this.applyAnimalAttackDamage(tick)
