@@ -38,7 +38,6 @@ class Cloud(
 
     /** handles cloud traversal, triggers rain, sunlight reduction, merging, dissipation */
     fun move(environment: Environment) {
-
         // first try to rain and eventually dissipate if possible
         rain(environment)
 
