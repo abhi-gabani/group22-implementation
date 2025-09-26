@@ -42,6 +42,10 @@ For each student, this section should provide a detailed day-by-day timeline of 
 
 ### Abhi
 
+- ...
+
+### Abhijeet
+
 - **Day -1**: helped the group to write the skeleton of the project for some classes.
 - **Day 1**: Started implementing the Cloud logic
 - **Day 2**: Implementation of Cloud logic and Machine logic
@@ -49,10 +53,6 @@ For each student, this section should provide a detailed day-by-day timeline of 
 - **Day 4**: UnitTesting of the Cloud movement and trying to fix some minor bugs in the project, implemented the incidents
 - **Day 5**: Cross-checking of the incidents, fixing minor issues and unit testing of the farm parser
 - **Day 6**: Testing of validation components for FarmParser and ScenarioParser.
-
-### Abhijeet
-
-- ...
 
 ### Aryan
 
