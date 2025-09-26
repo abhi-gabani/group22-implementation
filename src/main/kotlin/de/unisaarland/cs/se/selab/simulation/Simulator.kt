@@ -114,11 +114,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      * tick on incidents with the order of their ids
      */
     private fun applyIncidents() {
-        val simulationTick = environment.tick.simulationTick
-        // get all the incidents with tick <= currentSimulationTick
-        val availableIncidents = environment.incidents.filter { it.tick <= simulationTick }
-        // sort the incidents by id
-        val sortedAvailableIncidents = availableIncidents.sortedBy { it.id }
+        val sortedAvailableIncidents = environment.incidents.sortedBy { it.id }
         // tick on each incident
         for (inc in sortedAvailableIncidents) {
             inc.tick(environment)
