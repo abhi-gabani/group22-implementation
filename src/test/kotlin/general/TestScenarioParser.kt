@@ -83,4 +83,30 @@ class TestScenarioParser {
 
         // assertFalse(result)
     }
+
+    @Test
+    fun `scenario validation test`() {
+        val sw = StringWriter()
+        val pw = PrintWriter(sw, true)
+        Logger.getInstance().output = pw
+
+        val environment = Environment()
+
+        val scenarioPath =
+            "src/systemtest/resources/Small_Scenario_Parser_testing/multiple_clouds_on_same_tile/scenario.json"
+
+        val mapParser =
+            MapParser("src/systemtest/resources/Small_Scenario_Parser_testing/multiple_clouds_on_same_tile/map.json")
+        mapParser.parse(environment)
+
+        val farmParser =
+            FarmParser("src/systemtest/resources/Small_Scenario_Parser_testing/multiple_clouds_on_same_tile/farms.json")
+        farmParser.parse(environment, mapParser)
+
+        val scenarioParser = ScenarioParser(scenarioPath)
+        scenarioParser.parse(environment)
+
+        val logs = sw.toString()
+        assert(logs.contains("[IMPORTANT] Initialization Info: $scenarioPath is invalid."))
+    }
 }

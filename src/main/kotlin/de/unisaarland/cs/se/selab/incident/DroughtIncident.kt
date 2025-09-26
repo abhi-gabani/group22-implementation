@@ -41,8 +41,8 @@ class DroughtIncident(
                     requireNotNull(it.plant).lastDrought = e.tick
                 }
                 val t = e.tick
-                val yearTick = ((t.currentYearTick + DELAY) % LAST_TICK) + 1
-                it.fallowUntilTick = Tick(t.simulationTick + DELAY, t.currentTick + DELAY, yearTick)
+                it.settingFallowUntilTick(t)
+
                 affectedTileIds.add(it.id)
             }
         }
