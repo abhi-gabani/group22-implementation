@@ -50,7 +50,12 @@ For each student, this section should provide a detailed day-by-day timeline of 
 
 ### Aryan
 
-- ...
+- **Day 1**: implementing the basic methods in the classes
+- **Day 2**: implementing tile, plantationPlant and some farm
+- **Day 3**: implementing the farm
+- **Day 4**: fixing the detekt issues and trying to get the implementation running
+- **Day 5**: debugging mostly and writing system tests
+- **Day 6**: I had and exam and also changed some part of the logic of the choose machine and perform action machine and also debugging cloud
 
 ### Denys
 

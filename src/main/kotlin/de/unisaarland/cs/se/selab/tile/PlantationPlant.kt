@@ -91,7 +91,6 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         // apply moisture damage
         val tileMoisture = parentTile.moisture
         val irrigatingDelayed = this.applyMoistureDamage(requireNotNull(tileMoisture))
-        // since tile is a plantation !! is ok
 
         // delayed actions damages
         val cuttingDelayed = applyCuttingDelayDamage(tick)
