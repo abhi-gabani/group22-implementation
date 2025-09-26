@@ -189,7 +189,11 @@ class FarmParser(
             farm.registerOwnedTile(tile)
         }
         fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
-            farm.registerOwnedTile(requireNotNull(it))
+            val tile = requireNotNull(it)
+            require(!seenTiles.contains(tile.id))
+            seenTiles.add(tile.id)
+            require(tile is FieldTile)
+            farm.registerOwnedTile(tile)
         }
         plantations.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
             val tile = requireNotNull(it)
