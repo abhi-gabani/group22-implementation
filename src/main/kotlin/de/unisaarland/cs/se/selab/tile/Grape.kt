@@ -40,9 +40,13 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
                 this.harvestPerTile = (this.harvestPerTile * C095).toLong()
                 estimateChanged = true
             }
-            if (currentTick == harvestWeeks.max() + 3) {
+            if (currentTick == harvestWeeks.max() + C3) {
                 this.harvestPerTile = 0
                 estimateChanged = true
+            }
+            if (currentTick > harvestWeeks.max() + C3 && currentTick < RESETTICK) {
+                lastTickHarvestEstimate[-1] = 0
+                harvestPerTile = 0
             }
         }
         return estimateChanged
