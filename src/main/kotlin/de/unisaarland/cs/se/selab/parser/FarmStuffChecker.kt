@@ -69,6 +69,6 @@ object FarmStuffChecker {
                 planIdsSeen.add(plan.id)
             }
         }
-        return true;
+        return true
     }
 }
