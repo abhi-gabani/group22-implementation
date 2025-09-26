@@ -23,6 +23,20 @@
           ],
           "duration": 4,
           "location": 12
+        },
+        {
+          "id": 5,
+          "name": "Irrigator",
+          "actions": [
+            "IRRIGATING"
+          ],
+          "plants": [
+            "PUMPKIN",
+            "WHEAT",
+            "CHERRY"
+          ],
+          "duration": 4,
+          "location": 12
         }
       ],
       "sowingPlans": [
