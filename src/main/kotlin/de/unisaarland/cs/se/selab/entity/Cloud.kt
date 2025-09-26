@@ -20,7 +20,7 @@ class Cloud(
     id: Int?,
     var traversedTiles: Int
 ) {
-    private var isDissipated = false
+    var isDissipated = false
 
     /**Every cloud is given a static max id field, While creating a new cloud we pass null as id and the maxid plus
      * one is assigned as ID  */
