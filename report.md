@@ -10,7 +10,7 @@ The "implemented components" column should only include major contributions to t
 | Kamila   | BeeHappyIncident, CityExpansionIncident, DroughtIncident, Main                                      | Broken machine, BFS (unit). | Fixing detekt issues, implementation report,    |
 |          | Logger, FarmParser, MapParser, ScenarioParser, FarmValidator,                                       | Debugging system tests.     | set up off-site project structure before impl.  |
 |          | MapValidator, ScenarioValidator, data classes, BFS, MagicGobbler                                    |                             | Git repo management (clean up branches, resolve |
-|          |                                                                                                     |                             | merge conflicts, etc).                          |
+|          |                                                                                                     |                             | merge conflicts, etc), debugging clouds.        |
 | Abhi     |                                                                                                     |                             |                                                 |
 | Abhijeet |                                                                                                     |                             |                                                 |
 | Aryan    | Farm, FarmHandler, environment, Tile, parts of machine logic, PlantationPlant + help with the plant | system tests                | helping with debugging cloud, machine, plants   |
