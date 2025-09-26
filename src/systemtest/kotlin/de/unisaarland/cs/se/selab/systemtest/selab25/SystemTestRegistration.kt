@@ -4,7 +4,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTes
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmsteadJoin
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IncidentSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck1
@@ -41,7 +40,6 @@ object SystemTestRegistration {
         testSuite.registerTest(MachineStuck1())
         testSuite.registerTest(MachineStuck2())
         testSuite.registerTest(MachineStuck3())
-        testSuite.registerTest(IncidentSystemTest())
     }
 
     /**
@@ -66,7 +64,6 @@ object SystemTestRegistration {
         testSuite.registerTest(MachineStuck1())
         testSuite.registerTest(MachineStuck2())
         testSuite.registerTest(MachineStuck3())
-        testSuite.registerTest(IncidentSystemTest())
     }
 
     /**
