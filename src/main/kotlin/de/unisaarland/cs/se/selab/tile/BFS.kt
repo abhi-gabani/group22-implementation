@@ -1,6 +1,5 @@
 package de.unisaarland.cs.se.selab.tile
 
-import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.parser.DELTAS_OCTAGON
 import de.unisaarland.cs.se.selab.parser.DELTAS_SQUARE
 import de.unisaarland.cs.se.selab.simulation.Environment
@@ -68,8 +67,7 @@ object BFS {
     /** Disconnected maps */
     fun incidentTilesInRadius(e: Environment, center: Tile, radius: Int): List<Tile> {
         var tiles: Set<Coordinate> = setOf(center.coordinate)
-        for (i in 1..radius) {
-            MagicGobbler.gobble(i)
+        repeat(radius) {
             tiles = incidentTilesInRadiusHelper(tiles)
         }
         return tiles.mapNotNull { e.getTileByCoordinate(it) }
@@ -83,8 +81,7 @@ object BFS {
         val result = mutableSetOf<Tile>()
         result.add(center)
         val currentLayer = neighbours.toMutableList()
-        for (r in 1..radius) {
-            MagicGobbler.gobble(r)
+        repeat(radius) { aaa ->
             val nextLayer = mutableListOf<Tile>()
             for (tile in currentLayer) {
                 if (tile !in result) {
