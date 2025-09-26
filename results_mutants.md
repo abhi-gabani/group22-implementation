@@ -1,5 +1,5 @@
 # Test Result
-Commit: 5e2a57fba8ff0e73a2e42086af2354647d08e0d1
+Commit: 98795da53e9a1f23257ba5d81806905e35096c6b
 
 The mutant detection was not run, as not all of your registered tests pass against the reference.
 
@@ -16,7 +16,7 @@ See a detailed result of your tests below.
 | Adjoin test: Farmstead |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
 | MutantTestSowingPlan |✅ (Success) | Tests for sowing plans containing a plant that the farm cannot plant |
 | Farm To Map |✅ (Success) | Tests nothing |
-| MachineReturns test |❌ (Failure) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
+| MachineReturns test |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
 | Farm Parser |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
 
 ## Tests registered for simulation mutants
@@ -30,5 +30,5 @@ See a detailed result of your tests below.
 | Adjoin test: Farmstead |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
 | MutantTestSowingPlan |✅ (Success) | Tests for sowing plans containing a plant that the farm cannot plant |
 | Farm To Map |✅ (Success) | Tests nothing |
-| MachineReturns test |❌ (Failure) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
+| MachineReturns test |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
 | Farm Parser |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
