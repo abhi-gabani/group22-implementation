@@ -50,7 +50,7 @@ class BeeHappyIncident(
                 }
             }
         }
-        return affectedTiles.map { it.id }
+        return affectedTiles.map { it.id }.sorted()
     }
 
     /**a*/
