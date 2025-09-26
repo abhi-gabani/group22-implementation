@@ -86,6 +86,5 @@ object SystemTestRegistration {
         testSuite.registerTest(MachineStuck1())
         testSuite.registerTest(MachineStuck2())
         testSuite.registerTest(MachineStuck3())
-
     }
 }
