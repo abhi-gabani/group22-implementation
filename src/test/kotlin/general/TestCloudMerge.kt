@@ -79,6 +79,7 @@ class TestCloudMerge {
             Direction.DEG_135
         )
         env.addTile(tile1)
+        env.addTile(tile2)
 
         val cloud = Cloud(tile1, 2, 400, 0, 5)
         val cloud2 = Cloud(tile2, 4, 2000, 7, 3)
@@ -86,6 +87,7 @@ class TestCloudMerge {
         env.addCloud(cloud2)
 
         cloud.tryMerge(env)
+        assertEquals(tile1, cloud.location, "cloud on different adjacent tile dont merge")
     }
 
     @Test
