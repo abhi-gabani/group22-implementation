@@ -5,17 +5,17 @@
 The following table summarizes the actual contributions of each group member, including deviations from the planned responsibilities.
 The "implemented components" column should only include major contributions to the respective components (i.e., no bugfixes or small additions to existing components).
 
-| Member   | Implemented Components                                                                              | Testing Contributions       | Additional Work                                 |
-|----------|-----------------------------------------------------------------------------------------------------|-----------------------------|-------------------------------------------------|
-| Kamila   | BeeHappyIncident, CityExpansionIncident, DroughtIncident, Main                                      | Broken machine, BFS (unit). | Fixing detekt issues, implementation report,    |
-|          | Logger, FarmParser, MapParser, ScenarioParser, FarmValidator,                                       | Debugging system tests.     | set up off-site project structure before impl.  |
-|          | MapValidator, ScenarioValidator, data classes, BFS, MagicGobbler                                    |                             | Git repo management (clean up branches, resolve |
-|          |                                                                                                     |                             | merge conflicts, etc), debugging clouds.        |
-| Abhi     |                                                                                                     |                             |                                                 |
-| Abhijeet |                                                                                                     |                             |                                                 |
-| Aryan    | Farm, FarmHandler, environment, Tile, parts of machine logic, PlantationPlant + help with the plant | system tests                | helping with debugging cloud, machine, plants   |
-| Denys    |                                                                                                     |                             |                                                 |
-| Mika     |                                                                                                     |                             |                                                 |
+| Member   | Implemented Components                                                                               | Testing Contributions       | Additional Work                                 |
+|----------|------------------------------------------------------------------------------------------------------|-----------------------------|-------------------------------------------------|
+| Kamila   | BeeHappyIncident, CityExpansionIncident, DroughtIncident, Main                                       | Broken machine, BFS (unit). | Fixing detekt issues, implementation report,    |
+|          | Logger, FarmParser, MapParser, ScenarioParser, FarmValidator,                                        | Debugging system tests.     | set up off-site project structure before impl.  |
+|          | MapValidator, ScenarioValidator, data classes, BFS, MagicGobbler                                     |                             | Git repo management (clean up branches, resolve |
+|          |                                                                                                      |                             | merge conflicts, etc), debugging clouds.        |
+| Abhi     |                                                                                                      |                             |                                                 |
+| Abhijeet | Clouds, Machine, AnimalAttackIncident, CloudCreation Incident, BrokenMachine, CityExpansion Incident | CloudTesting, ParserTesting | trying to find small bug in other components    |
+| Aryan    | Farm, FarmHandler, environment, Tile, parts of machine logic, PlantationPlant + help with the plant  | system tests                | helping with debugging cloud, machine, plants   |
+| Denys    |                                                                                                      |                             |                                                 |
+| Mika     |                                                                                                      |                             |                                                 |
 
 ---
 
@@ -42,7 +42,13 @@ For each student, this section should provide a detailed day-by-day timeline of 
 
 ### Abhi
 
-- ...
+- **Day -1**: helped the group to write the skeleton of the project for some classes.
+- **Day 1**: Started implementing the Cloud logic
+- **Day 2**: Implementation of Cloud logic and Machine logic
+- **Day 3**: Fixing detekt issue of the Project to build, fixing minor issue in Cloud and Machine
+- **Day 4**: UnitTesting of the Cloud movement and trying to fix some minor bugs in the project, implemented the incidents
+- **Day 5**: Cross-checking of the incidents, fixing minor issues and unit testing of the farm parser
+- **Day 6**: Testing of validation components for FarmParser and ScenarioParser.
 
 ### Abhijeet
 
