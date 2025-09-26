@@ -33,7 +33,7 @@ const val FALLOWTICKS = 4
 const val C100_0 = 100.0
 
 const val TWENTYFIVE = 25
-
+const val RESETTICK = 21
 /**
  * Abstract base class for all the plants in the simulation.
  *

@@ -51,6 +51,10 @@ class Apple : PlantationPlant(PlantType.APPLE) {
                 this.harvestPerTile = 0
                 estimateChanged = true
             }
+            if(currentTick > harvestWeeks.max() + 1 && currentTick < RESETTICK) {
+                lastTickHarvestEstimate[-1] = 0
+                harvestPerTile = 0
+            }
         }
         return estimateChanged
     }
