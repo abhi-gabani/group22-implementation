@@ -53,6 +53,9 @@ class ScenarioParser(
             val incident = parseIncident(jsonValue, e)
             incidents.add(incident)
         }
+        // ensure that no incident has duplicate id
+        val ids = incidents.map { it.id }.toSet()
+        require(ids.size == incidents.size)
         return incidents
     }
 

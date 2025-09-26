@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  */
 class FarmToMap : ExampleSystemTestExtension() {
     override val name = "Farm To Map"
-    override val description = "Tests ordering of IMPORTANT log levels for scenario 3 of the script"
+    override val description = "Tests nothing"
     // In map.json first tile has farm id =3, farm with id = 3 doesn't exist
 
     // Paths are relative from the `src/systemtest/resources` directory.
@@ -20,6 +20,6 @@ class FarmToMap : ExampleSystemTestExtension() {
     override val startYearTick = 8
 
     override suspend fun run() {
-        assertNextLine("[IMPORTANT] Initialization Info: farms.json is invalid.")
+        assertNextLine("[IMPORTANT] Initialization Info: map.json is invalid.")
     }
 }
