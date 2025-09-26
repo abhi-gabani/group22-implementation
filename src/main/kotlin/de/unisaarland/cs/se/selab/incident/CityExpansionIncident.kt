@@ -23,35 +23,37 @@ class CityExpansionIncident(
      * simulate the incident for 1 tick
      */
     override fun tick(e: Environment) {
-        // get the current tile at the location
-        val tile = requireNotNull(e.getTileById(requireNotNull(p.location).id))
+        if (e.tick.simulationTick == p.tick) {
+            // get the current tile at the location
+            val tile = requireNotNull(e.getTileById(requireNotNull(p.location).id))
 
-        // create new Village Tile with the same properties
-        val tileProperties = BasicTileProperties(tile.id, tile.coordinate, tile.basicProperties.shape)
-        val basicTile = BasicTile(tileProperties, BasicTileType.VILLAGE, false, tile.airflow)
+            // create new Village Tile with the same properties
+            val tileProperties = BasicTileProperties(tile.id, tile.coordinate, tile.basicProperties.shape)
+            val basicTile = BasicTile(tileProperties, BasicTileType.VILLAGE, false, tile.airflow)
 
-        // getting the neighbours of the existing Tile
-        val neighbours = tile.getNeighboursHashMap()
+            // getting the neighbours of the existing Tile
+            val neighbours = tile.getNeighboursHashMap()
 
-        // setting the neighbours for the new Tile
-        basicTile.setNeighbours(neighbours)
+            // setting the neighbours for the new Tile
+            basicTile.setNeighbours(neighbours)
 
-        // add the Tile to the Environment
-        e.addTile(basicTile)
+            // add the Tile to the Environment
+            e.addTile(basicTile)
 
-        // Dissipate cloud if present on the now village tile.
-        e.clouds.forEach {
-            if (it.location == tile) {
-                Logger.getInstance().logCloudStuckDissipated(it.id, tile.id)
-                it.dissipate(e)
+            // Dissipate cloud if present on the now village tile.
+            e.clouds.forEach {
+                if (it.location == tile) {
+                    Logger.getInstance().logCloudStuckDissipated(it.id, tile.id)
+                    it.dissipate(e)
+                }
             }
+
+            // Logging the incident
+            val affectedTiles = mutableListOf(p.location.id)
+            Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTiles)
+
+            // removing the incident from the Environment
+            e.removeIncident(this)
         }
-
-        // Logging the incident
-        val affectedTiles = mutableListOf(p.location.id)
-        Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTiles)
-
-        // removing the incident from the Environment
-        e.removeIncident(this)
     }
 }
