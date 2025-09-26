@@ -45,10 +45,15 @@ class Farm(
         for (tile in tileClone) {
             if (!tiles.contains(tile)) continue
             val machine = chooseMachine(action, availableMachines, plantType ?: tile.plant?.plantType, tile, tick)
+            val pt = if (action == ActionType.SOWING) {
+                plantType
+            } else {
+                tile.plant?.plantType
+            }
             machine?.performAction(
                 Pair(action, planId),
                 // plantType is needed instead
-                tile.plant?.plantType,
+                pt,
                 Pair(tile, tiles),
                 this,
                 Pair(tick, WEEKDAYS)
