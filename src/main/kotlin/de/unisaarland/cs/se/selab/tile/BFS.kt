@@ -59,6 +59,8 @@ object BFS {
                     Coordinate(it.first.first + coordinate.x, it.first.second + coordinate.y)
                 }
             )
+
+            new.add(coordinate)
         }
         return new
     }

@@ -51,6 +51,10 @@ class Apple : PlantationPlant(PlantType.APPLE) {
                 this.harvestPerTile = 0
                 estimateChanged = true
             }
+            if (currentTick > harvestWeeks.max() + 1 && currentTick < RESETTICK) {
+                lastTickHarvestEstimate[-1] = 0
+                harvestPerTile = 0
+            }
         }
         return estimateChanged
     }
@@ -66,22 +70,26 @@ class Apple : PlantationPlant(PlantType.APPLE) {
                     actionRequired = true
                 }
             }
+
             ActionType.MOWING -> {
                 if (mowingWeeks.contains(currentTick)) {
                     actionRequired = true
                 }
             }
+
             ActionType.HARVESTING -> {
                 if (currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 1) {
                     actionRequired = true
                 }
             }
+
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
                 if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired) {
                     actionRequired = true
                 }
             }
+
             else -> {}
         }
         return actionRequired
