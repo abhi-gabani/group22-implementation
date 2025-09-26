@@ -120,7 +120,12 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
 
         val lastHarvestEstimateChanged = lastTickHarvestEstimate
             .getOrDefault(tick.simulationTick - 1, initialHarvest) == lastTickHarvestEstimate[tick.simulationTick]
-        if (!lastHarvestEstimateChanged) {
+        if (!lastHarvestEstimateChanged &&
+            (
+                lastActionTick[ActionType.HARVESTING] == null ||
+                    lastActionTick[ActionType.HARVESTING] != tick.currentTick
+                )
+        ) {
             Logger.getInstance().logHarvestEstimateChanged(
                 parentTile.id,
                 plantType.toString(),
