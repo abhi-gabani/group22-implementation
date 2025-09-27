@@ -2,5 +2,19 @@
   "clouds": [
   ],
   "incidents": [
+    {
+      "id": 2,
+      "type": "DROUGHT",
+      "tick": 11,
+      "location": 2,
+      "radius": 1
+    },
+    {
+      "id": 3,
+      "type": "DROUGHT",
+      "tick": 17,
+      "location": 2,
+      "radius": 1
+    }
   ]
 }
