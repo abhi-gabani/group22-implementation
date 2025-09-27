@@ -77,7 +77,11 @@ class Cherry : PlantationPlant(PlantType.CHERRY) {
             }
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
-                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired && requireNotNull(parentTile.moisture) != requireNotNull(parentTile.capacity)) {
+                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired &&
+                    requireNotNull(parentTile.moisture) != requireNotNull(
+                        parentTile.capacity
+                    )
+                ) {
                     actionRequired = true
                 }
             }
