@@ -57,11 +57,11 @@ class HarvestEstimate1 : ExampleSystemTestExtension() {
         skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
         assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 731793 g of APPLE.")
 
-//        skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
-//        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 592752 g of APPLE.")
-//
-//        skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
-//        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 432116 g of APPLE.")
+        skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
+        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 592752 g of APPLE.")
+
+        skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
+        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 432116 g of APPLE.")
         // problem end
 
 //        skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)

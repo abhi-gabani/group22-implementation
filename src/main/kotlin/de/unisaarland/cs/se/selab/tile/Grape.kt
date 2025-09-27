@@ -61,7 +61,7 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
         val lastTickAction = this.lastActionTick.getOrDefault(action, 0)
         when (action) {
             ActionType.CUTTING -> {
-                actionRequired = cuttingWeeks.contains(currentTick) && lastTickAction >= cuttingWeeks.min()
+                actionRequired = cuttingWeeks.contains(currentTick) && lastTickAction < cuttingWeeks.min()
             }
             ActionType.MOWING -> {
                 actionRequired = mowingWeeks.contains(currentTick)
