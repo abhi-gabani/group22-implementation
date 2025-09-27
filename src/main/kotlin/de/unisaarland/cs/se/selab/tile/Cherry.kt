@@ -59,7 +59,7 @@ class Cherry : PlantationPlant(PlantType.CHERRY) {
         if (harvestPerTile == 0.toLong() && action != ActionType.IRRIGATING) return false
         var actionRequired = false
         val currentTick = tick.currentTick
-        val lastTickAction = this.lastActionTick.getOrDefault(action, 0)
+        val lastTickAction = this.lastActionTick.getOrDefault(action, -C25)
         when (action) {
             ActionType.CUTTING -> {
                 actionRequired = cuttingWeeks.contains(currentTick) && lastTickAction < cuttingWeeks.min()
