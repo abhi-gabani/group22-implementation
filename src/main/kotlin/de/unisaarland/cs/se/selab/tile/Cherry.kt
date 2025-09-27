@@ -59,21 +59,16 @@ class Cherry : PlantationPlant(PlantType.CHERRY) {
         if (harvestPerTile == 0.toLong() && action != ActionType.IRRIGATING) return false
         var actionRequired = false
         val currentTick = tick.currentTick
+        val lastTickAction = this.lastActionTick.getOrDefault(action, 0)
         when (action) {
             ActionType.CUTTING -> {
-                if (cuttingWeeks.contains(currentTick)) {
-                    actionRequired = true
-                }
+                actionRequired = cuttingWeeks.contains(currentTick) && lastTickAction >= cuttingWeeks.min()
             }
             ActionType.MOWING -> {
-                if (mowingWeeks.contains(currentTick)) {
-                    actionRequired = true
-                }
+                actionRequired = mowingWeeks.contains(currentTick)
             }
             ActionType.HARVESTING -> {
-                if (currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 1) {
-                    actionRequired = true
-                }
+                actionRequired = currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 1
             }
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
