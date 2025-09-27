@@ -1,0 +1,14 @@
+{
+  "name": "$name$",
+  "version": "$version$",
+  "description": "$END$",
+  "main": "$main$",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "ssh://git@sopra.se.cs.uni-saarland.de:22022/2025/groups/group22-implementation.git"
+  },
+  "private": true
+}
