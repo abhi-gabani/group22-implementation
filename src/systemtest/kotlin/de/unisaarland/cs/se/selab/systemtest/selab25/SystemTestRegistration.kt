@@ -11,6 +11,12 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestSowingPlan
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario31
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario32
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario33
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario34
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario35
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario36
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario4
 
 /**
@@ -38,6 +44,12 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmParserTest())
         testSuite.registerTest(HarvestEstimate1())
         testSuite.registerTest(HarvestEstimate2())
+        testSuite.registerTest(Scenario31())
+        testSuite.registerTest(Scenario32())
+        testSuite.registerTest(Scenario33())
+        testSuite.registerTest(Scenario34())
+        testSuite.registerTest(Scenario35())
+        testSuite.registerTest(Scenario36())
     }
 
     /**
