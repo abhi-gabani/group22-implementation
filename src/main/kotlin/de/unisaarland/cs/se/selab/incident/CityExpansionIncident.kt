@@ -52,7 +52,6 @@ class CityExpansionIncident(
             e.clouds.forEach {
                 if (it.location == tile) {
                     Logger.getInstance().logCloudStuckDissipated(it.id, tile.id)
-                    Logger.getInstance().logCloudDurationDissipated(it.id, tile.id)
                     it.dissipate(e)
                 }
             }
