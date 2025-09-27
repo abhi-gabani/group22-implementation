@@ -36,13 +36,13 @@
         {
           "id": 3,
           "tick": 0,
-          "plant": "WHEAT",
+          "plant": "PUMPKIN",
           "fields": [40, 43, 44, 48]
         },
         {
           "id": 4,
           "tick": 20,
-          "plant": "WHEAT",
+          "plant": "PUMPKIN",
           "fields": [40, 43, 44, 48]
         }
       ]

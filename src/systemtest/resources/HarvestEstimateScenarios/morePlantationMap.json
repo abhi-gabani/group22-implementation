@@ -1,14 +1,411 @@
 {
-  "name": "$name$",
-  "version": "$version$",
-  "description": "$END$",
-  "main": "$main$",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "ssh://git@sopra.se.cs.uni-saarland.de:22022/2025/groups/group22-implementation.git"
-  },
-  "private": true
+  "tiles": [
+    {
+      "id": 12,
+      "coordinates": {
+        "x": -1,
+        "y": -1
+      },
+      "category": "FARMSTEAD",
+      "farm": 34,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 2,
+      "coordinates": {
+        "x": 0,
+        "y": 0
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 3,
+      "coordinates": {
+        "x": 4,
+        "y": 0
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 4,
+      "coordinates": {
+        "x": 8,
+        "y": 0
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 5,
+      "coordinates": {
+        "x": 0,
+        "y": 2
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 6,
+      "coordinates": {
+        "x": 2,
+        "y": 2
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 7,
+      "coordinates": {
+        "x": 4,
+        "y": 2
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+      "id": 1,
+      "coordinates": {
+        "x": 1,
+        "y": -1
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 8,
+      "coordinates": {
+        "x": 3,
+        "y": -1
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 9,
+      "coordinates": {
+        "x": 5,
+        "y": -1
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 10,
+      "coordinates": {
+        "x": 7,
+        "y": -1
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 11,
+      "coordinates": {
+        "x": 9,
+        "y": -1
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 13,
+      "coordinates": {
+        "x": -1,
+        "y": 1
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 14,
+      "coordinates": {
+        "x": 1,
+        "y": 1
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 15,
+      "coordinates": {
+        "x": 3,
+        "y": 1
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 16,
+      "coordinates": {
+        "x": 5,
+        "y": 1
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 17,
+      "coordinates": {
+        "x": 7,
+        "y": 1
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 18,
+      "coordinates": {
+        "x": 9,
+        "y": 1
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 19,
+      "coordinates": {
+        "x": -1,
+        "y": 3
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 20,
+      "coordinates": {
+        "x": 1,
+        "y": 3
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 21,
+      "coordinates": {
+        "x": 3,
+        "y": 3
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 22,
+      "coordinates": {
+        "x": 5,
+        "y": 3
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 23,
+      "coordinates": {
+        "x": 7,
+        "y": 3
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 31,
+      "coordinates": {
+        "x": 9,
+        "y": 3
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 24,
+      "coordinates": {
+        "x": -1,
+        "y": 5
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 25,
+      "coordinates": {
+        "x": 1,
+        "y": 5
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 26,
+      "coordinates": {
+        "x": 3,
+        "y": 5
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 27,
+      "coordinates": {
+        "x": 5,
+        "y": 5
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 28,
+      "coordinates": {
+        "x": 7,
+        "y": 5
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 29,
+      "coordinates": {
+        "x": 9,
+        "y": 5
+      },
+      "category": "MEADOW",
+      "airflow": false
+    },
+    {
+      "id": 40,
+      "coordinates": {
+        "x": 0,
+        "y": 4
+      },
+      "category": "FIELD",
+      "farm": 34,
+      "capacity": 1000,
+      "possiblePlants": [
+        "WHEAT",
+        "POTATO",
+        "OAT",
+        "PUMPKIN"
+      ],
+      "airflow": false
+    },
+    {
+      "id": 43,
+      "coordinates": {
+        "x": 8,
+        "y": 4
+      },
+      "category": "FIELD",
+      "farm": 34,
+      "capacity": 1000,
+      "possiblePlants": [
+        "POTATO"
+      ],
+      "airflow": false
+    },
+    {
+      "id": 44,
+      "coordinates": {
+        "x": 4,
+        "y": 4
+      },
+      "category": "FIELD",
+      "farm": 34,
+      "capacity": 1000,
+      "possiblePlants": [
+        "WHEAT",
+        "POTATO",
+        "OAT",
+        "PUMPKIN"
+      ],
+      "airflow": false
+    },
+    {
+      "id": 48,
+      "coordinates": {
+        "x": 6,
+        "y": 2
+      },
+      "category": "FIELD",
+      "farm": 34,
+      "capacity": 1000,
+      "possiblePlants": [
+        "WHEAT",
+        "POTATO",
+        "OAT",
+        "PUMPKIN"
+      ],
+      "airflow": false
+    },
+    {
+      "id": 52,
+      "coordinates": {
+        "x": 6,
+        "y": 0
+      },
+      "category": "FIELD",
+      "farm": 34,
+      "capacity": 1000,
+      "possiblePlants": [
+        "WHEAT",
+        "POTATO",
+        "OAT",
+        "PUMPKIN"
+      ],
+      "airflow": false
+    },
+    {
+      "id": 42,
+      "coordinates": {
+        "x": 2,
+        "y": 4
+      },
+      "category": "FIELD",
+      "farm": 34,
+      "capacity": 600,
+      "possiblePlants": [
+        "PUMPKIN",
+        "WHEAT",
+        "OAT",
+        "POTATO"
+      ],
+      "airflow": false
+    },
+    {
+      "id": 46,
+      "coordinates": {
+        "x": 6,
+        "y": 4
+      },
+      "category": "PLANTATION",
+      "farm": 34,
+      "capacity": 1300,
+      "plant":  "CHERRY",
+      "airflow": false
+    },
+    {
+      "id": 50,
+      "coordinates": {
+        "x": 8,
+        "y": 2
+      },
+      "category": "PLANTATION",
+      "farm": 34,
+      "capacity": 800,
+      "plant":  "CHERRY",
+      "airflow": false
+    },
+    {
+      "id": 54,
+      "coordinates": {
+        "x": 2,
+        "y": 0
+      },
+      "category": "PLANTATION",
+      "farm": 34,
+      "capacity": 300,
+      "plant":  "CHERRY",
+      "airflow": false
+    }
+  ]
 }
