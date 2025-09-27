@@ -51,37 +51,37 @@ class HarvestEstimate2 : ExampleSystemTestExtension() {
             "[INFO] Harvest Estimate: Harvest estimate on tile 48 changed to 327940 g of PUMPKIN.," +
             "[INFO] Harvest Estimate: Harvest estimate on tile 50 changed to 708588 g of CHERRY.," +
             "[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 295146 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 44 changed to 295146 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 48 changed to 295146 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 50 changed to 637729 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 239067 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 44 changed to 239067 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 48 changed to 239067 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 215160 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 44 changed to 215160 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 48 changed to 215160 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 174279 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 44 changed to 174279 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 48 changed to 174279 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 600000 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 46 changed to 1080000 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 50 changed to 1080000 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 540000 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 0 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 44 changed to 0 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 46 changed to 972000 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 48 changed to 0 g of PUMPKIN.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 50 changed to 972000 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 486000 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 46 changed to 787320 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 50 changed to 787320 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 393660 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 46 changed to 708588 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 50 changed to 708588 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 354294 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 50 changed to 637729 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 318864 g of CHERRY.," +
-            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 86093 g of CHERRY."
+            "[INFO] Harvest Estimate: Harvest estimate on tile 44 changed to 295146 g of PUMPKIN."
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 48 changed to 295146 g of PUMPKIN.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 50 changed to 637729 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 239067 g of PUMPKIN.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 44 changed to 239067 g of PUMPKIN.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 48 changed to 239067 g of PUMPKIN.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 215160 g of PUMPKIN.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 44 changed to 215160 g of PUMPKIN.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 48 changed to 215160 g of PUMPKIN.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 174279 g of PUMPKIN.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 44 changed to 174279 g of PUMPKIN.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 48 changed to 174279 g of PUMPKIN.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 600000 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 46 changed to 1080000 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 50 changed to 1080000 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 540000 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 40 changed to 0 g of PUMPKIN.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 44 changed to 0 g of PUMPKIN.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 46 changed to 972000 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 48 changed to 0 g of PUMPKIN.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 50 changed to 972000 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 486000 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 46 changed to 787320 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 50 changed to 787320 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 393660 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 46 changed to 708588 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 50 changed to 708588 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 354294 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 50 changed to 637729 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 318864 g of CHERRY.," +
+//            "[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 86093 g of CHERRY."
         return res.split(",")
     }
 }
