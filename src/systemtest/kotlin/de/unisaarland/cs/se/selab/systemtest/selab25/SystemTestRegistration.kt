@@ -48,7 +48,6 @@ object SystemTestRegistration {
         testSuite.registerTest(Scenario34())
         testSuite.registerTest(Scenario35())
         testSuite.registerTest(Scenario36())
-
     }
 
     /**
