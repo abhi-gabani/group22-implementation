@@ -8,9 +8,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
  * test for checking the harvest estimate
  */
 class PassMutantAgain : ExampleSystemTestExtension() {
-    override val name = "Harvest estimate 2 sowing plans and 1 apple plantation"
+    override val name = "Pass Mutants Again"
     override val description =
-        "simulate the scenario for 40 ticks and check if the outputs for harvest estimate are correct"
+        "should pass 2 mutants"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "HarvestEstimateScenarios/farms.json"
