@@ -25,14 +25,14 @@ class Scenario33 : ExampleSystemTestExtension() {
             "[IMPORTANT] Cloud Union: Clouds 3 and 5 united to cloud 10 with 6000 L water and duration -1 on tile 18."
         skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_UNION)
         assertCurrentLine(expectedLine)
-
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_RAIN)
         val expectedLine2 =
             "[IMPORTANT] Cloud Rain: Cloud 10 on tile 18 rained down 100 L water."
         assertNextLine(expectedLine2)
 
-//        val expectedLine3 =
-//            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 17 rained down 100 L water."
-//        assertNextLine(expectedLine3)
+        val expectedLine3 =
+            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 17 rained down 100 L water."
+        assertNextLine(expectedLine3)
 //
 //        val expectedLine4 =
 //            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 150 rained down 100 L water."
