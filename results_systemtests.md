@@ -1,6 +1,6 @@
 # Test Results
 
-**Commit:** c59cad87fbb0225068bbf6108be057f81a2dde71
+**Commit:** 4932ed65c4ab0f13f078db560b34717e9e3511d5
 
 ## Mandatory Tests
 
@@ -65,7 +65,7 @@
 
 ## Group Tests
 
-### Group Tests (Runs Against Reference) (8/10)
+### Group Tests (Runs Against Reference) (9/10)
 
 <table style="width: 33%; text-align: center;">
     <thead>
@@ -76,7 +76,7 @@
         </tr>
     </thead>
     <tbody>
-        <tr><td>ExampleTest</td><td>✅ (Success)</td><td>Tests statistics after 0 ticks.</td></tr><tr><td>Scenario 3 IMPORTANT test</td><td>❌ (Failure)</td><td>Tests ordering of IMPORTANT log levels for scenario 3 of the script,[masked things that were making it fail]</td></tr><tr><td>Scenario 4 test</td><td>✅ (Success)</td><td></td></tr><tr><td>MachineStuck test</td><td>✅ (Success)</td><td>Tests if machine traverses through a village tile, and after harvesting is able to return or not</td></tr><tr><td>Parser test</td><td>✅ (Success)</td><td>Tests parser, if it validates correctly</td></tr><tr><td>Adjoin test: Farmstead</td><td>✅ (Success)</td><td>Tests if a farmtead of farm can adjoin field or plantation tiles of other farm</td></tr><tr><td>MutantTestSowingPlan</td><td>✅ (Success)</td><td>Tests for sowing plans containing a plant that the farm cannot plant</td></tr><tr><td>MachineReturns test</td><td>✅ (Success)</td><td>Tests if machine traverses through a village tile, and after harvesting is able to return to other shed</td></tr><tr><td>Farm Parser</td><td>✅ (Success)</td><td>Tests if a farmtead of farm can adjoin field or plantation tiles of other farm</td></tr><tr><td>Harvest estimate 2 sowing plans and 1 apple plantation</td><td>❌ (Failure)</td><td>simulate the scenario for 40 ticks and check if the outputs for harvest estimate are correct</td></tr>
+        <tr><td>ExampleTest</td><td>✅ (Success)</td><td>Tests statistics after 0 ticks.</td></tr><tr><td>Scenario 3 IMPORTANT test</td><td>❌ (Failure)</td><td>Tests ordering of IMPORTANT log levels for scenario 3 of the script,[masked things that were making it fail]</td></tr><tr><td>Scenario 4 test</td><td>✅ (Success)</td><td></td></tr><tr><td>MachineStuck test</td><td>✅ (Success)</td><td>Tests if machine traverses through a village tile, and after harvesting is able to return or not</td></tr><tr><td>Parser test</td><td>✅ (Success)</td><td>Tests parser, if it validates correctly</td></tr><tr><td>Adjoin test: Farmstead</td><td>✅ (Success)</td><td>Tests if a farmtead of farm can adjoin field or plantation tiles of other farm</td></tr><tr><td>MutantTestSowingPlan</td><td>✅ (Success)</td><td>Tests for sowing plans containing a plant that the farm cannot plant</td></tr><tr><td>MachineReturns test</td><td>✅ (Success)</td><td>Tests if machine traverses through a village tile, and after harvesting is able to return to other shed</td></tr><tr><td>Farm Parser</td><td>✅ (Success)</td><td>Tests if a farmtead of farm can adjoin field or plantation tiles of other farm</td></tr><tr><td>Harvest estimate 2 sowing plans and 1 apple plantation</td><td>✅ (Success)</td><td>simulate the scenario for 40 ticks and check if the outputs for harvest estimate are correct</td></tr>
     </tbody>
 </table>
 
