@@ -109,7 +109,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         this.applyDroughtDamage(parentTile, tick)
 
         // recording the harvest estimate for the current tick
-        lastTickHarvestEstimate[tick.simulationTick] = requireNotNull(parentTile.plant).harvestPerTile
+        lastTickHarvestEstimate[tick.simulationTick] = harvestPerTile
 
         // Logging delayed actions
         val actionDelayed = mutableSetOf<String>()
