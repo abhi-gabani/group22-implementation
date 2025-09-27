@@ -77,7 +77,7 @@ class Machine(
                     )
                     .firstOrNull()
 
-            if (nextTile != null) {
+            if (nextTile != null && !(actionType == ActionType.HARVESTING && nextTile.plant?.plantType != plantType)) {
                 performAction(
                     Pair(actionType, planId),
                     plantType,
