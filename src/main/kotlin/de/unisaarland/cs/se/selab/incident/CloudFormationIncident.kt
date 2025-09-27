@@ -32,15 +32,16 @@ class CloudFormationIncident(
             // we store the id for logging
             val affectedTilesID = affectedTilesWithoutVillage.map { it.id }
 
+            // logging the incident
+            Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTilesID)
+
             // Creating clouds on all the affected Tiles
             for (tile in affectedTilesWithoutVillage) {
                 val cloud = Cloud(tile, p.duration, amount, null, 0)
                 e.addCloud(cloud)
-                cloud.tryMerge(e)
+                val otherCloud = e.clouds.find { it.location == tile && it.id != cloud.id }
+                otherCloud?.tryMerge(e)
             }
-
-            // logging the incident
-            Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTilesID)
 
             // removing the incident from the Environment
             e.removeIncident(this)
