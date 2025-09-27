@@ -1,6 +1,8 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25.basictests
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
+import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
+import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 
 /**
  * system test for scenario3
@@ -23,7 +25,7 @@ class Scenario36 : ExampleSystemTestExtension() {
 //            "[IMPORTANT] Cloud Union: Clouds 3 and 5 united to cloud 10 with 6000 L water and duration -1 on tile 18."
 //        skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_UNION)
 //        assertCurrentLine(expectedLine)
-
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_RAIN)
         val expectedLine2 =
             "[IMPORTANT] Cloud Rain: Cloud 10 on tile 18 rained down 100 L water."
         assertNextLine(expectedLine2)

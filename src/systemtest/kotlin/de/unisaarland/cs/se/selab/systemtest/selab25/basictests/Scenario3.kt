@@ -39,20 +39,20 @@ class Scenario3 : ExampleSystemTestExtension() {
 //            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 150 rained down 100 L water."
 //        assertNextLine(expectedLine4)
 
-//        val expectedLine5 =
-//            "[IMPORTANT] Farm: Farm 2 starts its actions."
-//        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
-//        assertCurrentLine(expectedLine5)
-//
-//        val expectedLine6 =
-//            "[IMPORTANT] Farm: Farm 2 finished its actions."
-//        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
-//        assertCurrentLine(expectedLine6)
+        val expectedLine5 =
+            "[IMPORTANT] Farm: Farm 2 starts its actions."
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
+        assertCurrentLine(expectedLine5)
 
-//        val expectedLine7 =
-//            "[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 18."
-//        skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
-//        assertCurrentLine(expectedLine7)
+        val expectedLine6 =
+            "[IMPORTANT] Farm: Farm 2 finished its actions."
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
+        assertCurrentLine(expectedLine6)
+
+        val expectedLine7 =
+            "[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 11,18."
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
+        assertCurrentLine(expectedLine7)
 
         val expectedLine8 =
             "[IMPORTANT] Incident: Incident 3 of type BEE_HAPPY happened and affected tiles 150."
