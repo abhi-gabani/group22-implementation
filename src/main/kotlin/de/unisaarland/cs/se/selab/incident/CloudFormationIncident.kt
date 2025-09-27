@@ -39,8 +39,7 @@ class CloudFormationIncident(
             for (tile in affectedTilesWithoutVillage) {
                 val cloud = Cloud(tile, p.duration, amount, null, 0)
                 e.addCloud(cloud)
-                val otherCloud = e.clouds.find { it.location == tile && it.id != cloud.id }
-                otherCloud?.tryMerge(e)
+                cloud.tryMerge(e)
             }
 
             // removing the incident from the Environment
