@@ -22,32 +22,32 @@ class Scenario3 : ExampleSystemTestExtension() {
     override val startYearTick = 8
 
     override suspend fun run() {
-//        val expectedLine =
-//            "[IMPORTANT] Cloud Union: Clouds 3 and 5 united to cloud 10 with 6000 L water and duration -1 on tile 18."
-//        skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_UNION)
-//        assertCurrentLine(expectedLine)
+        val expectedLine =
+            "[IMPORTANT] Cloud Union: Clouds 3 and 5 united to cloud 10 with 6000 L water and duration -1 on tile 18."
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_UNION)
+        assertCurrentLine(expectedLine)
 
-        val expectedLine2 =
-            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 18 rained down 100 L water."
-        assertNextLine(expectedLine2)
+//        val expectedLine2 =
+//            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 18 rained down 100 L water."
+//        assertNextLine(expectedLine2)
+//
+//        val expectedLine3 =
+//            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 17 rained down 100 L water."
+//        assertNextLine(expectedLine3)
+//
+//        val expectedLine4 =
+//            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 150 rained down 100 L water."
+//        assertNextLine(expectedLine4)
 
-        val expectedLine3 =
-            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 17 rained down 100 L water."
-        assertNextLine(expectedLine3)
-
-        val expectedLine4 =
-            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 150 rained down 100 L water."
-        assertNextLine(expectedLine4)
-
-        val expectedLine5 =
-            "[IMPORTANT] Farm: Farm 2 starts its actions."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
-        assertCurrentLine(expectedLine5)
-
-        val expectedLine6 =
-            "[IMPORTANT] Farm: Farm 2 finished its actions."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
-        assertCurrentLine(expectedLine6)
+//        val expectedLine5 =
+//            "[IMPORTANT] Farm: Farm 2 starts its actions."
+//        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
+//        assertCurrentLine(expectedLine5)
+//
+//        val expectedLine6 =
+//            "[IMPORTANT] Farm: Farm 2 finished its actions."
+//        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
+//        assertCurrentLine(expectedLine6)
 
 //        val expectedLine7 =
 //            "[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 18."

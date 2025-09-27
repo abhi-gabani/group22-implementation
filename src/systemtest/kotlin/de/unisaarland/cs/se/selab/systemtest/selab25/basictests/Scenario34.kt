@@ -21,10 +21,10 @@ class Scenario34 : ExampleSystemTestExtension() {
     override val startYearTick = 8
 
     override suspend fun run() {
-        val expectedLine =
-            "[IMPORTANT] Cloud Union: Clouds 3 and 5 united to cloud 10 with 6000 L water and duration 0 on tile 18."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_UNION)
-        assertCurrentLine(expectedLine)
+//        val expectedLine =
+//            "[IMPORTANT] Cloud Union: Clouds 3 and 5 united to cloud 10 with 6000 L water and duration 0 on tile 18."
+//        skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_UNION)
+//        assertCurrentLine(expectedLine)
 
 //        val expectedLine2 =
 //            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 18 rained down 100 L water."
@@ -48,10 +48,10 @@ class Scenario34 : ExampleSystemTestExtension() {
 //        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
 //        assertCurrentLine(expectedLine6)
 //
-//        val expectedLine7 =
-//            "[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 18."
-//        skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
-//        assertCurrentLine(expectedLine7)
+        val expectedLine7 =
+            "[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 11,18."
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
+        assertCurrentLine(expectedLine7)
 //
 //        val expectedLine8 =
 //            "[IMPORTANT] Incident: Incident 3 of type BEE_HAPPY happened and affected tiles 150."

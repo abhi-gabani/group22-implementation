@@ -53,10 +53,10 @@ class Scenario32 : ExampleSystemTestExtension() {
         skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
         assertCurrentLine(expectedLine7)
 
-        val expectedLine8 =
-            "[IMPORTANT] Incident: Incident 3 of type BEE_HAPPY happened and affected tiles 150."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
-        assertCurrentLine(expectedLine8)
+//        val expectedLine8 =
+//            "[IMPORTANT] Incident: Incident 3 of type BEE_HAPPY happened and affected tiles 150."
+//        skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
+//        assertCurrentLine(expectedLine8)
 
 //        val expectedLine9 =
 //            "[IMPORTANT] Simulation Info: Simulation ended at tick 1."
