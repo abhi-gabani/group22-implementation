@@ -123,7 +123,7 @@ class Cloud(
 
         environment.addCloud(mergeCloud)
 
-        Logger.getInstance().logCloudUnion(this.id, cloud.id, mergeCloud.id, newAmount, newDuration, location.id)
+        Logger.getInstance().logCloudUnion(cloud.id, this.id, mergeCloud.id, newAmount, newDuration, location.id)
     }
 
     /** removes current cloud from the environment */
