@@ -5,6 +5,8 @@ import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
+import de.unisaarland.cs.se.selab.tile.FieldTile
+import de.unisaarland.cs.se.selab.tile.PlantationTile
 
 /**a*/
 class AnimalAttackIncident(
@@ -33,7 +35,7 @@ class AnimalAttackIncident(
              * animalAttack tick
              */
             for (tile in forestTilesInRadius) {
-                for (tileWithPlant in tile.getNeighbours().filter { it.plant != null }) {
+                for (tileWithPlant in tile.getNeighbours().filter { it is PlantationTile || it is FieldTile }) {
                     affectedTiles.add(tileWithPlant.id)
                 }
             }
