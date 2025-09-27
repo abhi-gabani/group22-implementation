@@ -36,7 +36,6 @@ class HarvestEstimate1 : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 44 changed to 0 g of WHEAT.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 48 changed to 0 g of WHEAT.")
 
-        // problem start
         skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
         assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 1530000 g of APPLE.")
 
@@ -51,13 +50,13 @@ class HarvestEstimate1 : ExampleSystemTestExtension() {
 
         skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
         assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 1003833 g of APPLE.")
+        // problem starts
+        skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
+        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 903449 g of APPLE.")
 
-//        skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
-//        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 903449 g of APPLE.")
-//
-//        skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
-//        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 731793 g of APPLE.")
-//
+        skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
+        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 731793 g of APPLE.")
+
 //        skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
 //        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 54 changed to 592752 g of APPLE.")
 //
