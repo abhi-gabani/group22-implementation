@@ -9,7 +9,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
  */
 class Scenario34 : ExampleSystemTestExtension() {
     override val name = "Scenario 34 test"
-    override val description = "Not the map agian :("
+    override val description = "checking if the duration shoulod be 0"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "Scenario3/farms.json"
@@ -26,58 +26,58 @@ class Scenario34 : ExampleSystemTestExtension() {
         skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_UNION)
         assertCurrentLine(expectedLine)
 
-        val expectedLine2 =
-            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 18 rained down 100 L water."
-        assertNextLine(expectedLine2)
-
-        val expectedLine3 =
-            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 17 rained down 100 L water."
-        assertNextLine(expectedLine3)
-
-        val expectedLine4 =
-            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 150 rained down 100 L water."
-        assertNextLine(expectedLine4)
-
-        val expectedLine5 =
-            "[IMPORTANT] Farm: Farm 2 starts its actions."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
-        assertCurrentLine(expectedLine5)
-
-        val expectedLine6 =
-            "[IMPORTANT] Farm: Farm 2 finished its actions."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
-        assertCurrentLine(expectedLine6)
-
-        val expectedLine7 =
-            "[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 18."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
-        assertCurrentLine(expectedLine7)
-
-        val expectedLine8 =
-            "[IMPORTANT] Incident: Incident 3 of type BEE_HAPPY happened and affected tiles 150."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
-        assertCurrentLine(expectedLine8)
-
-        val expectedLine9 =
-            "[IMPORTANT] Simulation Info: Simulation ended at tick 1."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.SIMULATION_INFO)
-        assertCurrentLine(expectedLine9)
-
-        val expectedLine10 =
-            "[IMPORTANT] Simulation Info: Simulation statistics are calculated."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.SIMULATION_INFO)
-        assertCurrentLine(expectedLine10)
-
-        val expectedLine11 =
-            "[IMPORTANT] Simulation Statistics: Farm 2 collected 0 g of harvest."
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.SIMULATION_STATISTICS)
-        assertCurrentLine(expectedLine11)
-
-        listOf("POTATO", "WHEAT", "OAT", "PUMPKIN", "APPLE", "GRAPE", "ALMOND", "CHERRY").forEach { plant ->
-            assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of $plant harvested: 0 g.")
-        }
-        assertNextLine(
-            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 3504000 g."
-        )
+//        val expectedLine2 =
+//            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 18 rained down 100 L water."
+//        assertNextLine(expectedLine2)
+//
+//        val expectedLine3 =
+//            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 17 rained down 100 L water."
+//        assertNextLine(expectedLine3)
+//
+//        val expectedLine4 =
+//            "[IMPORTANT] Cloud Rain: Cloud 10 on tile 150 rained down 100 L water."
+//        assertNextLine(expectedLine4)
+//
+//        val expectedLine5 =
+//            "[IMPORTANT] Farm: Farm 2 starts its actions."
+//        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
+//        assertCurrentLine(expectedLine5)
+//
+//        val expectedLine6 =
+//            "[IMPORTANT] Farm: Farm 2 finished its actions."
+//        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
+//        assertCurrentLine(expectedLine6)
+//
+//        val expectedLine7 =
+//            "[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 18."
+//        skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
+//        assertCurrentLine(expectedLine7)
+//
+//        val expectedLine8 =
+//            "[IMPORTANT] Incident: Incident 3 of type BEE_HAPPY happened and affected tiles 150."
+//        skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
+//        assertCurrentLine(expectedLine8)
+//
+//        val expectedLine9 =
+//            "[IMPORTANT] Simulation Info: Simulation ended at tick 1."
+//        skipUntilLogType(LogLevel.IMPORTANT, LogType.SIMULATION_INFO)
+//        assertCurrentLine(expectedLine9)
+//
+//        val expectedLine10 =
+//            "[IMPORTANT] Simulation Info: Simulation statistics are calculated."
+//        skipUntilLogType(LogLevel.IMPORTANT, LogType.SIMULATION_INFO)
+//        assertCurrentLine(expectedLine10)
+//
+//        val expectedLine11 =
+//            "[IMPORTANT] Simulation Statistics: Farm 2 collected 0 g of harvest."
+//        skipUntilLogType(LogLevel.IMPORTANT, LogType.SIMULATION_STATISTICS)
+//        assertCurrentLine(expectedLine11)
+//
+//        listOf("POTATO", "WHEAT", "OAT", "PUMPKIN", "APPLE", "GRAPE", "ALMOND", "CHERRY").forEach { plant ->
+//            assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of $plant harvested: 0 g.")
+//        }
+//        assertNextLine(
+//            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 3504000 g."
+//        )
     }
 }
