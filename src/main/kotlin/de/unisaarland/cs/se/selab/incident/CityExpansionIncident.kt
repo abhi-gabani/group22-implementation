@@ -48,6 +48,10 @@ class CityExpansionIncident(
             // add the Tile to the Environment
             e.addTile(basicTile)
 
+            // Logging the incident
+            val affectedTiles = mutableListOf(p.location.id)
+            Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTiles)
+
             // Dissipate cloud if present on the now village tile.
             e.clouds.forEach {
                 if (it.location == tile) {
@@ -55,10 +59,6 @@ class CityExpansionIncident(
                     it.dissipate(e)
                 }
             }
-
-            // Logging the incident
-            val affectedTiles = mutableListOf(p.location.id)
-            Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTiles)
 
             // removing the incident from the Environment
             e.removeIncident(this)
