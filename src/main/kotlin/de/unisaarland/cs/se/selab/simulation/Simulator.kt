@@ -1,6 +1,5 @@
 package de.unisaarland.cs.se.selab.simulation
 
-import com.sun.jdi.request.MonitorWaitRequest
 import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.entity.Cloud
 import de.unisaarland.cs.se.selab.logger.Logger
