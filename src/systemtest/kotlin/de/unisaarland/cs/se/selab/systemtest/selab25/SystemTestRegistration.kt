@@ -73,6 +73,9 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmParserTest())
         testSuite.registerTest(HarvestEstimate1())
         testSuite.registerTest(PassMutantAgain())
+        testSuite.registerTest(IrrigationNeed50Below())
+        testSuite.registerTest(BeeHappySystemTest1())
+        testSuite.registerTest(ReallyReallySmall())
     }
 
     /**
@@ -94,5 +97,8 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmParserTest())
         testSuite.registerTest(HarvestEstimate1())
         testSuite.registerTest(PassMutantAgain())
+        testSuite.registerTest(IrrigationNeed50Below())
+        testSuite.registerTest(BeeHappySystemTest1())
+        testSuite.registerTest(ReallyReallySmall())
     }
 }
