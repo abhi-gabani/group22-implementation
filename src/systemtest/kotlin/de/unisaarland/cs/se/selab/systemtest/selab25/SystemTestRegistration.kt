@@ -1,6 +1,8 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest1
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest2
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
@@ -45,7 +47,9 @@ object SystemTestRegistration {
         testSuite.registerTest(PassMutantAgain())
         testSuite.registerTest(ReallyReallySmall())
         testSuite.registerTest(IrrigationNeed50Below())
-        testSuite.registerTest(BeeHappySystemTest())
+        testSuite.registerTest(BeeHappySystemTest1())
+        testSuite.registerTest(BeeHappySystemTest2())
+        testSuite.registerTest(BeeHappySystemTest3())
     }
 
     /**
@@ -69,7 +73,6 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmParserTest())
         testSuite.registerTest(HarvestEstimate1())
         testSuite.registerTest(PassMutantAgain())
-        testSuite.registerTest(BeeHappySystemTest())
     }
 
     /**
@@ -91,6 +94,5 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmParserTest())
         testSuite.registerTest(HarvestEstimate1())
         testSuite.registerTest(PassMutantAgain())
-        testSuite.registerTest(BeeHappySystemTest())
     }
 }
