@@ -62,12 +62,10 @@ abstract class Plant(val plantType: PlantType) {
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
         var h = hours
-        var coef = 1.0
         while (h >= TWENTYFIVE) {
-            coef = coef * C09
+            harvestPerTile = (harvestPerTile * C09).toLong()
             h -= TWENTYFIVE
         }
-        harvestPerTile = (harvestPerTile * coef).toLong()
     }
 
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
