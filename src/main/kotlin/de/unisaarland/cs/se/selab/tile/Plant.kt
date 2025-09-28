@@ -53,8 +53,7 @@ abstract class Plant(val plantType: PlantType) {
     var lastPollination = Tick(0, 0, 0)
     var lastDrought = Tick(0, 0, 0)
     var lastAnimalAttack = Tick(0, 0, 0)
-    var pollinationEffect = 0.0
-    val beeHappyAppliedIncidentIdsThisTick: MutableSet<Int> = mutableSetOf()
+    val pollinationEffects = mutableListOf<Double>()
     val lastActionTick: MutableMap<ActionType, Int> = HashMap()
     val lastTickHarvestEstimate: MutableMap<Int, Long> = HashMap()
     abstract var initialHarvest: Long
@@ -85,10 +84,11 @@ abstract class Plant(val plantType: PlantType) {
 
     protected open fun applyPollinationBonus(tick: Tick) {
         if (lastPollination == tick && bloomingWeeks.contains(tick.currentTick)) {
-            harvestPerTile = (harvestPerTile * (1.0 + (pollinationEffect / C100_0))).toLong()
-            // reset for the next tick
-            pollinationEffect = 0.0
-            beeHappyAppliedIncidentIdsThisTick.clear()
+            val polEffectClone = pollinationEffects.toList()
+            for (pollinationEffect in polEffectClone) {
+                harvestPerTile = (harvestPerTile * (1.0 + (pollinationEffect / C100_0))).toLong()
+                pollinationEffects.removeAt(0)
+            }
         }
     }
 

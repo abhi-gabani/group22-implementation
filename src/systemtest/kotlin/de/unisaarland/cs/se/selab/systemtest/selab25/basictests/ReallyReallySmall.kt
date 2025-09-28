@@ -4,7 +4,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 
-// system test
+/**
+ * documentation
+ */
 class ReallyReallySmall : ExampleSystemTestExtension() {
     override val name = "do we print harvest change"
     override val description =
@@ -25,7 +27,9 @@ class ReallyReallySmall : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Simulation Info: Tick 0 started at tick 19 within the year.")
         assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.")
         assertNextLine("[IMPORTANT] Farm: Farm 34 starts its actions.")
-        assertNextLine("[DEBUG] Farm: Farm 34 has the following active sowing plans it intends to pursue in this tick: .")
+        assertNextLine(
+            "[DEBUG] Farm: Farm 34 has the following active sowing plans it intends to pursue in this tick: ."
+        )
         assertNextLine("[IMPORTANT] Farm: Farm 34 finished its actions.")
         assertNextLine("[IMPORTANT] Simulation Info: Simulation ended at tick 1.")
         assertNextLine("[IMPORTANT] Simulation Info: Simulation statistics are calculated.")
