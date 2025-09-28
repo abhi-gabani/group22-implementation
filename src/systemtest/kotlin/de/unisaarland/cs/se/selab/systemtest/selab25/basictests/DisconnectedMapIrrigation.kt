@@ -4,6 +4,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 
+/**
+ * documentation
+ */
 class DisconnectedMapIrrigation : ExampleSystemTestExtension() {
     override val name = "irrigation on a disconnected map"
     override val description =
