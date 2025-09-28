@@ -53,6 +53,7 @@ object SystemTestRegistration {
         testSuite.registerTest(TwoMachinesCutting())
         testSuite.registerTest(TwoMachineHarvesting())
         testSuite.registerTest(DisconnectedMapIrrigation())
+        // testSuite.registerTest(CityExpansionIncident())
     }
 
     /**
