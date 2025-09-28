@@ -47,5 +47,19 @@ class HarvestEstimateA6 : ExampleSystemTestExtension() {
         skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_ACTION)
         assertCurrentLine("[IMPORTANT] Farm Action: Machine 0 performs SOWING on tile 1 for 6 days.")
         assertNextLine("[IMPORTANT] Farm Sowing: Machine 0 has sowed POTATO according to sowing plan 1.")
+
+        skipUntilLogType(LogLevel.DEBUG, LogType.HARVEST_ESTIMATE)
+        assertCurrentLine(
+            "[DEBUG] Harvest Estimate: Required actions on tile 1 were not performed: IRRIGATING."
+        )
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 999900 g of POTATO.")
+        assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 2 were not performed: IRRIGATING.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 999900 g of POTATO.")
+        assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: MOWING,IRRIGATING.")
+        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 1079955 g of GRAPE.")
+        skipUntilString("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 899910 g of POTATO.")
+        skipUntilString(
+            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 2879675 g."
+        )
     }
 }
