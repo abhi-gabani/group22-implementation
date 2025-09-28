@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest1
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DisconnectedMapIrrigation
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
@@ -51,6 +52,7 @@ object SystemTestRegistration {
         // testSuite.registerTest(BeeHappySystemTest3())
         testSuite.registerTest(TwoMachinesCutting())
         testSuite.registerTest(TwoMachineHarvesting())
+        testSuite.registerTest(DisconnectedMapIrrigation())
     }
 
     /**
@@ -77,6 +79,8 @@ object SystemTestRegistration {
         testSuite.registerTest(IrrigationNeed50Below())
         testSuite.registerTest(BeeHappySystemTest1())
         testSuite.registerTest(ReallyReallySmall())
+        testSuite.registerTest(TwoMachinesCutting())
+        testSuite.registerTest(TwoMachineHarvesting())
     }
 
     /**
@@ -101,5 +105,7 @@ object SystemTestRegistration {
         testSuite.registerTest(IrrigationNeed50Below())
         testSuite.registerTest(BeeHappySystemTest1())
         testSuite.registerTest(ReallyReallySmall())
+        testSuite.registerTest(TwoMachinesCutting())
+        testSuite.registerTest(TwoMachineHarvesting())
     }
 }
