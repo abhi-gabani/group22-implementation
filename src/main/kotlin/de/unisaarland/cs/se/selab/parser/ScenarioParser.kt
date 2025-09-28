@@ -73,7 +73,7 @@ class ScenarioParser(
     private fun checkPreconditions(e: Environment, props: BasicIncidentProperties, type: String) {
         // if bee happy, ensur ethere is at least one meadow in radius
         if (type == BeeHappyIncident.NAME) {
-            val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
+            val tilesInRange = BFS.incidentTilesInRadius(e, requireNotNull(props.location), props.radius ?: 0)
             if (tilesInRange.none { it is BasicTile && it.type == BasicTileType.MEADOW }) {
                 error("BeeHappyIncident requires at least one meadow in radius")
             }
