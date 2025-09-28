@@ -4,6 +4,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 
+/**
+ * jfneri
+ */
 class TwoCuttings : ExampleSystemTestExtension() {
     override val name = "two cuttings"
     override val description =
