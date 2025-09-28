@@ -21,14 +21,7 @@ class CityExpansionIncident(
         const val NAME = "CITY_EXPANSION"
     }
 
-    fun fixUpEnvironment(e: Environment, tile: Tile, basicTile: Tile) {
-        e.clouds.forEach {
-            if (it.location == tile) {
-                Logger.getInstance().logCloudStuckDissipated(it.id, tile.id)
-                it.dissipate(e)
-            }
-        }
-
+    private fun fixUpIncidents(e: Environment, tile: Tile, basicTile: Tile) {
         e.incidents.forEach {
             if (it is AnimalAttackIncident) {
                 if (it.p.location == tile) {
@@ -48,6 +41,17 @@ class CityExpansionIncident(
                 }
             }
         }
+    }
+
+    private fun fixUpEnvironment(e: Environment, tile: Tile, basicTile: Tile) {
+        e.clouds.forEach {
+            if (it.location == tile) {
+                Logger.getInstance().logCloudStuckDissipated(it.id, tile.id)
+                it.dissipate(e)
+            }
+        }
+
+        fixUpIncidents(e, tile, basicTile)
 
         e.farms.forEach { farm ->
             farm.ownedTiles.remove(tile)
