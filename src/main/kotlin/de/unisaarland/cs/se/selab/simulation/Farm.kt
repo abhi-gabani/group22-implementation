@@ -35,6 +35,7 @@ class Farm(
         allTiles: MutableList<Tile>,
         planId: Int? = null,
     ): Machine? {
+        var returnMachine: Machine? = null
         val tileClone = tiles.toList()
         for (tile in tileClone) {
             if (!tiles.contains(tile)) continue
@@ -55,10 +56,10 @@ class Farm(
             if (machine != null) {
                 availableMachines.remove(machine)
                 allTiles.removeIf { it in tileClone && it !in tiles }
-                return machine
+                returnMachine = machine
             }
         }
-        return null
+        return returnMachine
     }
 
     private fun moveMachineIrrigation(
