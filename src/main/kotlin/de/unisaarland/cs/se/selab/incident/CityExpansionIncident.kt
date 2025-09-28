@@ -21,21 +21,39 @@ class CityExpansionIncident(
         const val NAME = "CITY_EXPANSION"
     }
 
-    private fun fixUpIncidents(e: Environment, tile: Tile, basicTile: Tile) {
+    private fun fixUpIncidents1(e: Environment, tile: Tile, basicTile: Tile) {
         e.incidents.forEach {
             if (it is AnimalAttackIncident) {
                 if (it.p.location == tile) {
                     it.p.location = basicTile
                 }
-            } else if (it is BeeHappyIncident) {
+            }
+        }
+    }
+
+    private fun fixUpIncidents2(e: Environment, tile: Tile, basicTile: Tile) {
+        e.incidents.forEach {
+            if (it is BeeHappyIncident) {
                 if (it.location == tile) {
                     it.location = basicTile
                 }
-            } else if (it is DroughtIncident) {
+            }
+        }
+    }
+
+    private fun fixUpIncidents3(e: Environment, tile: Tile, basicTile: Tile) {
+        e.incidents.forEach {
+            if (it is DroughtIncident) {
                 if (it.p.location == tile) {
                     it.p.location = basicTile
                 }
-            } else if (it is CityExpansionIncident) {
+            }
+        }
+    }
+
+    private fun fixUpIncidents4(e: Environment, tile: Tile, basicTile: Tile) {
+        e.incidents.forEach {
+            if (it is CityExpansionIncident) {
                 if (it.p.location == tile) {
                     it.p.location = basicTile
                 }
@@ -51,7 +69,10 @@ class CityExpansionIncident(
             }
         }
 
-        fixUpIncidents(e, tile, basicTile)
+        fixUpIncidents1(e, tile, basicTile)
+        fixUpIncidents2(e, tile, basicTile)
+        fixUpIncidents3(e, tile, basicTile)
+        fixUpIncidents4(e, tile, basicTile)
 
         e.farms.forEach { farm ->
             farm.ownedTiles.remove(tile)
