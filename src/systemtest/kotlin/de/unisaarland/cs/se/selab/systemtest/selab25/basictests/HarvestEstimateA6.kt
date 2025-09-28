@@ -8,7 +8,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
  * system test for scenario3
  */
 class HarvestEstimateA6 : ExampleSystemTestExtension() {
-    override val name = "Harvest Estimate Abhi version"
+    override val name = "HarvestA6"
     override val description =
         "checking for every order for"
 
@@ -23,10 +23,16 @@ class HarvestEstimateA6 : ExampleSystemTestExtension() {
 
     override suspend fun run() {
         skipUntilString(
+            "[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 925921 g of GRAPE."
+        )
+        assertNextLine("[INFO] Simulation Info: Tick 10 started at tick 20 within the year.")
+        skipUntilLogType(LogLevel.DEBUG, LogType.HARVEST_ESTIMATE)
+        assertCurrentLine(
             "[DEBUG] Harvest Estimate: Required actions on tile 1 were not performed: WEEDING,HARVESTING."
         )
 
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 0 g of PUMPKIN.")
+        skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
+        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 0 g of PUMPKIN.")
 
         skipUntilLogType(LogLevel.DEBUG, LogType.HARVEST_ESTIMATE)
         assertCurrentLine(
@@ -56,7 +62,7 @@ class HarvestEstimateA6 : ExampleSystemTestExtension() {
         assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 2 were not performed: IRRIGATING.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 999900 g of POTATO.")
         assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: MOWING,IRRIGATING.")
-        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 1079955 g of GRAPE.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 1079955 g of GRAPE.")
         skipUntilString("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 899910 g of POTATO.")
         skipUntilString(
             "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 2879675 g."
