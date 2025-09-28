@@ -11,6 +11,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestSowingPlan
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PassMutantAgain
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReallyReallySmall
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario4
 
@@ -40,6 +41,7 @@ object SystemTestRegistration {
         testSuite.registerTest(HarvestEstimate1())
         testSuite.registerTest(HarvestEstimate2())
         testSuite.registerTest(PassMutantAgain())
+        testSuite.registerTest(ReallyReallySmall())
     }
 
     /**
