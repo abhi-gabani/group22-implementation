@@ -99,6 +99,7 @@ object SystemTestRegistration {
         testSuite.registerTest(TwoMachinesCutting())
         testSuite.registerTest(TwoMachineHarvesting())
         testSuite.registerTest(DisconnectedMapIrrigation())
+        testSuite.registerTest(HarvestEstimateA())
     }
 
     /**
@@ -126,5 +127,6 @@ object SystemTestRegistration {
         testSuite.registerTest(TwoMachinesCutting())
         testSuite.registerTest(TwoMachineHarvesting())
         testSuite.registerTest(DisconnectedMapIrrigation())
+        testSuite.registerTest(HarvestEstimateA())
     }
 }
