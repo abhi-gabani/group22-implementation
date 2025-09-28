@@ -10,7 +10,7 @@ import de.unisaarland.cs.se.selab.tile.PlantationTile
 
 /**a*/
 class AnimalAttackIncident(
-    private val p: BasicIncidentProperties
+    val p: BasicIncidentProperties
 ) : Incident(p.id, p.tick, p.duration) {
     /**a*/
     companion object {
