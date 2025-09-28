@@ -16,7 +16,7 @@ class FieldTile(
 
     hasShed = false
 ) {
-    var fallowUntilTick: Tick = Tick(0, 0, 0)
+    var fallowUntilTick: Tick = Tick(-1, -1, -1)
 
     /**
      * adding 4 ticks to all the fields of tick

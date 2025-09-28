@@ -19,8 +19,10 @@ object IrrigatingAction {
 
         // Calculating the Difference and increasing the Moisture of the Tile
         val capacity = tile.capacity
-        val moisture = tile.moisture
-        val diff = (capacity ?: 0) - (moisture ?: 0)
-        tile.increaseMoisture(diff)
+        val current = tile.moisture ?: 0
+        val diff = (capacity ?: 0) - current
+        if (diff > 0) {
+            tile.increaseMoisture(diff)
+        }
     }
 }

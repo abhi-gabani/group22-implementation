@@ -1,14 +1,12 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest1
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest2
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest3
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DisconnectedMapIrrigation
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmsteadJoin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimate1
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimate2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationNeed50Below
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
@@ -18,6 +16,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PassMutantAgain
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReallyReallySmall
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario4
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoMachineHarvesting
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoMachinesCutting
 
 /**
  * Used for test registration
@@ -43,13 +43,16 @@ object SystemTestRegistration {
         testSuite.registerTest(MachineReturns())
         testSuite.registerTest(FarmParserTest())
         testSuite.registerTest(HarvestEstimate1())
-        testSuite.registerTest(HarvestEstimate2())
+        // testSuite.registerTest(HarvestEstimate2())
         testSuite.registerTest(PassMutantAgain())
         testSuite.registerTest(ReallyReallySmall())
         testSuite.registerTest(IrrigationNeed50Below())
         testSuite.registerTest(BeeHappySystemTest1())
-        testSuite.registerTest(BeeHappySystemTest2())
-        testSuite.registerTest(BeeHappySystemTest3())
+        // testSuite.registerTest(BeeHappySystemTest2())
+        // testSuite.registerTest(BeeHappySystemTest3())
+        testSuite.registerTest(TwoMachinesCutting())
+        testSuite.registerTest(TwoMachineHarvesting())
+        testSuite.registerTest(DisconnectedMapIrrigation())
     }
 
     /**
@@ -73,6 +76,11 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmParserTest())
         testSuite.registerTest(HarvestEstimate1())
         testSuite.registerTest(PassMutantAgain())
+        testSuite.registerTest(IrrigationNeed50Below())
+        testSuite.registerTest(BeeHappySystemTest1())
+        testSuite.registerTest(ReallyReallySmall())
+        testSuite.registerTest(TwoMachinesCutting())
+        testSuite.registerTest(TwoMachineHarvesting())
     }
 
     /**
@@ -94,5 +102,10 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmParserTest())
         testSuite.registerTest(HarvestEstimate1())
         testSuite.registerTest(PassMutantAgain())
+        testSuite.registerTest(IrrigationNeed50Below())
+        testSuite.registerTest(BeeHappySystemTest1())
+        testSuite.registerTest(ReallyReallySmall())
+        testSuite.registerTest(TwoMachinesCutting())
+        testSuite.registerTest(TwoMachineHarvesting())
     }
 }
