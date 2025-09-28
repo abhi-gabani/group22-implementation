@@ -14,7 +14,7 @@ import de.unisaarland.cs.se.selab.tile.Tile
 class BeeHappyIncident(
     val p: BasicIncidentProperties,
     val effect: Float,
-    val location: Tile? = p.location,
+    var location: Tile? = p.location,
     val radius: Int? = p.radius
 ) : Incident(p.id, p.tick, p.duration) {
     /**a*/

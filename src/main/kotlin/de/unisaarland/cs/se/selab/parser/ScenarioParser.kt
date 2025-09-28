@@ -80,14 +80,14 @@ class ScenarioParser(
         }
         // animal attack must forest
         if (type == AnimalAttackIncident.NAME) {
-            val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
+            val tilesInRange = BFS.incidentTilesInRadius(e, requireNotNull(props.location), props.radius ?: 0)
             if (tilesInRange.none { it is BasicTile && it.type == BasicTileType.FOREST }) {
                 error("AnimalAttackIncident requires at least one forest in radius")
             }
         }
         // cloud formation: at least one tile must be non-village
         if (type == CloudFormationIncident.NAME) {
-            val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
+            val tilesInRange = BFS.incidentTilesInRadius(e, requireNotNull(props.location), props.radius ?: 0)
             if (tilesInRange.all { it is BasicTile && it.type == BasicTileType.VILLAGE }) {
                 error("CloudFormationIncident requires at least one non-village tile in radius")
             }

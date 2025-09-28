@@ -55,6 +55,7 @@ object SystemTestRegistration {
         testSuite.registerTest(TwoMachineHarvesting())
         testSuite.registerTest(DisconnectedMapIrrigation())
         testSuite.registerTest(HarvestEstimateLong())
+        // testSuite.registerTest(CityExpansionIncident())
     }
 
     /**
