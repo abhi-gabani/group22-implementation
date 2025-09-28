@@ -4,6 +4,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 
+/**
+ * sss
+ */
 class BeeHappySystemTest2 : ExampleSystemTestExtension() {
     override val name = "Multiple Bee happy incidents Abhijeet Version"
     override val description =
