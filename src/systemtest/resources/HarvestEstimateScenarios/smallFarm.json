@@ -11,7 +11,7 @@
           "id": 1,
           "name": "machine1",
           "actions": [
-            "HARVESTING"
+            "HARVESTING", "CUTTING"
           ],
           "plants": [
             "ALMOND",

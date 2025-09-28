@@ -17,6 +17,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PassMutantAgain
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReallyReallySmall
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario4
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoCuttings
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoMachineHarvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoMachinesCutting
 
@@ -56,6 +57,7 @@ object SystemTestRegistration {
         testSuite.registerTest(DisconnectedMapIrrigation())
         testSuite.registerTest(HarvestEstimateLong())
         // testSuite.registerTest(CityExpansionIncident())
+        testSuite.registerTest(TwoCuttings())
     }
 
     /**
@@ -84,6 +86,7 @@ object SystemTestRegistration {
         testSuite.registerTest(ReallyReallySmall())
         testSuite.registerTest(TwoMachinesCutting())
         testSuite.registerTest(TwoMachineHarvesting())
+        testSuite.registerTest(DisconnectedMapIrrigation())
     }
 
     /**
@@ -110,5 +113,6 @@ object SystemTestRegistration {
         testSuite.registerTest(ReallyReallySmall())
         testSuite.registerTest(TwoMachinesCutting())
         testSuite.registerTest(TwoMachineHarvesting())
+        testSuite.registerTest(DisconnectedMapIrrigation())
     }
 }
