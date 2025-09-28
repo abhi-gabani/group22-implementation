@@ -87,6 +87,24 @@
       "coordinates": {"x": 3, "y": 3},
       "category": "ROAD",
       "airflow": false
+    },
+    {
+      "id": 14,
+      "coordinates": {"x": 4, "y": 0},
+      "category": "PLANTATION",
+      "farm": 5,
+      "airflow": false,
+      "capacity": 3800,
+      "plant": "CHERRY"
+    },
+    {
+      "id": 15,
+      "coordinates": {"x": 4, "y": 2},
+      "category": "PLANTATION",
+      "farm": 5,
+      "airflow": false,
+      "capacity": 3800,
+      "plant": "CHERRY"
     }
   ]
 }
