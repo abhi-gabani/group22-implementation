@@ -25,7 +25,7 @@ class Cloud(
     /**Every cloud is given a static max id field, While creating a new cloud we pass null as id and the maxid plus
      * one is assigned as ID  */
     companion object {
-        var maxId = 0
+        var maxId = -1
     }
 
     // if null is passed as id, use maxId+1
