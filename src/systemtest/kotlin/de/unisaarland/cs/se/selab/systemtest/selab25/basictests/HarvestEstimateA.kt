@@ -95,7 +95,7 @@ class HarvestEstimateA : ExampleSystemTestExtension() {
         run1()
     }
 
-    suspend fun run1(){
+    suspend fun run1() {
         skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_ACTION)
         assertCurrentLine("[IMPORTANT] Farm Action: Machine 0 performs CUTTING on tile 150 for 6 days.")
 

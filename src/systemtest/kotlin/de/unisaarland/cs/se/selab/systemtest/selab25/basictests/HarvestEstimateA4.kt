@@ -21,7 +21,7 @@ class HarvestEstimateA4 : ExampleSystemTestExtension() {
     override val maxTicks = 24
     override val startYearTick = 10
 
-    override suspend fun run(){
+    override suspend fun run() {
         skipUntilString("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 239148 g of PUMPKIN.")
 
         skipUntilLogType(LogLevel.INFO, LogType.SOIL_MOISTURE)

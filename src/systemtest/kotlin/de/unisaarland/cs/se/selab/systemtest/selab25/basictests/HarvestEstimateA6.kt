@@ -21,9 +21,10 @@ class HarvestEstimateA6 : ExampleSystemTestExtension() {
     override val maxTicks = 24
     override val startYearTick = 10
 
-    override suspend fun run() { skipUntilString(
-        "[DEBUG] Harvest Estimate: Required actions on tile 1 were not performed: WEEDING,HARVESTING."
-    )
+    override suspend fun run() {
+        skipUntilString(
+            "[DEBUG] Harvest Estimate: Required actions on tile 1 were not performed: WEEDING,HARVESTING."
+        )
 
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 0 g of PUMPKIN.")
 
