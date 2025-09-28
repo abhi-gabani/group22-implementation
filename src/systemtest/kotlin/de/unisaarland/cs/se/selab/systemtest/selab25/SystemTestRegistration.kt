@@ -65,7 +65,7 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmToMap())
         testSuite.registerTest(MachineReturns())
         testSuite.registerTest(FarmParserTest())
-        // testSuite.registerTest(HarvestEstimate1())
+        testSuite.registerTest(HarvestEstimate1())
         testSuite.registerTest(PassMutantAgain())
     }
 
@@ -86,7 +86,7 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmToMap())
         testSuite.registerTest(MachineReturns())
         testSuite.registerTest(FarmParserTest())
-        // testSuite.registerTest(HarvestEstimate1())
+        testSuite.registerTest(HarvestEstimate1())
         testSuite.registerTest(PassMutantAgain())
     }
 }
