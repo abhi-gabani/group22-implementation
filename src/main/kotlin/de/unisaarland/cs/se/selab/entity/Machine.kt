@@ -75,6 +75,7 @@ class Machine(
                             // then sort by id
                             .thenBy { it.id }
                     )
+                    .filter { BFS.isReachable(location, it) }
                     .firstOrNull()
 
             if (nextTile != null && !(actionType == ActionType.HARVESTING && nextTile.plant?.plantType != plantType)) {
