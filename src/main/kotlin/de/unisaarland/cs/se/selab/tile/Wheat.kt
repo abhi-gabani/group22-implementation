@@ -34,8 +34,12 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
 
         val harvestingAppliedTick = lastActionTick[ActionType.HARVESTING]
         if (harvestingAppliedTick == null) {
-            if (currentYearTick == harvestWeeks.max() || currentYearTick == harvestWeeks.max() + 1) {
+            if (currentYearTick == harvestWeeks.max()) {
                 this.harvestPerTile = (this.harvestPerTile * C08).toLong()
+                estimateChanged = true
+            }
+            if (currentYearTick == harvestWeeks.max() + 1) {
+                this.harvestPerTile = ((this.harvestPerTile * C08).toLong() * C08).toLong()
                 estimateChanged = true
             }
             if (currentYearTick == harvestWeeks.max() + 2) {
