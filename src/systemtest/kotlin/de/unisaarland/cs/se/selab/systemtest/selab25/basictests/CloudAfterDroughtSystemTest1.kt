@@ -4,6 +4,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 
+/**
+ * comment
+ */
 class CloudAfterDroughtSystemTest1 : ExampleSystemTestExtension() {
     override val name = "raining on the tile after drought"
     override val description =
@@ -25,6 +28,5 @@ class CloudAfterDroughtSystemTest1 : ExampleSystemTestExtension() {
         assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
         assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 2 were not performed: CUTTING.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 600000 g of CHERRY.")
-
     }
 }
