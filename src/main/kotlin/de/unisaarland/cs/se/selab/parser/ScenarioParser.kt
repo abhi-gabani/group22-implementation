@@ -146,6 +146,7 @@ class ScenarioParser(
                 AnimalAttackIncident(props)
             }
             BeeHappyIncident.NAME -> {
+                require(requireNotNull(effect) > 0)
                 BeeHappyIncident(props, requireNotNull(effect).toFloat())
             }
             BrokenMachineIncident.NAME -> {
