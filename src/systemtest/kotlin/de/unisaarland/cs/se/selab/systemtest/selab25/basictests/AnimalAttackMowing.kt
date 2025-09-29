@@ -5,7 +5,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 /**
  * sess
  */
-class BeeHappySystemTest4WithoutPlant : ExampleSystemTestExtension() {
+class AnimalAttackMowing : ExampleSystemTestExtension() {
     override val name = "Animal Attack on field with no plants"
     override val description =
         "logg fields without plant as well"
