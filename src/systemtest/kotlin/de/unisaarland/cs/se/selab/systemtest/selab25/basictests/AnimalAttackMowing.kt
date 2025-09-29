@@ -6,21 +6,25 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * sess
  */
 class AnimalAttackMowing : ExampleSystemTestExtension() {
-    override val name = "Animal Attack on field with no plants"
+    override val name = "Animal attack reseting mowing"
     override val description =
-        "logg fields without plant as well"
+        "animal attack on plantation"
 
     // Paths are relative from the `src/systemtest/resources` directory.
-    override val farms = "BeeHappySytemTest4/farm.json"
-    override val scenario = "BeeHappySytemTest4/scenario.json"
-    override val map = "BeeHappySytemTest4/map.json"
+    override val farms = "animalAttakMowing/farm.json"
+    override val scenario = "animalAttakMowing/scenario.json"
+    override val map = "animalAttakMowing/map.json"
 
-    override val logLevel = "IMPORTANT"
-    override val maxTicks = 1
-    override val startYearTick = 8
+    override val logLevel = "DEBUG"
+    override val maxTicks = 2
+    override val startYearTick = 10
 
     override suspend fun run() {
         skipUntilString("[IMPORTANT] Farm: Farm 2 finished its actions.")
         assertNextLine("[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 11,18.")
+
+        skipUntilString("[IMPORTANT] Farm: Farm 2 finished its actions.")
+        assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: MOWING.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 874800 g of CHERRY.")
     }
 }
