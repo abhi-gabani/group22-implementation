@@ -1,8 +1,6 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25.basictests
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
-import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
-import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 
 /**
  * checks Machine functionality
@@ -58,5 +56,5 @@ class MyCity : ExampleSystemTestExtension() {
         [IMPORTANT] Simulation Statistics: Total amount of ALMOND harvested: 0 g.
         [IMPORTANT] Simulation Statistics: Total amount of CHERRY harvested: 0 g.
         [IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 2188500 g.
-        """.trimIndent()
+    """.trimIndent()
 }

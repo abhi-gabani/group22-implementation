@@ -1,8 +1,6 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25.basictests
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
-import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
-import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 
 /**
  * checks Machine functionality
@@ -22,6 +20,6 @@ class MyCityV2 : ExampleSystemTestExtension() {
     override val startYearTick = 1
 
     override suspend fun run() {
-assertNextLine("[IMPORTANT] Initialization Info: scenario2.json is invalid.")
+        assertNextLine("[IMPORTANT] Initialization Info: scenario2.json is invalid.")
     }
 }
