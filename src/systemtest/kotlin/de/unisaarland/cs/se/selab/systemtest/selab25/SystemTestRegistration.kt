@@ -6,7 +6,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTe
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionIncident
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudAfterDroughtSystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudID
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudID1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DisconnectedMapIrrigation
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
@@ -22,6 +21,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuckActionContinuation
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestSowingPlan
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCity
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCityV1
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCityV2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PassMutantAgain
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReallyReallySmall
@@ -77,9 +78,10 @@ object SystemTestRegistration {
         testSuite.registerTest(BeeHappySystemTest4WithoutPlant())
         testSuite.registerTest(CloudAfterDroughtSystemTest1())
         testSuite.registerTest(CloudID())
-        testSuite.registerTest(CloudID1())
         testSuite.registerTest(AnimalAttackMowing())
         testSuite.registerTest(MyCity())
+        testSuite.registerTest(MyCityV1())
+        testSuite.registerTest(MyCityV2())
     }
 
     /**

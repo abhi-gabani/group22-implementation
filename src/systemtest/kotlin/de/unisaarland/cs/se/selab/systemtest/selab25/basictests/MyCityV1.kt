@@ -23,6 +23,6 @@ class MyCityV1 : ExampleSystemTestExtension() {
     override val startYearTick = 1
 
     override suspend fun run() {
-assertNextLine("[IMPORTANT] Initialization Info: scenario.json is invalid.")
+assertNextLine("[IMPORTANT] Initialization Info: scenario1.json is invalid.")
     }
 }
