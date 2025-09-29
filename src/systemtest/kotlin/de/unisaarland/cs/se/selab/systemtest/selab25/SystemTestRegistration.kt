@@ -112,7 +112,7 @@ object SystemTestRegistration {
         testSuite.registerTest(DisconnectedMapIrrigation())
         // testSuite.registerTest(HarvestEstimateA())
         testSuite.registerTest(MachineStuckActionContinuation())
-        //testSuite.registerTest(IrrigationSystemTest())
+        // testSuite.registerTest(IrrigationSystemTest())
     }
 
     /**
@@ -142,6 +142,6 @@ object SystemTestRegistration {
         testSuite.registerTest(DisconnectedMapIrrigation())
         // testSuite.registerTest(HarvestEstimateA())
         testSuite.registerTest(MachineStuckActionContinuation())
-        //testSuite.registerTest(IrrigationSystemTest())
+        // testSuite.registerTest(IrrigationSystemTest())
     }
 }
