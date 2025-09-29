@@ -22,10 +22,11 @@ class CloudAfterDroughtSystemTest1 : ExampleSystemTestExtension() {
     override val map = "SmallFarmTest3/map.json"
 
     override suspend fun run() {
+        val finishedAction = "[IMPORTANT] Farm: Farm 2 finished its actions."
         skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_ACTION)
         assertCurrentLine("[IMPORTANT] Farm Action: Machine 5 performs IRRIGATING on tile 2 for 4 days.")
         assertNextLine("[IMPORTANT] Farm Machine: Machine 5 is finished and returns to the shed at 12.")
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+        assertNextLine(finishedAction)
         assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 2 were not performed: CUTTING.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 600000 g of CHERRY.")
         skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
@@ -37,10 +38,13 @@ class CloudAfterDroughtSystemTest1 : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Simulation Info: Tick 11 started at tick 12 within the year.")
         assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 1 PLANTATION tiles.")
         assertNextLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
-        assertNextLine("[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1,2.")
+        assertNextLine(
+            "[DEBUG] Farm: Farm 2 has the following active sowing plans " +
+                "it intends to pursue in this tick: 1,2."
+        )
         assertNextLine("[IMPORTANT] Farm Action: Machine 5 performs IRRIGATING on tile 2 for 4 days.")
         assertNextLine("[IMPORTANT] Farm Machine: Machine 5 is finished and returns to the shed at 12.")
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+        assertNextLine(finishedAction)
         assertNextLine("[IMPORTANT] Incident: Incident 2 of type DROUGHT happened and affected tiles 1,2.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 0 g of CHERRY.")
         skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
@@ -50,11 +54,14 @@ class CloudAfterDroughtSystemTest1 : ExampleSystemTestExtension() {
         assertNextLine("[IMPORTANT] Cloud Rain: Cloud 0 on tile 1 rained down 30 L water.")
         assertNextLine("[DEBUG] Cloud Position: Cloud 0 is on tile 1, where the amount of sunlight is 62.")
         assertNextLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
-        assertNextLine("[DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: 1,2.")
+        assertNextLine(
+            "[DEBUG] Farm: Farm 2 has the following active sowing plans " +
+                "it intends to pursue in this tick: 1,2."
+        )
         assertNextLine("[IMPORTANT] Farm Action: Machine 4 performs SOWING on tile 1 for 4 days.")
         assertNextLine("[IMPORTANT] Farm Sowing: Machine 4 has sowed WHEAT according to sowing plan 1.")
         assertNextLine("[IMPORTANT] Farm Machine: Machine 4 is finished and returns to the shed at 12.")
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+        assertNextLine(finishedAction)
         assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 1 were not performed: IRRIGATING.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 1499800 g of WHEAT.")
         assertNextLine("[INFO] Simulation Info: Tick 19 started at tick 20 within the year.")
