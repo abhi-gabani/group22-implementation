@@ -66,5 +66,30 @@ class CloudAfterDroughtSystemTest1 : ExampleSystemTestExtension() {
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 1499800 g of WHEAT.")
         assertNextLine("[INFO] Simulation Info: Tick 19 started at tick 20 within the year.")
         assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 0 PLANTATION tiles.")
+        skipUntilLogType(LogLevel.DEBUG, LogType.HARVEST_ESTIMATE)
+        skipUntilLogType(LogLevel.DEBUG, LogType.HARVEST_ESTIMATE)
+        skipUntilLogType(LogLevel.DEBUG, LogType.HARVEST_ESTIMATE)
+        assertCurrentLine("[DEBUG] Harvest Estimate: Required actions on tile 1 were not performed: WEEDING,IRRIGATING.")
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 1349280 g of WHEAT.")
+        assertNextLine("[INFO] Simulation Info: Tick 22 started at tick 23 within the year.")
+        assertNextLine("[INFO] Soil Moisture: The soil moisture is below threshold in 1 FIELD and 0 PLANTATION tiles.")
+        assertNextLine("[IMPORTANT] Cloud Rain: Cloud 0 on tile 1 rained down 30 L water.")
+        assertNextLine("[DEBUG] Cloud Position: Cloud 0 is on tile 1, where the amount of sunlight is 34.")
+        run2()
+    }
+
+    suspend fun run2() {
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.SIMULATION_STATISTICS)
+        assertCurrentLine("[IMPORTANT] Simulation Statistics: Farm 2 collected 0 g of harvest.")
+        assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of POTATO harvested: 0 g.")
+        assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of WHEAT harvested: 0 g.")
+        assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of OAT harvested: 0 g.")
+        assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of PUMPKIN harvested: 0 g.")
+        assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of APPLE harvested: 0 g.")
+        assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of GRAPE harvested: 0 g.")
+        assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of ALMOND harvested: 0 g.")
+        assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of CHERRY harvested: 0 g.")
+        assertNextLine("[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 1212872 g.")
+
     }
 }
