@@ -162,7 +162,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         for (tile in environment.getAllPlantableTiles()) {
             tile.plant?.harvestInitialize(environment.tick)
         }
-        if (startTick.currentYearTick >= NOV) {
+        if (startTick.currentYearTick > NOV) {
             resetingPlantations()
         }
 
