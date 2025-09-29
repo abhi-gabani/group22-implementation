@@ -24,7 +24,7 @@ class CloudID : ExampleSystemTestExtension() {
     override suspend fun run() {
         skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
         assertNextLine(
-            "[IMPORTANT] Cloud Union: Clouds 0 and 2 united to cloud 4 with 4400 L water and duration -1 on tile 2."
+            "[IMPORTANT] Cloud Union: Clouds 0 and 2 united to cloud 3 with 4400 L water and duration -1 on tile 2."
         )
     }
 }
