@@ -1,0 +1,29 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "Seq3 Farm",
+      "farmsteads": [
+        12
+      ],
+      "fields": [1],
+      "plantations": [2],
+      "machines": [
+        {
+          "id": 4,
+          "name": "Harvester",
+          "actions": [
+            "HARVESTING",
+            "SOWING",
+            "IRRIGATING"
+          ],
+          "plants": [
+            "POTATO"
+          ],
+          "duration": 4,
+          "location": 12
+        }
+      ]
+    }
+  ]
+}
