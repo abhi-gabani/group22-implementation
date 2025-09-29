@@ -1,0 +1,34 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Farm",
+      "farmsteads": [
+        0
+      ],
+      "fields": [
+        1
+      ],
+      "plantations": [
+        2
+      ],
+      "machines": [
+        {
+          "id": 0,
+          "name": "Machine",
+          "actions": [
+            "HARVESTING"
+          ],
+          "plants": [
+            "WHEAT",
+            "APPLE"
+          ],
+          "duration": 14,
+          "location": 0
+        }
+      ],
+      "sowingPlans": [
+      ]
+    }
+  ]
+}
