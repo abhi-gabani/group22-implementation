@@ -16,7 +16,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA5
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA6
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA7
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateLong
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationNeed50Below
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
@@ -67,7 +66,7 @@ object SystemTestRegistration {
         testSuite.registerTest(TwoMachinesCutting())
         testSuite.registerTest(TwoMachineHarvesting())
         testSuite.registerTest(DisconnectedMapIrrigation())
-        //testSuite.registerTest(HarvestEstimateLong())
+        // testSuite.registerTest(HarvestEstimateLong())
         testSuite.registerTest(CityExpansionIncident())
         testSuite.registerTest(TwoCuttings())
         testSuite.registerTest(HarvestEstimateA())
