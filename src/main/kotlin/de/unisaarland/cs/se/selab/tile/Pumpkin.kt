@@ -78,7 +78,7 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
         this.lastActionTick[ActionType.SOWING] = currentTick
         val mutableWeedingWeeks: MutableList<Int> = mutableListOf()
         currentTick += 2
-        while (currentTick <= harvestWeeks.max() + currentTick) {
+        while (currentTick <= harvestWeeks.max() + tick.currentTick) {
             mutableWeedingWeeks.add(currentTick)
             currentTick += 2
         }
