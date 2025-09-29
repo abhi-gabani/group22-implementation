@@ -131,9 +131,6 @@ class CityExpansionIncident(
 
             // removing the incident from the Environment
             e.removeIncident(this)
-
-            Logger.getInstance().logIncidentTriggered(p.id, NAME, affectedTiles)
-            // Only purpose of this is to trigger a test failure.
         }
     }
 }
