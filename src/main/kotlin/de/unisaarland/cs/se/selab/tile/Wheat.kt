@@ -39,7 +39,7 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
                 estimateChanged = true
             }
             if (currentYearTick == harvestWeeks.max() + 1) {
-                this.harvestPerTile = ((this.harvestPerTile * C08).toLong() * C08).toLong()
+                this.harvestPerTile = (this.harvestPerTile * C08).toLong()
                 estimateChanged = true
             }
             if (currentYearTick == harvestWeeks.max() + 2) {
