@@ -78,7 +78,8 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
                 actionRequired = cuttingWeeks.contains(currentTick) && lastTickAction < cuttingWeeks.min()
             }
             ActionType.MOWING -> {
-                actionRequired = mowingWeeks.contains(currentTick)
+                actionRequired = mowingWeeks.contains(currentTick) &&
+                    !(currentTick == lastAnimalAttack.currentTick || currentTick == lastAnimalAttack.currentTick + 1)
             }
             ActionType.HARVESTING -> {
                 actionRequired = currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 1

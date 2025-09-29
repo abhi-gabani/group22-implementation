@@ -105,6 +105,22 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
         return actionRequired
     }
 
+    override fun applyMowingDelayDamage(tick: Tick): Boolean {
+        val currentTick = tick.currentTick
+        var estimateChanged = false
+        // if the current tick is in the mowing tick
+        if (mowingWeeks.contains(currentTick)) {
+            val lastMow = this.lastActionTick[ActionType.MOWING]
+            // if we didn't do cutting this tick even though we had to
+            val condition = lastMow == null || currentTick != lastMow
+            if (condition) {
+                this.harvestPerTile = (this.harvestPerTile * C09).toLong() // apply 10% damage
+                estimateChanged = true
+            }
+        }
+        return estimateChanged
+    }
+
     override fun applyAnimalAttackDamage(tick: Tick) {
         repeat(animalAttackCounter) {
             val currentTick = tick.currentTick

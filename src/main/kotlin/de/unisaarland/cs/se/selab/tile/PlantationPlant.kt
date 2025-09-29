@@ -48,14 +48,17 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
      * @param tick
      * @return void
      */
-    fun applyMowingDelayDamage(tick: Tick): Boolean {
+    open fun applyMowingDelayDamage(tick: Tick): Boolean {
         val currentTick = tick.currentTick
         var estimateChanged = false
         // if the current tick is in the mowing tick
         if (mowingWeeks.contains(currentTick)) {
             val lastMow = this.lastActionTick[ActionType.MOWING]
             // if we didn't do cutting this tick even though we had to
-            if (lastMow == null || currentTick != lastMow) {
+            val condition = (lastMow == null || currentTick != lastMow) &&
+                lastAnimalAttack.currentTick != currentTick &&
+                lastAnimalAttack.currentTick + 1 != currentTick
+            if (condition) {
                 this.harvestPerTile = (this.harvestPerTile * C09).toLong() // apply 10% damage
                 estimateChanged = true
             }
