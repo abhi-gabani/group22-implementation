@@ -64,7 +64,8 @@ class CityExpansionIncident(
     }
 
     private fun fixUpEnvironment(e: Environment, tile: Tile, basicTile: Tile) {
-        e.clouds.forEach {
+        val cloudsClone = e.clouds.toList()
+        cloudsClone.forEach {
             if (it.location == tile) {
                 Logger.getInstance().logCloudStuckDissipated(it.id, tile.id)
                 it.dissipate(e)
