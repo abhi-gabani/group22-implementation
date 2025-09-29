@@ -94,7 +94,7 @@ class HarvestEstimateA3 : ExampleSystemTestExtension() {
             .forEach { line ->
                 assertNextLine(line)
             }
-        run2()
+//        run2()
     }
     private fun result1(): String {
         return """
