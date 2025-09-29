@@ -6,9 +6,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * sess
  */
 class BeeHappySystemTest4WithoutPlant : ExampleSystemTestExtension() {
-    override val name = "Multiple Bee happy incidents old Version"
+    override val name = "Animal Attack on field with no plants"
     override val description =
-        "bee happy for test know your limits"
+        "logg fields without plant as well"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "BeeHappySytemTest4/farm.json"

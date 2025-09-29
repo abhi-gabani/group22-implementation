@@ -1,7 +1,6 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest1
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest4
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest4WithoutPlant
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionIncident
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DisconnectedMapIrrigation
@@ -70,7 +69,6 @@ object SystemTestRegistration {
         testSuite.registerTest(MachineReturnsExtension())
         testSuite.registerTest(MachineStuckActionContinuation())
         testSuite.registerTest(IrrigationSystemTest())
-        testSuite.registerTest(BeeHappySystemTest4())
         testSuite.registerTest(BeeHappySystemTest4WithoutPlant())
         // testSuite.registerTest(CloudAfterDroughtSystemTest1())
     }
@@ -104,6 +102,7 @@ object SystemTestRegistration {
         testSuite.registerTest(DisconnectedMapIrrigation())
         testSuite.registerTest(HarvestEstimateA())
         testSuite.registerTest(MachineStuckActionContinuation())
+        testSuite.registerTest(BeeHappySystemTest4WithoutPlant())
         // testSuite.registerTest(IrrigationSystemTest())
     }
 
@@ -134,6 +133,7 @@ object SystemTestRegistration {
         testSuite.registerTest(DisconnectedMapIrrigation())
         testSuite.registerTest(HarvestEstimateA())
         testSuite.registerTest(MachineStuckActionContinuation())
+        testSuite.registerTest(BeeHappySystemTest4WithoutPlant())
         // testSuite.registerTest(IrrigationSystemTest())
     }
 }
