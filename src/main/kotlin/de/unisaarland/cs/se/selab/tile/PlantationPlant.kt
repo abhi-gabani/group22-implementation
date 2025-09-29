@@ -71,7 +71,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
      * in case of no attack no damage is applied
      */
     override fun applyAnimalAttackDamage(tick: Tick) {
-        repeat (animalAttackCounter) {
+        repeat(animalAttackCounter) {
             val currentTick = tick.currentTick
             val bearAttackTime = this.lastAnimalAttack.currentTick
             if (currentTick == bearAttackTime) {

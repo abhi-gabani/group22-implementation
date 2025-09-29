@@ -42,6 +42,9 @@ class AnimalAttackIncident(
 
             for (tile in affectedTiles) {
                 e.getTileById(tile)?.plant?.lastAnimalAttack = tick
+                if (e.getTileById(tile)?.plant != null) {
+                    e.getTileById(tile)?.plant?.animalAttackCounter++
+                }
             }
 
             val logAffectedTiles = affectedTiles.toList()
