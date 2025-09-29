@@ -25,7 +25,7 @@ class BeeHappyIncident(
     private fun execute(e: Environment): List<Int> {
         // when printing the effected tiles only the tiles containing the following plants are affected
         val pollinatablePlants = listOf(PlantType.PUMPKIN, PlantType.ALMOND, PlantType.APPLE, PlantType.CHERRY)
-        // Get all meadows within location and radius
+        // Get all meaws within location and radius
         val meadows = BFS.incidentTilesInRadius(e, requireNotNull(location), requireNotNull(radius))
             .filter { it is BasicTile && it.type == BasicTileType.MEADOW }
         // Get all fields and plantations within 2 tile distance of those meadows
@@ -36,7 +36,7 @@ class BeeHappyIncident(
                 // and pollination affects them
                 .filter {
                     pollinatablePlants.contains(it.plant?.plantType) &&
-                        it.plant?.bloomingWeeks?.contains(e.tick.currentTick) == true
+                            it.plant?.bloomingWeeks?.contains(e.tick.currentTick) == true
                 }
             affectedTiles.addAll(nearbyTiles)
         }

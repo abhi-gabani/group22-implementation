@@ -3,17 +3,60 @@
     {
       "id": 2,
       "name": "Seq3 Farm",
-      "farmsteads": [30],
-      "fields": [10, 11, 12, 13],
-      "plantations": [17, 18, 150],
+      "farmsteads": [
+        30
+      ],
+      "fields": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "plantations": [
+        18,
+        150
+      ],
       "machines": [
         {
           "id": 4,
           "name": "Harvester",
-          "actions": ["HARVESTING"],
-          "plants": ["PUMPKIN", "WHEAT"],
+          "actions": [
+            "HARVESTING"
+          ],
+          "plants": [
+            "PUMPKIN",
+            "WHEAT"
+          ],
           "duration": 4,
           "location": 30
+        }
+      ],
+      "sowingPlans": [
+      ]
+    },
+    {
+      "id": 0,
+      "name": "Seq4 Farm",
+      "farmsteads": [
+        39
+      ],
+      "fields": [
+      ],
+      "plantations": [
+        63
+      ],
+      "machines": [
+        {
+          "id": 5,
+          "name": "Harvester5",
+          "actions": [
+            "HARVESTING"
+          ],
+          "plants": [
+            "APPLE"
+          ],
+          "duration": 4,
+          "location": 39
         }
       ],
       "sowingPlans": [
