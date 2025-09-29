@@ -22,6 +22,30 @@ class BeeHappyIncident(
         const val NAME = "BEE_HAPPY"
     }
 
+    /** checks if the tile contains a blooming plant and that the plant was not affected by drought */
+    private fun isTileValidForBeeHappy(
+        tile: Tile,
+        e: Environment,
+        pollinatablePlants: List<PlantType>
+    ): Boolean {
+        // immediately return false if there is no plant on the tile,
+        // the plant is not blooming or the plant is not pollinatable
+        val plant = tile.plant ?: return false
+        val isBlooming = plant.bloomingWeeks.contains(e.tick.currentTick)
+        val isPollinatable = pollinatablePlants.contains(plant.plantType)
+
+        if (!isBlooming || !isPollinatable) {
+            return false
+        }
+
+        // Check if alive: not dead on plantation and not hit by drought on field this tick
+        return when (tile) {
+            is PlantationTile -> !tile.permanentlyDead
+            is FieldTile -> plant.lastDrought.simulationTick != e.tick.simulationTick
+            else -> false
+        }
+    }
+
     private fun execute(e: Environment): List<Int> {
         // when printing the effected tiles only the tiles containing the following plants are affected
         val pollinatablePlants = listOf(PlantType.PUMPKIN, PlantType.ALMOND, PlantType.APPLE, PlantType.CHERRY)
@@ -34,10 +58,7 @@ class BeeHappyIncident(
             val nearbyTiles = BFS.incidentTilesInRadius(e, meadow, 2)
                 // tiles are only affected if they have a plant that needs pollination with insects
                 // and pollination affects them
-                .filter {
-                    pollinatablePlants.contains(it.plant?.plantType) &&
-                        it.plant?.bloomingWeeks?.contains(e.tick.currentTick) == true
-                }
+                .filter { isTileValidForBeeHappy(it, e, pollinatablePlants) }
             affectedTiles.addAll(nearbyTiles)
         }
         // Apply effect to those tiles
