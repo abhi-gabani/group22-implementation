@@ -82,7 +82,8 @@ class Apple : PlantationPlant(PlantType.APPLE) {
             }
 
             ActionType.MOWING -> {
-                actionRequired = mowingWeeks.contains(currentTick)
+                actionRequired = mowingWeeks.contains(currentTick) &&
+                    !(currentTick == lastAnimalAttack.currentTick || currentTick == lastAnimalAttack.currentTick + 1)
             }
 
             ActionType.HARVESTING -> {
