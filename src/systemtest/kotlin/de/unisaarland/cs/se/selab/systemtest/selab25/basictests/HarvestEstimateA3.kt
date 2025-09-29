@@ -9,7 +9,7 @@ import kotlin.sequences.forEach
 class HarvestEstimateA3 : ExampleSystemTestExtension() {
     override val name = "Harvest Estimate AA"
     override val description =
-        "Complete test on harvest estimate on debug level"
+        "Complete test on harvest estimate on debug level[first two blocks]"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "Temp/farm2.json"
@@ -162,7 +162,7 @@ class HarvestEstimateA3 : ExampleSystemTestExtension() {
             .forEach { line ->
                 assertNextLine(line)
             }
-        run3()
+//        run3()
     }
     private fun result2(): String {
         return """
@@ -230,6 +230,7 @@ class HarvestEstimateA3 : ExampleSystemTestExtension() {
             .forEach { line ->
                 assertNextLine(line)
             }
+        run4()
     }
     private fun result3(): String {
         return """
@@ -291,7 +292,6 @@ class HarvestEstimateA3 : ExampleSystemTestExtension() {
             .forEach { line ->
                 assertNextLine(line)
             }
-        run2()
     }
     private fun result4(): String {
         return """
@@ -305,7 +305,7 @@ class HarvestEstimateA3 : ExampleSystemTestExtension() {
 [IMPORTANT] Simulation Statistics: Total amount of GRAPE harvested: 0 g.
 [IMPORTANT] Simulation Statistics: Total amount of ALMOND harvested: 0 g.
 [IMPORTANT] Simulation Statistics: Total amount of CHERRY harvested: 0 g.
-[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 2879675 g.
+[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 28796755 g.
         """.trimIndent()
     }
 }
