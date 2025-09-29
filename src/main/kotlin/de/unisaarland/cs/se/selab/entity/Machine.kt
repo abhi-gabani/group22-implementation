@@ -83,7 +83,14 @@ class Machine(
 
         // check preconditions first: target tile should be reachable
         // and action has to be performed completely in remaining time
-        if (BFS.isReachable(location, tile) && remainingDays >= usageDuration) {
+        val isReachable = if (actionType == ActionType.HARVESTING && totalHarvest > 0) {
+            // for harvesting, the tile has to be reachable without traversing village tiles when it has harvest
+            BFS.isReachableWithoutVillageTile(location, tile, farm)
+        } else {
+            BFS.isReachable(location, tile)
+        }
+
+        if (isReachable && remainingDays >= usageDuration) {
             // execute action on current tile
             when (actionType) {
                 ActionType.SOWING -> SowingAction.execute(
