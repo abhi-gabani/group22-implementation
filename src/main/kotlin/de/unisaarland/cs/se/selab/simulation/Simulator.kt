@@ -219,7 +219,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
         val tiles = environment.getAllTiles()
         // get all the plantation tiles and type cast to PlantationTile
         val plantationTiles = tiles.filter(fun(x: Tile): Boolean {
-            return x is PlantationTile
+            return x is PlantationTile && !x.permanentlyDead
         }).map(fun(x: Tile): PlantationTile {
             return x as PlantationTile
         })

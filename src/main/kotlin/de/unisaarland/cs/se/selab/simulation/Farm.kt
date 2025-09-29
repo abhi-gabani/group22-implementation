@@ -79,7 +79,7 @@ class Farm(
             val unionClone = unionTile.toList()
             machine?.performAction(
                 Pair(ActionType.IRRIGATING, null),
-                null,
+                tile.plant?.plantType,
                 Pair(tile, unionTile),
                 this,
                 Pair(tick, WEEKDAYS)
