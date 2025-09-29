@@ -87,7 +87,7 @@ class Machine(
             // for harvesting, the tile has to be reachable without traversing village tiles when it has harvest
             BFS.isReachableWithoutVillageTile(location, tile, farm)
         } else {
-            BFS.isReachable(location, tile)
+            BFS.isReachable(location, tile, farm)
         }
 
         if (isReachable && remainingDays >= usageDuration) {
