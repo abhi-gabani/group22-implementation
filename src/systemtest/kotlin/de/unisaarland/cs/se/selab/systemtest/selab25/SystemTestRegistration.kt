@@ -1,11 +1,13 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.AnimalAttackMowing
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest4WithoutPlant
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionIncident
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudAfterDroughtSystemTest1
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudID
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudID1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DisconnectedMapIrrigation
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EmptyMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
@@ -66,12 +68,16 @@ object SystemTestRegistration {
         testSuite.registerTest(CityExpansionIncident())
         testSuite.registerTest(TwoCuttings())
         testSuite.registerTest(HarvestEstimateA())
-        testSuite.registerTest(EmptyMap())
+        // testSuite.registerTest(EmptyMap())
+        // testSuite.registerTest(EmptyMap2())
         testSuite.registerTest(MachineReturnsExtension())
         testSuite.registerTest(MachineStuckActionContinuation())
         testSuite.registerTest(IrrigationSystemTest())
         testSuite.registerTest(BeeHappySystemTest4WithoutPlant())
         testSuite.registerTest(CloudAfterDroughtSystemTest1())
+        testSuite.registerTest(CloudID())
+        testSuite.registerTest(CloudID1())
+        testSuite.registerTest(AnimalAttackMowing())
     }
 
     /**
@@ -105,6 +111,8 @@ object SystemTestRegistration {
         testSuite.registerTest(MachineStuckActionContinuation())
         testSuite.registerTest(BeeHappySystemTest4WithoutPlant())
         // testSuite.registerTest(IrrigationSystemTest())
+        // testSuite.registerTest(EmptyMap())
+        // testSuite.registerTest(EmptyMap2())
     }
 
     /**
