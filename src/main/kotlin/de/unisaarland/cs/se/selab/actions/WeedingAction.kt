@@ -12,7 +12,7 @@ object WeedingAction {
     fun execute(machine: Machine, tile: Tile, tick: Tick) {
         Logger.getInstance().logFarmMachineAction(
             machine.id,
-            "MOWING",
+            "WEEDING",
             tile.id,
             machine.usageDuration
         )
