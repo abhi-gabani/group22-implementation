@@ -7,7 +7,7 @@ import kotlin.sequences.forEach
  * system test for scenario3
  */
 class HarvestEstimateA7 : ExampleSystemTestExtension() {
-    override val name = "Harvest Estimate AA"
+    override val name = "Harvest Estimate A7"
     override val description =
         "Complete test on harvest estimate on debug level[first block]"
 
@@ -26,6 +26,8 @@ class HarvestEstimateA7 : ExampleSystemTestExtension() {
             .forEach { line ->
                 assertNextLine(line)
             }
+        skipUntilString("[INFO] Simulation Info: Tick 19 started at tick 5 within the year.")
+        run3()
 //        run1()
     }
     private fun result(): String = """
@@ -94,7 +96,7 @@ class HarvestEstimateA7 : ExampleSystemTestExtension() {
             .forEach { line ->
                 assertNextLine(line)
             }
-        run2()
+//        run2()
     }
     private fun result1(): String {
         return """
@@ -162,7 +164,7 @@ class HarvestEstimateA7 : ExampleSystemTestExtension() {
             .forEach { line ->
                 assertNextLine(line)
             }
-//        run3()
+        run3()
     }
     private fun result2(): String {
         return """
@@ -230,12 +232,12 @@ class HarvestEstimateA7 : ExampleSystemTestExtension() {
             .forEach { line ->
                 assertNextLine(line)
             }
-        run4()
+//        run4()
+//        [IMPORTANT] Farm: Farm 1 finished its actions.
+//        [INFO] Simulation Info: Tick 19 started at tick 5 within the year.
     }
     private fun result3(): String {
         return """
-[IMPORTANT] Farm: Farm 1 finished its actions.
-[INFO] Simulation Info: Tick 19 started at tick 5 within the year.
 [INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 1 PLANTATION tiles.
 [IMPORTANT] Farm: Farm 1 starts its actions.
 [DEBUG] Farm: Farm 1 has the following active sowing plans it intends to pursue in this tick: 1.

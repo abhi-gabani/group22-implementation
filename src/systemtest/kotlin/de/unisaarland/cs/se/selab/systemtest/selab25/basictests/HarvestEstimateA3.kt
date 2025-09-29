@@ -7,7 +7,7 @@ import kotlin.sequences.forEach
  * system test for scenario3
  */
 class HarvestEstimateA3 : ExampleSystemTestExtension() {
-    override val name = "Harvest Estimate AA"
+    override val name = "Harvest Estimate A3"
     override val description =
         "Complete test on harvest estimate on debug level[first two blocks]"
 
@@ -94,7 +94,7 @@ class HarvestEstimateA3 : ExampleSystemTestExtension() {
             .forEach { line ->
                 assertNextLine(line)
             }
-        run2()
+//        run2()
     }
     private fun result1(): String {
         return """

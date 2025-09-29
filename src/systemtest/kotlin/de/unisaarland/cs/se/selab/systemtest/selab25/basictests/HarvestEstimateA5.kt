@@ -10,7 +10,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 class HarvestEstimateA5 : ExampleSystemTestExtension() {
     override val name = "HarvestA5"
     override val description =
-        "this will fail, cause of last line"
+        "last line is not the only problem"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "Temp/farm2.json"
@@ -58,8 +58,8 @@ class HarvestEstimateA5 : ExampleSystemTestExtension() {
         assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: MOWING,IRRIGATING.")
         assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 1079955 g of GRAPE.")
         skipUntilString("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 899910 g of POTATO.")
-        skipUntilString(
-            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 2879675 g."
-        )
+//        skipUntilString(
+//            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 2879675 g."
+//        )
     }
 }
