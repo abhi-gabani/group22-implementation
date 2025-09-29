@@ -75,7 +75,6 @@ object SystemTestRegistration {
         testSuite.registerTest(HarvestEstimateA6())
         testSuite.registerTest(HarvestEstimateA7())
         testSuite.registerTest(EmptyMap())
-
     }
 
     /**
