@@ -2,6 +2,7 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionIncident
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudAfterDroughtSystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DisconnectedMapIrrigation
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EmptyMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
@@ -68,6 +69,7 @@ object SystemTestRegistration {
         testSuite.registerTest(MachineReturnsExtension())
         testSuite.registerTest(MachineStuckActionContinuation())
         testSuite.registerTest(IrrigationSystemTest())
+        testSuite.registerTest(CloudAfterDroughtSystemTest1())
     }
 
     /**

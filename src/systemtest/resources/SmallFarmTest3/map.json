@@ -18,9 +18,22 @@
       "farm": 2,
       "capacity": 30,
       "possiblePlants": [
-        "POTATO"
+        "WHEAT",
+        "POTATO",
+        "OAT",
+        "PUMPKIN"
       ],
       "airflow": false
+    },
+    {
+      "id": 2,
+      "coordinates": { "x": 0, "y": 0 },
+      "category": "PLANTATION",
+      "farm": 2,
+      "capacity": 500,
+      "plant": "CHERRY",
+      "airflow": true,
+      "direction": "225"
     }
   ]
 }
