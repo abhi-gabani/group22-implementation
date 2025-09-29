@@ -113,6 +113,7 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
                 this.harvestPerTile /= 2
             }
         }
+        animalAttackCounter = 0
     }
 
     override fun applyPollinationBonus(tick: Tick) {

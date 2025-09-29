@@ -24,6 +24,7 @@ import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.FieldTile
+import de.unisaarland.cs.se.selab.tile.PlantationTile
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -91,11 +92,22 @@ class ScenarioParser(
                 error("AnimalAttackIncident requires at least one forest in radius")
             }
         }
+        checkPreconditions2(e, props, type)
+    }
+
+    private fun checkPreconditions2(e: Environment, props: BasicIncidentProperties, type: String) {
         // cloud formation: at least one tile must be non-village
         if (type == CloudFormationIncident.NAME) {
             val tilesInRange = BFS.incidentTilesInRadius(e, requireNotNull(props.location), props.radius ?: 0)
             if (tilesInRange.all { it is BasicTile && it.type == BasicTileType.VILLAGE }) {
                 error("CloudFormationIncident requires at least one non-village tile in radius")
+            }
+        }
+        // drought: at least one must be field or plantation
+        if (type == DroughtIncident.NAME) {
+            val tilesInRange = BFS.incidentTilesInRadius(e, requireNotNull(props.location), props.radius ?: 0)
+            if (tilesInRange.none { it is FieldTile || it is PlantationTile }) {
+                error("DroughtIncident requires at least one plant tile in radius")
             }
         }
         MagicGobbler.gobble(e)
@@ -134,6 +146,7 @@ class ScenarioParser(
                 AnimalAttackIncident(props)
             }
             BeeHappyIncident.NAME -> {
+                require(requireNotNull(effect) > 0)
                 BeeHappyIncident(props, requireNotNull(effect).toFloat())
             }
             BrokenMachineIncident.NAME -> {
