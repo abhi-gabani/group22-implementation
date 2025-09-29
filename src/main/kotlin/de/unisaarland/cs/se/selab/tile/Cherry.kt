@@ -53,13 +53,17 @@ class Cherry : PlantationPlant(PlantType.CHERRY) {
         return estimateChanged
     }
 
-    override fun harvestApplied(tick: Tick) {
-        lastActionTick[ActionType.HARVESTING] = tick.currentTick
-        val currentTick = tick.currentTick
-        if (currentTick == harvestWeeks.max() + 1 && tick.simulationTick == 0) {
-            this.harvestPerTile = (this.harvestPerTile * C03).toLong()
+    /** c */
+    override fun harvestInitialize(tick: Tick) {
+        val currentTick = tick.currentYearTick
+        if (currentTick == harvestWeeks.max() + 1) {
+            harvestPerTile = (harvestPerTile * C03).toLong()
+            lastTickHarvestEstimate[-1] = harvestPerTile
         }
-        // set the harvest per tile to 0 in HarvestingAction class
+        if (currentTick > harvestWeeks.max() + 1 && currentTick < Month.NOVEMBER.firstTick) {
+            harvestPerTile = 0
+            lastTickHarvestEstimate[-1] = harvestPerTile
+        }
     }
 
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {

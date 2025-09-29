@@ -56,13 +56,14 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
         return estimateChanged
     }
 
-    override fun harvestApplied(tick: Tick) {
-        lastActionTick[ActionType.HARVESTING] = tick.currentTick
+    /** c */
+    override fun harvestInitialize(tick: Tick) {
         val currentTick = tick.currentTick
-        if (currentTick == harvestWeeks.max() + 1 && tick.simulationTick == 0) {
+        if (currentTick == harvestWeeks.max() + 1) {
             this.harvestPerTile = (this.harvestPerTile * C09).toLong()
+            lastTickHarvestEstimate[-1] = harvestPerTile
         }
-        // set the harvest per tile to 0 in HarvestingAction class
+        // for harvestMax + 2 and so on the harvest will reset
     }
 
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {

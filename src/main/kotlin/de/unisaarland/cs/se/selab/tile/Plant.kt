@@ -137,4 +137,11 @@ abstract class Plant(val plantType: PlantType) {
      * @param tick The current simulation tick.
      */
     abstract fun applyAnimalAttackDamage(tick: Tick)
+
+    /**
+     * eriuvubie
+     */
+    open fun harvestInitialize(tick: Tick) {
+        // empty
+    }
 }

@@ -52,6 +52,27 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
         return estimateChanged
     }
 
+    /** c */
+    override fun harvestInitialize(tick: Tick) {
+        val currentTick = tick.currentTick
+        if (currentTick == harvestWeeks.max() + 1) {
+            this.harvestPerTile = (this.harvestPerTile * C095).toLong()
+            lastTickHarvestEstimate[-1] = harvestPerTile
+        }
+        if (currentTick == harvestWeeks.max() + 2) {
+            this.harvestPerTile = (this.harvestPerTile * C095).toLong()
+            lastTickHarvestEstimate[-1] = harvestPerTile
+        }
+        if (currentTick == harvestWeeks.max() + 3) {
+            this.harvestPerTile = (this.harvestPerTile * C095).toLong()
+            lastTickHarvestEstimate[-1] = harvestPerTile
+        }
+        if (currentTick > harvestWeeks.max() + 3 && currentTick < Month.NOVEMBER.firstTick) {
+            this.harvestPerTile = 0
+            lastTickHarvestEstimate[-1] = harvestPerTile
+        }
+    }
+
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         val plantationTile = requireNotNull(parentTile as? PlantationTile)
         if (plantationTile.permanentlyDead) return false

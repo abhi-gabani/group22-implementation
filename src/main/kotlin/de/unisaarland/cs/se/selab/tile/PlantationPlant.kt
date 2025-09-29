@@ -148,7 +148,6 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
      */
     override fun harvestApplied(tick: Tick) {
         this.lastActionTick.set(ActionType.HARVESTING, tick.currentTick)
-        this.harvestPerTile = 0
     }
 
     /**
