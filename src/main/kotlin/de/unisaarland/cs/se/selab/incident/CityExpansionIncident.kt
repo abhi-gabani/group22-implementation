@@ -1,10 +1,12 @@
 package de.unisaarland.cs.se.selab.incident
 
+import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileProperties
 import de.unisaarland.cs.se.selab.tile.BasicTileType
+import de.unisaarland.cs.se.selab.tile.Direction
 import de.unisaarland.cs.se.selab.tile.Tile
 import kotlin.collections.remove
 
@@ -80,6 +82,22 @@ class CityExpansionIncident(
         }
     }
 
+    private fun fixNeighbours(oldNeighbours: HashMap<Direction, Tile>, oldTile: Tile, newTile: Tile) {
+        for ((a, neighborTile) in oldNeighbours) {
+            MagicGobbler.gobble(a)
+
+            val neighborMap = neighborTile.getNeighboursHashMap()
+
+            for ((direction, neighborRef) in neighborMap) {
+                if (neighborRef === oldTile) {
+                    neighborMap[direction] = newTile
+                }
+            }
+            // save the updated neighbors back to this neighbor tile
+            neighborTile.setNeighbours(neighborMap)
+        }
+    }
+
     /**
      * simulate the incident for 1 tick
      */
@@ -93,18 +111,12 @@ class CityExpansionIncident(
             val basicTile = BasicTile(tileProperties, BasicTileType.VILLAGE, false, tile.airflow)
 
             // getting the neighbours of the existing Tile
-            val neighbours = tile.getNeighboursHashMap()
+            val oldNeighbours = tile.getNeighboursHashMap()
 
-            // for each neighbours set instances of tile to basicTile:
-            for (dir in neighbours.keys) {
-                val neighbor = neighbours[dir]
-                if (neighbor == tile) {
-                    neighbours[dir] = basicTile
-                }
-            }
+            basicTile.setNeighbours(oldNeighbours)
 
-            // setting the neighbours for the new Tile
-            basicTile.setNeighbours(neighbours)
+            // updating the new tile to be the neighbour of the surrounding tiles
+            fixNeighbours(oldNeighbours, tile, basicTile)
 
             // add the Tile to the Environment
             e.tiles.remove(tile.coordinate)
