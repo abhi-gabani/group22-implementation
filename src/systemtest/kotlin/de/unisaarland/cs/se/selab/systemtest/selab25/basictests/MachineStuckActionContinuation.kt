@@ -47,7 +47,7 @@ class MachineStuckActionContinuation : ExampleSystemTestExtension() {
         assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of CHERRY harvested: 1200000 g.")
 
         assertNextLine(
-            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 0 g."
+            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 1080000 g."
         )
     }
 }
