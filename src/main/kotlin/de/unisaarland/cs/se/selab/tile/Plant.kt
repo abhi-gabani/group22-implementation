@@ -53,6 +53,7 @@ abstract class Plant(val plantType: PlantType) {
     var lastPollination = Tick(0, 0, 0)
     var lastDrought = Tick(0, 0, 0)
     var lastAnimalAttack = Tick(0, 0, 0)
+    var animalAttackCounter = 0
     val pollinationEffects = mutableListOf<Double>()
     val lastActionTick: MutableMap<ActionType, Int> = HashMap()
     val lastTickHarvestEstimate: MutableMap<Int, Long> = HashMap()

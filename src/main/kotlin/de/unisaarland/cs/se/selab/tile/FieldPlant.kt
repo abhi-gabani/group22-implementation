@@ -120,7 +120,12 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     }
 
     override fun applyAnimalAttackDamage(tick: Tick) {
-        if (tick.currentTick == lastAnimalAttack.currentTick) { this.harvestPerTile /= 2 }
+        repeat(animalAttackCounter) {
+            if (tick.currentTick == lastAnimalAttack.currentTick) {
+                this.harvestPerTile /= 2
+            }
+        }
+        animalAttackCounter = 0
     }
 
     /**
