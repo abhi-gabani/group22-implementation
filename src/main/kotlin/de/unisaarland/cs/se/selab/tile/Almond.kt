@@ -15,7 +15,7 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
         Month.FEBRUARY.secondTick
     )
     override var mowingWeeks: List<Int> = listOf(
-        Month.JULY.firstTick,
+        Month.JUNE.firstTick,
         Month.SEPTEMBER.firstTick
     )
     override var bloomingWeeks: List<Int> = listOf(
