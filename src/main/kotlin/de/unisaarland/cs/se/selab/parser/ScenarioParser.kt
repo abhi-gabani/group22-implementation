@@ -130,17 +130,35 @@ class ScenarioParser(
         val props = BasicIncidentProperties(id, duration, tick, location, radius)
         checkPreconditions(e, props, type.value)
         return when (type.value) {
-            AnimalAttackIncident.NAME -> AnimalAttackIncident(props)
-            BeeHappyIncident.NAME -> BeeHappyIncident(props, requireNotNull(effect).toFloat())
-            BrokenMachineIncident.NAME -> BrokenMachineIncident(
-                props,
-                requireNotNull(machineRef),
-                requireNotNull(farmRef)
-            )
-            CityExpansionIncident.NAME -> CityExpansionIncident(props)
-            DroughtIncident.NAME -> DroughtIncident(props)
-            CloudFormationIncident.NAME -> CloudFormationIncident(props, requireNotNull(amount))
-            else -> throw IllegalArgumentException("Unknown incident type: ${type.value}")
+            AnimalAttackIncident.NAME -> {
+                AnimalAttackIncident(props)
+            }
+            BeeHappyIncident.NAME -> {
+                BeeHappyIncident(props, requireNotNull(effect).toFloat())
+            }
+            BrokenMachineIncident.NAME -> {
+                require(duration == -1 || duration > 0)
+                BrokenMachineIncident(
+                    props,
+                    requireNotNull(machineRef),
+                    requireNotNull(farmRef)
+                )
+            }
+            CityExpansionIncident.NAME -> {
+                CityExpansionIncident(props)
+            }
+            DroughtIncident.NAME -> {
+                DroughtIncident(props)
+            }
+            CloudFormationIncident.NAME -> {
+                require(duration == -1 || duration > 0)
+                require(requireNotNull(radius) >= 0)
+                require(requireNotNull(amount) > 0)
+                CloudFormationIncident(props, requireNotNull(amount))
+            }
+            else -> {
+                throw IllegalArgumentException("Unknown incident type: ${type.value}")
+            }
         }
     }
 
