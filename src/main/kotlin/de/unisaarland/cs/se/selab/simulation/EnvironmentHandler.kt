@@ -47,7 +47,6 @@ abstract class EnvironmentHandler {
      * remove incident
      */
     fun removeIncident(inc: Incident) {
-        assert(incidents.contains(inc), { "incident doesn't exist" })
         incidents.remove(inc)
     }
 
@@ -55,7 +54,6 @@ abstract class EnvironmentHandler {
      * remove cloud
      */
     fun removeCloud(cloud: Cloud) {
-        // assert(clouds.contains(cloud), { "cloud doesn't exist" })
         clouds.remove(cloud)
     }
 }
