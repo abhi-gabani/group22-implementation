@@ -53,7 +53,7 @@ class AnimalAttackIncident(
             Logger.getInstance().logIncidentTriggered(p.id, NAME, logAffectedTiles)
 
             // removing the incident from the environment
-            e.removeIncident(this)
+            e.incidents.remove(this)
         }
     }
 }
