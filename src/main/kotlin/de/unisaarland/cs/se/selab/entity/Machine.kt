@@ -85,7 +85,7 @@ class Machine(
     }
 
     /** performs specific action available to the machine to target location and resumes with continuous action */
-    fun performAction(
+    tailrec fun performAction(
         actionData: Pair<ActionType, Int?>,
         plantType: PlantType?,
         mapData: Pair<Tile, MutableList<Tile>>,
@@ -98,7 +98,7 @@ class Machine(
 
         // check preconditions first: target tile should be reachable
         // and action has to be performed completely in remaining time
-        if (isReachable(tile, farm) && remainingDays >= usageDuration) {
+        if (remainingDays >= usageDuration) {
             // execute action on current tile
             when (actionType) {
                 ActionType.SOWING -> SowingAction.execute(
