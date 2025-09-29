@@ -19,6 +19,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateLong
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationNeed50Below
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturnsExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestSowingPlan
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTest
@@ -75,6 +76,7 @@ object SystemTestRegistration {
         testSuite.registerTest(HarvestEstimateA6())
         testSuite.registerTest(HarvestEstimateA7())
         testSuite.registerTest(EmptyMap())
+        testSuite.registerTest(MachineReturnsExtension())
     }
 
     /**

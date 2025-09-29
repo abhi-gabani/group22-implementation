@@ -7,7 +7,7 @@ import kotlin.sequences.forEach
  * system test for scenario3
  */
 class HarvestEstimateA3 : ExampleSystemTestExtension() {
-    override val name = "Harvest Estimate AA"
+    override val name = "Harvest Estimate A3"
     override val description =
         "Complete test on harvest estimate on debug level[first two blocks]"
 
