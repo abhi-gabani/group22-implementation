@@ -1,0 +1,45 @@
+{
+  "farms": [
+    {
+      "id": 34,
+      "name": "Very Cool Farm",
+      "farmsteads": [12],
+      "fields": [],
+      "plantations": [54, 44],
+      "machines": [
+        {
+          "id": 1,
+          "name": "machine1",
+          "actions": [
+            "HARVESTING", "CUTTING"
+          ],
+          "plants": [
+            "ALMOND",
+            "WHEAT",
+            "APPLE",
+            "CHERRY"
+          ],
+          "duration": 1,
+          "location": 12
+        },
+        {
+          "id": 2,
+          "name": "machine2",
+          "actions": [
+            "HARVESTING", "CUTTING"
+          ],
+          "plants": [
+            "ALMOND",
+            "WHEAT",
+            "APPLE",
+            "CHERRY"
+          ],
+          "duration": 2,
+          "location": 12
+        }
+      ],
+      "sowingPlans": [
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "tiles": [
+    {
+      "id": 0,
+      "coordinates": { "x": 1, "y": 1 },
+      "category": "FARMSTEAD",
+      "farm": 1,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 150,
+      "coordinates": { "x": 4, "y": 4 },
+      "category": "PLANTATION",
+      "farm": 1,
+      "capacity": 35000,
+      "plant": "GRAPE",
+      "airflow": false
+    }
+  ]
+}

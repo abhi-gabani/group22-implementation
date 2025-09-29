@@ -9,6 +9,6 @@ data class BasicIncidentProperties(
     val id: Int,
     val duration: Int,
     val tick: Int,
-    val location: Tile?,
+    var location: Tile?,
     val radius: Int?
 )

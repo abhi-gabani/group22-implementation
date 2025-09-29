@@ -27,8 +27,65 @@ class Machine(
 
     var latestShed: Tile = location
 
+    /** checks whether a tile is reachable from current location considering the current harvest */
+    private fun isReachable(target: Tile, farm: Farm): Boolean {
+        return if (totalHarvest > 0) {
+            // for harvesting, the tile has to be reachable without traversing village tiles when it has harvest
+            BFS.isReachableWithoutVillageTile(location, target, farm)
+        } else {
+            BFS.isReachable(location, target, farm)
+        }
+    }
+
+    /** Returns next tile considered for continuous action
+     * @param plantType only necessary for sowing action and harvesting action
+     */
+    private fun getNextTile(
+        actionType: ActionType,
+        availableTiles: List<Tile>,
+        plantType: PlantType?,
+        farm: Farm
+    ): Tile? {
+        // filter first for tiles with plant types matching the machines available plant types
+        // for sowing, the plant type is given by the plan
+
+        val relevantTiles =
+            availableTiles
+                // for harvesting: only consider tiles growing the specified plant type
+                .filter { if (actionType == ActionType.HARVESTING) it.plant?.plantType == plantType else true }
+                // for sowing: match against specified plant type otherwise against the plant type of the plant growing
+                .filter {
+                    run {
+                        val effectivePlantType = if (actionType == ActionType.SOWING) {
+                            plantType
+                        } else {
+                            it.plant?.plantType
+                        }
+
+                        return@filter effectivePlantType in availablePlantTypes
+                    }
+                }
+
+        // check if more tiles are in radius of 2 to perform continuous action on
+        val nextTile =
+            BFS.tilesInRadius(location, 2)
+                .intersect(relevantTiles.toSet()) // only consider available tiles that match the plant type
+                .sortedWith(
+                    // for irrigation: prefer field tiles over plantation tiles as highest priority
+                    compareByDescending<Tile> {
+                        if (actionType == ActionType.IRRIGATING) it is FieldTile else true
+                    }
+                        // then sort by id
+                        .thenBy { it.id }
+                )
+                .filter { isReachable(it, farm) }
+                .firstOrNull()
+
+        return nextTile
+    }
+
     /** performs specific action available to the machine to target location and resumes with continuous action */
-    fun performAction(
+    tailrec fun performAction(
         actionData: Pair<ActionType, Int?>,
         plantType: PlantType?,
         mapData: Pair<Tile, MutableList<Tile>>,
@@ -41,7 +98,7 @@ class Machine(
 
         // check preconditions first: target tile should be reachable
         // and action has to be performed completely in remaining time
-        if (BFS.isReachable(location, tile) && remainingDays >= usageDuration) {
+        if (remainingDays >= usageDuration) {
             // execute action on current tile
             when (actionType) {
                 ActionType.SOWING -> SowingAction.execute(
@@ -64,20 +121,14 @@ class Machine(
             location = tile
 
             // check if more tiles are in radius of 2 to perform continuous action on
-            val nextTile =
-                BFS.tilesInRadius(tile, 2)
-                    .intersect(availableTiles.toSet()) // only consider available tiles
-                    .sortedWith(
-                        // for irrigation: prefer field tiles over plantation tiles as highest priority
-                        compareByDescending<Tile> {
-                            if (actionType == ActionType.IRRIGATING) it is FieldTile else true
-                        }
-                            // then sort by id
-                            .thenBy { it.id }
-                    )
-                    .firstOrNull()
+            val nextTile = getNextTile(
+                actionType,
+                availableTiles,
+                plantType,
+                farm
+            )
 
-            if (nextTile != null) {
+            if (nextTile != null && !(actionType == ActionType.HARVESTING && nextTile.plant?.plantType != plantType)) {
                 performAction(
                     Pair(actionType, planId),
                     plantType,

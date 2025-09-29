@@ -5,7 +5,6 @@ import de.unisaarland.cs.se.selab.logger.Logger
 
 const val WEEDING_FACTOR = 0.9
 const val SOWING_FACTOR1 = 0.8
-const val SOWING_FACTOR2 = 0.64
 
 /**
  * Abstract base class for field-type plants (wheat, potato,
@@ -26,7 +25,7 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         val currentTick = tick.currentTick
         if (weedingWeeks.contains(currentTick)) {
             val lastWeedingTick = lastActionTick[ActionType.WEEDING]
-            if (lastWeedingTick != currentTick) {
+            if (lastWeedingTick == null || lastWeedingTick != currentTick) {
                 this.harvestPerTile = (this.harvestPerTile * WEEDING_FACTOR).toLong()
                 estimateChanged = true
             }
@@ -49,7 +48,7 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
             estimateChanged = true
         }
         if (currentTick == lastSowingTick + 2) {
-            this.harvestPerTile = (this.harvestPerTile * SOWING_FACTOR2).toLong()
+            this.harvestPerTile = ((this.harvestPerTile * SOWING_FACTOR1).toLong() * SOWING_FACTOR1).toLong()
             this.initialHarvest = harvestPerTile
             estimateChanged = true
         }
@@ -120,7 +119,12 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     }
 
     override fun applyAnimalAttackDamage(tick: Tick) {
-        if (tick.currentTick == lastAnimalAttack.currentTick) { this.harvestPerTile /= 2 }
+        repeat(animalAttackCounter) {
+            if (tick.currentTick == lastAnimalAttack.currentTick) {
+                this.harvestPerTile /= 2
+            }
+        }
+        animalAttackCounter = 0
     }
 
     /**

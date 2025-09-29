@@ -53,7 +53,8 @@ abstract class Plant(val plantType: PlantType) {
     var lastPollination = Tick(0, 0, 0)
     var lastDrought = Tick(0, 0, 0)
     var lastAnimalAttack = Tick(0, 0, 0)
-    var pollinationEffect = 0.0
+    var animalAttackCounter = 0
+    val pollinationEffects = mutableListOf<Double>()
     val lastActionTick: MutableMap<ActionType, Int> = HashMap()
     val lastTickHarvestEstimate: MutableMap<Int, Long> = HashMap()
     abstract var initialHarvest: Long
@@ -62,12 +63,10 @@ abstract class Plant(val plantType: PlantType) {
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
         var h = hours
-        var coef = 1.0
         while (h >= TWENTYFIVE) {
-            coef = coef * C09
+            harvestPerTile = (harvestPerTile * C09).toLong()
             h -= TWENTYFIVE
         }
-        harvestPerTile = (harvestPerTile * coef).toLong()
     }
 
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
@@ -86,7 +85,11 @@ abstract class Plant(val plantType: PlantType) {
 
     protected open fun applyPollinationBonus(tick: Tick) {
         if (lastPollination == tick && bloomingWeeks.contains(tick.currentTick)) {
-            harvestPerTile = (harvestPerTile * (1.0 + (pollinationEffect / C100_0))).toLong()
+            val polEffectClone = pollinationEffects.toList()
+            for (pollinationEffect in polEffectClone) {
+                harvestPerTile = (harvestPerTile * (1.0 + (pollinationEffect / C100_0))).toLong()
+                pollinationEffects.removeAt(0)
+            }
         }
     }
 
@@ -135,4 +138,11 @@ abstract class Plant(val plantType: PlantType) {
      * @param tick The current simulation tick.
      */
     abstract fun applyAnimalAttackDamage(tick: Tick)
+
+    /**
+     * eriuvubie
+     */
+    open fun harvestInitialize(tick: Tick) {
+        // empty
+    }
 }

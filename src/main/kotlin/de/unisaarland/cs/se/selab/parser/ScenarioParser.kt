@@ -24,6 +24,7 @@ import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.FieldTile
+import de.unisaarland.cs.se.selab.tile.PlantationTile
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -42,6 +43,9 @@ class ScenarioParser(
         // no two clouds on the same tile:
         val locations = clouds.map { it.location.id }.toSet()
         require(locations.size == clouds.size)
+        // no two clouds with same id:
+        val ids = clouds.map { it.id }.toSet()
+        require(ids.size == clouds.size)
         return clouds
     }
 
@@ -67,29 +71,43 @@ class ScenarioParser(
         val location = requireNotNull(jsonObject.get("location")).requireInt()
         val duration = requireNotNull(jsonObject.get("duration")).requireInt()
         val amount = requireNotNull(jsonObject.get("amount")).requireInt()
-        return Cloud(requireNotNull(e.getTileById(location)), duration, amount, id, 0)
+        // tile is not a village:
+        val tile = requireNotNull(e.getTileById(location))
+        require(!(tile is BasicTile && tile.type == BasicTileType.VILLAGE))
+        return Cloud(tile, duration, amount, id, 0)
     }
 
     private fun checkPreconditions(e: Environment, props: BasicIncidentProperties, type: String) {
         // if bee happy, ensur ethere is at least one meadow in radius
         if (type == BeeHappyIncident.NAME) {
-            val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
+            val tilesInRange = BFS.incidentTilesInRadius(e, requireNotNull(props.location), props.radius ?: 0)
             if (tilesInRange.none { it is BasicTile && it.type == BasicTileType.MEADOW }) {
                 error("BeeHappyIncident requires at least one meadow in radius")
             }
         }
         // animal attack must forest
         if (type == AnimalAttackIncident.NAME) {
-            val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
+            val tilesInRange = BFS.incidentTilesInRadius(e, requireNotNull(props.location), props.radius ?: 0)
             if (tilesInRange.none { it is BasicTile && it.type == BasicTileType.FOREST }) {
                 error("AnimalAttackIncident requires at least one forest in radius")
             }
         }
+        checkPreconditions2(e, props, type)
+    }
+
+    private fun checkPreconditions2(e: Environment, props: BasicIncidentProperties, type: String) {
         // cloud formation: at least one tile must be non-village
         if (type == CloudFormationIncident.NAME) {
-            val tilesInRange = BFS.tilesInRadius(requireNotNull(props.location), props.radius ?: 0)
+            val tilesInRange = BFS.incidentTilesInRadius(e, requireNotNull(props.location), props.radius ?: 0)
             if (tilesInRange.all { it is BasicTile && it.type == BasicTileType.VILLAGE }) {
                 error("CloudFormationIncident requires at least one non-village tile in radius")
+            }
+        }
+        // drought: at least one must be field or plantation
+        if (type == DroughtIncident.NAME) {
+            val tilesInRange = BFS.incidentTilesInRadius(e, requireNotNull(props.location), props.radius ?: 0)
+            if (tilesInRange.none { it is FieldTile || it is PlantationTile }) {
+                error("DroughtIncident requires at least one plant tile in radius")
             }
         }
         MagicGobbler.gobble(e)
@@ -124,17 +142,36 @@ class ScenarioParser(
         val props = BasicIncidentProperties(id, duration, tick, location, radius)
         checkPreconditions(e, props, type.value)
         return when (type.value) {
-            AnimalAttackIncident.NAME -> AnimalAttackIncident(props)
-            BeeHappyIncident.NAME -> BeeHappyIncident(props, requireNotNull(effect).toFloat())
-            BrokenMachineIncident.NAME -> BrokenMachineIncident(
-                props,
-                requireNotNull(machineRef),
-                requireNotNull(farmRef)
-            )
-            CityExpansionIncident.NAME -> CityExpansionIncident(props)
-            DroughtIncident.NAME -> DroughtIncident(props)
-            CloudFormationIncident.NAME -> CloudFormationIncident(props, requireNotNull(amount))
-            else -> throw IllegalArgumentException("Unknown incident type: ${type.value}")
+            AnimalAttackIncident.NAME -> {
+                AnimalAttackIncident(props)
+            }
+            BeeHappyIncident.NAME -> {
+                require(requireNotNull(effect) > 0)
+                BeeHappyIncident(props, requireNotNull(effect).toFloat())
+            }
+            BrokenMachineIncident.NAME -> {
+                require(duration == -1 || duration > 0)
+                BrokenMachineIncident(
+                    props,
+                    requireNotNull(machineRef),
+                    requireNotNull(farmRef)
+                )
+            }
+            CityExpansionIncident.NAME -> {
+                CityExpansionIncident(props)
+            }
+            DroughtIncident.NAME -> {
+                DroughtIncident(props)
+            }
+            CloudFormationIncident.NAME -> {
+                require(duration == -1 || duration > 0)
+                require(requireNotNull(radius) >= 0)
+                require(requireNotNull(amount) > 0)
+                CloudFormationIncident(props, requireNotNull(amount))
+            }
+            else -> {
+                throw IllegalArgumentException("Unknown incident type: ${type.value}")
+            }
         }
     }
 
@@ -164,6 +201,19 @@ class ScenarioParser(
             require(!hasForestNeighbour)
             require(!newVillageTiles.contains(tile.id))
             newVillageTiles.add(tile.id)
+        }
+        for (f in e.farms) {
+            validateCESowingPlans(f, newVillageTiles)
+        }
+    }
+
+    private fun validateCESowingPlans(
+        farm: Farm,
+        ints: MutableSet<Int>
+    ) {
+        for (plan in farm.consideredSowingPlans) {
+            val tiles = plan.fieldTiles.filter { it.id !in ints }
+            require(!tiles.isEmpty())
         }
     }
 

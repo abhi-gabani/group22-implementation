@@ -71,11 +71,14 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
      * in case of no attack no damage is applied
      */
     override fun applyAnimalAttackDamage(tick: Tick) {
-        val currentTick = tick.currentTick
-        val bearAttackTime = this.lastAnimalAttack.currentTick
-        if (currentTick == bearAttackTime) {
-            this.harvestPerTile = (this.harvestPerTile * C09).toLong()
+        repeat(animalAttackCounter) {
+            val currentTick = tick.currentTick
+            val bearAttackTime = this.lastAnimalAttack.currentTick
+            if (currentTick == bearAttackTime) {
+                this.harvestPerTile = (this.harvestPerTile * C09).toLong()
+            }
         }
+        animalAttackCounter = 0
     }
 
     /**
@@ -92,10 +95,16 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         val tileMoisture = parentTile.moisture
         val irrigatingDelayed = this.applyMoistureDamage(requireNotNull(tileMoisture))
 
-        // delayed actions damages
-        val cuttingDelayed = applyCuttingDelayDamage(tick)
-        val mowingDelayed = applyMowingDelayDamage(tick)
-        val harvestDelayed = this.applyHarvestDelayDamage(tick)
+        var cuttingDelayed = false
+        var mowingDelayed = false
+        var harvestDelayed = false
+
+        // delayed actions damages if the harvest is not 0 already
+        if (harvestPerTile != 0.toLong()) {
+            cuttingDelayed = applyCuttingDelayDamage(tick)
+            mowingDelayed = applyMowingDelayDamage(tick)
+            harvestDelayed = applyHarvestDelayDamage(tick)
+        }
 
         // incidents
         this.applyAnimalAttackDamage(tick)
@@ -103,7 +112,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         this.applyDroughtDamage(parentTile, tick)
 
         // recording the harvest estimate for the current tick
-        lastTickHarvestEstimate[tick.simulationTick] = requireNotNull(parentTile.plant).harvestPerTile
+        lastTickHarvestEstimate[tick.simulationTick] = harvestPerTile
 
         // Logging delayed actions
         val actionDelayed = mutableSetOf<String>()
@@ -142,7 +151,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
      */
     override fun harvestApplied(tick: Tick) {
         this.lastActionTick.set(ActionType.HARVESTING, tick.currentTick)
-        this.harvestPerTile = 0
+        harvestPerTile = 0
     }
 
     /**
@@ -191,6 +200,5 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
         cuttingWeeks = cuttingWeeks.map { it + YEAR }
         mowingWeeks = mowingWeeks.map { it + YEAR }
         harvestWeeks = harvestWeeks.map { it + YEAR }
-        lastTickHarvestEstimate.clear()
     }
 }

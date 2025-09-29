@@ -59,33 +59,43 @@ class Apple : PlantationPlant(PlantType.APPLE) {
         return estimateChanged
     }
 
+    /** c */
+    override fun harvestInitialize(tick: Tick) {
+        val currentTick = tick.currentTick
+        if (currentTick == harvestWeeks.max() + 1) {
+            this.harvestPerTile /= 2
+            lastTickHarvestEstimate[-1] = harvestPerTile
+        }
+        // for harvestMax + 2 and so on the harvest will reset
+    }
+
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         val plantationTile = requireNotNull(parentTile as? PlantationTile)
         if (plantationTile.permanentlyDead) return false
+        if (harvestPerTile == 0.toLong() && action != ActionType.IRRIGATING) return false
         var actionRequired = false
         val currentTick = tick.currentTick
+        val lastTickAction = this.lastActionTick.getOrDefault(action, -C25)
         when (action) {
             ActionType.CUTTING -> {
-                if (cuttingWeeks.contains(currentTick)) {
-                    actionRequired = true
-                }
+                actionRequired = cuttingWeeks.contains(currentTick) && lastTickAction < cuttingWeeks.min()
             }
 
             ActionType.MOWING -> {
-                if (mowingWeeks.contains(currentTick)) {
-                    actionRequired = true
-                }
+                actionRequired = mowingWeeks.contains(currentTick)
             }
 
             ActionType.HARVESTING -> {
-                if (currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 1) {
-                    actionRequired = true
-                }
+                actionRequired = currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 1
             }
 
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
-                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired) {
+                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired &&
+                    requireNotNull(parentTile.moisture) != requireNotNull(
+                        parentTile.capacity
+                    )
+                ) {
                     actionRequired = true
                 }
             }

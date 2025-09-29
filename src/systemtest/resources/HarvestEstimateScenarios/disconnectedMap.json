@@ -1,0 +1,56 @@
+{
+  "tiles": [
+    {
+      "id": 12,
+      "coordinates": {
+        "x": -1,
+        "y": -1
+      },
+      "category": "FARMSTEAD",
+      "farm": 34,
+      "shed": true,
+      "airflow": false
+    },
+    {
+      "id": 10,
+      "coordinates": {
+        "x": 2,
+        "y": 0
+      },
+      "category": "PLANTATION",
+      "farm": 34,
+      "capacity": 500,
+      "plant":  "ALMOND",
+      "airflow": false
+    },
+    {
+      "id": 1,
+      "coordinates": {
+        "x": 0,
+        "y": 4
+      },
+      "category": "PLANTATION",
+      "farm": 34,
+      "capacity": 500,
+      "plant":  "ALMOND",
+      "airflow": false
+    },
+    {
+      "id": 48,
+      "coordinates": {
+        "x": 0,
+        "y": 0
+      },
+      "category": "FIELD",
+      "farm": 34,
+      "capacity": 600,
+      "possiblePlants": [
+        "WHEAT",
+        "POTATO",
+        "OAT",
+        "PUMPKIN"
+      ],
+      "airflow": false
+    }
+  ]
+}

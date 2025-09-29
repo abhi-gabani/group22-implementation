@@ -14,7 +14,7 @@ import de.unisaarland.cs.se.selab.tile.Tile
 class BeeHappyIncident(
     val p: BasicIncidentProperties,
     val effect: Float,
-    val location: Tile? = p.location,
+    var location: Tile? = p.location,
     val radius: Int? = p.radius
 ) : Incident(p.id, p.tick, p.duration) {
     /**a*/
@@ -24,7 +24,7 @@ class BeeHappyIncident(
 
     private fun execute(e: Environment): List<Int> {
         // when printing the effected tiles only the tiles containing the following plants are affected
-        val pollinatablePlants = listOf(PlantType.POTATO, PlantType.ALMOND, PlantType.APPLE, PlantType.CHERRY)
+        val pollinatablePlants = listOf(PlantType.PUMPKIN, PlantType.ALMOND, PlantType.APPLE, PlantType.CHERRY)
         // Get all meadows within location and radius
         val meadows = BFS.incidentTilesInRadius(e, requireNotNull(location), requireNotNull(radius))
             .filter { it is BasicTile && it.type == BasicTileType.MEADOW }
@@ -43,14 +43,18 @@ class BeeHappyIncident(
         // Apply effect to those tiles
         affectedTiles.forEach { tile ->
             if (tile is FieldTile || tile is PlantationTile) {
-                if (tile.plant != null && requireNotNull(tile.plant).lastPollination != e.tick) {
-                    val plant = requireNotNull(tile.plant)
+//              if (tile.plant != null && requireNotNull(tile.plant).lastPollination != e.tick) {
+//                  val plant = requireNotNull(tile.plant)
+//                  plant.lastPollination = e.tick
+//                  plant.pollinationEffect = effect.toDouble()
+//              }
+                val plant = requireNotNull(tile.plant)
+                if (plant.pollinationEffects.add(effect.toDouble())) {
                     plant.lastPollination = e.tick
-                    plant.pollinationEffect = effect.toDouble()
                 }
             }
         }
-        return affectedTiles.map { it.id }
+        return affectedTiles.map { it.id }.sorted()
     }
 
     /**a*/

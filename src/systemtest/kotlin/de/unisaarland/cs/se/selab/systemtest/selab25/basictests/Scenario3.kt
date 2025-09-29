@@ -8,8 +8,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
  * system test for scenario3
  */
 class Scenario3 : ExampleSystemTestExtension() {
-    override val name = "Scenario 3 IMPORTANT test"
-    override val description = "Tests ordering of IMPORTANT log levels for scenario 3 of the script, [should pass now]"
+    override val name = "Scenario 3 IMPORTANT level test"
+    override val description =
+        "Tests ordering of IMPORTANT log levels for scenario 3 of the script"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "Scenario3/farms.json"
@@ -22,7 +23,7 @@ class Scenario3 : ExampleSystemTestExtension() {
 
     override suspend fun run() {
         val expectedLine =
-            "[IMPORTANT] Cloud Union: Clouds 3 and 5 united to cloud 10 with 6000 L water and duration -1 on tile 18."
+            "[IMPORTANT] Cloud Union: Clouds 5 and 3 united to cloud 10 with 6000 L water and duration -1 on tile 18."
         skipUntilLogType(LogLevel.IMPORTANT, LogType.CLOUD_UNION)
         assertCurrentLine(expectedLine)
 
@@ -49,7 +50,7 @@ class Scenario3 : ExampleSystemTestExtension() {
         assertCurrentLine(expectedLine6)
 
         val expectedLine7 =
-            "[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 17,18."
+            "[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 11,18."
         skipUntilLogType(LogLevel.IMPORTANT, LogType.INCIDENT)
         assertCurrentLine(expectedLine7)
 
@@ -77,7 +78,7 @@ class Scenario3 : ExampleSystemTestExtension() {
             assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of $plant harvested: 0 g.")
         }
         assertNextLine(
-            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 3384000 g."
+            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 3504000 g."
         )
     }
 }

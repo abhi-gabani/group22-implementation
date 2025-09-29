@@ -59,7 +59,8 @@ abstract class FarmHandler {
         if (!recordedHarvest.contains(plant)) {
             recordedHarvest[plant] = amount
         } else {
-            recordedHarvest[plant]?.plus(amount)
+            val value = requireNotNull(recordedHarvest[plant])
+            recordedHarvest[plant] = value + amount
         }
     }
 
@@ -75,10 +76,8 @@ abstract class FarmHandler {
             if (action !in m.availableActions) return@firstOrNull false
             if (!BFS.isReachable(m.location, tile)) return@firstOrNull false
             when (action) {
-                ActionType.IRRIGATING -> true
                 ActionType.SOWING ->
                     plant != null && plant in m.availablePlantTypes && FieldPlant.isSowingTime(plant, tick)
-
                 else ->
                     plant in m.availablePlantTypes && tile.plant?.isActionRequired(action, tile, tick) == true
             }

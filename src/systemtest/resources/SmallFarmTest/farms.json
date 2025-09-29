@@ -45,6 +45,12 @@
           "tick": 0,
           "plant": "WHEAT",
           "fields": [1]
+        },
+        {
+          "id": 2,
+          "tick": 3,
+          "plant": "WHEAT",
+          "fields": [1]
         }
       ]
     }

@@ -4,7 +4,6 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.entity.Machine
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.tile.FieldTile
-import de.unisaarland.cs.se.selab.tile.Month
 import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
@@ -36,30 +35,31 @@ class Farm(
         allTiles: MutableList<Tile>,
         planId: Int? = null,
     ): Machine? {
+        var returnMachine: Machine? = null
         val tileClone = tiles.toList()
-
-        if (tick.currentYearTick == Month.JUNE.firstTick) {
-            this
-        }
-
         for (tile in tileClone) {
             if (!tiles.contains(tile)) continue
             val machine = chooseMachine(action, availableMachines, plantType ?: tile.plant?.plantType, tile, tick)
+            val pt = if (action == ActionType.SOWING) {
+                plantType
+            } else {
+                tile.plant?.plantType
+            }
             machine?.performAction(
                 Pair(action, planId),
                 // plantType is needed instead
-                plantType,
+                pt,
                 Pair(tile, tiles),
                 this,
                 Pair(tick, WEEKDAYS)
             )
             if (machine != null) {
                 availableMachines.remove(machine)
-                allTiles.retainAll(tiles)
-                return machine
+                allTiles.removeIf { it in tileClone && it !in tiles }
+                returnMachine = machine
             }
         }
-        return null
+        return returnMachine
     }
 
     private fun moveMachineIrrigation(
@@ -70,11 +70,13 @@ class Farm(
         allTiles: MutableList<Tile>
     ) {
         val mainTileClone = mainTile.toList()
+
         for (tile in mainTileClone) {
             if (!mainTile.contains(tile)) continue
-            val machine = chooseMachine(ActionType.IRRIGATING, availableMachines, null, tile, tick)
+            val machine = chooseMachine(ActionType.IRRIGATING, availableMachines, tile.plant?.plantType, tile, tick)
 
             val unionTile = mainTile.union(secondaryTile).toMutableList()
+            val unionClone = unionTile.toList()
             machine?.performAction(
                 Pair(ActionType.IRRIGATING, null),
                 null,
@@ -85,8 +87,7 @@ class Farm(
             if (machine != null) {
                 availableMachines.remove(machine)
                 mainTile.removeIf { !unionTile.contains(it) }
-                allTiles.retainAll(mainTile)
-                allTiles.retainAll(secondaryTile)
+                allTiles.removeIf { it in unionClone && it !in unionTile }
             }
         }
     }
@@ -105,6 +106,7 @@ class Farm(
         val plans = getSowingPlans(e.tick)
         for (plan in plans) {
             val sowableTiles = sowableTiles(plan, e.tick)
+            val sowableClone = sowableTiles.toList()
             val plantType = plan.plantType
             // pick a machine and try to fulfill the plan until the plan is fully done or there is no machine that can
             // satisfy the plan
@@ -122,7 +124,7 @@ class Farm(
                 if (machine != null) {
                     // plan is fulfilled (maybe partially)
                     plan.fulfilled = true
-                    allTiles.retainAll(sowableTiles)
+                    allTiles.removeIf { it in sowableClone && it !in sowableTiles }
                 }
             } while (machine != null)
         }
@@ -201,11 +203,13 @@ class Farm(
             allTiles
         )
 
+        val irrigatingFieldTiles2 = getActionFieldTiles(ActionType.IRRIGATING, e.tick, allTiles)
+        val irrigationPlantationTile2 = getActionPlantationTiles(ActionType.IRRIGATING, e.tick, allTiles)
         moveMachineIrrigation(
             e.tick,
             machineSingleList,
-            irrigationPlantationTile,
-            irrigatingFieldTiles,
+            irrigationPlantationTile2,
+            irrigatingFieldTiles2,
             allTiles
         )
 

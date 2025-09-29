@@ -54,7 +54,11 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
             }
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
-                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired) {
+                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired &&
+                    requireNotNull(parentTile.moisture) != requireNotNull(
+                        parentTile.capacity
+                    )
+                ) {
                     actionRequired = true
                 }
             }
@@ -74,7 +78,7 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
         this.lastActionTick[ActionType.SOWING] = currentTick
         val mutableWeedingWeeks: MutableList<Int> = mutableListOf()
         currentTick += 2
-        while (currentTick <= Month.OCTOBER.secondTick) {
+        while (currentTick <= harvestWeeks.max() + tick.currentTick) {
             mutableWeedingWeeks.add(currentTick)
             currentTick += 2
         }

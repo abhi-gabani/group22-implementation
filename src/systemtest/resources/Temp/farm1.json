@@ -1,0 +1,24 @@
+{
+  "farms": [
+    {
+      "id": 1,
+      "name": "My Farm",
+      "farmsteads": [0],
+      "fields": [],
+      "plantations": [150],
+      "machines": [
+        {
+          "id": 0,
+          "name": "Sower",
+          "actions": ["SOWING", "CUTTING", "IRRIGATING"],
+          "plants": ["POTATO", "PUMPKIN", "GRAPE"],
+          "duration": 6,
+          "location": 0
+        }
+      ],
+      "sowingPlans": [
+
+      ]
+    }
+  ]
+}

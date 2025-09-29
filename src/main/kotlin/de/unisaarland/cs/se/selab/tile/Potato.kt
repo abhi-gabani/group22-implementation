@@ -60,7 +60,11 @@ class Potato : FieldPlant(PlantType.POTATO) {
             }
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
-                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired) {
+                if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired &&
+                    requireNotNull(parentTile.moisture) != requireNotNull(
+                        parentTile.capacity
+                    )
+                ) {
                     actionRequired = true
                 }
             }
@@ -76,11 +80,12 @@ class Potato : FieldPlant(PlantType.POTATO) {
 
     override fun sowingApplied(tick: Tick) {
         var currentTick = tick.currentTick
+        val currentTickClone = tick.currentTick
         this.bloomingWeeks = listOf(currentTick + 3)
         this.lastActionTick[ActionType.SOWING] = currentTick
         val mutableWeedingWeeks: MutableList<Int> = mutableListOf()
         currentTick += 2
-        while (currentTick <= harvestWeeks.max()) {
+        while (currentTick <= harvestWeeks.max() + currentTickClone) {
             mutableWeedingWeeks.add(currentTick)
             currentTick += 2
         }
