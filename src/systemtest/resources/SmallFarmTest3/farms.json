@@ -14,14 +14,43 @@
           "name": "Harvester",
           "actions": [
             "HARVESTING",
-            "SOWING",
-            "IRRIGATING"
+            "SOWING"
           ],
           "plants": [
-            "POTATO"
+            "PUMPKIN",
+            "WHEAT",
+            "CHERRY"
           ],
           "duration": 4,
           "location": 12
+        },
+        {
+          "id": 5,
+          "name": "Irrigator",
+          "actions": [
+            "IRRIGATING"
+          ],
+          "plants": [
+            "PUMPKIN",
+            "WHEAT",
+            "CHERRY"
+          ],
+          "duration": 4,
+          "location": 12
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 0,
+          "plant": "WHEAT",
+          "fields": [1]
+        },
+        {
+          "id": 2,
+          "tick": 3,
+          "plant": "WHEAT",
+          "fields": [1]
         }
       ]
     }
