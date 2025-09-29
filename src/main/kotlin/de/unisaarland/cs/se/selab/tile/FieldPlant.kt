@@ -5,7 +5,6 @@ import de.unisaarland.cs.se.selab.logger.Logger
 
 const val WEEDING_FACTOR = 0.9
 const val SOWING_FACTOR1 = 0.8
-const val SOWING_FACTOR2 = 0.64
 
 /**
  * Abstract base class for field-type plants (wheat, potato,
@@ -26,7 +25,7 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         val currentTick = tick.currentTick
         if (weedingWeeks.contains(currentTick)) {
             val lastWeedingTick = lastActionTick[ActionType.WEEDING]
-            if (lastWeedingTick != currentTick) {
+            if (lastWeedingTick == null || lastWeedingTick != currentTick) {
                 this.harvestPerTile = (this.harvestPerTile * WEEDING_FACTOR).toLong()
                 estimateChanged = true
             }
