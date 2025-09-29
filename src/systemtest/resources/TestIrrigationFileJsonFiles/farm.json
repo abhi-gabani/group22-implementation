@@ -1,0 +1,57 @@
+{
+  "farms": [
+    {
+      "id": 5,
+      "name": "Cool",
+      "farmsteads": [
+        9
+      ],
+      "fields": [
+        6,
+        7
+      ],
+      "plantations": [
+        1,
+        14,
+        15
+      ],
+      "machines": [
+        {
+          "id": 10,
+          "name": "SOWER",
+          "actions": [
+            "SOWING"
+          ],
+          "plants": [
+            "WHEAT"
+          ],
+          "duration": 4,
+          "location": 9
+        },
+        {
+          "id": 12,
+          "name": "BUS",
+          "actions": [
+            "IRRIGATING"
+          ],
+          "plants": [
+            "WHEAT"
+          ],
+          "duration": 4,
+          "location": 9
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 98,
+          "tick": 0,
+          "plant": "WHEAT",
+          "fields": [
+            6,
+            7
+          ]
+        }
+      ]
+    }
+  ]
+}

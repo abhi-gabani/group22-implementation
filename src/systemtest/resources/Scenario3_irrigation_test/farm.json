@@ -1,0 +1,40 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "Very Cool Farm",
+      "farmsteads": [30],
+      "fields": [6,10,12, 11, 13],
+      "plantations": [18, 17, 150, 83],
+      "machines": [
+        {
+          "id": 4,
+          "name": "Tractor",
+          "actions": ["SOWING"],
+          "plants": ["WHEAT"],
+          "duration": 4,
+          "location": 30
+        },
+        {
+          "id": 5,
+          "name": "BUS",
+          "actions": ["IRRIGATING"],
+          "plants": ["WHEAT","CHERRY"],
+          "duration": 4,
+          "location": 30
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 98,
+          "tick": 0,
+          "plant": "WHEAT",
+          "fields": [
+            6,
+            10
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA7
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateLong
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationNeed50Below
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturnsExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
@@ -79,6 +80,7 @@ object SystemTestRegistration {
         testSuite.registerTest(EmptyMap())
         testSuite.registerTest(MachineReturnsExtension())
         testSuite.registerTest(MachineStuckActionContinuation())
+        testSuite.registerTest(IrrigationSystemTest())
     }
 
     /**
@@ -110,6 +112,7 @@ object SystemTestRegistration {
         testSuite.registerTest(DisconnectedMapIrrigation())
         // testSuite.registerTest(HarvestEstimateA())
         testSuite.registerTest(MachineStuckActionContinuation())
+        testSuite.registerTest(IrrigationSystemTest())
     }
 
     /**
@@ -139,5 +142,6 @@ object SystemTestRegistration {
         testSuite.registerTest(DisconnectedMapIrrigation())
         // testSuite.registerTest(HarvestEstimateA())
         testSuite.registerTest(MachineStuckActionContinuation())
+        testSuite.registerTest(IrrigationSystemTest())
     }
 }
