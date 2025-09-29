@@ -107,6 +107,7 @@ class CityExpansionIncident(
             basicTile.setNeighbours(neighbours)
 
             // add the Tile to the Environment
+            e.tiles.remove(tile.coordinate)
             e.addTile(basicTile)
 
             // Logging the incident

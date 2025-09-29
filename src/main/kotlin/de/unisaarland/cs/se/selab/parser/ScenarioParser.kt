@@ -168,6 +168,19 @@ class ScenarioParser(
             require(!newVillageTiles.contains(tile.id))
             newVillageTiles.add(tile.id)
         }
+        for (f in e.farms) {
+            validateCESowingPlans(f, newVillageTiles)
+        }
+    }
+
+    private fun validateCESowingPlans(
+        farm: Farm,
+        ints: MutableSet<Int>
+    ) {
+        for (plan in farm.consideredSowingPlans) {
+            val tiles = plan.fieldTiles.filter { it.id !in ints }
+            require(!tiles.isEmpty())
+        }
     }
 
     /**a*/

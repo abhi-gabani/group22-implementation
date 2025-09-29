@@ -7,6 +7,13 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmsteadJoin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimate1
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA2
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA3
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA4
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA5
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA6
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA7
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateLong
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationNeed50Below
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
@@ -58,6 +65,13 @@ object SystemTestRegistration {
         testSuite.registerTest(HarvestEstimateLong())
         // testSuite.registerTest(CityExpansionIncident())
         testSuite.registerTest(TwoCuttings())
+        testSuite.registerTest(HarvestEstimateA())
+        testSuite.registerTest(HarvestEstimateA2())
+        testSuite.registerTest(HarvestEstimateA3())
+        testSuite.registerTest(HarvestEstimateA4())
+        testSuite.registerTest(HarvestEstimateA5())
+        testSuite.registerTest(HarvestEstimateA6())
+        testSuite.registerTest(HarvestEstimateA7())
     }
 
     /**
@@ -87,6 +101,7 @@ object SystemTestRegistration {
         testSuite.registerTest(TwoMachinesCutting())
         testSuite.registerTest(TwoMachineHarvesting())
         testSuite.registerTest(DisconnectedMapIrrigation())
+        // testSuite.registerTest(HarvestEstimateA())
     }
 
     /**
@@ -114,5 +129,6 @@ object SystemTestRegistration {
         testSuite.registerTest(TwoMachinesCutting())
         testSuite.registerTest(TwoMachineHarvesting())
         testSuite.registerTest(DisconnectedMapIrrigation())
+        // testSuite.registerTest(HarvestEstimateA())
     }
 }

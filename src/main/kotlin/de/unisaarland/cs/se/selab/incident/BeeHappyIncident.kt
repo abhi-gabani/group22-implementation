@@ -43,11 +43,11 @@ class BeeHappyIncident(
         // Apply effect to those tiles
         affectedTiles.forEach { tile ->
             if (tile is FieldTile || tile is PlantationTile) {
-//                if (tile.plant != null && requireNotNull(tile.plant).lastPollination != e.tick) {
-//                    val plant = requireNotNull(tile.plant)
-//                    plant.lastPollination = e.tick
-//                    plant.pollinationEffect = effect.toDouble()
-//                }
+//              if (tile.plant != null && requireNotNull(tile.plant).lastPollination != e.tick) {
+//                  val plant = requireNotNull(tile.plant)
+//                  plant.lastPollination = e.tick
+//                  plant.pollinationEffect = effect.toDouble()
+//              }
                 val plant = requireNotNull(tile.plant)
                 if (plant.pollinationEffects.add(effect.toDouble())) {
                     plant.lastPollination = e.tick
