@@ -70,7 +70,10 @@ class ScenarioParser(
         val location = requireNotNull(jsonObject.get("location")).requireInt()
         val duration = requireNotNull(jsonObject.get("duration")).requireInt()
         val amount = requireNotNull(jsonObject.get("amount")).requireInt()
-        return Cloud(requireNotNull(e.getTileById(location)), duration, amount, id, 0)
+        // tile is not a village:
+        val tile = requireNotNull(e.getTileById(location))
+        require(!(tile is BasicTile && tile.type == BasicTileType.VILLAGE))
+        return Cloud(tile, duration, amount, id, 0)
     }
 
     private fun checkPreconditions(e: Environment, props: BasicIncidentProperties, type: String) {
@@ -127,17 +130,35 @@ class ScenarioParser(
         val props = BasicIncidentProperties(id, duration, tick, location, radius)
         checkPreconditions(e, props, type.value)
         return when (type.value) {
-            AnimalAttackIncident.NAME -> AnimalAttackIncident(props)
-            BeeHappyIncident.NAME -> BeeHappyIncident(props, requireNotNull(effect).toFloat())
-            BrokenMachineIncident.NAME -> BrokenMachineIncident(
-                props,
-                requireNotNull(machineRef),
-                requireNotNull(farmRef)
-            )
-            CityExpansionIncident.NAME -> CityExpansionIncident(props)
-            DroughtIncident.NAME -> DroughtIncident(props)
-            CloudFormationIncident.NAME -> CloudFormationIncident(props, requireNotNull(amount))
-            else -> throw IllegalArgumentException("Unknown incident type: ${type.value}")
+            AnimalAttackIncident.NAME -> {
+                AnimalAttackIncident(props)
+            }
+            BeeHappyIncident.NAME -> {
+                BeeHappyIncident(props, requireNotNull(effect).toFloat())
+            }
+            BrokenMachineIncident.NAME -> {
+                require(duration == -1 || duration > 0)
+                BrokenMachineIncident(
+                    props,
+                    requireNotNull(machineRef),
+                    requireNotNull(farmRef)
+                )
+            }
+            CityExpansionIncident.NAME -> {
+                CityExpansionIncident(props)
+            }
+            DroughtIncident.NAME -> {
+                DroughtIncident(props)
+            }
+            CloudFormationIncident.NAME -> {
+                require(duration == -1 || duration > 0)
+                require(requireNotNull(radius) >= 0)
+                require(requireNotNull(amount) > 0)
+                CloudFormationIncident(props, requireNotNull(amount))
+            }
+            else -> {
+                throw IllegalArgumentException("Unknown incident type: ${type.value}")
+            }
         }
     }
 
