@@ -27,10 +27,25 @@ class Machine(
 
     var latestShed: Tile = location
 
+    /** checks whether a tile is reachable from current location considering the current harvest */
+    private fun isReachable(target: Tile, farm: Farm): Boolean {
+        return if (totalHarvest > 0) {
+            // for harvesting, the tile has to be reachable without traversing village tiles when it has harvest
+            BFS.isReachableWithoutVillageTile(location, target, farm)
+        } else {
+            BFS.isReachable(location, target, farm)
+        }
+    }
+
     /** Returns next tile considered for continuous action
      * @param plantType only necessary for sowing action and harvesting action
      */
-    private fun getNextTile(actionType: ActionType, availableTiles: List<Tile>, plantType: PlantType?): Tile? {
+    private fun getNextTile(
+        actionType: ActionType,
+        availableTiles: List<Tile>,
+        plantType: PlantType?,
+        farm: Farm
+    ): Tile? {
         // filter first for tiles with plant types matching the machines available plant types
         // for sowing, the plant type is given by the plan
 
@@ -63,7 +78,7 @@ class Machine(
                         // then sort by id
                         .thenBy { it.id }
                 )
-                .filter { BFS.isReachable(location, it) }
+                .filter { isReachable(it, farm) }
                 .firstOrNull()
 
         return nextTile
@@ -83,14 +98,7 @@ class Machine(
 
         // check preconditions first: target tile should be reachable
         // and action has to be performed completely in remaining time
-        val isReachable = if (actionType == ActionType.HARVESTING && totalHarvest > 0) {
-            // for harvesting, the tile has to be reachable without traversing village tiles when it has harvest
-            BFS.isReachableWithoutVillageTile(location, tile, farm)
-        } else {
-            BFS.isReachable(location, tile)
-        }
-
-        if (isReachable && remainingDays >= usageDuration) {
+        if (isReachable(tile, farm) && remainingDays >= usageDuration) {
             // execute action on current tile
             when (actionType) {
                 ActionType.SOWING -> SowingAction.execute(
@@ -116,7 +124,8 @@ class Machine(
             val nextTile = getNextTile(
                 actionType,
                 availableTiles,
-                plantType
+                plantType,
+                farm
             )
 
             if (nextTile != null && !(actionType == ActionType.HARVESTING && nextTile.plant?.plantType != plantType)) {

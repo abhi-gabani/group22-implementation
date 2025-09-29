@@ -70,7 +70,10 @@ class ScenarioParser(
         val location = requireNotNull(jsonObject.get("location")).requireInt()
         val duration = requireNotNull(jsonObject.get("duration")).requireInt()
         val amount = requireNotNull(jsonObject.get("amount")).requireInt()
-        return Cloud(requireNotNull(e.getTileById(location)), duration, amount, id, 0)
+        // tile is not a village:
+        val tile = requireNotNull(e.getTileById(location))
+        require(!(tile is BasicTile && tile.type == BasicTileType.VILLAGE))
+        return Cloud(tile, duration, amount, id, 0)
     }
 
     private fun checkPreconditions(e: Environment, props: BasicIncidentProperties, type: String) {
