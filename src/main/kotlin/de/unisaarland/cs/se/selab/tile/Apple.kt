@@ -59,6 +59,15 @@ class Apple : PlantationPlant(PlantType.APPLE) {
         return estimateChanged
     }
 
+    override fun harvestApplied(tick: Tick) {
+        lastActionTick[ActionType.HARVESTING] = tick.currentTick
+        val currentTick = tick.currentTick
+        if (currentTick == harvestWeeks.max() + 1 && tick.simulationTick == 0) {
+            this.harvestPerTile /= 2
+        }
+        // set the harvest per tile to 0 in HarvestingAction class
+    }
+
     override fun isActionRequired(action: ActionType, parentTile: Tile?, tick: Tick): Boolean {
         val plantationTile = requireNotNull(parentTile as? PlantationTile)
         if (plantationTile.permanentlyDead) return false

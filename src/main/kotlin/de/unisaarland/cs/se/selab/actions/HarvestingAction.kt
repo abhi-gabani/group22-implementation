@@ -24,8 +24,11 @@ object HarvestingAction {
             machine.usageDuration
         )
 
-        // getting the amount of Harvest available for the plant
+        // take the plant first
         val plant = tile.plant
+
+        plant?.harvestApplied(tick)
+        // getting the amount of Harvest available for the plant
         val harvestOnTile = plant?.harvestPerTile
 
         // loading the Harvest on the Machine
@@ -43,14 +46,12 @@ object HarvestingAction {
         // adding the Harvest to the Farm
         farm.updateRecordedHarvest(requireNotNull(tile.plant?.plantType), harvestOnTile.toInt())
 
-        // setting the fallowTick since the field will be fallow for 4 ticks
+        plant.harvestPerTile = 0
+
         if (tile is FieldTile) {
             // resetting the plant to null
             tile.plant = null
-
             tile.settingFallowUntilTick(tick)
-        } else { // calling Harvesting applied to record the Harvesting was done this Tick
-            requireNotNull(tile.plant).harvestApplied(tick)
         }
     }
 }
