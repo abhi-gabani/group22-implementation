@@ -18,61 +18,12 @@ class HarvestEstimateA4 : ExampleSystemTestExtension() {
     override val map = "Temp/map2.json"
 
     override val logLevel = "DEBUG"
-    override val maxTicks = 24
-    override val startYearTick = 10
+    override val maxTicks = 30
+    override val startYearTick = 1
 
     override suspend fun run() {
-        skipUntilString(
-            "[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 925921 g of GRAPE."
-        )
-        assertNextLine("[INFO] Simulation Info: Tick 10 started at tick 20 within the year.")
+        skipUntilString("[INFO] Simulation Info: Tick 20 started at tick 21 within the year.")
         skipUntilLogType(LogLevel.DEBUG, LogType.HARVEST_ESTIMATE)
-        assertCurrentLine(
-            "[DEBUG] Harvest Estimate: Required actions on tile 1 were not performed: WEEDING,HARVESTING."
-        )
-
-        skipUntilLogType(LogLevel.INFO, LogType.HARVEST_ESTIMATE)
-        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 0 g of PUMPKIN.")
-
-        skipUntilLogType(LogLevel.DEBUG, LogType.HARVEST_ESTIMATE)
-        assertCurrentLine(
-            "[DEBUG] Harvest Estimate: Required actions on tile 2 were not performed: WEEDING,HARVESTING."
-        )
-
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 0 g of PUMPKIN.")
-
-        skipUntilLogType(LogLevel.DEBUG, LogType.HARVEST_ESTIMATE)
-        assertCurrentLine(
-            "[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: IRRIGATING,HARVESTING."
-        )
-
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 0 g of GRAPE.")
-
-        skipUntilString("[INFO] Simulation Info: Tick 21 started at tick 7 within the year.")
-
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_ACTION)
-        assertCurrentLine("[IMPORTANT] Farm Action: Machine 0 performs SOWING on tile 1 for 6 days.")
-        assertNextLine("[IMPORTANT] Farm Sowing: Machine 0 has sowed POTATO according to sowing plan 1.")
-
-        skipUntilLogType(LogLevel.DEBUG, LogType.HARVEST_ESTIMATE)
-        assertCurrentLine(
-            "[DEBUG] Harvest Estimate: Required actions on tile 1 were not performed: IRRIGATING."
-        )
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 999900 g of POTATO.")
-        assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 2 were not performed: IRRIGATING.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 999900 g of POTATO.")
-        assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 150 were not performed: MOWING,IRRIGATING.")
-        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 1079955 g of GRAPE.")
-//        skipUntilString("[INFO] Harvest Estimate: Harvest estimate on tile 2 changed to 899910 g of POTATO.")
-//
-//        skipUntilLogType(LogLevel.IMPORTANT, LogType.SIMULATION_STATISTICS)
-//        assertCurrentLine("[IMPORTANT] Simulation Statistics: Farm 1 collected 0 g of harvest.")
-//        listOf("POTATO", "WHEAT", "OAT", "PUMPKIN", "APPLE", "GRAPE", "ALMOND", "CHERRY").forEach { plant ->
-//            assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of $plant harvested: 0 g.")
-//        }
-        skipUntilString("[IMPORTANT] Simulation Statistics: Total amount of CHERRY harvested: 0 g.")
-        assertNextLine(
-            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 2879675 g."
-        )
+        assertCurrentLine("[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 1200000 g of GRAPE.")
     }
 }

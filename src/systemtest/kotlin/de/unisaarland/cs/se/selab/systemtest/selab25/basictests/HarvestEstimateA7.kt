@@ -28,7 +28,7 @@ class HarvestEstimateA7 : ExampleSystemTestExtension() {
             }
         skipUntilString("[INFO] Simulation Info: Tick 19 started at tick 5 within the year.")
         run3()
-//        run1()
+        run1()
     }
     private fun result(): String = """
 [INFO] Initialization Info: map2.json successfully parsed and validated.
@@ -96,7 +96,7 @@ class HarvestEstimateA7 : ExampleSystemTestExtension() {
             .forEach { line ->
                 assertNextLine(line)
             }
-//        run2()
+        run2()
     }
     private fun result1(): String {
         return """
@@ -183,6 +183,7 @@ class HarvestEstimateA7 : ExampleSystemTestExtension() {
 [IMPORTANT] Farm Action: Machine 0 performs IRRIGATING on tile 150 for 6 days.
 [IMPORTANT] Farm Machine: Machine 0 is finished and returns to the shed at 0.
 [IMPORTANT] Farm: Farm 1 finished its actions.
+[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 1200000 g of GRAPE.
 [INFO] Simulation Info: Tick 12 started at tick 22 within the year.
 [INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.
 [IMPORTANT] Farm: Farm 1 starts its actions.
@@ -222,7 +223,6 @@ class HarvestEstimateA7 : ExampleSystemTestExtension() {
 [INFO] Simulation Info: Tick 18 started at tick 4 within the year.
 [INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.
 [IMPORTANT] Farm: Farm 1 starts its actions.
-[DEBUG] Farm: Farm 1 has the following active sowing plans it intends to pursue in this tick: 1.
         """.trimIndent()
     }
 
@@ -232,12 +232,13 @@ class HarvestEstimateA7 : ExampleSystemTestExtension() {
             .forEach { line ->
                 assertNextLine(line)
             }
-//        run4()
-//        [IMPORTANT] Farm: Farm 1 finished its actions.
-//        [INFO] Simulation Info: Tick 19 started at tick 5 within the year.
+        run4()
     }
     private fun result3(): String {
         return """
+[DEBUG] Farm: Farm 1 has the following active sowing plans it intends to pursue in this tick: 1.
+[IMPORTANT] Farm: Farm 1 finished its actions.
+[INFO] Simulation Info: Tick 19 started at tick 5 within the year.
 [INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 1 PLANTATION tiles.
 [IMPORTANT] Farm: Farm 1 starts its actions.
 [DEBUG] Farm: Farm 1 has the following active sowing plans it intends to pursue in this tick: 1.
