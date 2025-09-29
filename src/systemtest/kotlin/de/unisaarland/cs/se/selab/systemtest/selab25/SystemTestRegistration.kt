@@ -1,7 +1,9 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest1
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionIncident
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DisconnectedMapIrrigation
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EmptyMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
@@ -63,7 +65,7 @@ object SystemTestRegistration {
         testSuite.registerTest(TwoMachineHarvesting())
         testSuite.registerTest(DisconnectedMapIrrigation())
         testSuite.registerTest(HarvestEstimateLong())
-        // testSuite.registerTest(CityExpansionIncident())
+        testSuite.registerTest(CityExpansionIncident())
         testSuite.registerTest(TwoCuttings())
         testSuite.registerTest(HarvestEstimateA())
         testSuite.registerTest(HarvestEstimateA2())
@@ -72,6 +74,7 @@ object SystemTestRegistration {
         testSuite.registerTest(HarvestEstimateA5())
         testSuite.registerTest(HarvestEstimateA6())
         testSuite.registerTest(HarvestEstimateA7())
+        testSuite.registerTest(EmptyMap())
     }
 
     /**
