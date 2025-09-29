@@ -49,7 +49,7 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
             estimateChanged = true
         }
         if (currentTick == lastSowingTick + 2) {
-            this.harvestPerTile = (this.harvestPerTile * SOWING_FACTOR2).toLong()
+            this.harvestPerTile = ((this.harvestPerTile * SOWING_FACTOR1).toLong() * SOWING_FACTOR1).toLong()
             this.initialHarvest = harvestPerTile
             estimateChanged = true
         }
