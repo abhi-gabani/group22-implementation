@@ -59,7 +59,8 @@ abstract class FarmHandler {
         if (!recordedHarvest.contains(plant)) {
             recordedHarvest[plant] = amount
         } else {
-            recordedHarvest[plant]?.plus(amount)
+            val value = requireNotNull(recordedHarvest[plant])
+            recordedHarvest[plant] = value + amount
         }
     }
 
