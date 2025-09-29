@@ -22,6 +22,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturnsEx
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuckActionContinuation
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestSowingPlan
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCity
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PassMutantAgain
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReallyReallySmall
@@ -78,6 +79,7 @@ object SystemTestRegistration {
         testSuite.registerTest(CloudID())
         testSuite.registerTest(CloudID1())
         testSuite.registerTest(AnimalAttackMowing())
+        testSuite.registerTest(MyCity())
     }
 
     /**
