@@ -154,7 +154,7 @@ class Harvesting1 : ExampleSystemTestExtension() {
 [IMPORTANT] Farm Action: Machine 10 performs IRRIGATING on tile 18 for 2 days.
 [IMPORTANT] Farm Machine: Machine 10 is finished and returns to the shed at 30.
 [IMPORTANT] Farm: Farm 2 finished its actions.
-    """.trimIndent()
+        """.trimIndent()
     }
 
     suspend fun run2() {
@@ -223,7 +223,7 @@ class Harvesting1 : ExampleSystemTestExtension() {
 [INFO] Harvest Estimate: Harvest estimate on tile 11 changed to 656100 g of POTATO.
 [INFO] Harvest Estimate: Harvest estimate on tile 12 changed to 364378 g of PUMPKIN.
 [INFO] Harvest Estimate: Harvest estimate on tile 13 changed to 180110 g of OAT.
-    """.trimIndent()
+        """.trimIndent()
     }
 
     suspend fun run3() {
