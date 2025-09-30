@@ -43,6 +43,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PumpkinMutant
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReallyReallySmall
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario4
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TestHarvestEstimationMika
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoCuttings
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoMachineHarvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoMachinesCutting
@@ -83,6 +84,8 @@ object SystemTestRegistration {
         testSuite.registerTest(CityExpansionIncident())
         testSuite.registerTest(TwoCuttings())
         testSuite.registerTest(HarvestEstimateA())
+        // testSuite.registerTest(EmptyMap())
+        // testSuite.registerTest(EmptyMap2())
         testSuite.registerTest(MachineReturnsExtension())
         testSuite.registerTest(MachineStuckActionContinuation())
         testSuite.registerTest(IrrigationSystemTest())
@@ -105,6 +108,7 @@ object SystemTestRegistration {
         testSuite.registerTest(PumpkinMutant())
         testSuite.registerTest(MachineHarvesting())
         testSuite.registerTest(MutantTestCloud())
+        testSuite.registerTest(TestHarvestEstimationMika())
         testSuite.registerTest(GrapeLateHarvest())
         testSuite.registerTest(EmptyMap())
         testSuite.registerTest(EmptyMap2())
