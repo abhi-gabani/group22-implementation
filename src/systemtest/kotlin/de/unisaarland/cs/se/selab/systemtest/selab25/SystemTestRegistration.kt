@@ -23,6 +23,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Harvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Harvesting1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationNeed50Below
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationSystemTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineHarvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturnsExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
@@ -100,6 +101,7 @@ object SystemTestRegistration {
         testSuite.registerTest(Harvesting1())
         testSuite.registerTest(MutantTestIrrigation())
         testSuite.registerTest(PumpkinMutant())
+        testSuite.registerTest(MachineHarvesting())
     }
 
     /**
@@ -143,6 +145,7 @@ object SystemTestRegistration {
         // testSuite.registerTest(EmptyMap())
         // testSuite.registerTest(EmptyMap2())
         testSuite.registerTest(PumpkinMutant())
+        testSuite.registerTest(BeeHappyPotato1())
     }
 
     /**
@@ -181,5 +184,6 @@ object SystemTestRegistration {
         testSuite.registerTest(CloudID())
         testSuite.registerTest(PumpkinMutant())
         testSuite.registerTest(MutantTestIrrigation())
+        testSuite.registerTest(BeeHappyPotato1())
     }
 }
