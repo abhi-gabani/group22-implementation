@@ -59,6 +59,13 @@
       "type": "DROUGHT",
       "location": 17,
       "radius": 0
+    },
+    {
+      "id": 9,
+      "tick": 28,
+      "duration": 1,
+      "type": "BROKEN_MACHINE",
+      "machineId": 19
     }
   ]
 }
