@@ -10,14 +10,18 @@ import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/**a*/
+/**
+ * Implements the "Bee Happy" incident.
+ */
 class BeeHappyIncident(
     val p: BasicIncidentProperties,
     val effect: Float,
     var location: Tile? = p.location,
     val radius: Int? = p.radius
 ) : Incident(p.id, p.tick, p.duration) {
-    /**a*/
+    /**
+     * Static properties of the class: the incident logging name.
+     */
     companion object {
         const val NAME = "BEE_HAPPY"
     }
@@ -84,7 +88,9 @@ class BeeHappyIncident(
         return affectedTiles.map { it.id }.sorted()
     }
 
-    /**a*/
+    /**
+     * Execute the tick action on the specified tile.
+     */
     override fun tick(e: Environment) {
         if (e.tick.simulationTick == p.tick) {
             val affectedTiles = execute(e)

@@ -7,19 +7,23 @@ import de.unisaarland.cs.se.selab.tile.BFS
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
 
-/**a*/
+/**
+ * Implements the "Cloud Formation" incident.
+ */
 class CloudFormationIncident(
     val p: BasicIncidentProperties,
     val amount: Int
 ) : Incident(p.id, p.tick, p.duration) {
 
-    /**a*/
+    /**
+     * Static properties of the class: the incident logging name.
+     */
     companion object {
         const val NAME = "CLOUD_CREATION"
     }
 
     /**
-     * tick
+     * Execute the tick action on the specified tile.
      */
     override fun tick(e: Environment) {
         if (e.tick.simulationTick == p.tick) {

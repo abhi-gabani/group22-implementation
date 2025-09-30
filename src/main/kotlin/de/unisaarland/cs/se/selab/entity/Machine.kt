@@ -15,7 +15,9 @@ import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/** Represents a machine instance as specified in farm.json */
+/**
+ * Represents a machine instance as specified in farm.json
+ */
 class Machine(
     val id: Int,
     val availableActions: Set<ActionType>,

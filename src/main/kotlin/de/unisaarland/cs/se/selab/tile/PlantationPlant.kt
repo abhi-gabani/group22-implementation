@@ -89,21 +89,23 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
      * @return void         applies all the damages
      */
     override fun updateHarvestEstimate(parentTile: Tile, tick: Tick) {
-        // apply extra sunlight
-        val tileSunlight = parentTile.sunlight
-        val sunlightDiff = requireNotNull(tileSunlight) - sunLightOptimal // since the tile is a plantation !! is ok
-        this.applyExtraSunLightPenalty(sunlightDiff)
-
-        // apply moisture damage
-        val tileMoisture = parentTile.moisture
-        val irrigatingDelayed = this.applyMoistureDamage(requireNotNull(tileMoisture))
-
+        var irrigatingDelayed = false
         var cuttingDelayed = false
         var mowingDelayed = false
         var harvestDelayed = false
 
-        // delayed actions damages if the harvest is not 0 already
-        if (harvestPerTile != 0.toLong()) {
+        if (harvestPerTile > 0 && lastDrought.currentTick != tick.currentTick) {
+            // apply extra sunlight
+            val tileSunlight = parentTile.sunlight
+            val sunlightDiff = requireNotNull(tileSunlight) - sunLightOptimal // since the tile is a plantation !! is ok
+            this.applyExtraSunLightPenalty(sunlightDiff)
+
+            // apply moisture damage
+            val tileMoisture = parentTile.moisture
+            irrigatingDelayed = this.applyMoistureDamage(requireNotNull(tileMoisture))
+
+            // delayed actions damages if the harvest is not 0 already
+            // if (harvestPerTile != 0.toLong()) {
             cuttingDelayed = applyCuttingDelayDamage(tick)
             mowingDelayed = applyMowingDelayDamage(tick)
             harvestDelayed = applyHarvestDelayDamage(tick)

@@ -8,16 +8,22 @@ import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 
-/**a*/
+/**
+ * The class defining the Animal Attack Incident,
+ */
 class AnimalAttackIncident(
     val p: BasicIncidentProperties
 ) : Incident(p.id, p.tick, p.duration) {
-    /**a*/
+    /**
+     * Static properties of the class: the incident logging name.
+     */
     companion object {
         const val NAME = "ANIMAL_ATTACK"
     }
 
-    /**a*/
+    /**
+     * Execute the tick action on the specified tile.
+     */
     override fun tick(e: Environment) {
         if (e.tick.simulationTick == p.tick) {
             // first we extract all the forest tiles within the radius

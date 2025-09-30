@@ -6,9 +6,13 @@ import de.unisaarland.cs.se.selab.tile.FieldPlant
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/** Weeding action as described in the specs. */
+/**
+ * Weeding action as described in the specs.
+ */
 object WeedingAction {
-    /** applies weeding to the plant on the tile */
+    /**
+     * applies weeding to the plant on the tile
+     */
     fun execute(machine: Machine, tile: Tile, tick: Tick) {
         Logger.getInstance().logFarmMachineAction(
             machine.id,

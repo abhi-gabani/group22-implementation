@@ -6,7 +6,6 @@ import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
-import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.entity.Machine
 import de.unisaarland.cs.se.selab.logger.Logger
@@ -22,9 +21,35 @@ import de.unisaarland.cs.se.selab.tile.PlantationTile
 import java.nio.file.Files
 import java.nio.file.Paths
 
-const val IDEE = "id"
+const val ID_STRING = "id"
 
-/**a*/
+/**
+ * Parses the farms JSON file according to schema.
+ * Creates new machines and farms, subsequently putting them in the environment.
+ * Validation is also performed.
+ *
+ * The following checks are performed:
+ * - that all machines globally have unique names;
+ * - that all farms globally have unique names
+ * - that all the necessary keys for each type of the JSON entry are present. this was a thing since run 1.
+ * - action types and plant names must match a set of strings
+ * - machine actions and plant types can not be empty
+ * - machine must be initially on a tile with shed
+ * - sowing plans must name plant types matched against a set of strings
+ * - must either define fields OR location and radius
+ * - if it has fields specified, at least one field tile must be in the list, they have to be unique,
+ *   and at least one field must have it so that we can sow the given plant type by the sowing plan on it
+ * - if it has location and radius specified, there must be at least one field tile in the radius where we
+ *   can sow that plant type.
+ * - farm farmsteads, fields and plantations must be listed only once per each category and the tile type must
+ *   match the category it has been put into.
+ * - each machine must start at a tile we own
+ * - all farms specified in the map.json exist in environment
+ * - map.json and farms,json must be mutually coherent
+ * - a farm must own at least one farmstead and at least one field OR plantation tile
+ * - a tile can not be owned by two farms
+ * - all IDs are unique.
+ */
 class FarmParser(
     private val path: String
 ) {
@@ -42,9 +67,8 @@ class FarmParser(
     }
 
     private fun parseMachine(json: IJsonValue, environment: Environment): Machine {
-        // "id", "name", "actions", "plants", "duration", "location"
         val jsonObject = json.requireObject()
-        val id = requireNotNull(jsonObject.get(IDEE)).requireInt()
+        val id = requireNotNull(jsonObject.get(ID_STRING)).requireInt()
         val name = requireNotNull(jsonObject.get("name")).requireString().value
         require(!machineNamesSeen.contains(name)) { "Machine name $name is not unique" }
         machineNamesSeen.add(name)
@@ -105,14 +129,8 @@ class FarmParser(
     }
 
     private fun parseSowingPlan(json: IJsonValue, environment: Environment): SowingPlan {
-        /*
-        "anyOf": [
-        { "required": ["id", "tick", "plant", "fields"] },
-        { "required": ["id", "tick", "plant", "location", "radius"] }
-      ]
-         */
         val jsonObject = json.requireObject()
-        val id = requireNotNull(jsonObject.get(IDEE)).requireInt()
+        val id = requireNotNull(jsonObject.get(ID_STRING)).requireInt()
         val tick = requireNotNull(jsonObject.get("tick")).requireInt()
         val plant = requireNotNull(jsonObject.get("plant")).requireString()
         val fields = jsonObject.get("fields")?.requireArray()
@@ -172,7 +190,7 @@ class FarmParser(
 
     private fun parseFarm(json: IJsonValue, environment: Environment): Farm {
         val jsonObject = json.requireObject()
-        val id = requireNotNull(jsonObject.get(IDEE)).requireInt()
+        val id = requireNotNull(jsonObject.get(ID_STRING)).requireInt()
         val name = requireNotNull(jsonObject.get("name")).requireString().value
         require(!farmNamesSeen.contains(name)) { "Farm name $name is not unique" }
         farmNamesSeen.add(name)
@@ -235,7 +253,10 @@ class FarmParser(
         return true
     }
 
-    /**a*/
+    /**
+     * Parse the farms JSON file given the map parser state and the environment in which
+     * the resulting objects are desired to be created.
+     */
     fun parse(environment: Environment, mapParser: MapParser): Boolean {
         // load schema text
         val schema = SchemaLoader.forURL("classpath://schema/farms.schema").load()
@@ -262,22 +283,19 @@ class FarmParser(
             for (f in farms) {
                 environment.addFarm(f)
             }
-            if (FarmStuffChecker.checkStuff(environment) && fixUpFarms(environment, mapParser)) {
+            if (FarmStuffChecker.performExtendedValidation(environment) && fixUpFarms(environment, mapParser)) {
                 Logger.getInstance().logFileParsedAndValidated(path)
                 return true
             } else {
                 Logger.getInstance().logFileInvalid(path)
                 return false
             }
-        } catch (e: IllegalArgumentException) {
+        } catch (_: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
-            MagicGobbler.gobble(e)
-        } catch (e: IllegalStateException) {
+        } catch (_: IllegalStateException) {
             Logger.getInstance().logFileInvalid(path)
-            MagicGobbler.gobble(e)
-        } catch (e: NoSuchElementException) {
+        } catch (_: NoSuchElementException) {
             Logger.getInstance().logFileInvalid(path)
-            MagicGobbler.gobble(e)
         }
         return false
     }

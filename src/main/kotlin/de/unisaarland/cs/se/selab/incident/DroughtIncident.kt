@@ -10,7 +10,7 @@ import de.unisaarland.cs.se.selab.tile.Tile
 const val DELAY = 4
 
 /**
- * drough incident
+ * Implements the "Drought" incident.
  */
 class DroughtIncident(
     val p: BasicIncidentProperties,
@@ -19,7 +19,7 @@ class DroughtIncident(
 ) : Incident(p.id, p.tick, p.duration) {
 
     /**
-     * static NAME
+     * Static properties of the class: the incident logging name.
      */
     companion object {
         const val NAME = "DROUGHT"
@@ -48,7 +48,7 @@ class DroughtIncident(
     }
 
     /**
-     * tick
+     * Execute the tick action on the specified tile.
      */
     override fun tick(e: Environment) {
         if (e.tick.simulationTick == p.tick) {

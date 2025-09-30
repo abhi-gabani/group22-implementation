@@ -11,8 +11,10 @@ const val TRAVERSING_SUNLIGHT_REDUCTION = 3
 const val MIN_RAIN_AMOUNT = 5000
 const val MAX_TRAVERSING_TILES = 10
 
-/** Cloud class handle all the logic for the clouds. The Parser create multiple instances of Clouds
- * and every cloud has its own tick method where it handles a Tick of simulation  */
+/**
+ * Cloud class handle all the logic for the clouds. The Parser create multiple instances of Clouds
+ * and every cloud has its own tick method where it handles a Tick of simulation
+ */
 class Cloud(
     var location: Tile,
     var duration: Int,
@@ -22,8 +24,10 @@ class Cloud(
 ) {
     private var isDissipated = false
 
-    /**Every cloud is given a static max id field, While creating a new cloud we pass null as id and the maxid plus
-     * one is assigned as ID  */
+    /**
+     * Every cloud is given a static max id field, While creating a new cloud we pass null as id and the maxid plus
+     * one is assigned as ID.
+     */
     companion object {
         var maxId = -1
     }
@@ -107,8 +111,8 @@ class Cloud(
         // Preparing the properties of the new Cloud
         val newAmount = cloud.amount + amount
         val newDuration = when {
-            cloud.duration == -1 && duration == -1 -> -1 // both unlimited → unlimited
-            cloud.duration == -1 -> duration // one unlimited → pick the finite
+            cloud.duration == -1 && duration == -1 -> -1 // both unlimited -> unlimited
+            cloud.duration == -1 -> duration // one unlimited -> pick the finite
             duration == -1 -> cloud.duration
             else -> minOf(cloud.duration, duration)
         }

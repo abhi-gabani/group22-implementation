@@ -11,13 +11,13 @@ import de.unisaarland.cs.se.selab.tile.Tile
 import kotlin.collections.remove
 
 /**
- * city expansion
+ * Implements the "City Expansion" incident.
  */
 class CityExpansionIncident(
     val p: BasicIncidentProperties
 ) : Incident(p.id, p.tick, p.duration) {
     /**
-     * static NAME
+     * Static properties of the class: the incident logging name.
      */
     companion object {
         const val NAME = "CITY_EXPANSION"
@@ -100,7 +100,7 @@ class CityExpansionIncident(
     }
 
     /**
-     * simulate the incident for 1 tick
+     * Execute the tick action on the specified tile.
      */
     override fun tick(e: Environment) {
         if (e.tick.simulationTick == p.tick) {

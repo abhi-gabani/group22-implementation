@@ -248,15 +248,12 @@ class ScenarioParser(
             ScenarioStuffChecker.validateInitialClouds(e)
             Logger.getInstance().logFileParsedAndValidated(path)
             return true
-        } catch (e: IllegalArgumentException) {
+        } catch (_: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
-            MagicGobbler.gobble(e)
-        } catch (e: IllegalStateException) {
+        } catch (_: IllegalStateException) {
             Logger.getInstance().logFileInvalid(path)
-            MagicGobbler.gobble(e)
-        } catch (e: NoSuchElementException) {
+        } catch (_: NoSuchElementException) {
             Logger.getInstance().logFileInvalid(path)
-            MagicGobbler.gobble(e)
         }
         return false
     }

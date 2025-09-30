@@ -6,9 +6,13 @@ import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/**a*/
+/**
+ * Cutting action.
+ */
 object CuttingAction {
-    /**a*/
+    /**
+     * Execute the cutting action on the specified tile.
+     */
     fun execute(machine: Machine, tile: Tile, tick: Tick) {
         Logger.getInstance().logFarmMachineAction(
             machine.id,

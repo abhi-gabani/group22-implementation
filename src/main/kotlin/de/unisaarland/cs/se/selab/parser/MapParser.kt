@@ -7,7 +7,6 @@ import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
-import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.Almond
@@ -48,10 +47,17 @@ val DELTAS_SQUARE = listOf(
     Pair(1, 1) to Direction.DEG_135
 )
 
-/**a*/
+/**
+ * Parses the maps JSON file according to schema.
+ * Creates new tiles, subsequently putting them in the environment.
+ * Validation is also performed.
+ */
 class MapParser(
     private val path: String
 ) {
+    /**
+     * Stores the values of farm IDs in the tile mapping. We later cross-check them in the farm for validity.
+     */
     public val tileIdToFarmId = mutableMapOf<Int, Int>()
 
     private fun parseTiles(json: IJsonValue): List<Tile> {
@@ -64,6 +70,9 @@ class MapParser(
         return tiles
     }
 
+    /**
+     * Create a new instance of a tile from the given JSON object.
+     */
     private fun parseTile(json: IJsonValue): Tile {
         val jsonObject = json.requireObject()
         // General propreties.
@@ -154,6 +163,10 @@ class MapParser(
         return allowedPlants.takeIf { it.isNotEmpty() }
     }
 
+    /**
+     * Initialize a tile based on its category and other properties.
+     * Assumes that the basic properties of the file are already present.
+     */
     private fun initializeTile(
         category: IJsonString,
         id: Int,
@@ -214,6 +227,9 @@ class MapParser(
         return tile
     }
 
+    /**
+     * Populate the map held in the environment with freshly parsed, but not yet fully validated tiles.
+     */
     private fun fillInTiles(tiles: List<Tile>, environment: Environment) {
         for (tile in tiles) {
             environment.addTile(tile)
@@ -235,7 +251,10 @@ class MapParser(
         }
     }
 
-    /**a*/
+    /**
+     * Parse the maps JSON file given the map parser state and the environment in which
+     * the resulting objects are desired to be created.
+     */
     fun parse(environment: Environment): Boolean {
         val schema = SchemaLoader.forURL("classpath://schema/map.schema").load()
 
@@ -258,19 +277,19 @@ class MapParser(
         try {
             val tiles = parseTiles(requireNotNull(instanceJsonValue.requireObject().get("tiles")))
             return runChecksAndFill(tiles, environment)
-        } catch (e: IllegalArgumentException) {
+        } catch (_: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
-            MagicGobbler.gobble(e)
-        } catch (e: IllegalStateException) {
+        } catch (_: IllegalStateException) {
             Logger.getInstance().logFileInvalid(path)
-            MagicGobbler.gobble(e)
-        } catch (e: NoSuchElementException) {
+        } catch (_: NoSuchElementException) {
             Logger.getInstance().logFileInvalid(path)
-            MagicGobbler.gobble(e)
         }
         return false
     }
 
+    /**
+     * Populate the map in the environment and call auxiliary checks.
+     */
     private fun runChecksAndFill(tiles: List<Tile>, environment: Environment): Boolean {
         if (!MapStuffChecker.preCheck(tiles, environment)) {
             Logger.getInstance().logFileInvalid(path)

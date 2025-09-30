@@ -7,10 +7,17 @@ import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/**a*/
+/**
+ * Auxiliary validation components for the farm parser.
+ */
 object FarmStuffChecker {
-    /**a*/
-    fun checkStuff(environment: Environment): Boolean {
+    /**
+     * Performs extended valudation. It ensures that IDs of farms, sowing plans and machines are unique.
+     * It also ensures that each farm owns land (in general) and has a farmstead with a shed.
+     * We further ensure that at least one field tile in the sowing plan is owned by the farm that owns it.
+     * Finally, we check the overlap of tiles between farms in the environment.
+     * */
+    fun performExtendedValidation(environment: Environment): Boolean {
         if (!checkUnique(environment)) return false
         for (farm in environment.farms) {
             if (!checkOwnsLand(farm.ownedTiles) ||
@@ -36,7 +43,6 @@ object FarmStuffChecker {
     }
 
     private fun checkOverlapOfTiles(e: Environment): Boolean {
-        // for each e.farms.ownedTiles check if any tile is in another e.farms.ownedTiles
         for (i in e.farms.indices) {
             for (j in i + 1 until e.farms.size) {
                 if (e.farms[i].ownedTiles.any { it in e.farms[j].ownedTiles }) {
