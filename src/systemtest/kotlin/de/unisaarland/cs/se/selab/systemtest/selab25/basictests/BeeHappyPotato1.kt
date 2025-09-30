@@ -6,14 +6,14 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * sess
  */
 class BeeHappyPotato1 : ExampleSystemTestExtension() {
-    override val name = "Bee happy Potato"
+    override val name = "Bee happy Potato 1"
     override val description =
         "if this passes against their impl, we change ours"
 
     // Paths are relative from the `src/systemtest/resources` directory.
-    override val farms = "BeeHappyPotato/farm.json"
-    override val scenario = "BeeHappyPotato/scenario.json"
-    override val map = "BeeHappyPotato/map.json"
+    override val farms = "BeeHappyPotato1/farm.json"
+    override val scenario = "BeeHappyPotato1/scenario.json"
+    override val map = "BeeHappyPotato1/map.json"
 
     override val logLevel = "DEBUG"
     override val maxTicks = 7

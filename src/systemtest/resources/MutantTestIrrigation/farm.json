@@ -1,0 +1,54 @@
+{
+  "farms": [
+    {
+      "id": 0,
+      "name": "Farm0",
+      "farmsteads": [
+        0
+      ],
+      "fields": [
+        1
+      ],
+      "plantations": [
+        2
+      ],
+      "machines": [
+        {
+          "id": 0,
+          "name": "Machine0",
+          "actions": [
+            "IRRIGATING"
+          ],
+          "plants": [
+            "CHERRY",
+            "PUMPKIN"
+          ],
+          "duration": 2,
+          "location": 0
+        },
+        {
+          "id": 1,
+          "name": "Machine1",
+          "actions": [
+            "SOWING"
+          ],
+          "plants": [
+            "WHEAT"
+          ],
+          "duration": 2,
+          "location": 0
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 0,
+          "tick": 0,
+          "plant": "WHEAT",
+          "fields": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

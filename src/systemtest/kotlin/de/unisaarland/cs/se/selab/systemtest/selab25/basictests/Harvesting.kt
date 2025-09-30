@@ -11,7 +11,7 @@ class Harvesting : ExampleSystemTestExtension() {
         "checking for every order for"
 
     // Paths are relative from the `src/systemtest/resources` directory.
-    override val farms = "Harvesting/farm_sowingplan.json"
+    override val farms = "Harvesting/farm.json"
     override val scenario = "Harvesting/scenario.json"
     override val map = "Harvesting/map.json"
 
