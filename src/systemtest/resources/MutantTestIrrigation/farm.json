@@ -7,10 +7,11 @@
         0
       ],
       "fields": [
-        1
+        1,
+        2
       ],
       "plantations": [
-        2
+        3
       ],
       "machines": [
         {
@@ -45,7 +46,17 @@
           "tick": 0,
           "plant": "WHEAT",
           "fields": [
-            1
+            1,
+            2
+          ]
+        },
+        {
+          "id": 1,
+          "tick": 1,
+          "plant": "WHEAT",
+          "fields": [
+            1,
+            2
           ]
         }
       ]
