@@ -44,12 +44,10 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
         val lastSowingTick = sowingWeeks.max()
         if (currentTick == lastSowingTick + 1) {
             this.harvestPerTile = (this.harvestPerTile * SOWING_FACTOR1).toLong()
-            this.initialHarvest = harvestPerTile
             estimateChanged = true
         }
         if (currentTick == lastSowingTick + 2) {
             this.harvestPerTile = ((this.harvestPerTile * SOWING_FACTOR1).toLong() * SOWING_FACTOR1).toLong()
-            this.initialHarvest = harvestPerTile
             estimateChanged = true
         }
         return estimateChanged
