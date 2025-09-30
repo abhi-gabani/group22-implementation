@@ -84,6 +84,7 @@ object SystemTestRegistration {
         testSuite.registerTest(MyCityV2())
         testSuite.registerTest(BeeHappyPlusDrought())
         testSuite.registerTest(BeeHappyPlusDrought2())
+        testSuite.registerTest(CloudAfterDroughtSystemTest1())
     }
 
     /**
