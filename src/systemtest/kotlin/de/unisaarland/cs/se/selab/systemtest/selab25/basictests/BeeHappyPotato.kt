@@ -15,17 +15,13 @@ class BeeHappyPotato : ExampleSystemTestExtension() {
     override val scenario = "BeeHappyPotato/scenario.json"
     override val map = "BeeHappyPotato/map.json"
 
-    override val logLevel = "IMPORTANT"
-    override val maxTicks = 5
-    override val startYearTick = 10
+    override val logLevel = "DEBUG"
+    override val maxTicks = 7
+    override val startYearTick = 7
 
     override suspend fun run() {
-        assert(true)
-//        skipUntilString("[IMPORTANT] Farm: Farm 2 finished its actions.")
-//        assertNextLine("[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 11,18.")
-//
-//        skipUntilString("[IMPORTANT] Farm: Farm 2 finished its actions.")
-//        assertNextLine("[DEBUG] Harvest Estimate: Required actions on tile 17 were not performed: MOWING.")
-//        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 17 changed to 874800 g of CHERRY.")
+        skipUntilString("[INFO] Simulation Info: Tick 3 started at tick 10 within the year.")
+        skipLines(4)
+        assertNextLine("[IMPORTANT] Incident: Incident 1 of type BEE_HAPPY happened and affected tiles 10.")
     }
 }

@@ -4,6 +4,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.AnimalAttackMowi
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPlusDrought
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPlusDrought2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPotato
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPotato1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest4WithoutPlant
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionIncident
@@ -90,6 +91,7 @@ object SystemTestRegistration {
         testSuite.registerTest(BeeHappyPotato())
         testSuite.registerTest(DontGoOverSomeOnesFarm())
         testSuite.registerTest(FourPlantableTilesAndBeeHappy())
+        testSuite.registerTest(BeeHappyPotato1())
     }
 
     /**
