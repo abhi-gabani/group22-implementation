@@ -10,6 +10,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionInc
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudAfterDroughtSystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudID
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DisconnectedMapIrrigation
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DontGoOverSomeOnesFarm
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
@@ -86,6 +87,7 @@ object SystemTestRegistration {
         testSuite.registerTest(BeeHappyPlusDrought())
         testSuite.registerTest(BeeHappyPlusDrought2())
         testSuite.registerTest(BeeHappyPotato())
+        testSuite.registerTest(DontGoOverSomeOnesFarm())
     }
 
     /**
