@@ -88,7 +88,7 @@ object MapStuffChecker {
     /**
      * Ensure that tile IDs and coordinates are unique.
      */
-    fun idCoordUniq(tiles: List<Tile>, environment: Environment): Boolean {
+    fun idCoordUniq(tiles: List<Tile>): Boolean {
         val ids = mutableSetOf<Int>()
         val coords = mutableSetOf<Coordinate>()
         for (tile in tiles) {
@@ -98,7 +98,6 @@ object MapStuffChecker {
             coords.add(tile.coordinate)
             ids.add(tile.id)
         }
-        MagicGobbler.gobble(environment)
         return true
     }
 }

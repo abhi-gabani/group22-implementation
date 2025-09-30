@@ -291,7 +291,7 @@ class MapParser(
      * Populate the map in the environment and call auxiliary checks.
      */
     private fun runChecksAndFill(tiles: List<Tile>, environment: Environment): Boolean {
-        if (!MapStuffChecker.idCoordUniq(tiles, environment)) {
+        if (!MapStuffChecker.idCoordUniq(tiles)) {
             Logger.getInstance().logFileInvalid(path)
             return false
         }
