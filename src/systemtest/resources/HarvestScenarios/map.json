@@ -1,0 +1,38 @@
+{
+  "tiles": [
+    {
+      "id": 17,
+      "coordinates": { "x": 0, "y": 4 },
+      "category": "PLANTATION",
+      "farm": 2,
+      "capacity": 1000,
+      "plant": "CHERRY",
+      "airflow": false
+    },
+    {
+      "id": 19,
+      "coordinates": { "x": 3, "y": 5 },
+      "category": "FARMSTEAD",
+      "shed": true,
+      "farm": 2,
+      "airflow": false
+    },
+    {
+      "id": 30,
+      "coordinates": { "x": 2, "y": 4 },
+      "category": "PLANTATION",
+      "farm": 1,
+      "capacity": 1000,
+      "plant": "CHERRY",
+      "airflow": false
+    },
+    {
+      "id": 199,
+      "coordinates": { "x": -1, "y": 5 },
+      "category": "FARMSTEAD",
+      "shed": true,
+      "farm": 1,
+      "airflow": false
+    }
+  ]
+}

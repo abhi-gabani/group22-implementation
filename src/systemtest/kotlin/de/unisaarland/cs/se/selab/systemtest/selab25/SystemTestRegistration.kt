@@ -122,6 +122,7 @@ object SystemTestRegistration {
         testSuite.registerTest(CloudAfterDroughtSystemTest1())
         testSuite.registerTest(AnimalAttackMowing())
         testSuite.registerTest(CloudID())
+        testSuite.registerTest(CloudAfterDroughtSystemTest1())
         // testSuite.registerTest(IrrigationSystemTest())
         // testSuite.registerTest(EmptyMap())
         // testSuite.registerTest(EmptyMap2())
