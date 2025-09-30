@@ -146,6 +146,10 @@ object SystemTestRegistration {
         // testSuite.registerTest(EmptyMap2())
         testSuite.registerTest(PumpkinMutant())
         testSuite.registerTest(BeeHappyPotato1())
+        testSuite.registerTest(Harvesting())
+        testSuite.registerTest(Harvesting1())
+        testSuite.registerTest(BeeHappyPlusDrought2())
+        testSuite.registerTest(FourPlantableTilesAndBeeHappy())
     }
 
     /**
@@ -185,5 +189,9 @@ object SystemTestRegistration {
         testSuite.registerTest(PumpkinMutant())
         testSuite.registerTest(MutantTestIrrigation())
         testSuite.registerTest(BeeHappyPotato1())
+        testSuite.registerTest(Harvesting())
+        testSuite.registerTest(Harvesting1())
+        testSuite.registerTest(BeeHappyPlusDrought2())
+        testSuite.registerTest(FourPlantableTilesAndBeeHappy())
     }
 }
