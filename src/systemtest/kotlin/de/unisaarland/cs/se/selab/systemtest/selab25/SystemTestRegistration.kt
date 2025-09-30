@@ -15,6 +15,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DontGoOverSomeOn
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EmptyMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EmptyMap2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Everything
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EverythingRest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
@@ -118,6 +119,7 @@ object SystemTestRegistration {
         testSuite.registerTest(SowingCloudSystemTest())
         testSuite.registerTest(Jesus())
         testSuite.registerTest(Everything())
+        testSuite.registerTest(EverythingRest())
     }
 
     /**
