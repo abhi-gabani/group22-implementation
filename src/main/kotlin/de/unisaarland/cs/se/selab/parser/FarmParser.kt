@@ -19,11 +19,12 @@ import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
-import java.io.StringWriter
 import java.nio.file.Files
 import java.nio.file.Paths
 
 const val ID_STRING = "id"
+
+const val NO_MESSAGE = "no message"
 
 /**
  * Parses the farms JSON file according to schema.
@@ -294,13 +295,13 @@ class FarmParser(
             }
         } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
-            Logger.getInstance().log(LogLevel.DEBUG, e.message ?: "no message")
+            Logger.getInstance().log(LogLevel.DEBUG, e.message ?: NO_MESSAGE)
         } catch (e: IllegalStateException) {
             Logger.getInstance().logFileInvalid(path)
-            Logger.getInstance().log(LogLevel.DEBUG, e.message ?: "no message")
+            Logger.getInstance().log(LogLevel.DEBUG, e.message ?: NO_MESSAGE)
         } catch (e: NoSuchElementException) {
             Logger.getInstance().logFileInvalid(path)
-            Logger.getInstance().log(LogLevel.DEBUG, e.message ?: "no message")
+            Logger.getInstance().log(LogLevel.DEBUG, e.message ?: NO_MESSAGE)
         }
         return false
     }
