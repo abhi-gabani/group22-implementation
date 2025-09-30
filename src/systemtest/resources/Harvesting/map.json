@@ -19,12 +19,22 @@
       "direction": "225"
     },
     {
+      "id": 120,
+      "coordinates": { "x": -4, "y": 4 },
+      "category": "PLANTATION",
+      "farm": 2,
+      "capacity": 1000,
+      "plant": "ALMOND",
+      "airflow": true,
+      "direction": "225"
+    },
+    {
       "id": 17,
       "coordinates": { "x": 0, "y": 4 },
       "category": "PLANTATION",
       "farm": 2,
       "capacity": 1000,
-      "plant": "CHERRY",
+      "plant": "APPLE",
       "airflow": true,
       "direction": "270"
     },
@@ -34,7 +44,7 @@
       "category": "PLANTATION",
       "farm": 2,
       "capacity": 1000,
-      "plant": "CHERRY",
+      "plant": "GRAPE",
       "airflow": true,
       "direction": "270"
     },
@@ -154,12 +164,6 @@
       "airflow": false
     },
     {
-      "id": 120,
-      "coordinates": { "x": -4,  "y": 4 },
-      "category": "ROAD",
-      "airflow": false
-    },
-    {
       "id": 31,
       "coordinates": { "x": 3,  "y": 7 },
       "category": "FOREST",
@@ -192,7 +196,7 @@
     {
       "id": 36,
       "coordinates": { "x": 10, "y": 4 },
-      "category": "FOREST",
+      "category": "ROAD",
       "airflow": false
     },
     {
