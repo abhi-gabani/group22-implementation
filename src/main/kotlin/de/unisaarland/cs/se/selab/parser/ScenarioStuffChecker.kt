@@ -4,9 +4,13 @@ import de.unisaarland.cs.se.selab.incident.CloudFormationIncident
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.BFS
 
-/**a*/
+/**
+ * Auxiliary validator for scenario JSON files.
+ */
 object ScenarioStuffChecker {
-    /**a*/
+    /**
+     * Validate that cloud formations that fire on the same tick do not overlap.
+     */
     fun validateCloudFormations(environment: Environment) {
         // Group cloud formation incidents by tick that they happen.
         val cloudFormationIncidentsByTick = environment.incidents
@@ -24,7 +28,9 @@ object ScenarioStuffChecker {
         }
     }
 
-    /**a*/
+    /**
+     * Validate initial positions of the clouds, ensuring that they do not end up on the same tile.
+     */
     fun validateInitialClouds(environment: Environment) {
         val initialCloudTiles = environment.clouds.map { it.location }
         val uniqueTiles = initialCloudTiles.toSet()

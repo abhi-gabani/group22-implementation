@@ -11,7 +11,10 @@ import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tile
 import de.unisaarland.cs.se.selab.tile.TileShape
 
-/**a*/
+/**
+ * Auxiliary validator for tile objects and related functionality.
+ * It ensures that tiles are of valid shapes and adjoin only permissible tiles per the specification.
+ */
 object MapStuffChecker {
     private fun checkShape(tile: Tile, shape: TileShape): Boolean {
         // FARMSTEAD: square, FIELD: octagon, FOREST: any, MEADOW: square,
@@ -67,8 +70,10 @@ object MapStuffChecker {
         }
     }
 
-    /**a*/
-    fun checkStuff(environment: Environment, tileIdToFarmId: Map<Int, Int>): Boolean {
+    /**
+     * Perform auxiliary validation
+     */
+    fun performAuxValidation(environment: Environment, tileIdToFarmId: Map<Int, Int>): Boolean {
         environment.getAllTiles().forEach {
             if (!checkShape(it, it.basicProperties.shape)) {
                 return false
@@ -80,8 +85,10 @@ object MapStuffChecker {
         return true
     }
 
-    /**a*/
-    fun preCheck(tiles: List<Tile>, environment: Environment): Boolean {
+    /**
+     * Ensure that tile IDs and coordinates are unique.
+     */
+    fun idCoordUniq(tiles: List<Tile>, environment: Environment): Boolean {
         val ids = mutableSetOf<Int>()
         val coords = mutableSetOf<Coordinate>()
         for (tile in tiles) {

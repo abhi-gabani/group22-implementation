@@ -36,18 +36,6 @@ class Environment : EnvironmentHandler() {
     }
 
     /**
-     * return the farm by a given id if exists otherwise null
-     * @param: farmId
-     * return: Farm?
-     */
-    fun getFarmById(id: Int): Farm? {
-        for (farm in farms) {
-            if (farm.id == id) return farm
-        }
-        return null
-    }
-
-    /**
      * return the tile by a given id if exists otherwise null
      * @param: tileId
      * return: Tile?

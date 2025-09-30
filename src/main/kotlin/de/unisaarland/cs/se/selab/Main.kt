@@ -9,24 +9,6 @@ import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.simulation.Simulator
 import de.unisaarland.cs.se.selab.tile.Tick
 
-/*
-
-1
-The simulator is started with these command line parameters:2
---map Path to the map. (always required) String3
---farms Path to the file with information about the farms. (always required) String4
---scenario Path to the scenario file. (always required) String5
---start_year_tick The tick to start with within a year (optional, default value 1, between6
-1 and 24 inclusive) Int7
---max_ticks Maximum allowed number of simulation ticks. (always required, must not8
-exceed 1’000) Int9
---log_level The level of log detail that shall be output (always required, either DEBUG,10
-INFO or IMPORTANT) String11
---out Path to output file. Uses ’stdout’ by default. String12
---help Usage info
-
- */
-
 const val MAX_TICK = 1000
 
 const val MAX_YEAR_TICK = 24

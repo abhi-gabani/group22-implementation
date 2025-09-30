@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.simulation.Farm
 
 /**
- * BFS algo
+ * BFS algorithm implementation.
  */
 object BFS {
 
@@ -96,47 +96,6 @@ object BFS {
             currentLayer.addAll(nextLayer)
         }
         return result.toList()
-    }
-
-    /**
-     * if the intersection of two tiles isn't empty return true
-     */
-    fun hasOverlap(tiles1: List<Tile>, tiles2: List<Tile>): Boolean {
-        val set1 = tiles1.toSet()
-        for (tile in tiles2) {
-            if (tile in set1) return true
-        }
-        return false
-    }
-
-    /**
-     * compute the distance between two tiles
-     */
-    fun distance(tile1: Tile, tile2: Tile): Int {
-        val path = shortestPath(tile1, tile2)
-        return path?.size?.minus(1) ?: -1
-    }
-
-    /**
-     * given a condition closest tile that satisfy that condition
-     */
-    fun closestTileSatisfying(start: Tile, condition: (Tile) -> Boolean): Tile? {
-        if (condition(start)) return start
-
-        val visited = mutableSetOf(start)
-        val q: ArrayDeque<Tile> = ArrayDeque()
-        q.addLast(start)
-
-        while (q.isNotEmpty()) {
-            val u = q.removeFirst()
-            for (v in u.getNeighbours()) {
-                if (v in visited) continue
-                if (condition(v)) return v
-                visited.add(v)
-                q.addLast(v)
-            }
-        }
-        return null
     }
 
     /**

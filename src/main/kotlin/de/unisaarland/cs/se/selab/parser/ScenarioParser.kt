@@ -28,11 +28,16 @@ import de.unisaarland.cs.se.selab.tile.PlantationTile
 import java.nio.file.Files
 import java.nio.file.Paths
 
-/**a*/
+/**
+ * Parses the scenario JSON file. Validates it against the schema and performs additional checks.
+ */
 class ScenarioParser(
     private val path: String
 ) {
-    /**a*/
+    /**
+     * Parse the clouds into a list of Cloud objects.
+     * Ensure that no two clouds reside on the same tile and share the same ID.
+     */
     fun parseClouds(json: IJsonValue, e: Environment): List<Cloud> {
         val jsonArray = json.requireArray()
         val clouds = mutableListOf<Cloud>()
@@ -63,7 +68,11 @@ class ScenarioParser(
         return incidents
     }
 
-    /**a*/
+    /**
+     * Parse a cloud.
+     * No validation except forbidding cloud spawning on VILLAGE tiles is
+     * performed here.
+     */
     fun parseCloud(json: IJsonValue, e: Environment): Cloud {
         // id location duration amount
         val jsonObject = json.requireObject()
@@ -113,9 +122,12 @@ class ScenarioParser(
         MagicGobbler.gobble(e)
     }
 
-    /**a*/
+    /**
+     * Parse an incident from the JSON file. Ensure that the machine broken incident refers
+     * to a machine that exists in some farm. Further checks other, miscellaneous preconditions
+     * that should have been verified by the schema instead.
+     */
     fun parseIncident(json: IJsonValue, e: Environment): Incident {
-        // id, type, tick
         val jsonObject = json.requireObject()
         val id = requireNotNull(jsonObject.get("id")).requireInt()
         val type = requireNotNull(jsonObject.get("type")).requireString()
@@ -217,7 +229,9 @@ class ScenarioParser(
         }
     }
 
-    /**a*/
+    /**
+     * Parse the schema file.
+     */
     fun parse(e: Environment): Boolean {
         // load schema text
         val schema = SchemaLoader.forURL("classpath://schema/scenario.schema").load()

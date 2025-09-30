@@ -37,13 +37,6 @@ abstract class EnvironmentHandler {
     }
 
     /**
-     * add incident
-     */
-    fun addIncident(inc: Incident) {
-        incidents.add(inc)
-    }
-
-    /**
      * remove incident
      */
     fun removeIncident(inc: Incident) {

@@ -291,12 +291,12 @@ class MapParser(
      * Populate the map in the environment and call auxiliary checks.
      */
     private fun runChecksAndFill(tiles: List<Tile>, environment: Environment): Boolean {
-        if (!MapStuffChecker.preCheck(tiles, environment)) {
+        if (!MapStuffChecker.idCoordUniq(tiles, environment)) {
             Logger.getInstance().logFileInvalid(path)
             return false
         }
         fillInTiles(tiles, environment)
-        if (MapStuffChecker.checkStuff(environment, tileIdToFarmId)) {
+        if (MapStuffChecker.performAuxValidation(environment, tileIdToFarmId)) {
             Logger.getInstance().logFileParsedAndValidated(path)
             return true
         } else {
