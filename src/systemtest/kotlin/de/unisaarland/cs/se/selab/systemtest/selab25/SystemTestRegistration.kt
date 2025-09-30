@@ -15,6 +15,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmsteadJoin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimate1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Harvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationNeed50Below
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
@@ -84,6 +85,7 @@ object SystemTestRegistration {
         testSuite.registerTest(MyCityV2())
         testSuite.registerTest(BeeHappyPlusDrought())
         testSuite.registerTest(BeeHappyPlusDrought2())
+        testSuite.registerTest(Harvesting())
     }
 
     /**
