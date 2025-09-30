@@ -3,16 +3,19 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.AnimalAttackMowing
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPlusDrought
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPlusDrought2
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPotato
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest4WithoutPlant
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionIncident
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudAfterDroughtSystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudID
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DisconnectedMapIrrigation
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DontGoOverSomeOnesFarm
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmsteadJoin
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FourPlantableTilesAndBeeHappy
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimate1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationNeed50Below
@@ -84,7 +87,9 @@ object SystemTestRegistration {
         testSuite.registerTest(MyCityV2())
         testSuite.registerTest(BeeHappyPlusDrought())
         testSuite.registerTest(BeeHappyPlusDrought2())
-        testSuite.registerTest(CloudAfterDroughtSystemTest1())
+        testSuite.registerTest(BeeHappyPotato())
+        testSuite.registerTest(DontGoOverSomeOnesFarm())
+        testSuite.registerTest(FourPlantableTilesAndBeeHappy())
     }
 
     /**
