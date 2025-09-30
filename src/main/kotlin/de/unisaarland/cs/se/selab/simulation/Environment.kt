@@ -29,7 +29,9 @@ class Environment : EnvironmentHandler() {
         return tiles.getOrDefault(c, null)
     }
 
-    /**a*/
+    /**
+     * Update the tick field to now contain the successor tick of the current one.
+     */
     fun nextTick() {
         val yearTick = if (tick.currentYearTick == LAST_TICK) 1 else tick.currentYearTick + 1
         tick = Tick(tick.simulationTick + 1, tick.currentTick + 1, yearTick)
