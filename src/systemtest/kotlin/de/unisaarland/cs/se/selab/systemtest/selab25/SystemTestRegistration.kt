@@ -142,6 +142,7 @@ object SystemTestRegistration {
         // testSuite.registerTest(IrrigationSystemTest())
         // testSuite.registerTest(EmptyMap())
         // testSuite.registerTest(EmptyMap2())
+        testSuite.registerTest(PumpkinMutant())
     }
 
     /**
@@ -178,5 +179,6 @@ object SystemTestRegistration {
         testSuite.registerTest(CloudAfterDroughtSystemTest1())
         testSuite.registerTest(AnimalAttackMowing())
         testSuite.registerTest(CloudID())
+        testSuite.registerTest(PumpkinMutant())
     }
 }
