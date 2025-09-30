@@ -83,8 +83,6 @@ object SystemTestRegistration {
         testSuite.registerTest(CityExpansionIncident())
         testSuite.registerTest(TwoCuttings())
         testSuite.registerTest(HarvestEstimateA())
-        testSuite.registerTest(EmptyMap())
-        testSuite.registerTest(EmptyMap2())
         testSuite.registerTest(MachineReturnsExtension())
         testSuite.registerTest(MachineStuckActionContinuation())
         testSuite.registerTest(IrrigationSystemTest())
@@ -108,6 +106,8 @@ object SystemTestRegistration {
         testSuite.registerTest(MachineHarvesting())
         testSuite.registerTest(MutantTestCloud())
         testSuite.registerTest(GrapeLateHarvest())
+        testSuite.registerTest(EmptyMap())
+        testSuite.registerTest(EmptyMap2())
     }
 
     /**
