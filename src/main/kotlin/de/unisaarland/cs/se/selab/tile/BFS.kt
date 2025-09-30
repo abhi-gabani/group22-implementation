@@ -68,8 +68,7 @@ object BFS {
     /** Disconnected maps */
     fun incidentTilesInRadius(e: Environment, center: Tile, radius: Int): List<Tile> {
         var tiles: Set<Coordinate> = setOf(center.coordinate)
-        for (i in 1..radius) {
-            MagicGobbler.gobble(i)
+        repeat(radius + 1) {
             tiles = incidentTilesInRadiusHelper(tiles)
         }
         return tiles.mapNotNull { e.getTileByCoordinate(it) }
