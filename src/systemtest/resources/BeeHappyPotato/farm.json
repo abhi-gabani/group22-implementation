@@ -4,8 +4,8 @@
       "id": 2,
       "name": "Seq3 Farm",
       "farmsteads": [30],
-      "fields": [10],
-      "plantations": [],
+      "fields": [10,11,12,13],
+      "plantations": [17,18,150],
       "machines": [
         {
           "id": 4,
