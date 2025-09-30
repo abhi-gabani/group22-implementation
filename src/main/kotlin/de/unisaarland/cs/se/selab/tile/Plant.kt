@@ -71,7 +71,8 @@ abstract class Plant(val plantType: PlantType) {
 
     protected fun applyMoistureDamage(moistureLevel: Int): Boolean {
         var estimateChanged = false
-        if (moistureLevel <= 0) {
+        if (harvestPerTile <= 0) return false
+        if (moistureLevel <= 0 && harvestPerTile > 0) {
             harvestPerTile = 0
             return true
         }
