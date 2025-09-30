@@ -6,7 +6,6 @@ import com.github.erosb.jsonsKema.JsonParser
 import com.github.erosb.jsonsKema.SchemaLoader
 import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
-import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.entity.Cloud
 import de.unisaarland.cs.se.selab.entity.Machine
 import de.unisaarland.cs.se.selab.incident.AnimalAttackIncident
@@ -119,7 +118,6 @@ class ScenarioParser(
                 error("DroughtIncident requires at least one plant tile in radius")
             }
         }
-        MagicGobbler.gobble(e)
     }
 
     /**
