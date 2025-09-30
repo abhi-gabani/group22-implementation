@@ -20,9 +20,7 @@ class BeeHappyPotato : ExampleSystemTestExtension() {
     override val startYearTick = 10
 
     override suspend fun run() {
-
-          assert(true)
-
+        assert(true)
 //        skipUntilString("[IMPORTANT] Farm: Farm 2 finished its actions.")
 //        assertNextLine("[IMPORTANT] Incident: Incident 2 of type ANIMAL_ATTACK happened and affected tiles 11,18.")
 //
