@@ -27,6 +27,28 @@ const val ID_STRING = "id"
  * Parses the farms JSON file according to schema.
  * Creates new machines and farms, subsequently putting them in the environment.
  * Validation is also performed.
+ *
+ * The following checks are performed:
+ * - that all machines globally have unique names;
+ * - that all farms globally have unique names
+ * - that all the necessary keys for each type of the JSON entry are present. this was a thing since run 1.
+ * - action types and plant names must match a set of strings
+ * - machine actions and plant types can not be empty
+ * - machine must be initially on a tile with shed
+ * - sowing plans must name plant types matched against a set of strings
+ * - must either define fields OR location and radius
+ * - if it has fields specified, at least one field tile must be in the list, they have to be unique,
+ *   and at least one field must have it so that we can sow the given plant type by the sowing plan on it
+ * - if it has location and radius specified, there must be at least one field tile in the radius where we
+ *   can sow that plant type.
+ * - farm farmsteads, fields and plantations must be listed only once per each category and the tile type must
+ *   match the category it has been put into.
+ * - each machine must start at a tile we own
+ * - all farms specified in the map.json exist in environment
+ * - map.json and farms,json must be mutually coherent
+ * - a farm must own at least one farmstead and at least one field OR plantation tile
+ * - a tile can not be owned by two farms
+ * - all IDs are unique.
  */
 class FarmParser(
     private val path: String
