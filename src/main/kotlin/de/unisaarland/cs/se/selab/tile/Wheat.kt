@@ -92,6 +92,6 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
     override fun sowingApplied(tick: Tick) {
         val currentTick = tick.currentTick
         this.lastActionTick[ActionType.SOWING] = currentTick
-        this.weedingWeeks = listOf<Int>(currentTick + C3, currentTick + C9)
+        this.weedingWeeks = listOf<Int>(currentTick + C3 + 1, currentTick + C9 + 1)
     }
 }

@@ -1,0 +1,36 @@
+{
+  "farms": [
+    {
+      "id": 34,
+      "name": "Very Cool Farm",
+      "farmsteads": [12],
+      "fields": [54],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "machine1",
+          "actions": ["SOWING", "IRRIGATING", "CUTTING", "WEEDING", "MOWING", "HARVESTING"],
+          "plants": ["PUMPKIN", "WHEAT", "CHERRY"],
+          "duration": 4,
+          "location": 12
+        }
+      ],
+      "sowingPlans": [
+        {
+        "id": 3,
+        "tick": 0,
+        "plant": "WHEAT",
+        "fields": [54]
+      },
+        {
+          "id": 4,
+          "tick": 2,
+          "plant": "PUMPKIN",
+          "fields": [54]
+        }
+      ]
+    }
+  ]
+}
+

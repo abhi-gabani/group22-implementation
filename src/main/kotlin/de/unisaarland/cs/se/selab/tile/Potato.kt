@@ -81,7 +81,7 @@ class Potato : FieldPlant(PlantType.POTATO) {
     override fun sowingApplied(tick: Tick) {
         var currentTick = tick.currentTick
         val currentTickClone = tick.currentTick
-        this.bloomingWeeks = listOf(currentTick + 3)
+        this.bloomingWeeks = listOf(currentTick + C3 + 1)
         this.lastActionTick[ActionType.SOWING] = currentTick
         val mutableWeedingWeeks: MutableList<Int> = mutableListOf()
         currentTick += 2
