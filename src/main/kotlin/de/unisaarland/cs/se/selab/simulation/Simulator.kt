@@ -104,7 +104,7 @@ class Simulator(private var environment: Environment, private val startTick: Tic
      * tick all farms
      */
     private fun tickFarms() {
-        val farms = environment.farms
+        val farms = environment.farms.sortedBy { it.id }
         for (farm in farms) {
             farm.tick(environment)
         }
