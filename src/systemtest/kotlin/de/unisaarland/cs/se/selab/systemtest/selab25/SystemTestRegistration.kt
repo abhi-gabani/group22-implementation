@@ -34,6 +34,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCityV1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCityV2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PassMutantAgain
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PumpkinMutant
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReallyReallySmall
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario4
@@ -98,6 +99,7 @@ object SystemTestRegistration {
         testSuite.registerTest(Harvesting())
         testSuite.registerTest(Harvesting1())
         testSuite.registerTest(MutantTestIrrigation())
+        testSuite.registerTest(PumpkinMutant())
     }
 
     /**
@@ -140,6 +142,7 @@ object SystemTestRegistration {
         // testSuite.registerTest(IrrigationSystemTest())
         // testSuite.registerTest(EmptyMap())
         // testSuite.registerTest(EmptyMap2())
+        testSuite.registerTest(PumpkinMutant())
     }
 
     /**
@@ -176,5 +179,6 @@ object SystemTestRegistration {
         testSuite.registerTest(CloudAfterDroughtSystemTest1())
         testSuite.registerTest(AnimalAttackMowing())
         testSuite.registerTest(CloudID())
+        testSuite.registerTest(PumpkinMutant())
     }
 }
