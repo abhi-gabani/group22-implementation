@@ -11,10 +11,12 @@ const val FALLOW_TIME = 4
 const val C24 = 24
 
 /**
- * Method responsible for performing Harvest on a tile
+ * Object responsible for performing Harvest on a tile
  */
 object HarvestingAction {
-    /** The method is responsible for performing the Harvesting action on a Tile  */
+    /**
+     * The method is responsible for performing the Harvesting action on a Tile
+     */
     fun execute(machine: Machine, farm: Farm, tile: Tile, tick: Tick) {
         // logging the starting of the action
         Logger.getInstance().logFarmMachineAction(
@@ -47,9 +49,9 @@ object HarvestingAction {
         if (tile is FieldTile) {
             // resetting the plant to null
             tile.plant = null
-
             tile.settingFallowUntilTick(tick)
-        } else { // calling Harvesting applied to record the Harvesting was done this Tick
+        } else {
+            // calling Harvesting applied to record the Harvesting was done this Tick
             requireNotNull(tile.plant).harvestApplied(tick)
         }
     }

@@ -10,9 +10,13 @@ import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 import de.unisaarland.cs.se.selab.tile.Wheat
 
-/** Sowing action as described in the specs. Defined by dedicated sowing plan */
+/**
+ * Sowing action as described in the specs. Defined by dedicated sowing plan
+ */
 object SowingAction {
-    /** creates a new plant and sets it on the tile */
+    /**
+     * creates a new plant and sets it on the tile
+     */
     fun execute(machine: Machine, plantType: PlantType, tile: Tile, tick: Tick, planId: Int) {
         Logger.getInstance().logFarmMachineAction(
             machine.id,
@@ -32,7 +36,6 @@ object SowingAction {
 
         // marking the associated plan as complete actually happens in the farm class so that we
         // don't need to pass the plan here
-
         // set the plant on the tile and record the sowing tick
         tile.plant = plant
         plant.sowingApplied(tick)
