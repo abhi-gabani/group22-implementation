@@ -17,6 +17,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmsteadJoin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FourPlantableTilesAndBeeHappy
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.GrapeLateHarvest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimate1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Harvesting
@@ -104,6 +105,7 @@ object SystemTestRegistration {
         testSuite.registerTest(PumpkinMutant())
         testSuite.registerTest(MachineHarvesting())
         testSuite.registerTest(MutantTestCloud())
+        testSuite.registerTest(GrapeLateHarvest())
     }
 
     /**
