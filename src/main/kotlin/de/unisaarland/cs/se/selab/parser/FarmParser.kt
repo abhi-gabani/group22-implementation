@@ -292,33 +292,15 @@ class FarmParser(
                 Logger.getInstance().logFileInvalid(path)
                 return false
             }
-        } catch (_: IllegalArgumentException) {
+        } catch (e: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
-            StringWriter().also {
-                val pw = java.io.PrintWriter(it)
-                pw.println("Stack trace:")
-                pw.println()
-                it.flush()
-                Logger.getInstance().log(LogLevel.DEBUG, it.toString())
-            }
-        } catch (_: IllegalStateException) {
+            Logger.getInstance().log(LogLevel.DEBUG, e.message ?: "no message")
+        } catch (e: IllegalStateException) {
             Logger.getInstance().logFileInvalid(path)
-            StringWriter().also {
-                val pw = java.io.PrintWriter(it)
-                pw.println("Stack trace:")
-                pw.println()
-                it.flush()
-                Logger.getInstance().log(LogLevel.DEBUG, it.toString())
-            }
-        } catch (_: NoSuchElementException) {
+            Logger.getInstance().log(LogLevel.DEBUG, e.message ?: "no message")
+        } catch (e: NoSuchElementException) {
             Logger.getInstance().logFileInvalid(path)
-            StringWriter().also {
-                val pw = java.io.PrintWriter(it)
-                pw.println("Stack trace:")
-                pw.println()
-                it.flush()
-                Logger.getInstance().log(LogLevel.DEBUG, it.toString())
-            }
+            Logger.getInstance().log(LogLevel.DEBUG, e.message ?: "no message")
         }
         return false
     }
