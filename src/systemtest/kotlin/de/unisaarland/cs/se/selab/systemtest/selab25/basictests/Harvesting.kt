@@ -20,5 +20,6 @@ class Harvesting : ExampleSystemTestExtension() {
     override val startYearTick = 1
 
     override suspend fun run() {
+        //
     }
 }
