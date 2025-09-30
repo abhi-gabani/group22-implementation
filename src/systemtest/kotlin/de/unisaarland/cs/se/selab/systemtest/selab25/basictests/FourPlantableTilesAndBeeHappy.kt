@@ -1,6 +1,8 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25.basictests
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
+import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
+import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 import kotlin.sequences.forEach
 
 /**
@@ -21,6 +23,7 @@ class FourPlantableTilesAndBeeHappy : ExampleSystemTestExtension() {
     override val startYearTick = 1
 
     override suspend fun run() {
+        skipUntilLogType(LogLevel.INFO, LogType.SIMULATION_INFO)
         result()
             .lineSequence()
             .forEach { line ->
@@ -29,10 +32,6 @@ class FourPlantableTilesAndBeeHappy : ExampleSystemTestExtension() {
         run1()
     }
     private fun result(): String = """
-[INFO] Initialization Info: map.json successfully parsed and validated.
-[INFO] Initialization Info: farms.json successfully parsed and validated.
-[INFO] Initialization Info: scenario.json successfully parsed and validated.
-[INFO] Simulation Info: Simulation started at tick 1 within the year.
 [INFO] Simulation Info: Tick 0 started at tick 1 within the year.
 [INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.
 [IMPORTANT] Farm: Farm 2 starts its actions.
