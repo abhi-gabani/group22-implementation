@@ -148,8 +148,7 @@
       "id": 3,
       "coordinates": { "x": -5, "y": 5 },
       "category": "MEADOW",
-      "airflow": false,
-      "farm": 2
+      "airflow": false
     },
     {
       "id": 16,

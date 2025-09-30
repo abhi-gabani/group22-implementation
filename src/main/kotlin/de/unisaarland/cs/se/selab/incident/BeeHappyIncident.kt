@@ -48,8 +48,13 @@ class BeeHappyIncident(
 
     private fun execute(e: Environment): List<Int> {
         // when printing the effected tiles only the tiles containing the following plants are affected
-        val pollinatablePlants = listOf(PlantType.PUMPKIN, PlantType.ALMOND, PlantType.APPLE, PlantType.CHERRY,
-            PlantType.POTATO)
+        val pollinatablePlants = listOf(
+            PlantType.PUMPKIN,
+            PlantType.ALMOND,
+            PlantType.APPLE,
+            PlantType.CHERRY,
+            PlantType.POTATO
+        )
         // Get all meadows within location and radius
         val meadows = BFS.incidentTilesInRadius(e, requireNotNull(location), requireNotNull(radius))
             .filter { it is BasicTile && it.type == BasicTileType.MEADOW }
