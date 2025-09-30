@@ -88,7 +88,7 @@ abstract class Plant(val plantType: PlantType) {
             val polEffectClone = pollinationEffects.toList()
             for (pollinationEffect in polEffectClone) {
                 val temp = (harvestPerTile * pollinationEffect).toLong()
-                harvestPerTile = temp / 100 + harvestPerTile
+                harvestPerTile = temp / C100 + harvestPerTile
                 pollinationEffects.removeAt(0)
             }
         }
