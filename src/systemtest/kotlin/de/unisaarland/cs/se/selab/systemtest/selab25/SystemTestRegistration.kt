@@ -20,6 +20,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FourPlantableTil
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimate1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Harvesting
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Harvesting1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationNeed50Below
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
@@ -95,6 +96,7 @@ object SystemTestRegistration {
         testSuite.registerTest(FourPlantableTilesAndBeeHappy())
         testSuite.registerTest(BeeHappyPotato1())
         testSuite.registerTest(Harvesting())
+        testSuite.registerTest(Harvesting1())
         testSuite.registerTest(MutantTestIrrigation())
     }
 
