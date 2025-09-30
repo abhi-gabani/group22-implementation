@@ -34,7 +34,7 @@ class BeeHappyIncident(
         val isBlooming = plant.bloomingWeeks.contains(e.tick.currentTick)
         val isPollinatable = pollinatablePlants.contains(plant.plantType)
 
-        if (!isBlooming || !isPollinatable) {
+        if (!isBlooming || !isPollinatable || plant.harvestPerTile <= 0) {
             return false
         }
 
