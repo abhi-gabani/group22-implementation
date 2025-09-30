@@ -74,7 +74,7 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
 
     override fun sowingApplied(tick: Tick) {
         var currentTick = tick.currentTick
-        this.bloomingWeeks = listOf(currentTick + 2, currentTick + 3)
+        this.bloomingWeeks = listOf(currentTick + 3, currentTick + 3 + 1)
         this.lastActionTick[ActionType.SOWING] = currentTick
         val mutableWeedingWeeks: MutableList<Int> = mutableListOf()
         currentTick += 2
