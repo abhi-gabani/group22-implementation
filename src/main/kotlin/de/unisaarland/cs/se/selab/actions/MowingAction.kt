@@ -6,9 +6,13 @@ import de.unisaarland.cs.se.selab.tile.PlantationPlant
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/**a*/
+/**
+ * Object responsible for the mowing action.
+ */
 object MowingAction {
-    /**a*/
+    /**
+     * Execute the mowing action on the specified tile.
+     */
     fun execute(machine: Machine, tile: Tile, tick: Tick) {
         Logger.getInstance().logFarmMachineAction(
             machine.id,
