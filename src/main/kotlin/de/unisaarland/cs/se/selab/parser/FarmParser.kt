@@ -8,6 +8,7 @@ import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
 import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.entity.Machine
+import de.unisaarland.cs.se.selab.logger.LogLevel
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.simulation.Farm
@@ -18,6 +19,7 @@ import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
+import java.io.StringWriter
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -292,10 +294,31 @@ class FarmParser(
             }
         } catch (_: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
+            StringWriter().also {
+                val pw = java.io.PrintWriter(it)
+                pw.println("Stack trace:")
+                pw.println()
+                it.flush()
+                Logger.getInstance().log(LogLevel.DEBUG, it.toString())
+            }
         } catch (_: IllegalStateException) {
             Logger.getInstance().logFileInvalid(path)
+            StringWriter().also {
+                val pw = java.io.PrintWriter(it)
+                pw.println("Stack trace:")
+                pw.println()
+                it.flush()
+                Logger.getInstance().log(LogLevel.DEBUG, it.toString())
+            }
         } catch (_: NoSuchElementException) {
             Logger.getInstance().logFileInvalid(path)
+            StringWriter().also {
+                val pw = java.io.PrintWriter(it)
+                pw.println("Stack trace:")
+                pw.println()
+                it.flush()
+                Logger.getInstance().log(LogLevel.DEBUG, it.toString())
+            }
         }
         return false
     }
