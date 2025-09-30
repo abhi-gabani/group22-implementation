@@ -1,0 +1,21 @@
+{
+  "clouds": [
+  ],
+  "incidents": [
+    {
+      "id": 4,
+      "type": "CLOUD_CREATION",
+      "tick": 5,
+      "duration": -1,
+      "location": 1,
+      "radius": 0,
+      "amount": 10000
+    },
+    {
+      "id": 5,
+      "type": "CITY_EXPANSION",
+      "tick": 5,
+      "location": 1
+    }
+  ]
+}
