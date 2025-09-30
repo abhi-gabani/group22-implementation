@@ -180,5 +180,6 @@ object SystemTestRegistration {
         testSuite.registerTest(AnimalAttackMowing())
         testSuite.registerTest(CloudID())
         testSuite.registerTest(PumpkinMutant())
+        testSuite.registerTest(MutantTestIrrigation())
     }
 }
