@@ -32,6 +32,12 @@ class EverythingRest : ExampleSystemTestExtension() {
 [INFO] Simulation Info: Tick 29 started at tick 11 within the year.
 [INFO] Soil Moisture: The soil moisture is below threshold in 0 FIELD and 0 PLANTATION tiles.
 [DEBUG] Cloud Position: Cloud 14 is on tile 11, where the amount of sunlight is 118.
+[IMPORTANT] Farm: Farm 1 starts its actions.
+[DEBUG] Farm: Farm 1 has the following active sowing plans it intends to pursue in this tick: .
+[IMPORTANT] Farm Action: Machine 12 performs MOWING on tile 120 for 2 days.
+[IMPORTANT] Farm Action: Machine 12 performs MOWING on tile 150 for 2 days.
+[IMPORTANT] Farm Machine: Machine 12 is finished and returns to the shed at 37.
+[IMPORTANT] Farm: Farm 1 finished its actions.
 [IMPORTANT] Farm: Farm 2 starts its actions.
 [DEBUG] Farm: Farm 2 has the following active sowing plans it intends to pursue in this tick: .
 [IMPORTANT] Farm Action: Machine 4 performs HARVESTING on tile 10 for 2 days.
@@ -39,12 +45,6 @@ class EverythingRest : ExampleSystemTestExtension() {
 [IMPORTANT] Farm Machine: Machine 4 is finished and returns to the shed at 30.
 [IMPORTANT] Farm Machine: Machine 4 unloads 423613 g of WHEAT harvest in the shed.
 [IMPORTANT] Farm: Farm 2 finished its actions.
-[IMPORTANT] Farm: Farm 1 starts its actions.
-[DEBUG] Farm: Farm 1 has the following active sowing plans it intends to pursue in this tick: .
-[IMPORTANT] Farm Action: Machine 12 performs MOWING on tile 120 for 2 days.
-[IMPORTANT] Farm Action: Machine 12 performs MOWING on tile 150 for 2 days.
-[IMPORTANT] Farm Machine: Machine 12 is finished and returns to the shed at 37.
-[IMPORTANT] Farm: Farm 1 finished its actions.
 [INFO] Harvest Estimate: Harvest estimate on tile 120 changed to 583200 g of ALMOND.
 [INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 874800 g of CHERRY.
 [IMPORTANT] Simulation Info: Simulation ended at tick 30.
