@@ -20,7 +20,7 @@ class EverythingRest : ExampleSystemTestExtension() {
     override val startYearTick = 6
 
     override suspend fun run() {
-    skipUntilString("[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 972000 g of CHERRY.")
+        skipUntilString("[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 972000 g of CHERRY.")
         skipUntilString("[INFO] Harvest Estimate: Harvest estimate on tile 150 changed to 972000 g of CHERRY.")
         result()
             .lineSequence()
