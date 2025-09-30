@@ -293,15 +293,12 @@ class FarmParser(
                 Logger.getInstance().logFileInvalid(path)
                 return false
             }
-        } catch (e: IllegalArgumentException) {
+        } catch (_: IllegalArgumentException) {
             Logger.getInstance().logFileInvalid(path)
-            Logger.getInstance().log(LogLevel.DEBUG, e.message ?: NO_MESSAGE)
-        } catch (e: IllegalStateException) {
+        } catch (_: IllegalStateException) {
             Logger.getInstance().logFileInvalid(path)
-            Logger.getInstance().log(LogLevel.DEBUG, e.message ?: NO_MESSAGE)
-        } catch (e: NoSuchElementException) {
+        } catch (_: NoSuchElementException) {
             Logger.getInstance().logFileInvalid(path)
-            Logger.getInstance().log(LogLevel.DEBUG, e.message ?: NO_MESSAGE)
         }
         return false
     }
