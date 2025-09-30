@@ -174,5 +174,6 @@ object SystemTestRegistration {
         testSuite.registerTest(CloudAfterDroughtSystemTest1())
         testSuite.registerTest(AnimalAttackMowing())
         testSuite.registerTest(CloudID())
+        testSuite.registerTest(MutantTestIrrigation())
     }
 }
