@@ -39,7 +39,14 @@ class Farm(
         val tileClone = tiles.toList()
         for (tile in tileClone) {
             if (!tiles.contains(tile)) continue
-            val machine = chooseMachine(action, availableMachines, plantType ?: tile.plant?.plantType, tile, tick)
+            val machine = chooseMachine(
+                action,
+                availableMachines,
+                plantType ?: tile.plant?.plantType,
+                tile,
+                tick,
+                this
+            )
             val pt = if (action == ActionType.SOWING) {
                 plantType
             } else {
@@ -73,7 +80,14 @@ class Farm(
 
         for (tile in mainTileClone) {
             if (!mainTile.contains(tile)) continue
-            val machine = chooseMachine(ActionType.IRRIGATING, availableMachines, tile.plant?.plantType, tile, tick)
+            val machine = chooseMachine(
+                ActionType.IRRIGATING,
+                availableMachines,
+                tile.plant?.plantType,
+                tile,
+                tick,
+                this
+            )
 
             val unionTile = mainTile.union(secondaryTile).toMutableList()
             val unionClone = unionTile.toList()

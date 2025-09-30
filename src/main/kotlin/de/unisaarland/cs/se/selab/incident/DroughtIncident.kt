@@ -31,7 +31,7 @@ class DroughtIncident(
             if (it is PlantationTile) {
                 if (requireNotNull(it.moisture) > 0) {
                     requireNotNull(it.plant).lastDrought = e.tick
-                    it.markDead()
+                    // it.markDead()
                 }
                 affectedTileIds.add(it.id)
             } else if (it is FieldTile) {
