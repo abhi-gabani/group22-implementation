@@ -12,6 +12,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudAfterDrough
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudID
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DisconnectedMapIrrigation
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DontGoOverSomeOnesFarm
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EmptyMap
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EmptyMap2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
@@ -77,8 +79,8 @@ object SystemTestRegistration {
         testSuite.registerTest(CityExpansionIncident())
         testSuite.registerTest(TwoCuttings())
         testSuite.registerTest(HarvestEstimateA())
-        // testSuite.registerTest(EmptyMap())
-        // testSuite.registerTest(EmptyMap2())
+        testSuite.registerTest(EmptyMap())
+        testSuite.registerTest(EmptyMap2())
         testSuite.registerTest(MachineReturnsExtension())
         testSuite.registerTest(MachineStuckActionContinuation())
         testSuite.registerTest(IrrigationSystemTest())
