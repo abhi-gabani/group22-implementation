@@ -10,8 +10,26 @@
       "airflow": false
     },
     {
+      "id": 200,
+      "coordinates": {
+        "x": 4,
+        "y": 4
+      },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
+    "id": 3300,
+    "coordinates": {
+      "x": -2,
+      "y": 4
+    },
+    "category": "ROAD",
+    "airflow": false
+    },
+    {
       "id": 19,
-      "coordinates": { "x": 3, "y": 5 },
+      "coordinates": { "x": 5, "y": 5 },
       "category": "FARMSTEAD",
       "shed": true,
       "farm": 2,
@@ -28,7 +46,7 @@
     },
     {
       "id": 199,
-      "coordinates": { "x": -1, "y": 5 },
+      "coordinates": { "x": -3, "y": 5 },
       "category": "FARMSTEAD",
       "shed": true,
       "farm": 1,
