@@ -87,9 +87,8 @@ abstract class Plant(val plantType: PlantType) {
         if (lastPollination == tick && bloomingWeeks.contains(tick.currentTick)) {
             val polEffectClone = pollinationEffects.toList()
             for (pollinationEffect in polEffectClone) {
-                val temp = (harvestPerTile * pollinationEffect).toLong()
-                harvestPerTile = temp / C100 + harvestPerTile
-                pollinationEffects.removeAt(0)
+                val mul = (pollinationEffect + C100) / C100.toDouble()
+                harvestPerTile = (harvestPerTile * mul).toLong()
             }
         }
     }
