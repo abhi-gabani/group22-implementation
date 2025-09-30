@@ -7,18 +7,24 @@ import de.unisaarland.cs.se.selab.simulation.Farm
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileType
 
-/**a*/
+/**
+ * Implements the "Bee Happy" incident.
+ */
 class BrokenMachineIncident(
     private val p: BasicIncidentProperties,
     private val machine: Machine,
     private val farm: Farm
 ) : Incident(p.id, p.tick, p.duration) {
-    /**a*/
+    /**
+     * Static properties of the class: the incident logging name.
+     */
     companion object {
         const val NAME = "BROKEN_MACHINE"
     }
 
-    /**a*/
+    /**
+     * Execute the tick action on the specified tile.
+     */
     override fun tick(e: Environment) {
         // current tick from the environment
         val tick = e.tick

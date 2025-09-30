@@ -7,10 +7,12 @@ import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tile
 
-/**a*/
+/**
+ * Auxiliary validation components for the farm parser.
+ */
 object FarmStuffChecker {
     /**a*/
-    fun checkStuff(environment: Environment): Boolean {
+    fun performExtendedValidation(environment: Environment): Boolean {
         if (!checkUnique(environment)) return false
         for (farm in environment.farms) {
             if (!checkOwnsLand(farm.ownedTiles) ||

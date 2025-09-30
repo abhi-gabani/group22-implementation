@@ -21,9 +21,13 @@ import de.unisaarland.cs.se.selab.tile.PlantationTile
 import java.nio.file.Files
 import java.nio.file.Paths
 
-const val IDEE = "id"
+const val ID_STRING = "id"
 
-/**a*/
+/**
+ * Parses the farms JSON file according to schema.
+ * Creates new machines and farms, subsequently putting them in the environment.
+ * Validation is also performed.
+ */
 class FarmParser(
     private val path: String
 ) {
@@ -41,9 +45,8 @@ class FarmParser(
     }
 
     private fun parseMachine(json: IJsonValue, environment: Environment): Machine {
-        // "id", "name", "actions", "plants", "duration", "location"
         val jsonObject = json.requireObject()
-        val id = requireNotNull(jsonObject.get(IDEE)).requireInt()
+        val id = requireNotNull(jsonObject.get(ID_STRING)).requireInt()
         val name = requireNotNull(jsonObject.get("name")).requireString().value
         require(!machineNamesSeen.contains(name)) { "Machine name $name is not unique" }
         machineNamesSeen.add(name)
@@ -104,14 +107,8 @@ class FarmParser(
     }
 
     private fun parseSowingPlan(json: IJsonValue, environment: Environment): SowingPlan {
-        /*
-        "anyOf": [
-        { "required": ["id", "tick", "plant", "fields"] },
-        { "required": ["id", "tick", "plant", "location", "radius"] }
-      ]
-         */
         val jsonObject = json.requireObject()
-        val id = requireNotNull(jsonObject.get(IDEE)).requireInt()
+        val id = requireNotNull(jsonObject.get(ID_STRING)).requireInt()
         val tick = requireNotNull(jsonObject.get("tick")).requireInt()
         val plant = requireNotNull(jsonObject.get("plant")).requireString()
         val fields = jsonObject.get("fields")?.requireArray()
@@ -171,7 +168,7 @@ class FarmParser(
 
     private fun parseFarm(json: IJsonValue, environment: Environment): Farm {
         val jsonObject = json.requireObject()
-        val id = requireNotNull(jsonObject.get(IDEE)).requireInt()
+        val id = requireNotNull(jsonObject.get(ID_STRING)).requireInt()
         val name = requireNotNull(jsonObject.get("name")).requireString().value
         require(!farmNamesSeen.contains(name)) { "Farm name $name is not unique" }
         farmNamesSeen.add(name)
@@ -234,7 +231,10 @@ class FarmParser(
         return true
     }
 
-    /**a*/
+    /**
+     * Parse the farms JSON file given the map parser state and the environment in which
+     * the resulting objects are desired to be created.
+     */
     fun parse(environment: Environment, mapParser: MapParser): Boolean {
         // load schema text
         val schema = SchemaLoader.forURL("classpath://schema/farms.schema").load()
@@ -261,7 +261,7 @@ class FarmParser(
             for (f in farms) {
                 environment.addFarm(f)
             }
-            if (FarmStuffChecker.checkStuff(environment) && fixUpFarms(environment, mapParser)) {
+            if (FarmStuffChecker.performExtendedValidation(environment) && fixUpFarms(environment, mapParser)) {
                 Logger.getInstance().logFileParsedAndValidated(path)
                 return true
             } else {
