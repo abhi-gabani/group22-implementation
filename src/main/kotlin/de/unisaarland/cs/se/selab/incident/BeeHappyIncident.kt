@@ -41,7 +41,7 @@ class BeeHappyIncident(
         // Check if alive: not dead on plantation and not hit by drought on field this tick
         return when (tile) {
             is PlantationTile -> !tile.permanentlyDead
-            is FieldTile -> plant.lastDrought.simulationTick != e.tick.simulationTick
+            is FieldTile -> true
             else -> false
         }
     }
