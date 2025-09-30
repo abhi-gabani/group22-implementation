@@ -70,11 +70,12 @@ abstract class FarmHandler {
         availableMachines: MutableList<Machine>,
         plant: PlantType?,
         tile: Tile,
-        tick: Tick
+        tick: Tick,
+        farm: Farm,
     ): Machine? =
         availableMachines.firstOrNull { m ->
             if (action !in m.availableActions) return@firstOrNull false
-            if (!BFS.isReachable(m.location, tile)) return@firstOrNull false
+            if (!BFS.isReachable(m.location, tile, farm)) return@firstOrNull false
             when (action) {
                 ActionType.SOWING ->
                     plant != null && plant in m.availablePlantTypes && FieldPlant.isSowingTime(plant, tick)
