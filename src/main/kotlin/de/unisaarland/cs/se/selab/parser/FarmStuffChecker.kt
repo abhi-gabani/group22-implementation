@@ -55,13 +55,13 @@ object FarmStuffChecker {
 
     private fun checkUnique(e: Environment): Boolean {
         val farmIdsSeen = mutableSetOf<Int>()
-        val machineIdsSeen = mutableSetOf<Int>()
-        val planIdsSeen = mutableSetOf<Int>()
         for (farm in e.farms) {
             if (farmIdsSeen.contains(farm.id)) {
                 return false
             }
             farmIdsSeen.add(farm.id)
+            val machineIdsSeen = mutableSetOf<Int>()
+            val planIdsSeen = mutableSetOf<Int>()
             for (machine in farm.ownedMachines) {
                 if (machineIdsSeen.contains(machine.id)) {
                     return false

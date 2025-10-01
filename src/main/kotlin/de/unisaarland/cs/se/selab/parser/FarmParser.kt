@@ -155,9 +155,6 @@ class FarmParser(
                 .toMutableList()
 
             require(!fieldTiles.isEmpty())
-            require(fieldTiles.size == fields.elements.size) {
-                "Some tiles in fields are not FieldTiles"
-            }
             require(fieldTiles.any { it.possiblePlants.contains(plantType) })
 
             SowingPlan(id, tick, plantType, fieldTiles)
