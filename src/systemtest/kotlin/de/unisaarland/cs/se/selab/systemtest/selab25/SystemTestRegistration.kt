@@ -7,6 +7,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPotato
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPotato1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest4WithoutPlant
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BelongsToSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BrokenMachineIncident
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BrokenMachineIncident2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionIncident
@@ -139,6 +140,7 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmToMap3())
         testSuite.registerTest(MyCityV3())
         registerSystemTestsForReferenceImplementationRest(testSuite)
+        testSuite.registerTest(BelongsToSystemTest())
     }
 
     fun registerSystemTestsForReferenceImplementationRest(testSuite: SELab25TestSuite) {
