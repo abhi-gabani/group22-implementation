@@ -1,0 +1,42 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "Machine Farm",
+      "farmsteads": [20],
+      "fields": [],
+      "plantations": [17],
+      "machines": [
+        {
+          "id": 2,
+          "name": "Harvester",
+          "actions": ["HARVESTING"],
+          "plants": ["CHERRY", "WHEAT"],
+          "duration": 4,
+          "location": 19
+        }
+      ],
+      "sowingPlans": [
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Non-machinist Farm",
+      "farmsteads": [19],
+      "fields": [],
+      "plantations": [18],
+      "machines": [
+        {
+          "id": 2,
+          "name": "Harvester",
+          "actions": ["HARVESTING"],
+          "plants": ["CHERRY", "WHEAT"],
+          "duration": 4,
+          "location": 19
+        }
+      ],
+      "sowingPlans": [
+      ]
+    }
+  ]
+}

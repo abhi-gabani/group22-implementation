@@ -105,7 +105,7 @@
       "name": "Very Cool Farm",
       "farmsteads": [37],
       "fields": [17, 18, 150, 120],
-      "plantations": [],
+      "plantations": [6, 8, 64, 65],
       "machines": [
         {
           "id": 12,

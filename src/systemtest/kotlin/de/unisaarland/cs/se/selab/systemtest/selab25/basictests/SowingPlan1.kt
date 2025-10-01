@@ -5,7 +5,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 /**
  * system test for scenario3
  */
-class SowingPlan : ExampleSystemTestExtension() {
+class SowingPlan1 : ExampleSystemTestExtension() {
     override val name = "EverythingRest"
     override val description =
         "testing every machine, every plant, every incident, rest part incl statistics"

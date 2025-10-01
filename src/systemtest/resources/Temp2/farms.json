@@ -1,0 +1,38 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "TestFarm",
+      "farmsteads": [30, 31],
+      "fields": [10, 11, 12, 13],
+      "plantations": [150, 17, 18],
+      "machines": [
+        {
+          "id": 4,
+          "name": "Harvester and tanker",
+          "actions": ["IRRIGATING"],
+          "plants": ["CHERRY"],
+          "duration": 2,
+          "location": 31
+        },
+        {
+          "id": 3,
+          "name": "PotatoSeeder and weeder",
+          "actions": ["SOWING", "WEEDING"],
+          "plants": ["POTATO"],
+          "duration": 2,
+          "location": 30
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 1,
+          "plant": "POTATO",
+          "location": 12,
+          "radius": 3
+        }
+      ]
+    }
+  ]
+}

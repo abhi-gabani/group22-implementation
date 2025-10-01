@@ -153,8 +153,7 @@
     {
       "id": 16,
       "coordinates": { "x": -3, "y": 5 },
-      "category": "VILLAGE",
-      "airflow": false
+      "category": "VILLAGE"
     },
     {
       "id": 116,
