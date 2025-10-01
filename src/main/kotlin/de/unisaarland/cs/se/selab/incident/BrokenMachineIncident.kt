@@ -45,7 +45,9 @@ class BrokenMachineIncident(
             }
 
             // when the time period is up, machine added back to the environment and the incident is removed
-            farm.registerOwnedMachine(machine)
+            if (machine.location is BasicTile && (machine.location as BasicTile).type == BasicTileType.FARMSTEAD) {
+                farm.registerOwnedMachine(machine)
+            }
             e.removeIncident(this)
         }
     }
