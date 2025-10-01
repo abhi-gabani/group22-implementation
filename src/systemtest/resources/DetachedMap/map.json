@@ -25,7 +25,7 @@
         "PUMPKIN"
       ],
       "farm": 0,
-      "capacity": 200,
+      "capacity": 100,
       "airflow": false
     },
     {
@@ -36,7 +36,7 @@
       },
       "category": "PLANTATION",
       "plant": "CHERRY",
-      "capacity": 200,
+      "capacity": 100,
       "farm": 0,
       "airflow": false
     }
