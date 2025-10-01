@@ -294,8 +294,7 @@ class Farm(
     ): MutableList<Tile> {
         // get all the plantation Tiles
         val plantationTiles: List<PlantationTile> = allTiles
-            .filter { it is PlantationTile }
-            .map { it as PlantationTile }
+            .filterIsInstance<PlantationTile>()
         val result: MutableList<Tile> = mutableListOf()
         for (tile in plantationTiles) {
             val plant = tile.plant
@@ -315,8 +314,7 @@ class Farm(
     private fun getActionFieldTiles(action: ActionType, tick: Tick, allTiles: MutableList<Tile>): MutableList<Tile> {
         // get all the field Tiles
         val fieldTiles: List<FieldTile> = allTiles
-            .filter { it is FieldTile }
-            .map { it as FieldTile }
+            .filterIsInstance<FieldTile>()
         val result: MutableList<Tile> = mutableListOf()
         for (tile in fieldTiles) {
             val plant = tile.plant
@@ -326,7 +324,6 @@ class Farm(
             }
         }
         result.sortBy { it.id }
-
         return result
     }
 }

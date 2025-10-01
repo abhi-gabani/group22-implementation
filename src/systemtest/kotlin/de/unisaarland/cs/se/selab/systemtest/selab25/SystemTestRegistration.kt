@@ -57,6 +57,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TestHarvestEstim
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoCuttings
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoMachineHarvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoMachinesCutting
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.YesPleaseInMyBackyard
 
 /**
  * Used for test registration
@@ -132,6 +133,7 @@ object SystemTestRegistration {
         testSuite.registerTest(MyCityV3())
         testSuite.registerTest(MachineStuckBroken())
         testSuite.registerTest(FarmToScenario())
+        testSuite.registerTest(YesPleaseInMyBackyard())
     }
 
     /**
