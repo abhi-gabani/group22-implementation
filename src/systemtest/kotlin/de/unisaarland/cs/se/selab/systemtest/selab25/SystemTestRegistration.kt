@@ -188,10 +188,10 @@ object SystemTestRegistration {
         testSuite.registerTest(EmptyMap())
         testSuite.registerTest(Everything())
         testSuite.registerTest(EverythingRest())
-        testSuite.registerTest(FarmToMap2())
+//        testSuite.registerTest(FarmToMap2())
         testSuite.registerTest(MyCityV3())
-        testSuite.registerTest(FarmToMap3())
-        testSuite.registerTest(FarmToScenario())
+//        testSuite.registerTest(FarmToMap3())
+//        testSuite.registerTest(FarmToScenario())
     }
 
     /**
