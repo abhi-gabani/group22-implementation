@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.AnimalAttackMowing
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Apple
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPlusDrought
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPlusDrought2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPotato
@@ -161,6 +162,7 @@ object SystemTestRegistration {
         testSuite.registerTest(TestingBasicFarmAction())
         testSuite.registerTest(BelongsToSystemTest())
         testSuite.registerTest(HarvestingBrockenMachine())
+        testSuite.registerTest(Apple())
     }
 
     /**
