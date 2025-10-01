@@ -91,6 +91,7 @@ abstract class Plant(val plantType: PlantType) {
                 val mul = (pollinationEffect + C100) / C100.toDouble()
                 harvestPerTile = (harvestPerTile * mul).toLong()
             }
+            pollinationEffects.clear()
         }
     }
 
