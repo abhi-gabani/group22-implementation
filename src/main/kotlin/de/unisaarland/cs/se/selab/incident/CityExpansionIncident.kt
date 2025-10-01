@@ -1,12 +1,10 @@
 package de.unisaarland.cs.se.selab.incident
 
-import de.unisaarland.cs.se.selab.MagicGobbler
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileProperties
 import de.unisaarland.cs.se.selab.tile.BasicTileType
-import de.unisaarland.cs.se.selab.tile.Direction
 import de.unisaarland.cs.se.selab.tile.Tile
 import kotlin.collections.remove
 
@@ -84,10 +82,8 @@ class CityExpansionIncident(
         }
     }
 
-    private fun fixNeighbours(oldNeighbours: HashMap<Direction, Tile>, oldTile: Tile, newTile: Tile) {
-        for ((a, neighborTile) in oldNeighbours) {
-            MagicGobbler.gobble(a)
-
+    private fun fixNeighbours(oldNeighbours: MutableCollection<Tile>, oldTile: Tile, newTile: Tile) {
+        for (neighborTile in oldNeighbours) {
             val neighborMap = neighborTile.getNeighboursHashMap()
 
             for ((direction, neighborRef) in neighborMap) {
@@ -118,7 +114,7 @@ class CityExpansionIncident(
             basicTile.setNeighbours(oldNeighbours)
 
             // updating the new tile to be the neighbour of the surrounding tiles
-            fixNeighbours(oldNeighbours, tile, basicTile)
+            fixNeighbours(oldNeighbours.values, tile, basicTile)
 
             // add the Tile to the Environment
             e.tiles.remove(tile.coordinate)
