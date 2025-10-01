@@ -55,15 +55,18 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
     /** c */
     override fun harvestInitialize(tick: Tick) {
         val currentTick = tick.currentTick
-        if (currentTick >= harvestWeeks.max() + 1) {
+        if (currentTick == harvestWeeks.max() + 1) {
             this.harvestPerTile = (this.harvestPerTile * C095).toLong()
             lastTickHarvestEstimate[-1] = harvestPerTile
         }
-        if (currentTick >= harvestWeeks.max() + 2) {
+        if (currentTick == harvestWeeks.max() + 2) {
+            this.harvestPerTile = (this.harvestPerTile * C095).toLong()
             this.harvestPerTile = (this.harvestPerTile * C095).toLong()
             lastTickHarvestEstimate[-1] = harvestPerTile
         }
-        if (currentTick >= harvestWeeks.max() + 3) {
+        if (currentTick == harvestWeeks.max() + 3) {
+            this.harvestPerTile = (this.harvestPerTile * C095).toLong()
+            this.harvestPerTile = (this.harvestPerTile * C095).toLong()
             this.harvestPerTile = (this.harvestPerTile * C095).toLong()
             lastTickHarvestEstimate[-1] = harvestPerTile
         }
