@@ -229,7 +229,7 @@ object SystemTestRegistration {
         testSuite.registerTest(AnimalAttackMowing())
         testSuite.registerTest(CloudID())
         testSuite.registerTest(PumpkinMutant())
-//        testSuite.registerTest(DetachedMap())
+        testSuite.registerTest(DetachedMap())
         testSuite.registerTest(BeeHappyPotato1())
         testSuite.registerTest(Harvesting())
         testSuite.registerTest(Harvesting1())
