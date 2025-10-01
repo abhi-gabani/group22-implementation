@@ -59,6 +59,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReallyReallySmal
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario4
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingCloudSystemTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingOrder
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlan1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlanGappedMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TestHarvestEstimationMika
@@ -141,6 +142,8 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmToMap3())
         testSuite.registerTest(MyCityV3())
         registerSystemTestsForReferenceImplementationRest(testSuite)
+        testSuite.registerTest(BelongsToSystemTest())
+        testSuite.registerTest(SowingOrder())
     }
 
     fun registerSystemTestsForReferenceImplementationRest(testSuite: SELab25TestSuite) {
@@ -220,6 +223,7 @@ object SystemTestRegistration {
         testSuite.registerTest(CityExpansionSameTile())
         testSuite.registerTest(KamilaTerraNullus())
         testSuite.registerTest(BelongsToSystemTest())
+        testSuite.registerTest(SowingPlan1())
     }
 
     /**
@@ -275,6 +279,7 @@ object SystemTestRegistration {
         testSuite.registerTest(MyCityV3())
 //        testSuite.registerTest(FarmToMap3())
 //        testSuite.registerTest(FarmToScenario())
+        testSuite.registerTest(SowingPlan1())
         testSuite.registerTest(BelongsToSystemTest())
     }
 }
