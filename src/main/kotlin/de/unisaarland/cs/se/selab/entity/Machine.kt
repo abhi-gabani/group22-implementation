@@ -144,12 +144,12 @@ class Machine(
             }
         }
 
-        moveToShed(farm, plantType)
+        moveToShed(actionType, farm, plantType)
     }
 
     /** tries to move machine back to shed and updates latest associated.
      * unsuccessful if machine has harvest and has to travers over village tiles*/
-    private fun moveToShed(farm: Farm, plantType: PlantType?) {
+    private fun moveToShed(actionType: ActionType, farm: Farm, plantType: PlantType?) {
         // check if any of the available shed tiles is reachable and move to it
         val getNearestShed: () -> Tile? = {
             val shedTiles = farm.ownedTiles.sortedBy { it.id }.filter { it.hasShed }
@@ -194,7 +194,7 @@ class Machine(
         // log if machine successfully returned to shed
         Logger.getInstance().logFarmMachineReturnToShed(id, latestShed.id)
 
-        unloadHarvest(plantType)
+        unloadHarvest(actionType, plantType)
     }
 
     /** updates total harvest collect */
@@ -203,9 +203,9 @@ class Machine(
     }
 
     /** logs collected harvest and resets processed harvest and plant */
-    private fun unloadHarvest(plantType: PlantType?) {
+    private fun unloadHarvest(actionType: ActionType, plantType: PlantType?) {
         // log if we were actually able to collect harvest
-        if (totalHarvest > 0 && plantType != null) {
+        if (actionType == ActionType.HARVESTING && totalHarvest > 0 && plantType != null) {
             Logger.getInstance().logFarmMachineUnloadedHarvest(id, totalHarvest.toInt(), plantType.toString())
         }
 

@@ -21,6 +21,12 @@
       "airflow": false
     },
     {
+      "id": 99,
+      "coordinates": { "x": 2, "y": 0 },
+      "category": "ROAD",
+      "airflow": false
+    },
+    {
       "id": 6,
       "coordinates": { "x": -2, "y": 0 },
       "category": "FOREST",

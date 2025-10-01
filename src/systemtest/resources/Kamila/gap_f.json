@@ -1,0 +1,38 @@
+{
+  "farms": [
+    {
+      "id": 1,
+      "name": "TestFarm",
+      "farmsteads": [1,6],
+      "fields": [2,3,4,5],
+      "plantations": [],
+      "machines": [
+        {
+          "id": 1,
+          "name": "Seed",
+          "actions": ["SOWING"],
+          "plants": ["POTATO"],
+          "duration": 2,
+          "location": 1
+        },
+        {
+          "id": 2,
+          "name": "Seed 2",
+          "actions": ["SOWING"],
+          "plants": ["POTATO"],
+          "duration": 2,
+          "location": 6
+        }
+      ],
+      "sowingPlans": [
+        {
+          "id": 1,
+          "tick": 1,
+          "plant": "POTATO",
+          "location": 1,
+          "radius": 10
+        }
+      ]
+    }
+  ]
+}
