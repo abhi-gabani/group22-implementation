@@ -39,6 +39,5 @@ class BrokenMachineIncident2 : ExampleSystemTestExtension() {
         assertNextLine("[IMPORTANT] Farm Machine: Machine 0 is finished and returns to the shed at 0.")
         assertNextLine(farmFinishedActions)
         assertNextLine("[IMPORTANT] Incident: Incident 0 of type BROKEN_MACHINE happened and affected tiles 0.")
-
     }
 }
