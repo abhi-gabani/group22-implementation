@@ -1,5 +1,5 @@
 # Test Result
-Commit: c45a2e09f9951f20bb0074d6f3e56bff67ff5958
+Commit: fba8877c13606daeb75162ffcf752178e3dd04c5
 
 The mutant detection was not run, as not all of your registered tests pass against the reference.
 
@@ -52,7 +52,9 @@ See a detailed result of your tests below.
 | Empty Map |✅ (Success) | Map contains a tile linked to a farm that doesn't exist in the farms JSON. |
 | Everything |✅ (Success) | testing every machine, every plant, every incident |
 | EverythingRest |✅ (Success) | testing every machine, every plant, every incident, rest part incl statistics |
+| Farm To Map2 |❌ (Failure) | Terrraaaa null |
 | My City V3 |✅ (Success) | validation test if we can have a city expansion on tile adjooining village |
+| Farm To Map3 |❌ (Failure) | Terrraaaa null |
 | Map To Scenario |❌ (Failure) | cloud over a village tile |
 
 ## Tests registered for simulation mutants
@@ -88,6 +90,7 @@ See a detailed result of your tests below.
 | Animal attack reseting mowing |✅ (Success) | animal attack on plantation |
 | Cloud ID |✅ (Success) | Tests if clouds are getting right ids in cloud formation merge |
 | PumpKinMutant |✅ (Success) | To see if we log the potato tile in affected tiles |
+| DetachedMap |✅ (Success) |  |
 | Bee happy Potato 1 |✅ (Success) | if this passes against their impl, we change ours |
 | Harvesting |✅ (Success) | checking for every order for |
 | Harvesting1 |✅ (Success) | idk what i'm testing here, but this should pass, if not we have a problem |
@@ -101,5 +104,7 @@ See a detailed result of your tests below.
 | Empty Map |✅ (Success) | Map contains a tile linked to a farm that doesn't exist in the farms JSON. |
 | Everything |✅ (Success) | testing every machine, every plant, every incident |
 | EverythingRest |✅ (Success) | testing every machine, every plant, every incident, rest part incl statistics |
+| Farm To Map2 |❌ (Failure) | Terrraaaa null |
 | My City V3 |✅ (Success) | validation test if we can have a city expansion on tile adjooining village |
+| Farm To Map3 |❌ (Failure) | Terrraaaa null |
 | Map To Scenario |❌ (Failure) | cloud over a village tile |
