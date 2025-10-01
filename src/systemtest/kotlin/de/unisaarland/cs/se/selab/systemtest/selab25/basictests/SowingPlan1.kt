@@ -20,8 +20,10 @@ class SowingPlan1 : ExampleSystemTestExtension() {
     override val startYearTick = 6
 
     override suspend fun run() {
-        skipUntilString("[DEBUG] Farm: Farm 1 has the " +
-                "following active sowing plans it intends to pursue in this tick: 1,30,40,50,60.")
+        skipUntilString(
+            "[DEBUG] Farm: Farm 1 has the " +
+                "following active sowing plans it intends to pursue in this tick: 1,30,40,50,60."
+        )
         result()
             .lineSequence()
             .forEach { line ->
