@@ -1,5 +1,5 @@
 # Test Result
-Commit: fba8877c13606daeb75162ffcf752178e3dd04c5
+Commit: 3c8791f256080cab4204080c77c8538dfe946da0
 
 The mutant detection was not run, as not all of your registered tests pass against the reference.
 
@@ -104,7 +104,4 @@ See a detailed result of your tests below.
 | Empty Map |✅ (Success) | Map contains a tile linked to a farm that doesn't exist in the farms JSON. |
 | Everything |✅ (Success) | testing every machine, every plant, every incident |
 | EverythingRest |✅ (Success) | testing every machine, every plant, every incident, rest part incl statistics |
-| Farm To Map2 |❌ (Failure) | Terrraaaa null |
 | My City V3 |✅ (Success) | validation test if we can have a city expansion on tile adjooining village |
-| Farm To Map3 |❌ (Failure) | Terrraaaa null |
-| Map To Scenario |❌ (Failure) | cloud over a village tile |
