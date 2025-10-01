@@ -36,7 +36,7 @@ class TestBorkedMachine {
 
         `when`(machine.location).thenReturn(tile)
         `when`(tile.id).thenReturn(42)
-        `when`(tile.type).thenReturn(BasicTileType.ROAD)
+        `when`(tile.type).thenReturn(BasicTileType.FARMSTEAD)
         `when`(env.tick).thenReturn(tick)
     }
 
