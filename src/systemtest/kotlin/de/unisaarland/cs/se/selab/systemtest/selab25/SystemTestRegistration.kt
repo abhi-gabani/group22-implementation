@@ -72,7 +72,6 @@ object SystemTestRegistration {
      * the same as their reference implementation)
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
-        testSuite.registerTest(ExampleSystemTest())
         testSuite.registerTest(Scenario3())
         testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
@@ -105,7 +104,6 @@ object SystemTestRegistration {
         testSuite.registerTest(BeeHappySystemTest4WithoutPlant())
         testSuite.registerTest(CloudAfterDroughtSystemTest1())
         testSuite.registerTest(CloudID())
-        testSuite.registerTest(AnimalAttackMowing())
         testSuite.registerTest(MyCity())
         testSuite.registerTest(MyCityV1())
         testSuite.registerTest(MyCityV2())

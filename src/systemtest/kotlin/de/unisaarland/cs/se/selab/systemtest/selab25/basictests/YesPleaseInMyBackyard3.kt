@@ -6,7 +6,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * checks Machine functionality
  */
 class YesPleaseInMyBackyard3 : ExampleSystemTestExtension() {
-    override val name = "Machine that's outside of a shed (but on a non-farmstead tile)."
+    override val name = "Machine that's outside of a shed (but on a non-farmstead tile, non-shed tile)."
     override val description =
         "Self-explanatory, isn't it?"
 
