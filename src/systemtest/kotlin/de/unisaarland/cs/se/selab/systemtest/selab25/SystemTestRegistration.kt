@@ -35,6 +35,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Harvesting1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationNeed50Below
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Jesus
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.KamilaTerraNullus
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineHarvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturnsExtension
@@ -142,6 +143,7 @@ object SystemTestRegistration {
         testSuite.registerTest(YesPleaseInMyBackyard2())
         testSuite.registerTest(YesPleaseInMyBackyard3())
         testSuite.registerTest(CityExpansionSameTile())
+        testSuite.registerTest(KamilaTerraNullus())
     }
 
     /**
