@@ -8,7 +8,6 @@ import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
 import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.entity.Machine
-import de.unisaarland.cs.se.selab.logger.LogLevel
 import de.unisaarland.cs.se.selab.logger.Logger
 import de.unisaarland.cs.se.selab.simulation.Environment
 import de.unisaarland.cs.se.selab.simulation.Farm

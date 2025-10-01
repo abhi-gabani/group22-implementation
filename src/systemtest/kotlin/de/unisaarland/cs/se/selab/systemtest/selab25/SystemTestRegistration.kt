@@ -174,6 +174,8 @@ object SystemTestRegistration {
         testSuite.registerTest(GrapeLateHarvest())
         testSuite.registerTest(SowingCloudSystemTest())
         testSuite.registerTest(EmptyMap())
+        testSuite.registerTest(Everything())
+        testSuite.registerTest(EverythingRest())
     }
 
     /**
@@ -223,5 +225,7 @@ object SystemTestRegistration {
         testSuite.registerTest(MutantTestCloud())
         testSuite.registerTest(GrapeLateHarvest())
         testSuite.registerTest(EmptyMap())
+        testSuite.registerTest(Everything())
+        testSuite.registerTest(EverythingRest())
     }
 }
