@@ -46,7 +46,8 @@ enum class LogType(private val message: String) {
     HARVEST_ESTIMATE("Harvest Estimate"),
     FARM_ACTION("Farm Action"),
     FARM_HARVEST("Farm Harvest"),
-    FARM_MACHINE("Farm Machine")
+    FARM_MACHINE("Farm Machine"),
+    FARM_SOWING("Farm Sowing")
     ;
 
     override fun toString(): String {
