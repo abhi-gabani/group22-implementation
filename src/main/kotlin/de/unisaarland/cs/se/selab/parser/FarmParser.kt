@@ -205,21 +205,21 @@ class FarmParser(
         val seenTiles = mutableSetOf<Int>()
         farmsteads.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
             val tile = requireNotNull(it)
-            // require(!seenTiles.contains(tile.id))
+            require(!seenTiles.contains(tile.id))
             seenTiles.add(tile.id)
             require(tile is BasicTile && tile.type == BasicTileType.FARMSTEAD)
             farm.registerOwnedTile(tile)
         }
         fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
             val tile = requireNotNull(it)
-            // require(!seenTiles.contains(tile.id))
+            require(!seenTiles.contains(tile.id))
             seenTiles.add(tile.id)
             require(tile is FieldTile)
             farm.registerOwnedTile(tile)
         }
         plantations.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
             val tile = requireNotNull(it)
-            // require(!seenTiles.contains(tile.id))
+            require(!seenTiles.contains(tile.id))
             seenTiles.add(tile.id)
             require(tile is PlantationTile)
             farm.registerOwnedTile(tile)
