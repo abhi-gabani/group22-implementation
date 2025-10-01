@@ -37,6 +37,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturnsExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuckActionContinuation
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuckBroken
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestCloud
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestIrrigation
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestSowingPlan
@@ -128,6 +129,7 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmToMap2())
         testSuite.registerTest(FarmToMap3())
         testSuite.registerTest(MyCityV3())
+        testSuite.registerTest(MachineStuckBroken())
     }
 
     /**
