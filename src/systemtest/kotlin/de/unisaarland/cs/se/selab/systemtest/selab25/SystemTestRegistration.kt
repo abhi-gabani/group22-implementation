@@ -8,6 +8,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPotato1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest4WithoutPlant
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BrokenMachineIncident
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BrokenMachineIncident2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionIncident
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionSameTile
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudAfterDroughtSystemTest1
@@ -149,6 +150,7 @@ object SystemTestRegistration {
         testSuite.registerTest(CityExpansionSameTile())
         testSuite.registerTest(KamilaTerraNullus())
         testSuite.registerTest(BrokenMachineIncident())
+        testSuite.registerTest(BrokenMachineIncident2())
         testSuite.registerTest(SowingPlanGappedMap())
     }
 
