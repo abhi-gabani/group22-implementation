@@ -4,8 +4,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 
-val FARM_STARTS_ACTIONS = "[IMPORTANT] Farm: Farm 2 starts its actions."
-val FARM_FINISHED_ACTIONS = "[IMPORTANT] Farm: Farm 2 finished its actions."
+const val FARM_STARTS_ACTIONS = "[IMPORTANT] Farm: Farm 2 starts its actions."
+const val FARM_FINISHED_ACTIONS = "[IMPORTANT] Farm: Farm 2 finished its actions."
 
 /**
  * checks Machine functionality
