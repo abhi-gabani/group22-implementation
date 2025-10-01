@@ -1,0 +1,13 @@
+{
+  "clouds": [
+  ],
+  "incidents": [
+    {
+      "id": 9,
+      "tick": 1,
+      "duration": 1,
+      "type": "BROKEN_MACHINE",
+      "machineId": 2
+    }
+  ]
+}

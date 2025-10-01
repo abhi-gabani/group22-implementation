@@ -80,6 +80,7 @@ class CityExpansionIncident(
         e.farms.forEach { farm ->
             farm.ownedTiles.remove(tile)
             farm.consideredSowingPlans.forEach { plan -> plan.fieldTiles.remove(tile) }
+            farm.ownedMachines.forEach { machine -> if (machine.location == tile) machine.location = basicTile }
         }
     }
 
@@ -109,7 +110,7 @@ class CityExpansionIncident(
 
             // create new Village Tile with the same properties
             val tileProperties = BasicTileProperties(tile.id, tile.coordinate, tile.basicProperties.shape)
-            val basicTile = BasicTile(tileProperties, BasicTileType.VILLAGE, false, tile.airflow)
+            val basicTile = BasicTile(tileProperties, BasicTileType.VILLAGE, false, null)
 
             // getting the neighbours of the existing Tile
             val oldNeighbours = tile.getNeighboursHashMap()

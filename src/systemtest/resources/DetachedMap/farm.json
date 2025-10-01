@@ -7,34 +7,27 @@
         0
       ],
       "fields": [
-        1,
-        2
+        1
       ],
       "plantations": [
-        3
+        2
       ],
       "machines": [
         {
           "id": 0,
           "name": "Machine0",
           "actions": [
-            "IRRIGATING"
-          ],
-          "plants": [
-            "CHERRY",
-            "PUMPKIN"
-          ],
-          "duration": 2,
-          "location": 0
-        },
-        {
-          "id": 1,
-          "name": "Machine1",
-          "actions": [
             "SOWING"
           ],
           "plants": [
-            "WHEAT"
+            "POTATO",
+            "WHEAT",
+            "OAT",
+            "PUMPKIN",
+            "APPLE",
+            "GRAPE",
+            "ALMOND",
+            "CHERRY"
           ],
           "duration": 2,
           "location": 0
@@ -44,19 +37,9 @@
         {
           "id": 0,
           "tick": 0,
-          "plant": "WHEAT",
+          "plant": "POTATO",
           "fields": [
-            1,
-            2
-          ]
-        },
-        {
-          "id": 1,
-          "tick": 1,
-          "plant": "WHEAT",
-          "fields": [
-            1,
-            2
+            1
           ]
         }
       ]

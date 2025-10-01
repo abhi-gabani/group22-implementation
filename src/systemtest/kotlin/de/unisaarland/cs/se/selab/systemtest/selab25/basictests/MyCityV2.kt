@@ -6,7 +6,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * checks Machine functionality
  */
 class MyCityV2 : ExampleSystemTestExtension() {
-    override val name = "My City V2"
+    override val name = "My City V3"
     override val description =
         "validation test if we can have a city expansion on tile adjooining forest"
 

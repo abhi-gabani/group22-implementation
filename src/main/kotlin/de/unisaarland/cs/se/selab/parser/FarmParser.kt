@@ -78,7 +78,7 @@ class FarmParser(
         val plants = requireNotNull(jsonObject.get("plants")).requireArray()
         val duration = requireNotNull(jsonObject.get("duration")).requireInt()
         val location = requireNotNull(jsonObject.get("location")).requireInt()
-        val actionTypes = toSetUniquely(
+        val actionTypes = toSetRegular(
             actions.elements.map { it.requireString() }.map { actionStr ->
                 when (actionStr.value) {
                     "SOWING" -> ActionType.SOWING
@@ -91,7 +91,7 @@ class FarmParser(
                 }
             }
         )
-        val plantTypes = toSetUniquely(
+        val plantTypes = toSetRegular(
             plants.elements.map { it.requireString() }.map { plantStr ->
                 when (plantStr.value) {
                     "POTATO" -> PlantType.POTATO
@@ -106,8 +106,6 @@ class FarmParser(
                 }
             }
         )
-        require(!actionTypes.isEmpty())
-        require(!plantTypes.isEmpty())
         val tile = environment.getTileById(location)
             ?: throw IllegalArgumentException("Machine location with id $location does not exist")
         // Ensure that tile has a shed:
@@ -115,10 +113,8 @@ class FarmParser(
         return Machine(id, actionTypes, plantTypes, duration, tile)
     }
 
-    private fun<T> toSetUniquely(a: List<T>): Set<T> {
-        val set = a.toSet()
-        require(set.size == a.size)
-        return set
+    private fun<T> toSetRegular(a: List<T>): Set<T> {
+        return a.toSet()
     }
     private fun parseSowingPlans(json: IJsonValue, environment: Environment): List<SowingPlan> {
         val jsonArray = json.requireArray()
@@ -202,25 +198,18 @@ class FarmParser(
         val machines = requireNotNull(jsonObject.get("machines")).requireArray()
         val sowingPlans = requireNotNull(jsonObject.get("sowingPlans")).requireArray()
         val farm = Farm(id)
-        val seenTiles = mutableSetOf<Int>()
         farmsteads.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
             val tile = requireNotNull(it)
-            require(!seenTiles.contains(tile.id))
-            seenTiles.add(tile.id)
             require(tile is BasicTile && tile.type == BasicTileType.FARMSTEAD)
             farm.registerOwnedTile(tile)
         }
         fields.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
             val tile = requireNotNull(it)
-            require(!seenTiles.contains(tile.id))
-            seenTiles.add(tile.id)
             require(tile is FieldTile)
             farm.registerOwnedTile(tile)
         }
         plantations.elements.map { it.requireInt() }.map { environment.getTileById(it) }.forEach {
             val tile = requireNotNull(it)
-            require(!seenTiles.contains(tile.id))
-            seenTiles.add(tile.id)
             require(tile is PlantationTile)
             farm.registerOwnedTile(tile)
         }

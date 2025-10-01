@@ -123,7 +123,9 @@ fun parseArguments(args: Array<String>): ProgramArguments? {
     )
 }
 
-/**a*/
+/**
+ * Command-line entry point of the project.
+ */
 fun main(args: Array<String>) {
     val parsedArguments = parseArguments(args) ?: return
 

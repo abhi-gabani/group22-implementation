@@ -10,6 +10,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTe
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionIncident
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudAfterDroughtSystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudID
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DetachedMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DisconnectedMapIrrigation
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DontGoOverSomeOnesFarm
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EmptyMap
@@ -19,6 +20,10 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EverythingRest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap1
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap2
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap3
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToScenario
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmsteadJoin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FourPlantableTilesAndBeeHappy
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.GrapeLateHarvest
@@ -34,12 +39,13 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturnsExtension
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuckActionContinuation
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuckBroken
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestCloud
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestIrrigation
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestSowingPlan
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCity
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCityV1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCityV2
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCityV3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PassMutantAgain
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PumpkinMutant
@@ -108,7 +114,7 @@ object SystemTestRegistration {
         testSuite.registerTest(BeeHappyPotato1())
         testSuite.registerTest(Harvesting())
         testSuite.registerTest(Harvesting1())
-        testSuite.registerTest(MutantTestIrrigation())
+        testSuite.registerTest(DetachedMap())
         testSuite.registerTest(PumpkinMutant())
         testSuite.registerTest(MachineHarvesting())
         testSuite.registerTest(MutantTestCloud())
@@ -120,6 +126,12 @@ object SystemTestRegistration {
         testSuite.registerTest(Jesus())
         testSuite.registerTest(Everything())
         testSuite.registerTest(EverythingRest())
+        testSuite.registerTest(FarmToMap1())
+        testSuite.registerTest(FarmToMap2())
+        testSuite.registerTest(FarmToMap3())
+        testSuite.registerTest(MyCityV3())
+        testSuite.registerTest(MachineStuckBroken())
+        testSuite.registerTest(FarmToScenario())
     }
 
     /**
@@ -174,6 +186,12 @@ object SystemTestRegistration {
         testSuite.registerTest(GrapeLateHarvest())
         testSuite.registerTest(SowingCloudSystemTest())
         testSuite.registerTest(EmptyMap())
+        testSuite.registerTest(Everything())
+        testSuite.registerTest(EverythingRest())
+        testSuite.registerTest(FarmToMap2())
+        testSuite.registerTest(MyCityV3())
+        testSuite.registerTest(FarmToMap3())
+        testSuite.registerTest(FarmToScenario())
     }
 
     /**
@@ -211,7 +229,7 @@ object SystemTestRegistration {
         testSuite.registerTest(AnimalAttackMowing())
         testSuite.registerTest(CloudID())
         testSuite.registerTest(PumpkinMutant())
-        testSuite.registerTest(MutantTestIrrigation())
+        testSuite.registerTest(DetachedMap())
         testSuite.registerTest(BeeHappyPotato1())
         testSuite.registerTest(Harvesting())
         testSuite.registerTest(Harvesting1())
@@ -223,5 +241,11 @@ object SystemTestRegistration {
         testSuite.registerTest(MutantTestCloud())
         testSuite.registerTest(GrapeLateHarvest())
         testSuite.registerTest(EmptyMap())
+        testSuite.registerTest(Everything())
+        testSuite.registerTest(EverythingRest())
+        testSuite.registerTest(FarmToMap2())
+        testSuite.registerTest(MyCityV3())
+        testSuite.registerTest(FarmToMap3())
+        testSuite.registerTest(FarmToScenario())
     }
 }

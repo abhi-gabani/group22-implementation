@@ -1,0 +1,32 @@
+{
+  "clouds": [
+    {
+      "id": 3,
+      "location": 23,
+      "duration": -1,
+      "amount": 4000
+    },
+    {
+      "id": 5,
+      "location": 18,
+      "duration": -1,
+      "amount": 2000
+    },
+    {
+      "id": 9,
+      "location": 12,
+      "duration": -1,
+      "amount": 4500
+    }
+  ],
+  "incidents": [
+    {
+      "id" : 2,
+      "type": "ANIMAL_ATTACK",
+      "tick": 0,
+      "location" : 20,
+      "radius": 1,
+      "duration": -1
+    }
+  ]
+}
