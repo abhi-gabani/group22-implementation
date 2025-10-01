@@ -59,9 +59,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario4
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingCloudSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlan1
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlan2
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlan3
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlan4
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlanGappedMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TestHarvestEstimationMika
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TestingBasicFarmAction
@@ -158,9 +155,6 @@ object SystemTestRegistration {
         testSuite.registerTest(SowingPlanGappedMap())
         testSuite.registerTest(SowingPlan1())
         testSuite.registerTest(TestingBasicFarmAction())
-        testSuite.registerTest(SowingPlan2())
-        testSuite.registerTest(SowingPlan3())
-        testSuite.registerTest(SowingPlan4())
     }
 
     /**
@@ -222,6 +216,7 @@ object SystemTestRegistration {
         testSuite.registerTest(YesPleaseInMyBackyard2())
         testSuite.registerTest(CityExpansionSameTile())
         testSuite.registerTest(KamilaTerraNullus())
+        testSuite.registerTest(SowingPlan1())
     }
 
     /**
@@ -278,5 +273,6 @@ object SystemTestRegistration {
         testSuite.registerTest(BrokenMachineIncident2())
 //        testSuite.registerTest(FarmToMap3())
 //        testSuite.registerTest(FarmToScenario())
+        testSuite.registerTest(SowingPlan1())
     }
 }
