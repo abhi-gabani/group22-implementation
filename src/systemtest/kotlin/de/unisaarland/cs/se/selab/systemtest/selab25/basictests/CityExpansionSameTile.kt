@@ -6,7 +6,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * checks Machine functionality
  */
 class CityExpansionSameTile : ExampleSystemTestExtension() {
-    override val name = "City expansion on the same tile twice."
+    override val name = "City expansion on neighbouring tiles."
     override val description =
         "Self-explanatory, isn't it?"
 
@@ -17,9 +17,9 @@ class CityExpansionSameTile : ExampleSystemTestExtension() {
 
     override val logLevel = "IMPORTANT"
     override val maxTicks = 1
-    override val startYearTick = 13
+    override val startYearTick = 8
 
     override suspend fun run() {
-        assertNextLine("[IMPORTANT] Initialization Info: ce_s.json is invalid.")
+        assertNextLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
     }
 }

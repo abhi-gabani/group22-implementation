@@ -3,9 +3,9 @@
     {
       "id": 2,
       "name": "Machine Farm",
-      "farmsteads": [19, 20],
-      "fields": [],
-      "plantations": [17],
+      "farmsteads": [0],
+      "fields": [1, 2],
+      "plantations": [],
       "machines": [
         {
           "id": 2,
@@ -13,7 +13,7 @@
           "actions": ["HARVESTING"],
           "plants": ["CHERRY", "WHEAT"],
           "duration": 4,
-          "location": 19
+          "location": 0
         }
       ],
       "sowingPlans": [

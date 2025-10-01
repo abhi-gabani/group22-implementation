@@ -60,6 +60,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingCloudSyste
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlan1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlanGappedMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TestHarvestEstimationMika
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TestingBasicFarmAction
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoCuttings
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoMachineHarvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoMachinesCutting
@@ -152,6 +153,7 @@ object SystemTestRegistration {
         testSuite.registerTest(BrokenMachineIncident2())
         testSuite.registerTest(SowingPlanGappedMap())
         testSuite.registerTest(SowingPlan1())
+        testSuite.registerTest(TestingBasicFarmAction())
     }
 
     /**

@@ -200,13 +200,13 @@
         },
         {
           "id": 60,
-          "tick": 0,
+          "tick": 1,
           "plant": "OAT",
           "fields": [65,64,8,6]
         },
         {
           "id": 1,
-          "tick": 0,
+          "tick": 1,
           "plant": "OAT",
           "location": 9,
           "radius" : 1
