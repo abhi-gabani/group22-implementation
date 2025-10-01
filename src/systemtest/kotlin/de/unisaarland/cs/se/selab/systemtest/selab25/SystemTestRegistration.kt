@@ -205,6 +205,7 @@ object SystemTestRegistration {
         testSuite.registerTest(MyCityV3())
         testSuite.registerTest(YesPleaseInMyBackyard())
         testSuite.registerTest(YesPleaseInMyBackyard2())
+        testSuite.registerTest(CityExpansionSameTile())
         testSuite.registerTest(KamilaTerraNullus())
     }
 
