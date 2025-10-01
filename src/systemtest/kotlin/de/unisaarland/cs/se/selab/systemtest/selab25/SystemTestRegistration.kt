@@ -152,7 +152,6 @@ object SystemTestRegistration {
         testSuite.registerTest(CityExpansionSameTile())
         testSuite.registerTest(KamilaTerraNullus())
         testSuite.registerTest(BrokenMachineIncident())
-        testSuite.registerTest(BrokenMachineIncident2())
         testSuite.registerTest(SowingPlanGappedMap())
         testSuite.registerTest(SowingPlan1())
         testSuite.registerTest(TestingBasicFarmAction())
@@ -270,6 +269,7 @@ object SystemTestRegistration {
         testSuite.registerTest(EverythingRest())
 //        testSuite.registerTest(FarmToMap2())
         testSuite.registerTest(MyCityV3())
+        testSuite.registerTest(BrokenMachineIncident2())
 //        testSuite.registerTest(FarmToMap3())
 //        testSuite.registerTest(FarmToScenario())
     }
