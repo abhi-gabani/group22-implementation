@@ -80,6 +80,7 @@ class CityExpansionIncident(
         e.farms.forEach { farm ->
             farm.ownedTiles.remove(tile)
             farm.consideredSowingPlans.forEach { plan -> plan.fieldTiles.remove(tile) }
+            farm.ownedMachines.forEach { machine -> if (machine.location == tile) machine.location = basicTile }
         }
     }
 

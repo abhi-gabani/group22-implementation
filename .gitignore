@@ -125,3 +125,5 @@ hs_err_pid*
 # Cache of project
 .gradletasknamecache
 .idea/
+
+group22-implementation.iml
