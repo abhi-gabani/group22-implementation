@@ -141,13 +141,13 @@ object SystemTestRegistration {
     fun registerSystemTestsForReferenceImplementationRest(testSuite: SELab25TestSuite) {
         testSuite.registerTest(MachineStuckBroken())
         testSuite.registerTest(FarmToScenario())
-        testSuite.registerTest(SowingPlan1())
         testSuite.registerTest(YesPleaseInMyBackyard())
         testSuite.registerTest(YesPleaseInMyBackyard2())
         testSuite.registerTest(YesPleaseInMyBackyard3())
         testSuite.registerTest(CityExpansionSameTile())
         testSuite.registerTest(KamilaTerraNullus())
         testSuite.registerTest(BrokenMachineIncident())
+        testSuite.registerTest(SowingPlan1())
     }
 
     /**

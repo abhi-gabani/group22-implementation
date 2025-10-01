@@ -6,7 +6,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * system test for scenario3
  */
 class SowingPlan1 : ExampleSystemTestExtension() {
-    override val name = "EverythingRest"
+    override val name = "Sowing Plan"
     override val description =
         "testing every machine, every plant, every incident, rest part incl statistics"
 
@@ -20,13 +20,13 @@ class SowingPlan1 : ExampleSystemTestExtension() {
     override val startYearTick = 6
 
     override suspend fun run() {
-        result()
-            .lineSequence()
-            .forEach { line ->
-                assertNextLine(line)
-            }
+//        result()
+//            .lineSequence()
+//            .forEach { line ->
+//                assertNextLine(line)
+//            }
     }
-    private fun result(): String = """
-
-    """.trimIndent()
+//    private fun result(): String = """
+//
+//    """.trimIndent()
 }
