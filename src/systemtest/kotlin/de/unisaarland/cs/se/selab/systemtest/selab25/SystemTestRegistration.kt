@@ -191,6 +191,7 @@ object SystemTestRegistration {
         // testSuite.registerTest(FarmToMap2())
         testSuite.registerTest(MyCityV3())
         // testSuite.registerTest(FarmToMap3())
+        testSuite.registerTest(FarmToScenario())
     }
 
     /**
@@ -245,5 +246,6 @@ object SystemTestRegistration {
         // testSuite.registerTest(FarmToMap2())
         testSuite.registerTest(MyCityV3())
         // testSuite.registerTest(FarmToMap3())
+        testSuite.registerTest(FarmToScenario())
     }
 }
