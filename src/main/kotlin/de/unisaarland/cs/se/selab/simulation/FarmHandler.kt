@@ -39,13 +39,6 @@ abstract class FarmHandler {
     }
 
     /**
-     * get total harvest based on the plant
-     */
-    fun getTotalRecordedHarvest(plant: PlantType): Int {
-        return recordedHarvest[plant] ?: 0
-    }
-
-    /**
      * add sowing plan
      */
     fun addSowingPlan(sowingPlan: SowingPlan) {
