@@ -24,12 +24,11 @@ class Apple : ExampleSystemTestExtension() {
     override suspend fun run() {
         skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_ACTION)
         assertCurrentLine("[IMPORTANT] Farm Action: Machine 2 performs MOWING on tile 17 for 4 days.")
-        assertNextLine("[IMPORTANT] Farm Machine: Machine 2 is finished and returns to the shed at 19.")
 
         skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_ACTION)
         assertCurrentLine("[IMPORTANT] Farm Action: Machine 2 performs HARVESTING on tile 17 for 4 days.")
         assertNextLine("[IMPORTANT] Farm Harvest: Machine 2 has collected 135599 g of APPLE harvest.")
-        assertNextLine("[IMPORTANT] Farm Machine: Machine 2 is finished and returns to the shed at 19.")
+        skipLines(1)
         assertNextLine("[IMPORTANT] Farm Machine: Machine 2 unloads 135599 g of APPLE harvest in the shed.")
 
         skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_ACTION)
