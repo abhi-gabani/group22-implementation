@@ -53,6 +53,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReallyReallySmal
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario4
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingCloudSystemTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlan1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TestHarvestEstimationMika
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoCuttings
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoMachineHarvesting
@@ -132,6 +133,7 @@ object SystemTestRegistration {
         testSuite.registerTest(MyCityV3())
         testSuite.registerTest(MachineStuckBroken())
         testSuite.registerTest(FarmToScenario())
+        testSuite.registerTest(SowingPlan1())
     }
 
     /**

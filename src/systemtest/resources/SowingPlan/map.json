@@ -151,16 +151,21 @@
       "direction": "315"
     },
     {
-      "id": 8,
-      "coordinates": { "x": 4,  "y": 0 },
-      "category": "ROAD",
-      "airflow": true,
-      "direction": "270"
+      "id": 6,
+      "coordinates": { "x": 4, "y": 0 },
+      "category": "FIELD",
+      "farm": 1,
+      "capacity": 1000,
+      "possiblePlants": ["PUMPKIN", "WHEAT", "OAT", "POTATO"],
+      "airflow": false
     },
     {
-      "id": 6,
-      "coordinates": { "x": 2,  "y": 0 },
-      "category": "ROAD",
+      "id": 8,
+      "coordinates": { "x": 2, "y": 0 },
+      "category": "FIELD",
+      "farm": 1,
+      "capacity": 1000,
+      "possiblePlants": ["PUMPKIN", "WHEAT", "OAT", "POTATO"],
       "airflow": false
     },
     {
@@ -358,14 +363,20 @@
     },
     {
       "id": 64,
-      "coordinates": { "x": 2,  "y": 2 },
-      "category": "ROAD",
+      "coordinates": { "x": 2, "y": 2 },
+      "category": "FIELD",
+      "farm": 1,
+      "capacity": 1000,
+      "possiblePlants": ["PUMPKIN", "WHEAT", "OAT", "POTATO"],
       "airflow": false
     },
     {
       "id": 65,
-      "coordinates": { "x": 4,  "y": 2 },
-      "category": "ROAD",
+      "coordinates": { "x": 4, "y": 2 },
+      "category": "FIELD",
+      "farm": 1,
+      "capacity": 1000,
+      "possiblePlants": ["PUMPKIN", "WHEAT", "OAT", "POTATO"],
       "airflow": false
     },
     {
