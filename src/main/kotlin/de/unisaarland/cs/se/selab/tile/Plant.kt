@@ -50,9 +50,9 @@ abstract class Plant(val plantType: PlantType) {
     abstract var harvestPerTile: Long
     abstract var bloomingWeeks: List<Int>
     abstract var harvestWeeks: List<Int>
-    var lastPollination = Tick(-3, -3, -3)
-    var lastDrought = Tick(-3, -3, -3)
-    var lastAnimalAttack = Tick(-3, -3, -3)
+    var lastPollination = Tick(-C25, -C25, -C25)
+    var lastDrought = Tick(-C25, -C25, -C25)
+    var lastAnimalAttack = Tick(-C25, -C25, -C25)
     var animalAttackCounter = 0
     val pollinationEffects = mutableListOf<Double>()
     val lastActionTick: MutableMap<ActionType, Int> = HashMap()
