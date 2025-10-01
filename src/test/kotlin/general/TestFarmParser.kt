@@ -4,6 +4,7 @@ import de.unisaarland.cs.se.selab.parser.FarmParser
 import de.unisaarland.cs.se.selab.parser.MapParser
 import de.unisaarland.cs.se.selab.simulation.Environment
 import org.junit.jupiter.api.Assertions.assertFalse
+import kotlin.test.Test
 
 class TestFarmParser {
     @Test
