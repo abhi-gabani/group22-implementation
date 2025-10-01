@@ -21,6 +21,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap2
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmsteadJoin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FourPlantableTilesAndBeeHappy
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.GrapeLateHarvest
@@ -42,6 +43,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestSowing
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCity
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCityV1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCityV2
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCityV3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PassMutantAgain
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PumpkinMutant
@@ -124,6 +126,8 @@ object SystemTestRegistration {
         testSuite.registerTest(EverythingRest())
         testSuite.registerTest(FarmToMap1())
         testSuite.registerTest(FarmToMap2())
+        testSuite.registerTest(FarmToMap3())
+        testSuite.registerTest(MyCityV3())
     }
 
     /**
@@ -181,6 +185,8 @@ object SystemTestRegistration {
         testSuite.registerTest(Everything())
         testSuite.registerTest(EverythingRest())
         testSuite.registerTest(FarmToMap2())
+        testSuite.registerTest(MyCityV3())
+        testSuite.registerTest(FarmToMap3())
     }
 
     /**
@@ -233,5 +239,7 @@ object SystemTestRegistration {
         testSuite.registerTest(Everything())
         testSuite.registerTest(EverythingRest())
         testSuite.registerTest(FarmToMap2())
+        testSuite.registerTest(MyCityV3())
+        testSuite.registerTest(FarmToMap3())
     }
 }

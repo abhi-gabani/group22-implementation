@@ -1,0 +1,27 @@
+{
+  "farms": [
+    {
+      "id": 2,
+      "name": "Seq3 Farm",
+      "farmsteads": [30,54],
+      "fields": [10, 11, 12, 13],
+      "plantations": [17, 18, 150],
+      "machines": [
+        {
+          "id": 4,
+          "name": "Harvester",
+          "actions": ["HARVESTING"],
+          "plants": ["PUMPKIN", "WHEAT"],
+          "duration": 4,
+          "location": 30
+        }
+      ],
+      "sowingPlans": [
+        {"id": 6,
+        "tick": 0,
+        "plant": "OAT",
+        "fields": [14]
+        }]
+    }
+  ]
+}
