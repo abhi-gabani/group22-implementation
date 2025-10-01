@@ -15,7 +15,7 @@ class SowingPlan1 : ExampleSystemTestExtension() {
     override val scenario = "SowingPlan/scenario.json"
     override val map = "SowingPlan/map.json"
 
-    override val logLevel = "IMPORTANT"
+    override val logLevel = "DEBUG"
     override val maxTicks = 30
     override val startYearTick = 6
 
