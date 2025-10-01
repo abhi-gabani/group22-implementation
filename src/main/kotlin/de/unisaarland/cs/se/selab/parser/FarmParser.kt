@@ -165,7 +165,7 @@ class FarmParser(
             val origin = requireNotNull(environment.getTileById(requireNotNull(location)))
             val r = requireNotNull(radius) { "radius required" }
 
-            val tiles = BFS.tilesInRadius(origin, r)
+            val tiles = BFS.incidentTilesInRadius(environment, origin, r)
                 .filterIsInstance<FieldTile>()
                 .toMutableList()
 
