@@ -1,8 +1,10 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25.basictests
 
-import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExtension
 
+/**
+ * sowing order test
+ */
 class SowingOrder : ExampleSystemTestExtension() {
     override val name = "Sowing Plan"
     override val description =
