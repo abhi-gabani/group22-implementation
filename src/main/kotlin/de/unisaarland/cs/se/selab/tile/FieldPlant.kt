@@ -34,12 +34,12 @@ abstract class FieldPlant(plantType: PlantType) : Plant(plantType) {
     }
 
     protected fun applySowingDelayDamage(tick: Tick): Boolean {
-        var estimateChanged = false
-        val currentTick = tick.currentYearTick
-
         // if it is not a current tick, a damage should not be applied
         val sowingAppliedTick = lastActionTick[ActionType.SOWING]
-        if (sowingAppliedTick != currentTick) return estimateChanged
+        if (sowingAppliedTick != tick.currentTick) return false
+
+        var estimateChanged = false
+        val currentTick = tick.currentYearTick
 
         val lastSowingTick = sowingWeeks.max()
         if (currentTick == lastSowingTick + 1) {
