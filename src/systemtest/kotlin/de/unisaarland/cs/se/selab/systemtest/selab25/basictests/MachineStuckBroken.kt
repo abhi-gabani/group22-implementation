@@ -4,6 +4,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogLevel
 import de.unisaarland.cs.se.selab.systemtest.selab25.utils.LogType
 
+val FARM_STARTS_ACTIONS = "[IMPORTANT] Farm: Farm 2 starts its actions."
+val FARM_FINISHED_ACTIONS = "[IMPORTANT] Farm: Farm 2 finished its actions."
+
 /**
  * checks Machine functionality
  */
@@ -23,7 +26,7 @@ class MachineStuckBroken : ExampleSystemTestExtension() {
 
     override suspend fun run() {
         skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM)
-        assertCurrentLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
+        assertCurrentLine(FARM_STARTS_ACTIONS)
 
         assertNextLine("[IMPORTANT] Farm Action: Machine 2 performs HARVESTING on tile 17 for 4 days.")
 
@@ -31,17 +34,17 @@ class MachineStuckBroken : ExampleSystemTestExtension() {
 
         assertNextLine("[IMPORTANT] Farm Machine: Machine 2 is finished but failed to return.")
 
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+        assertNextLine(FARM_FINISHED_ACTIONS)
 
-        assertNextLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
+        assertNextLine(FARM_STARTS_ACTIONS)
 
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+        assertNextLine(FARM_FINISHED_ACTIONS)
 
         assertNextLine("[IMPORTANT] Incident: Incident 9 of type BROKEN_MACHINE happened and affected tiles 17.")
 
-        assertNextLine("[IMPORTANT] Farm: Farm 2 starts its actions.")
+        assertNextLine(FARM_STARTS_ACTIONS)
 
-        assertNextLine("[IMPORTANT] Farm: Farm 2 finished its actions.")
+        assertNextLine(FARM_FINISHED_ACTIONS)
 
         assertNextLine("[IMPORTANT] Simulation Info: Simulation ended at tick 3.")
 
