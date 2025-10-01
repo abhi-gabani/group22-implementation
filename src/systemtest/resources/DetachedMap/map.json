@@ -14,13 +14,15 @@
     {
       "id": 1,
       "coordinates": {
-        "x": 0,
+        "x": 2,
         "y": 0
       },
       "category": "FIELD",
       "possiblePlants": [
-        "PUMPKIN",
-        "WHEAT"
+        "POTATO",
+        "WHEAT",
+        "OAT",
+        "PUMPKIN"
       ],
       "farm": 0,
       "capacity": 200,
@@ -29,22 +31,7 @@
     {
       "id": 2,
       "coordinates": {
-        "x": 2,
-        "y": 0
-      },
-      "category": "FIELD",
-      "possiblePlants": [
-        "PUMPKIN",
-        "WHEAT"
-      ],
-      "farm": 0,
-      "capacity": 200,
-      "airflow": false
-    },
-    {
-      "id": 3,
-      "coordinates": {
-        "x": 4,
+        "x": 6,
         "y": 0
       },
       "category": "PLANTATION",

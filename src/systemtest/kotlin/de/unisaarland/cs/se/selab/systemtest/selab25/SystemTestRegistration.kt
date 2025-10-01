@@ -10,6 +10,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTe
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionIncident
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudAfterDroughtSystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudID
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DetachedMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DisconnectedMapIrrigation
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DontGoOverSomeOnesFarm
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EmptyMap
@@ -40,7 +41,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuck
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuckActionContinuation
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineStuckBroken
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestCloud
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestIrrigation
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MutantTestSowingPlan
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCity
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MyCityV1
@@ -114,7 +114,7 @@ object SystemTestRegistration {
         testSuite.registerTest(BeeHappyPotato1())
         testSuite.registerTest(Harvesting())
         testSuite.registerTest(Harvesting1())
-        testSuite.registerTest(MutantTestIrrigation())
+        testSuite.registerTest(DetachedMap())
         testSuite.registerTest(PumpkinMutant())
         testSuite.registerTest(MachineHarvesting())
         testSuite.registerTest(MutantTestCloud())
@@ -229,7 +229,7 @@ object SystemTestRegistration {
         testSuite.registerTest(AnimalAttackMowing())
         testSuite.registerTest(CloudID())
         testSuite.registerTest(PumpkinMutant())
-//        testSuite.registerTest(MutantTestIrrigation())
+//        testSuite.registerTest(DetachedMap())
         testSuite.registerTest(BeeHappyPotato1())
         testSuite.registerTest(Harvesting())
         testSuite.registerTest(Harvesting1())
