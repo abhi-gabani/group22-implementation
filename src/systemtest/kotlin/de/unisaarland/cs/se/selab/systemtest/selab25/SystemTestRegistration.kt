@@ -19,6 +19,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EverythingRest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap1
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmsteadJoin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FourPlantableTilesAndBeeHappy
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.GrapeLateHarvest
@@ -120,6 +122,8 @@ object SystemTestRegistration {
         testSuite.registerTest(Jesus())
         testSuite.registerTest(Everything())
         testSuite.registerTest(EverythingRest())
+        testSuite.registerTest(FarmToMap1())
+        testSuite.registerTest(FarmToMap2())
     }
 
     /**
@@ -176,6 +180,7 @@ object SystemTestRegistration {
         testSuite.registerTest(EmptyMap())
         testSuite.registerTest(Everything())
         testSuite.registerTest(EverythingRest())
+        testSuite.registerTest(FarmToMap2())
     }
 
     /**
@@ -227,5 +232,6 @@ object SystemTestRegistration {
         testSuite.registerTest(EmptyMap())
         testSuite.registerTest(Everything())
         testSuite.registerTest(EverythingRest())
+        testSuite.registerTest(FarmToMap2())
     }
 }
