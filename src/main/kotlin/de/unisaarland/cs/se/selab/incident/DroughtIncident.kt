@@ -37,6 +37,8 @@ class DroughtIncident(
             } else if (it is FieldTile) {
                 if (it.plant != null) {
                     requireNotNull(it.plant).lastDrought = e.tick
+                } else {
+                    it.moisture = 0
                 }
                 val t = e.tick
                 it.settingFallowUntilTick(t)
