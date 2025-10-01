@@ -22,6 +22,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap3
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToScenario
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmsteadJoin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FourPlantableTilesAndBeeHappy
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.GrapeLateHarvest
@@ -130,6 +131,7 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmToMap3())
         testSuite.registerTest(MyCityV3())
         testSuite.registerTest(MachineStuckBroken())
+        testSuite.registerTest(FarmToScenario())
     }
 
     /**
