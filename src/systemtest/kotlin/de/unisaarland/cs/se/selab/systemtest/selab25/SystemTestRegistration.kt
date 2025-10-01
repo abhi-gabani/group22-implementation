@@ -224,6 +224,7 @@ object SystemTestRegistration {
         testSuite.registerTest(KamilaTerraNullus())
         testSuite.registerTest(BelongsToSystemTest())
         testSuite.registerTest(SowingPlan1())
+        testSuite.registerTest(HarvestingBrockenMachine())
     }
 
     /**
@@ -281,5 +282,6 @@ object SystemTestRegistration {
 //        testSuite.registerTest(FarmToScenario())
         testSuite.registerTest(SowingPlan1())
         testSuite.registerTest(BelongsToSystemTest())
+        testSuite.registerTest(HarvestingBrockenMachine())
     }
 }
