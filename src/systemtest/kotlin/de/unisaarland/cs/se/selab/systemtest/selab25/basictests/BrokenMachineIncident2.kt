@@ -4,7 +4,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 
 /** BrokenMachineIncident */
 class BrokenMachineIncident2 : ExampleSystemTestExtension() {
-    override val name = "BrokenMachineIncident"
+    override val name = "BrokenMachineIncident v fucking 2"
     override val description =
         ""
 
@@ -39,5 +39,21 @@ class BrokenMachineIncident2 : ExampleSystemTestExtension() {
         assertNextLine("[IMPORTANT] Farm Machine: Machine 0 is finished and returns to the shed at 0.")
         assertNextLine(farmFinishedActions)
         assertNextLine("[IMPORTANT] Incident: Incident 0 of type BROKEN_MACHINE happened and affected tiles 0.")
+
+        skipUntilString("[INFO] Simulation Info: Tick 1 started at tick 18 within the year.")
+
+        skipUntilString(farmStartedActions)
+        assertNextLine(
+            sowingPlanStarted
+        )
+        assertNextLine(farmFinishedActions)
+
+        skipUntilString("[INFO] Simulation Info: Tick 2 started at tick 19 within the year.")
+
+        skipUntilString(farmStartedActions)
+        assertNextLine(
+            sowingPlanStarted
+        )
+        assertNextLine(farmFinishedActions)
     }
 }
