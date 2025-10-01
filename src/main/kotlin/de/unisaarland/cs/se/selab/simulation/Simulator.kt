@@ -218,11 +218,9 @@ class Simulator(private var environment: Environment, private val startTick: Tic
     fun resetingPlantations() {
         val tiles = environment.getAllTiles()
         // get all the plantation tiles and type cast to PlantationTile
-        val plantationTiles = tiles.filter(fun(x: Tile): Boolean {
-            return x is PlantationTile && !x.permanentlyDead
-        }).map(fun(x: Tile): PlantationTile {
-            return x as PlantationTile
-        })
+        val plantationTiles = tiles
+            .filterIsInstance<PlantationTile>()
+            .filter { !it.permanentlyDead }
         for (tile in plantationTiles) {
             // call reset on each plant in the plantation Tile
             val plant = tile.plant as? PlantationPlant
