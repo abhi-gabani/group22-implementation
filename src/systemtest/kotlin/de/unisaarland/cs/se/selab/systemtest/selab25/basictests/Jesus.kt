@@ -22,16 +22,16 @@ class Jesus : ExampleSystemTestExtension() {
     override val startYearTick = 6
 
     override suspend fun run() {
-        skipUntilLogType(LogLevel.DEBUG, LogType.FARM )
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_ACTION )
+        skipUntilLogType(LogLevel.DEBUG, LogType.FARM)
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_ACTION)
         assertCurrentLine("[IMPORTANT] Farm Action: Machine 7 performs SOWING on tile 10 for 2 days.")
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_SOWING )
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_SOWING)
         assertCurrentLine("[IMPORTANT] Farm Sowing: Machine 7 has sowed OAT according to sowing plan 1.")
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_ACTION )
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_ACTION)
         assertCurrentLine("[IMPORTANT] Farm Action: Machine 7 performs SOWING on tile 11 for 2 days.")
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_SOWING )
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_SOWING)
         assertCurrentLine("[IMPORTANT] Farm Sowing: Machine 7 has sowed OAT according to sowing plan 1.")
-        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_MACHINE )
+        skipUntilLogType(LogLevel.IMPORTANT, LogType.FARM_MACHINE)
         assertCurrentLine("[IMPORTANT] Farm Machine: Machine 7 is finished and returns to the shed at 30.")
     }
 }
