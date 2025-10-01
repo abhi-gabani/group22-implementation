@@ -39,7 +39,7 @@ class BrokenMachineIncident(
             if (duration == -1) e.removeIncident(this)
         } else if (tick.simulationTick == p.tick + p.duration && duration != -1) {
             // In case the tile turn into a village simply remove the incident
-            if ((machine.location as BasicTile).type == BasicTileType.VILLAGE) {
+            if (machine.location is BasicTile && (machine.location as BasicTile).type == BasicTileType.VILLAGE) {
                 e.removeIncident(this)
                 return
             }
