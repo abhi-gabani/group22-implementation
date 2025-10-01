@@ -1,108 +1,36 @@
 # Test Result
-Commit: e886f073614a96243e769de095d49e8038d79b66
+Commit: 5d5172b919221ccd746e0b9b6b53bce6377b7a51
 
-The mutant detection was not run, as not all of your registered tests pass against the reference.
-
-See a detailed result of your tests below.
-
-## Tests registered for validation mutants
-| Test Name | Result | Description |
-| ----------- | ------- | -------- |
-| ExampleTest |✅ (Success) | Tests statistics after 0 ticks. |
-| Scenario 3 IMPORTANT level test |✅ (Success) | Tests ordering of IMPORTANT log levels for scenario 3 of the script |
-| Scenario 4 test |✅ (Success) |  |
-| MachineStuck test |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to return or not |
-| Parser test |✅ (Success) | Tests parser, if it validates correctly |
-| Adjoin test: Farmstead |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
-| MutantTestSowingPlan |✅ (Success) | Tests for sowing plans containing a plant that the farm cannot plant |
-| Farm To Map |✅ (Success) | Tests nothing |
-| MachineReturns test |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
-| Farm Parser |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
-| Harvest estimate 2 sowing plans and 1 apple plantation |✅ (Success) | simulate the scenario for 40 ticks and check if the outputs for harvest estimate are correct |
-| Pass Mutants Again |✅ (Success) | should pass 2 mutants |
-| irrigate 50 below |✅ (Success) | do we need to irrigate for 50 below the required moisture |
-| Multiple Bee happy incidents Arian Version |✅ (Success) | how is the effect applied in bee happy incidents Arian version |
-| do we print harvest change |✅ (Success) | do we print harvest change?? |
-| 2 machine do cutting action |✅ (Success) | two machine do cutting action |
-| 2 machine do harvesting action |✅ (Success) | two machines with low cooldown do Harvesting action |
-| irrigation on a disconnected map |✅ (Success) | irrigation on a disconnected map |
-| Harvest Estimate Abhi version |✅ (Success) | checking for every order for |
-| MachineStuck Action continuation test |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to traverse village again to harvest or not |
-| Animal Attack on field with no plants |✅ (Success) | logg fields without plant as well |
-| My City |✅ (Success) | just testing city expansion, with cloud dissipation |
-| My City V1 |✅ (Success) | validation test if we can have a city expansion on a tile which is not adjoined to village but will be after one tick |
-| My City V3 |✅ (Success) | validation test if we can have a city expansion on tile adjooining forest |
-| two cuttings |✅ (Success) | two cutting, one almond one apple |
-| MachineReturns test |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
-| raining on the tile after drought |✅ (Success) | we have a field with a very low moisture capacity, where there is a cloud and we rain there every tick |
-| Animal attack reseting mowing |✅ (Success) | animal attack on plantation |
-| Cloud ID |✅ (Success) | Tests if clouds are getting right ids in cloud formation merge |
-| raining on the tile after drought |✅ (Success) | we have a field with a very low moisture capacity, where there is a cloud and we rain there every tick |
-| PumpKinMutant |✅ (Success) | To see if we log the potato tile in affected tiles |
-| Bee happy Potato 1 |✅ (Success) | if this passes against their impl, we change ours |
-| Harvesting |✅ (Success) | checking for every order for |
-| Harvesting1 |✅ (Success) | idk what i'm testing here, but this should pass, if not we have a problem |
-| Tests how Bee happy incidents interact with Drought v2 |✅ (Success) | Tests how Bee happy incidents interact with Drought v2 |
-| Huge simulation for huge guys |✅ (Success) | 4 tiles, 1 bee happy |
-| MachineHarvesting Village |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
-| MachineHarvesting Village |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
-| MutantTestCloud |✅ (Success) |  |
-| grape late harvest |✅ (Success) | harvesting the grape late |
-| Sowing Action With Cloud Raining System Test |✅ (Success) | tile with capacity 30 |
-| Empty Map |✅ (Success) | Map contains a tile linked to a farm that doesn't exist in the farms JSON. |
-| Everything |✅ (Success) | testing every machine, every plant, every incident |
-| EverythingRest |✅ (Success) | testing every machine, every plant, every incident, rest part incl statistics |
-| Farm To Map2 |❌ (Failure) | Terrraaaa null |
-| My City V3 |✅ (Success) | validation test if we can have a city expansion on tile adjooining village |
-| Farm To Map3 |❌ (Failure) | Terrraaaa null |
-
-## Tests registered for simulation mutants
-| Test Name | Result | Description |
-| ----------- | ------- | -------- |
-| ExampleTest |✅ (Success) | Tests statistics after 0 ticks. |
-| Scenario 3 IMPORTANT level test |✅ (Success) | Tests ordering of IMPORTANT log levels for scenario 3 of the script |
-| Scenario 4 test |✅ (Success) |  |
-| MachineStuck test |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to return or not |
-| Parser test |✅ (Success) | Tests parser, if it validates correctly |
-| Adjoin test: Farmstead |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
-| MutantTestSowingPlan |✅ (Success) | Tests for sowing plans containing a plant that the farm cannot plant |
-| Farm To Map |✅ (Success) | Tests nothing |
-| MachineReturns test |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
-| Farm Parser |✅ (Success) | Tests if a farmtead of farm can adjoin field or plantation tiles of other farm |
-| Harvest estimate 2 sowing plans and 1 apple plantation |✅ (Success) | simulate the scenario for 40 ticks and check if the outputs for harvest estimate are correct |
-| Pass Mutants Again |✅ (Success) | should pass 2 mutants |
-| irrigate 50 below |✅ (Success) | do we need to irrigate for 50 below the required moisture |
-| Multiple Bee happy incidents Arian Version |✅ (Success) | how is the effect applied in bee happy incidents Arian version |
-| do we print harvest change |✅ (Success) | do we print harvest change?? |
-| 2 machine do cutting action |✅ (Success) | two machine do cutting action |
-| 2 machine do harvesting action |✅ (Success) | two machines with low cooldown do Harvesting action |
-| irrigation on a disconnected map |✅ (Success) | irrigation on a disconnected map |
-| Harvest Estimate Abhi version |✅ (Success) | checking for every order for |
-| MachineStuck Action continuation test |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to traverse village again to harvest or not |
-| Animal Attack on field with no plants |✅ (Success) | logg fields without plant as well |
-| My City |✅ (Success) | just testing city expansion, with cloud dissipation |
-| My City V1 |✅ (Success) | validation test if we can have a city expansion on a tile which is not adjoined to village but will be after one tick |
-| My City V3 |✅ (Success) | validation test if we can have a city expansion on tile adjooining forest |
-| two cuttings |✅ (Success) | two cutting, one almond one apple |
-| MachineReturns test |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
-| raining on the tile after drought |✅ (Success) | we have a field with a very low moisture capacity, where there is a cloud and we rain there every tick |
-| Animal attack reseting mowing |✅ (Success) | animal attack on plantation |
-| Cloud ID |✅ (Success) | Tests if clouds are getting right ids in cloud formation merge |
-| PumpKinMutant |✅ (Success) | To see if we log the potato tile in affected tiles |
-| MutantTestIrrigation |✅ (Success) |  |
-| Bee happy Potato 1 |✅ (Success) | if this passes against their impl, we change ours |
-| Harvesting |✅ (Success) | checking for every order for |
-| Harvesting1 |✅ (Success) | idk what i'm testing here, but this should pass, if not we have a problem |
-| Tests how Bee happy incidents interact with Drought v2 |✅ (Success) | Tests how Bee happy incidents interact with Drought v2 |
-| Huge simulation for huge guys |✅ (Success) | 4 tiles, 1 bee happy |
-| Sowing Action With Cloud Raining System Test |✅ (Success) | tile with capacity 30 |
-| MachineHarvesting Village |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
-| MachineHarvesting Village |✅ (Success) | Tests if machine traverses through a village tile, and after harvesting is able to return to other shed |
-| MutantTestCloud |✅ (Success) |  |
-| grape late harvest |✅ (Success) | harvesting the grape late |
-| Empty Map |✅ (Success) | Map contains a tile linked to a farm that doesn't exist in the farms JSON. |
-| Everything |✅ (Success) | testing every machine, every plant, every incident |
-| EverythingRest |✅ (Success) | testing every machine, every plant, every incident, rest part incl statistics |
-| Farm To Map2 |❌ (Failure) | Terrraaaa null |
-| My City V3 |✅ (Success) | validation test if we can have a city expansion on tile adjooining village |
-| Farm To Map3 |❌ (Failure) | Terrraaaa null |
+# Mutants (23 / 30)
+| Mutant Name | Results | Found By Test |
+| ----------- | ------- | ------------- |
+| CastleInTheSky |✅ (Found) |Bee happy Potato 1 |
+| JesusTakesTheWheel |❌ (Not found) |- |
+| Overtime |✅ (Found) |2 machine do cutting action |
+| MatlabArrays |✅ (Found) |raining on the tile after drought |
+| Floodgates |✅ (Found) |Harvesting |
+| CooldownReduction |✅ (Found) |Parser test |
+| TooLittleTooLate |✅ (Found) |Harvest Estimate Abhi version |
+| BigBadWolf |✅ (Found) |Scenario 3 IMPORTANT level test |
+| NatureIsHealing |✅ (Found) |raining on the tile after drought |
+| DontDeadOpenInside |❌ (Not found) |- |
+| HomeSweetHome |✅ (Found) |MachineStuck test |
+| HomeIsWhereYourShedIs |✅ (Found) |MachineReturns test |
+| SwissArmyKnife |✅ (Found) |Harvesting |
+| TwentyEightDaysLater |❌ (Not found) |- |
+| Multitalent |❌ (Not found) |- |
+| Agua |✅ (Found) |Multiple Bee happy incidents Arian Version |
+| PlantLover |✅ (Found) |Harvest estimate 2 sowing plans and 1 apple plantation |
+| DryDryDesert |✅ (Found) |raining on the tile after drought |
+| WeMeetAtFirstLight |✅ (Found) |Harvesting |
+| ClimateChange |✅ (Found) |Scenario 3 IMPORTANT level test |
+| TerraNullius |❌ (Not found) |- |
+| BadCompany |✅ (Found) |Adjoin test: Farmstead |
+| NotInMyBackYard |❌ (Not found) |- |
+| Perfectionist |✅ (Found) |Harvest Estimate Abhi version |
+| SameProcedureAsEveryYear |✅ (Found) |Harvest estimate 2 sowing plans and 1 apple plantation |
+| Grindset |✅ (Found) |Harvest estimate 2 sowing plans and 1 apple plantation |
+| StuttgartEinundzwanzig |✅ (Found) |My City |
+| LastStraw |✅ (Found) |Scenario 3 IMPORTANT level test |
+| HostileTakeover |❌ (Not found) |- |
+| AllThatMeatAndNoPotatoes |✅ (Found) |Harvesting |
