@@ -131,6 +131,10 @@ object SystemTestRegistration {
         testSuite.registerTest(FarmToMap2())
         testSuite.registerTest(FarmToMap3())
         testSuite.registerTest(MyCityV3())
+        registerSystemTestsForReferenceImplementationRest(testSuite)
+    }
+
+    fun registerSystemTestsForReferenceImplementationRest(testSuite: SELab25TestSuite) {
         testSuite.registerTest(MachineStuckBroken())
         testSuite.registerTest(FarmToScenario())
         testSuite.registerTest(YesPleaseInMyBackyard())
