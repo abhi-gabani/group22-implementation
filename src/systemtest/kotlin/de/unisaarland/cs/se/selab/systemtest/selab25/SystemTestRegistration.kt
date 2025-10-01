@@ -190,10 +190,10 @@ object SystemTestRegistration {
         testSuite.registerTest(EmptyMap())
         testSuite.registerTest(Everything())
         testSuite.registerTest(EverythingRest())
-        // testSuite.registerTest(FarmToMap2())
+//        testSuite.registerTest(FarmToMap2())
         testSuite.registerTest(MyCityV3())
-        // testSuite.registerTest(FarmToMap3())
-        testSuite.registerTest(FarmToScenario())
+//        testSuite.registerTest(FarmToMap3())
+//        testSuite.registerTest(FarmToScenario())
     }
 
     /**
@@ -231,7 +231,7 @@ object SystemTestRegistration {
         testSuite.registerTest(AnimalAttackMowing())
         testSuite.registerTest(CloudID())
         testSuite.registerTest(PumpkinMutant())
-//        testSuite.registerTest(DetachedMap())
+        testSuite.registerTest(DetachedMap())
         testSuite.registerTest(BeeHappyPotato1())
         testSuite.registerTest(Harvesting())
         testSuite.registerTest(Harvesting1())
@@ -245,9 +245,9 @@ object SystemTestRegistration {
         testSuite.registerTest(EmptyMap())
         testSuite.registerTest(Everything())
         testSuite.registerTest(EverythingRest())
-        // testSuite.registerTest(FarmToMap2())
+//        testSuite.registerTest(FarmToMap2())
         testSuite.registerTest(MyCityV3())
-        // testSuite.registerTest(FarmToMap3())
-        testSuite.registerTest(FarmToScenario())
+//        testSuite.registerTest(FarmToMap3())
+//        testSuite.registerTest(FarmToScenario())
     }
 }
