@@ -21,6 +21,12 @@
       "airflow": false
     },
     {
+      "id": 6,
+      "coordinates": { "x": -2, "y": 0 },
+      "category": "FOREST",
+      "airflow": false
+    },
+    {
       "id": 19,
       "coordinates": { "x": 3, "y": 5 },
       "category": "FARMSTEAD",
