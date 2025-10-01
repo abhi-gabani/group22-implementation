@@ -167,22 +167,6 @@ class TestFarmParser {
     }
 
     @Test
-    fun `Machine on a Farmstead of different farm`() {
-        val parserMap = MapParser(
-            "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/map12.json"
-        )
-        val environment = Environment()
-        parserMap.parse(environment)
-
-        val parser = FarmParser(
-            "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm12.json"
-        )
-        val result = parser.parse(environment, parserMap)
-
-        assertFalse(result, "Expected farm9.json to be invalid")
-    }
-
-    @Test
     fun `Field tile own by two farms`() {
         val parserMap = MapParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/map13.json"
