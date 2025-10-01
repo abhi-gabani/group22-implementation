@@ -25,8 +25,7 @@
       "type": "ANIMAL_ATTACK",
       "tick": 0,
       "location" : 19,
-      "radius": 2,
-      "duration": -1
+      "radius": 2
     },
     {
       "id" : 3,

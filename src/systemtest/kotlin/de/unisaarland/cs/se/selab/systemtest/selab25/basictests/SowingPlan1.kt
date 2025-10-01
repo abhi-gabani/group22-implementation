@@ -6,7 +6,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * system test for scenario3
  */
 class SowingPlan1 : ExampleSystemTestExtension() {
-    override val name = "Sowing Plan"
+    override val name = "Sowing Plan25"
     override val description =
         "testing every machine, every plant, every incident, rest part incl statistics"
 
@@ -22,7 +22,7 @@ class SowingPlan1 : ExampleSystemTestExtension() {
     override suspend fun run() {
         skipUntilString(
             "[DEBUG] Farm: Farm 1 has the " +
-                "following active sowing plans it intends to pursue in this tick: 1,30,40,50,60."
+                "following active sowing plans it intends to pursue in this tick: 29,30,40,50,60."
         )
         result()
             .lineSequence()
