@@ -311,7 +311,7 @@ class Farm(
      * given and action and tick return the list of field tiles that the action can be done (sorted by id)
      * ( doesn't work with IRRIGATION and SOWING)
      */
-    private fun getActionFieldTiles(action: ActionType, tick: Tick, allTiles: MutableList<Tile>): MutableList<Tile> {
+    fun getActionFieldTiles(action: ActionType, tick: Tick, allTiles: MutableList<Tile>): MutableList<Tile> {
         // get all the field Tiles
         val fieldTiles: List<FieldTile> = allTiles
             .filterIsInstance<FieldTile>()
