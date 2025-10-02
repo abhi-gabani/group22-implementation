@@ -37,7 +37,7 @@ open class Tile(
      * @param
      * @return gets list of all neighbours
      */
-    fun getNeighbours(): List<Tile> {
+    fun getNeighboursAsList(): List<Tile> {
         return neighbours.values.toList()
     }
 
