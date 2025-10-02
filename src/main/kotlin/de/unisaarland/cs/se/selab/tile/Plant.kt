@@ -2,7 +2,8 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-const val C25 = 25
+// this number just needs to be some negative number for initializing tick
+const val INITIAL_TICK = -100
 const val C50 = 50
 const val C90 = 90
 const val C100 = 100
@@ -29,10 +30,8 @@ const val C1500000: Long = 1500000
 const val C1700000: Long = 1700000
 const val YEAR = 24
 const val FALLOWTICKS = 4
-
-const val C100_0 = 100.0
-
-const val TWENTYFIVE = 25
+const val SUNLIGHT_DAMAGE_DIFF = 25
+const val MOISTURE_DAMAGE_DIFF = 100
 const val RESETTICK = 21
 
 /**
@@ -50,9 +49,9 @@ abstract class Plant(val plantType: PlantType) {
     abstract var harvestPerTile: Long
     abstract var bloomingWeeks: List<Int>
     abstract var harvestWeeks: List<Int>
-    var lastPollination = Tick(-C25, -C25, -C25)
-    var lastDrought = Tick(-C25, -C25, -C25)
-    var lastAnimalAttack = Tick(-C25, -C25, -C25)
+    var lastPollination = Tick(INITIAL_TICK, INITIAL_TICK, INITIAL_TICK)
+    var lastDrought = Tick(INITIAL_TICK, INITIAL_TICK, INITIAL_TICK)
+    var lastAnimalAttack = Tick(INITIAL_TICK, INITIAL_TICK, INITIAL_TICK)
     var animalAttackCounter = 0
     val pollinationEffects = mutableListOf<Double>()
     val lastActionTick: MutableMap<ActionType, Int> = HashMap()
@@ -63,9 +62,9 @@ abstract class Plant(val plantType: PlantType) {
 
     protected fun applyExtraSunLightPenalty(hours: Int) {
         var h = hours
-        while (h >= TWENTYFIVE) {
+        while (h >= SUNLIGHT_DAMAGE_DIFF) {
             harvestPerTile = (harvestPerTile * C09).toLong()
-            h -= TWENTYFIVE
+            h -= SUNLIGHT_DAMAGE_DIFF
         }
     }
 
@@ -76,7 +75,7 @@ abstract class Plant(val plantType: PlantType) {
             harvestPerTile = 0
             return true
         }
-        if (moistureLevel <= moistureRequired - C100) {
+        if (moistureLevel <= moistureRequired - MOISTURE_DAMAGE_DIFF) {
             harvestPerTile -= C50 * ((moistureRequired - moistureLevel) / C100)
             if (harvestPerTile < 0) harvestPerTile = 0
             estimateChanged = true
