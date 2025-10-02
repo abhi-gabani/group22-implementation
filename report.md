@@ -115,6 +115,11 @@ For each student, this section should provide a detailed day-by-day timeline of 
 - **Day 3**: Fixed detekt issues and started integration tests for machine
 - **Day 5**: Fixed more detekt issue and bugs in farm, cloud and actions
 - **Day 6**: More bug fixes in various components, more tests for machine+scenario parser+sowing action
+- **Day 7**: Write extensive system tests for consecutive city expansion incidents, help debugging other system tests
+- **Day 8**: Testing additional incidents (bee happy), fix major bug in the recursive perform action logic, more system tests
+- **Day 9**: add more irrigation tests, more cloud system tests
+- **Day 10**: register and implement more system tests, helped fixing and debugged the last few remaining bugs
+- **Day 11**: more unit tests, code cleanup, report
 
 ---
 
