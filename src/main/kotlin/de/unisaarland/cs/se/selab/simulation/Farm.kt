@@ -24,7 +24,7 @@ class Farm(
     override val recordedHarvest: MutableMap<PlantType, Int> = mutableMapOf()
 
     /**
-     * given the actions cutting,  harvesting
+     * choose a machine and perform action (works for all actions except sowing and irrigating)
      */
     private fun chooseMachineAndPerform(
         tick: Tick,
@@ -35,10 +35,13 @@ class Farm(
         allTiles: MutableList<Tile>,
         planId: Int? = null,
     ): Machine? {
+        // this returnMachine is needed for sowing so we know if we performed anything or no
         var returnMachine: Machine? = null
+        // clone the list to avoid concurrent modification
         val tileClone = tiles.toList()
         for (tile in tileClone) {
             if (!tiles.contains(tile)) continue
+            // if a machine is chosen then machine can perform that action for sure
             val machine = chooseMachine(
                 action,
                 availableMachines,
@@ -47,6 +50,7 @@ class Farm(
                 tick,
                 this
             )
+            // get the plant that we work on
             val pt = if (action == ActionType.SOWING) {
                 plantType
             } else {
@@ -60,8 +64,11 @@ class Farm(
                 this,
                 Pair(tick, WEEKDAYS)
             )
+            // if machine != null meaning we really performed some action ...
             if (machine != null) {
+                // the machine is no longer available
                 availableMachines.remove(machine)
+                // the tile is also no longer available in this tick
                 allTiles.removeIf { it in tileClone && it !in tiles }
                 returnMachine = machine
             }
@@ -69,6 +76,12 @@ class Farm(
         return returnMachine
     }
 
+    /**
+     * this function picks the first tile only from the mainTile but gives both secondary tiles and main tiles to the
+     * machine so if the machine cant work on the main tile it works on the secondary tile
+     * this is useful for irrigation where our priority is field tile irrigation but if there is no option available we
+     * perform the action on plantation tiles
+     */
     private fun moveMachineIrrigation(
         tick: Tick,
         availableMachines: MutableList<Machine>,
@@ -76,10 +89,11 @@ class Farm(
         secondaryTile: MutableList<Tile>,
         allTiles: MutableList<Tile>
     ) {
+        // to avoid concurrent modification exception
         val mainTileClone = mainTile.toList()
-
         for (tile in mainTileClone) {
             if (!mainTile.contains(tile)) continue
+            // the first tile that we perform can only be from the main tile
             val machine = chooseMachine(
                 ActionType.IRRIGATING,
                 availableMachines,
@@ -89,6 +103,7 @@ class Farm(
                 this
             )
 
+            // main tile and secondary tile so the machine can work on both
             val unionTile = mainTile.union(secondaryTile).toMutableList()
             val unionClone = unionTile.toList()
             machine?.performAction(
@@ -99,8 +114,11 @@ class Farm(
                 Pair(tick, WEEKDAYS)
             )
             if (machine != null) {
+                // remove the machine
                 availableMachines.remove(machine)
+                // remove the tile that we performed some action on
                 mainTile.removeIf { !unionTile.contains(it) }
+                // remove the tile that we performed some action on from the available tiles in this tick
                 allTiles.removeIf { it in unionClone && it !in unionTile }
             }
         }
@@ -114,11 +132,10 @@ class Farm(
         availableMachines: MutableList<Machine>,
         allTiles: MutableList<Tile>
     ) {
-        // Sowing
-
         // plans is already sorted
         val plans = getSowingPlans(e.tick)
         for (plan in plans) {
+            // get the sowable tiles
             val sowableTiles = sowableTiles(plan, e.tick)
             val sowableClone = sowableTiles.toList()
             val plantType = plan.plantType
@@ -140,18 +157,28 @@ class Farm(
                     plan.fulfilled = true
                     allTiles.removeIf { it in sowableClone && it !in sowableTiles }
                 }
+                // if machine != null meaning we had some machine to perform fulfill that plan
+                // so choose another machine and try to fulfill it more
             } while (machine != null)
         }
     }
 
+    /**
+     * move the machines and perform the actions based on the order given
+     */
     private fun moveMachines(e: Environment) {
+        // list of tiles that are available for this tick
         val allTiles = ownedTiles.toMutableList()
         val availableMachinesUnsorted = ownedMachines
+        // sort the machines first based on duration and then id
         val availableMachines = availableMachinesUnsorted
             .sortedWith(compareBy<Machine> { it.usageDuration }.thenBy { it.id }).toMutableList()
+        // try sowing
         moveMachineSowing(e, availableMachines, allTiles)
         // remove the plans that are fulfilled
         consideredSowingPlans.removeIf { it.fulfilled }
+
+        // try harvesting plantations
         val harvestingPlantationTile = getActionPlantationTiles(ActionType.HARVESTING, e.tick, allTiles)
         chooseMachineAndPerform(
             e.tick,
@@ -161,7 +188,7 @@ class Farm(
             null,
             allTiles
         )
-
+        // try harvesting field tiles
         val harvestingFieldTile = getActionFieldTiles(ActionType.HARVESTING, e.tick, allTiles)
 
         chooseMachineAndPerform(
@@ -173,6 +200,7 @@ class Farm(
             allTiles
         )
 
+        // try cutting
         val cuttingTiles = getActionPlantationTiles(ActionType.CUTTING, e.tick, allTiles)
         chooseMachineAndPerform(
             e.tick,
@@ -182,8 +210,9 @@ class Farm(
             null,
             allTiles
         )
-        // pick the machine and give it a job
+        // the rest of the actions are machine dependent so pick a machine first and then assign it a job
         for (machine in availableMachines) {
+            // we only have one machine available here since the action must be chosen by the machine and not the tile
             val machineSingleList = mutableListOf(machine)
             machineDependentLogic(e, machineSingleList, allTiles)
         }
@@ -197,6 +226,7 @@ class Farm(
         machineSingleList: MutableList<Machine>,
         allTiles: MutableList<Tile>
     ) {
+        // try irrigation on field tiles
         val irrigatingFieldTiles = getActionFieldTiles(ActionType.IRRIGATING, e.tick, allTiles)
         val irrigationPlantationTile = getActionPlantationTiles(ActionType.IRRIGATING, e.tick, allTiles)
         moveMachineIrrigation(
@@ -207,6 +237,7 @@ class Farm(
             allTiles
         )
 
+        // try weeding on field tiles
         val weedingField = getActionFieldTiles(ActionType.WEEDING, e.tick, allTiles)
         chooseMachineAndPerform(
             e.tick,
@@ -217,6 +248,7 @@ class Farm(
             allTiles
         )
 
+        // try irrigating on plantations
         val irrigatingFieldTiles2 = getActionFieldTiles(ActionType.IRRIGATING, e.tick, allTiles)
         val irrigationPlantationTile2 = getActionPlantationTiles(ActionType.IRRIGATING, e.tick, allTiles)
         moveMachineIrrigation(
@@ -227,6 +259,7 @@ class Farm(
             allTiles
         )
 
+        // try mowing on plantations
         val mowingTile = getActionPlantationTiles(ActionType.MOWING, e.tick, allTiles)
         chooseMachineAndPerform(
             e.tick,
