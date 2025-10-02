@@ -64,7 +64,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PassMutantAgain
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.PumpkinMutant
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReallyReallySmall
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario4
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingCloudSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingOrder
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlan1
