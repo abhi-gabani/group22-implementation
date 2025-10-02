@@ -40,6 +40,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestingBrocke
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationNeed50Below
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Jesus
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Jesus1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.KamilaTerraNullus
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineHarvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
@@ -163,6 +164,7 @@ object SystemTestRegistration {
         testSuite.registerTest(BelongsToSystemTest())
         testSuite.registerTest(HarvestingBrockenMachine())
         testSuite.registerTest(Apple())
+        testSuite.registerTest(Jesus1())
     }
 
     /**
