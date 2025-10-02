@@ -3,9 +3,6 @@ package de.unisaarland.cs.se.selab.tile
 import de.unisaarland.cs.se.selab.actions.ActionType
 import de.unisaarland.cs.se.selab.logger.Logger
 
-const val MOWING_DELAY_DAMAGE = 0.9
-const val ANIMAL_ATTACK_DAMAGE = 0.9
-
 /**
  * Abstract base class for plantation-type plants (grape, apple,
  * almond, and cherry)
@@ -62,7 +59,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
                 lastAnimalAttack.currentTick != currentTick &&
                 lastAnimalAttack.currentTick + 1 != currentTick
             if (condition) {
-                this.harvestPerTile = (this.harvestPerTile * MOWING_DELAY_DAMAGE).toLong() // apply 10% damage
+                this.harvestPerTile = (this.harvestPerTile * C09).toLong() // apply 10% damage
                 estimateChanged = true
             }
         }
@@ -81,7 +78,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
             val currentTick = tick.currentTick
             val bearAttackTime = this.lastAnimalAttack.currentTick
             if (currentTick == bearAttackTime) {
-                this.harvestPerTile = (this.harvestPerTile * ANIMAL_ATTACK_DAMAGE).toLong()
+                this.harvestPerTile = (this.harvestPerTile * C09).toLong()
             }
         }
         animalAttackCounter = 0
