@@ -12,7 +12,7 @@ bugfixes or small additions to existing components).
 | Kamila   | BeeHappyIncident, CityExpansionIncident, DroughtIncident, Main                                                 | Broken machine, City expansion, BFS (unit).                                   | Fixing detekt issues, managing git merging/merge conflicts                 |
 |          | Logger (all), FarmParser, MapParser, ScenarioParser, FarmValidator,                                            | Debugging system tests, writing system tests for validation, finding mutants. | set up off-site project structure before impl, moved all to SE gitlab.     |
 |          | MapValidator, ScenarioValidator, data classes, BFS, bug fixes to Cloud/Machine, Simulator, Farm, Environment   |                                                                               | Git repo management (clean up branches, resolve merge conflicts, etc).     |
-| Abhi     | PlantationTile, FieldTile, Cutting and Mowing Action, some parts of Machine logic, Environment and Farm        | System tests, CloudTesting, MachineTesting, EnvironmentUnitTest               | Fixing detekt issues, help with parser bug search, json files, bug finding |
+| Abhi     | PlantationTile, FieldTile, Cutting and Mowing Action, some parts of Machine logic, Environment and Farm        | System tests, CloudTesting, MachineTesting, EnvironmentUnitTest, PlantsTests  | Fixing detekt issues, help with parser bug search, json files, bug finding |
 | Abhijeet | Clouds, Machine, AnimalAttackIncident, CloudCreation Incident, BrokenMachine, CityExpansion Incident           | CloudTesting, ParserTesting                                                   | trying to find small bug in other components                               |
 | Aryan    | Farm, FarmHandler, environment, Simulator, Tile, parts of machine logic, PlantationPlant + help with the plant | system tests                                                                  | helping with debugging cloud, machine, plants                              |
 | Denys    | Plant, PlantationPlant, FieldPlant, Pumpkin, Oat, Wheat, Potato, Grape, Cherry, Almond, Apple, Tile            | plants(unit), system tests                                                    | small unit tests for simulator                                             |
@@ -62,15 +62,15 @@ For each student, this section should provide a detailed day-by-day timeline of 
 
 - **Day -1**: writing the skeleton of the project for Farm, Environment and some classes.
 - **Day 1**: Started implementing some farm logic and Environment
-- **Day 2**: implementation of plantation and field tiles 
-- **Day 3**: implementation and help with farm actions.
+- **Day 2**: implementation of plantation and field tiles, mowing action
+- **Day 3**: implementation and help with farm actions, cutting action
 - **Day 4**: some UnitTesting of Environment and cloud and some bug fixing
 - **Day 5**: 'Scenario3 IMPORTANT' Systemtest and machineStuck Systemtest and bug fixing
 - **Day 6**: Testing of some Plants and looking for SystemTest fail error.
-- **Day 7**: 
-- **Day 8**: 
-- **Day 9**: 
-- **Day 10**: 
+- **Day 7**: had exam, wrote some system tests and created many json files and debugging 
+- **Day 8**:  bug search, wrote system tests, fixed some bugs in cloud creation, 
+- **Day 9**:  wrote some unit tests, system tests about machine to find mutants, debugging
+- **Day 10**: bug fixing in harvest estimation, wrote system tests for that, found half the mutants
 - **Day 11**: wrote Unit tests about Apple, Almond, Cherry, Potato, Oat, Pumpkin
 
 ### Abhijeet
