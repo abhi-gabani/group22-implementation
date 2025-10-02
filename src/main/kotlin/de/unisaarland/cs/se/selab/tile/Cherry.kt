@@ -90,7 +90,7 @@ class Cherry : PlantationPlant(PlantType.CHERRY) {
                 actionRequired = currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 1
             }
             ActionType.IRRIGATING -> {
-                val plant = parentTile?.plant
+                val plant = parentTile.plant
                 if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired &&
                     requireNotNull(parentTile.moisture) != requireNotNull(
                         parentTile.capacity
