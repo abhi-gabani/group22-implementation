@@ -41,7 +41,7 @@ class AnimalAttackIncident(
              * animalAttack tick
              */
             for (tile in forestTilesInRadius) {
-                for (tileWithPlant in tile.getNeighbours().filter { it is PlantationTile || it is FieldTile }) {
+                for (tileWithPlant in tile.getNeighboursAsList().filter { it is PlantationTile || it is FieldTile }) {
                     affectedTiles.add(tileWithPlant.id)
                 }
             }

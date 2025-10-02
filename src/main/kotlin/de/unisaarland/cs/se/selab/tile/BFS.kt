@@ -26,7 +26,7 @@ object BFS {
         while (q.isNotEmpty()) {
             val u = q.removeFirst()
             if (u == goal) break
-            for (v in u.getNeighbours()) {
+            for (v in u.getNeighboursAsList()) {
                 if (v !in visited) {
                     visited.add(v)
                     parent[v] = u
@@ -118,7 +118,7 @@ object BFS {
 
         while (q.isNotEmpty()) {
             val u = q.removeFirst()
-            for (v in u.getNeighbours()) {
+            for (v in u.getNeighboursAsList()) {
                 // single guard combining ownership and blocked checks
 
                 // ownership only relevant for FIELD, PLANTATION and FARMSTEAD (spec 22:9)
