@@ -14,7 +14,7 @@ import de.unisaarland.cs.se.selab.tile.TileShape
  * Auxiliary validator for tile objects and related functionality.
  * It ensures that tiles are of valid shapes and adjoin only permissible tiles per the specification.
  */
-object MapStuffChecker {
+object MapValidator {
     private fun checkShape(tile: Tile, shape: TileShape): Boolean {
         // FARMSTEAD: square, FIELD: octagon, FOREST: any, MEADOW: square,
         // ROAD: any, VILLAGE: any, PLANTATION: octagon

@@ -256,8 +256,8 @@ class ScenarioParser(
             val incidents = parseIncidents(requireNotNull(instanceJsonValue.requireObject().get("incidents")), e)
             e.incidents.addAll(incidents)
             validateCityExpansions(e)
-            ScenarioStuffChecker.validateCloudFormations(e)
-            ScenarioStuffChecker.validateInitialClouds(e)
+            ScenarioValidator.validateCloudFormations(e)
+            ScenarioValidator.validateInitialClouds(e)
             Logger.getInstance().logFileParsedAndValidated(path)
             return true
         } catch (_: IllegalArgumentException) {
