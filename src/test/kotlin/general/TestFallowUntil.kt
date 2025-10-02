@@ -16,6 +16,7 @@ class TestFallowUntil {
 
     @Test
     fun `Fallow until`() {
+        // creating the setup
         val env = Environment()
         val tick = Tick(0, 0, 0)
 
@@ -28,19 +29,20 @@ class TestFallowUntil {
         )
 
         env.tick = tick
-
         tile1.settingFallowUntilTick(tick)
 
+        // checking if the field is fallow for 4 ticks
         env.nextTick()
-        assertFalse { tile1.canSow(env.tick) }
+        assertFalse(tile1.canSow(env.tick))
         env.nextTick()
-        assertFalse { tile1.canSow(env.tick) }
+        assertFalse(tile1.canSow(env.tick))
         env.nextTick()
-        assertFalse { tile1.canSow(env.tick) }
+        assertFalse(tile1.canSow(env.tick))
         env.nextTick()
-        assertFalse { tile1.canSow(env.tick) }
+        assertFalse(tile1.canSow(env.tick))
 
+        // now the field should not be fallow anymore
         env.nextTick()
-        assertTrue { tile1.canSow(env.tick) }
+        assertTrue(tile1.canSow(env.tick))
     }
 }

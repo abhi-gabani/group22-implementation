@@ -1,8 +1,6 @@
 package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
-import kotlin.compareTo
-import kotlin.text.compareTo
 
 const val OAT_SUNLIGHT_OPTIMAL = 90
 const val OAT_MOISTURE_REQ = 300

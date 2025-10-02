@@ -8,6 +8,7 @@ import de.unisaarland.cs.se.selab.simulation.Environment
 import java.io.PrintWriter
 import java.io.StringWriter
 import kotlin.test.Test
+import kotlin.test.assertFalse
 
 class TestScenarioParser {
     @Test
@@ -20,8 +21,9 @@ class TestScenarioParser {
             "src/systemtest/resources/Small_Scenario_Parser_testing/Cloud_on_village_Tile_Scenario.json"
         )
 
-        scenarioParser.parse(environment)
-        // Log should be invalid
+        val result = scenarioParser.parse(environment)
+
+        assertFalse(result, "Expected Cloud_on_village_Tile_Scenario.json to be invalid")
     }
 
     @Test
@@ -62,9 +64,9 @@ class TestScenarioParser {
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestScenarioParserJsonFiles/scenario_street.json"
         )
 
-        scenarioParser.parse(environment)
+        val result = scenarioParser.parse(environment)
 
-        // assertFalse(result)
+        assertFalse(result, "Expected scenario_street.json to be invalid")
     }
 
     @Test
@@ -79,9 +81,9 @@ class TestScenarioParser {
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestScenarioParserJsonFiles/scenario.json"
         )
 
-        scenarioParser.parse(environment)
+        val result = scenarioParser.parse(environment)
 
-        // assertFalse(result)
+        assertFalse(result, "Expected scenario.json to be invalid")
     }
 
     @Test

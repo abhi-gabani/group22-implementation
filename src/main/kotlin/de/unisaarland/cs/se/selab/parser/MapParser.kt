@@ -58,7 +58,7 @@ class MapParser(
     /**
      * Stores the values of farm IDs in the tile mapping. We later cross-check them in the farm for validity.
      */
-    public val tileIdToFarmId = mutableMapOf<Int, Int>()
+    val tileIdToFarmId = mutableMapOf<Int, Int>()
 
     private fun parseTiles(json: IJsonValue): List<Tile> {
         val jsonArray = json.requireArray()

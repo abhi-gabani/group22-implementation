@@ -23,8 +23,6 @@ import java.nio.file.Paths
 
 const val ID_STRING = "id"
 
-const val NO_MESSAGE = "no message"
-
 /**
  * Parses the farms JSON file according to schema.
  * Creates new machines and farms, subsequently putting them in the environment.
