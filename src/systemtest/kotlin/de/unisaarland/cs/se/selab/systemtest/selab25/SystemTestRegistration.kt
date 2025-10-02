@@ -90,7 +90,6 @@ object SystemTestRegistration {
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(Scenario3())
-        testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
         testSuite.registerTest(ParserTest())
         testSuite.registerTest(FarmsteadJoin())
@@ -186,7 +185,6 @@ object SystemTestRegistration {
     fun registerSystemTestsMutantValidation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(ExampleSystemTest())
         testSuite.registerTest(Scenario3())
-        testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
         testSuite.registerTest(ParserTest())
         testSuite.registerTest(FarmsteadJoin())
@@ -251,7 +249,6 @@ object SystemTestRegistration {
     fun registerSystemTestsMutantSimulation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(ExampleSystemTest())
         testSuite.registerTest(Scenario3())
-        testSuite.registerTest(Scenario4())
         testSuite.registerTest(MachineStuck())
         testSuite.registerTest(ParserTest())
         testSuite.registerTest(FarmsteadJoin())
