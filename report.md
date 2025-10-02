@@ -110,4 +110,4 @@ For each student, this section should provide a detailed day-by-day timeline of 
 
 ## Usage of Generative AI
 
-No GenAI was used.
+No GenAI was used throughout the project.
