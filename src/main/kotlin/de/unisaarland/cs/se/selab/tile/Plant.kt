@@ -131,7 +131,11 @@ abstract class Plant(val plantType: PlantType) {
      * @param tick The current simulation tick.
      */
     abstract fun harvestApplied(tick: Tick)
-    protected abstract fun applyHarvestDelayDamage(tick: Tick): Boolean
+
+    /**
+     * applies the harvest delay damage given the tick
+     */
+    abstract fun applyHarvestDelayDamage(tick: Tick): Boolean
 
     /**
      * If the animal attack incident happened last tick,

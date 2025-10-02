@@ -10,7 +10,7 @@ import de.unisaarland.cs.se.selab.tile.Tile
 /**
  * Auxiliary validation components for the farm parser.
  */
-object FarmStuffChecker {
+object FarmValidator {
     /**
      * Performs extended valudation. It ensures that IDs of farms, sowing plans and machines are unique.
      * It also ensures that each farm owns land (in general) and has a farmstead with a shed.

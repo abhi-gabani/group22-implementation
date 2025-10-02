@@ -9,9 +9,9 @@ bugfixes or small additions to existing components).
 
 | Member   | Implemented Components                                                                                         | Testing Contributions                                                         | Additional Work                                                            |
 |----------|----------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|----------------------------------------------------------------------------|
-| Kamila   | BeeHappyIncident, CityExpansionIncident, DroughtIncident, Main                                                 | Broken machine, BFS (unit).                                                   | Fixing detekt issues, implementation report,                               |
-|          | Logger (all), FarmParser, MapParser, ScenarioParser, FarmValidator,                                            | Debugging system tests, writing system tests for validation, finding mutants. | set up off-site project structure before impl.                             |
-|          | MapValidator, ScenarioValidator, data classes, BFS, MagicGobbler                                               |                                                                               | Git repo management (clean up branches, resolve merge conflicts, etc).     |
+| Kamila   | BeeHappyIncident, CityExpansionIncident, DroughtIncident, Main                                                 | Broken machine, City expansion, BFS (unit).                                   | Fixing detekt issues, managing git merging/merge conflicts                 |
+|          | Logger (all), FarmParser, MapParser, ScenarioParser, FarmValidator,                                            | Debugging system tests, writing system tests for validation, finding mutants. | set up off-site project structure before impl, moved all to SE gitlab.     |
+|          | MapValidator, ScenarioValidator, data classes, BFS, bug fixes to Cloud/Machine, Simulator, Farm, Environment   |                                                                               | Git repo management (clean up branches, resolve merge conflicts, etc).     |
 | Abhi     | PlantationTile, FieldTile, Cutting and Mowing Action, some parts of Machine logic, Environment and Farm        | System tests, CloudTesting, MachineTesting, EnvironmentUnitTest               | Fixing detekt issues, help with parser bug search, json files, bug finding |
 | Abhijeet | Clouds, Machine, AnimalAttackIncident, CloudCreation Incident, BrokenMachine, CityExpansion Incident           | CloudTesting, ParserTesting                                                   | trying to find small bug in other components                               |
 | Aryan    | Farm, FarmHandler, environment, Simulator, Tile, parts of machine logic, PlantationPlant + help with the plant | system tests                                                                  | helping with debugging cloud, machine, plants                              |
@@ -42,7 +42,21 @@ For each student, this section should provide a detailed day-by-day timeline of 
 - **Day 4**: Fixing detekt issues in the whole codebase all day. Implement MagicGobbler.
 - **Day 5**: Bug fixes in the parser, implement most validation components for MapParser and FarmParser. All MapParser
   tests pass. Implement some incidents.
-- **Day 6**: Implement validation components for FarmParser and ScenarioParser.
+- **Day 6**: Implement validation components for FarmParser and ScenarioParser. Fix bugs in other simulation components.
+- **Day 7**: Fix issues with more stringent parser validation, deal with the fallout from code review, probe spec 
+  behaviours, bug fixes in cloud/farm.
+- **Day 8**: Fix bugs in incidents, city expansion + sowing plan validation, implement the first validation system
+  test with intent of finding a mutant. Fix animal attacks: make them additive. Debug and fix infinite loop in Pumpkin.
+  Continue work on system tests. 
+- **Day 9**: Bug fix in Simulator: tick farms by increasing ID. Start code cleanup and add heredoc comments that
+  explain the purpose of various simulation components. Remove usages of the magic gobbler. Document checks made by
+  the farm validator. Implement more system tests, this time trying to probe for TerraNullus and NotInMyBackyard.
+  Bug fixes in machine action logic and bee happy incident.
+- **Day 10**: Rewrite some pipeline logic in the simulator. Clean up deadcode. Relax the farm parser. Fix a class
+  cast exception regarding tiles. System test for broken machine getting stuck. Bug fix for drought moisture resetting.
+  More system tests for validation. Find "NotInMyBackyard". Update the report and remove commented out code from various
+  bits of the codebase. Fix sowing plan logic.
+- **Day 11**: SoPra is over, but try to implement some more tests and get all 100/100 tests for sport. 
 
 ### Abhi
 
