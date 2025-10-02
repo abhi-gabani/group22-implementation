@@ -7,7 +7,7 @@ import de.unisaarland.cs.se.selab.tile.BFS
 /**
  * Auxiliary validator for scenario JSON files.
  */
-object ScenarioStuffChecker {
+object ScenarioValidator {
     /**
      * Validate that cloud formations that fire on the same tick do not overlap.
      */

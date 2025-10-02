@@ -271,7 +271,7 @@ class FarmParser(
             for (f in farms) {
                 environment.addFarm(f)
             }
-            if (FarmStuffChecker.performExtendedValidation(environment) && fixUpFarms(environment, mapParser)) {
+            if (FarmValidator.performExtendedValidation(environment) && fixUpFarms(environment, mapParser)) {
                 Logger.getInstance().logFileParsedAndValidated(path)
                 return true
             } else {
