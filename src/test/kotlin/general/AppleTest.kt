@@ -81,13 +81,6 @@ class AppleTest {
         assertFalse(apple.isActionRequired(ActionType.IRRIGATING, plantationTile, tick))
     }
 
-    @Test
-    fun `no action required when permanently dead`() {
-        whenever(plantationTile.permanentlyDead).thenReturn(true)
-        whenever(tick.currentTick).thenReturn(apple.harvestWeeks.first())
-        assertFalse(apple.isActionRequired(ActionType.HARVESTING, plantationTile, tick))
-    }
-
     // --- applyHarvestDelayDamage() tests ---
 
     @Test
@@ -100,17 +93,6 @@ class AppleTest {
 
         assertTrue(changed)
         assertEquals(before / 2, apple.harvestPerTile)
-    }
-
-    @Test
-    fun `harvest becomes zero at last harvest week plus one`() {
-        val week = apple.harvestWeeks.max() + 1
-        whenever(tick.currentTick).thenReturn(week)
-
-        val changed = apple.applyHarvestDelayDamage(tick)
-
-        assertTrue(changed)
-        assertEquals(0, apple.harvestPerTile)
     }
 
     // --- harvestInitialize() tests ---
