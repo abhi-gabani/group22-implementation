@@ -23,40 +23,32 @@ class CityExpansionIncident(
 
     private fun fixUpIncidents1(e: Environment, tile: Tile, basicTile: Tile) {
         e.incidents.forEach {
-            if (it is AnimalAttackIncident) {
-                if (it.p.location == tile) {
-                    it.p.location = basicTile
-                }
+            if (it is AnimalAttackIncident && it.p.location == tile) {
+                it.p.location = basicTile
             }
         }
     }
 
     private fun fixUpIncidents2(e: Environment, tile: Tile, basicTile: Tile) {
         e.incidents.forEach {
-            if (it is BeeHappyIncident) {
-                if (it.location == tile) {
-                    it.location = basicTile
-                }
+            if (it is BeeHappyIncident && it.location == tile) {
+                it.location = basicTile
             }
         }
     }
 
     private fun fixUpIncidents3(e: Environment, tile: Tile, basicTile: Tile) {
         e.incidents.forEach {
-            if (it is DroughtIncident) {
-                if (it.p.location == tile) {
-                    it.p.location = basicTile
-                }
+            if (it is DroughtIncident && it.p.location == tile) {
+                it.p.location = basicTile
             }
         }
     }
 
     private fun fixUpIncidents4(e: Environment, tile: Tile, basicTile: Tile) {
         e.incidents.forEach {
-            if (it is CityExpansionIncident) {
-                if (it.p.location == tile) {
-                    it.p.location = basicTile
-                }
+            if (it is CityExpansionIncident && it.p.location == tile) {
+                it.p.location = basicTile
             }
         }
     }
