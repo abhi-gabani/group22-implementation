@@ -36,7 +36,7 @@ class Apple : PlantationPlant(PlantType.APPLE) {
     override var moistureRequired = C100
     override var sunLightOptimal = C50
 
-    override fun applyHarvestDelayDamage(tick: Tick): Boolean {
+    public override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
         val currentTick = tick.currentTick
 
