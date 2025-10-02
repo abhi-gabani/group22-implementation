@@ -78,11 +78,16 @@ For each student, this section should provide a detailed day-by-day timeline of 
 - **Day -1**: helped the group to write the skeleton of the project for some classes.
 - **Day 1**: Started implementing the Cloud logic
 - **Day 2**: Implementation of Cloud logic and Machine logic
-- **Day 3**: Fixing detekt issue of the Project to build, fixing minor issue in Cloud and Machine
-- **Day 4**: UnitTesting of the Cloud movement and trying to fix some minor bugs in the project, implemented the
-  incidents
-- **Day 5**: Cross-checking of the incidents, fixing minor issues and unit testing of the farm parser
-- **Day 6**: Testing of validation components for FarmParser and ScenarioParser.
+- **Day 3**: Resolved Detekt issues to ensure the project could build successfully, and fixed minor problems in the Cloud and Machine implementations.
+- **Day 4**: UnitTesting of the Cloud movement and trying to fix some minor bugs in the project, basic implementation
+- of BrokenMachine incident, Cloud Creation Incident, Animal Attack Incident, City Expansion Incident, HarvestingAction, IrrigationAction
+- **Day 5**: Cross-checked incident implementations, resolved minor issues, and wrote unit tests for the FarmParser.
+- **Day 6**: Tested validation components for FarmParser and ScenarioParser, and fixed bugs in the Cloud class. 
+- **Day 7**: Helped writing various scenario for the parser and checking its validation, MapParser, FarmParser
+- **Day 8**: Helped track down bugs in multiple areas (plant damage, incident damage, affected tiles etc), wrote scenarios for these cases, and created a large set of JSON files to test them
+- **Day 9**: Added more system tests, debugged outputs, and fixed minor issues across the codebase.
+- **Day 10**: Expanded system testing, reviewed various scenarios for potential bugs, attended office hours, and helped the team identify and resolve the last major bugs.
+- **Day 11**: Added additional unit tests, cleaned up existing tests, and improved their quality.
 
 ### Aryan
 
