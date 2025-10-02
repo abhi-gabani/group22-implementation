@@ -57,8 +57,10 @@ abstract class FarmHandler {
         }
     }
 
-    // choose machine
-    protected fun chooseMachine(
+    /**
+     * choose the best machine from the options. if it doesnt exist return null
+     */
+    fun chooseMachine(
         action: ActionType,
         availableMachines: MutableList<Machine>,
         plant: PlantType?,

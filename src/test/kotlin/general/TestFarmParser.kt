@@ -20,10 +20,8 @@ class TestFarmParser {
         )
 
         val result = parser.parse(environment, parserMap)
-
+        // farm file should be invalid
         assertFalse(result, "Expected farm1.json to be invalid")
-
-        // Log should be invalid
     }
 
     @Test
@@ -117,7 +115,9 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm7.json"
         )
-        parser.parse(environment, parserMap)
+        val result = parser.parse(environment, parserMap)
+
+        assertFalse(result, "Expected farm7.json to be invalid")
     }
 
     @Test
@@ -131,7 +131,9 @@ class TestFarmParser {
         val parser = FarmParser(
             "src/systemtest/resources/Small_Scenario_Parser_testing/TestFarmParserJsonFiles/farm8.json"
         )
-        parser.parse(environment, parserMap)
+        val result = parser.parse(environment, parserMap)
+
+        assertFalse(result, "Expected farm8.json to be invalid")
     }
 
     @Test
@@ -163,7 +165,7 @@ class TestFarmParser {
         )
         val result = parser.parse(environment, parserMap)
 
-        assertFalse(result, "Expected farm9.json to be invalid")
+        assertFalse(result, "Expected farm11.json to be invalid")
     }
 
     @Test
@@ -179,7 +181,7 @@ class TestFarmParser {
         )
         val result = parser.parse(environment, parserMap)
 
-        assertFalse(result, "Expected farm9.json to be invalid")
+        assertFalse(result, "Expected farm13.json to be invalid")
     }
 
     @Test
@@ -195,7 +197,7 @@ class TestFarmParser {
         )
         val result = parser.parse(environment, parserMap)
 
-        assertFalse(map, "Expected map14.json to be invalid")
+        assertFalse(map, "Expected farm14.json to be invalid")
     }
 
     @Test
@@ -211,7 +213,7 @@ class TestFarmParser {
         )
         val result = parser.parse(environment, parserMap)
 
-        assertFalse(result, "Expected map14.json to be invalid")
+        assertFalse(result, "Expected Farm15.json to be invalid")
     }
 
     @Test
@@ -227,6 +229,6 @@ class TestFarmParser {
         )
         val result = parser.parse(environment, parserMap)
 
-        assertFalse(map, "Expected map14.json to be invalid")
+        assertFalse(map, "Expected farm17.json to be invalid")
     }
 }
