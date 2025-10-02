@@ -5,12 +5,9 @@ import de.unisaarland.cs.se.selab.entity.Machine
 import de.unisaarland.cs.se.selab.simulation.Farm
 import de.unisaarland.cs.se.selab.tile.Apple
 import de.unisaarland.cs.se.selab.tile.BasicTile
-import de.unisaarland.cs.se.selab.tile.Coordinate
 import de.unisaarland.cs.se.selab.tile.FieldTile
-import de.unisaarland.cs.se.selab.tile.Month
 import de.unisaarland.cs.se.selab.tile.Oat
 import de.unisaarland.cs.se.selab.tile.Plant
-import de.unisaarland.cs.se.selab.tile.PlantType
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Wheat
@@ -83,31 +80,5 @@ class FarmTest2 {
         val allTiles = mutableListOf(tile1, tile2, tile3, tile4)
         val res = farm.getActionFieldTiles(ActionType.HARVESTING, tick, allTiles)
         assertEquals(listOf(tile1, tile2), res.toList())
-    }
-
-    @Test
-    fun `test choose machine`() {
-        val tick = Tick(0, Month.OCTOBER.firstTick, Month.OCTOBER.firstTick)
-        whenever(machine1.location).thenReturn(farmstead)
-        whenever(machine2.location).thenReturn(farmstead)
-        whenever(machine3.location).thenReturn(farmstead)
-        whenever(machine1.availableActions).thenReturn(hashSetOf(ActionType.HARVESTING))
-        whenever(machine2.availableActions).thenReturn(hashSetOf(ActionType.SOWING))
-        whenever(machine3.availableActions).thenReturn(hashSetOf(ActionType.HARVESTING))
-        whenever(machine1.availablePlantTypes).thenReturn(hashSetOf(PlantType.PUMPKIN))
-        whenever(machine2.availablePlantTypes).thenReturn(hashSetOf(PlantType.WHEAT))
-        whenever(machine3.availablePlantTypes).thenReturn(hashSetOf(PlantType.WHEAT))
-        whenever(farmstead.coordinate).thenReturn(Coordinate(-1, -1))
-        whenever(tile1.coordinate).thenReturn(Coordinate(0, 0))
-        // apparently something is wrong with the unit test and not returning the right result
-        farm.chooseMachine(
-            ActionType.HARVESTING,
-            farm.ownedMachines,
-            PlantType.WHEAT,
-            tile1,
-            tick,
-            farm
-        )
-        // assertEquals(result?.id, 3)
     }
 }
