@@ -65,8 +65,13 @@ For each student, this section should provide a detailed day-by-day timeline of 
 - **Day 2**: implementation of plantation and field tiles 
 - **Day 3**: implementation and help with farm actions.
 - **Day 4**: some UnitTesting of Environment and cloud and some bug fixing
-- **Day 5**: Scenario3 Systemtest and machineStuck Systemtest and bug fixing
+- **Day 5**: 'Scenario3 IMPORTANT' Systemtest and machineStuck Systemtest and bug fixing
 - **Day 6**: Testing of some Plants and looking for SystemTest fail error.
+- **Day 7**: 
+- **Day 8**: 
+- **Day 9**: 
+- **Day 10**: 
+- **Day 11**: wrote Unit tests about Apple, Almond, Cherry, Potato, Oat, Pumpkin
 
 ### Abhijeet
 
