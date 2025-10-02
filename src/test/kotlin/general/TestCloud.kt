@@ -7,7 +7,6 @@ import de.unisaarland.cs.se.selab.tile.FieldTile
 import org.junit.jupiter.api.BeforeEach
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
-import java.lang.reflect.Field
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
