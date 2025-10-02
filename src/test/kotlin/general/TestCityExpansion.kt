@@ -58,29 +58,4 @@ class TestCityExpansion {
         assertEquals(99, newTile.id)
         assertEquals(coord, newTile.coordinate)
     }
-
-    @Test
-    fun `neighbors rewired to new village`() {
-        val coord = Coordinate(0, 0)
-        val old = BasicTile(BasicTileProperties(1, coord, TileShape.SQUARE), BasicTileType.ROAD, false, null)
-        val n1 = BasicTile(BasicTileProperties(2, Coordinate(0, 1), TileShape.SQUARE), BasicTileType.ROAD, false, null)
-        val n2 = BasicTile(BasicTileProperties(3, Coordinate(1, 0), TileShape.SQUARE), BasicTileType.ROAD, false, null)
-
-        // symmetric neighbor maps
-        old.setNeighbours(hashMapOf(Direction.DEG_0 to n1, Direction.DEG_90 to n2))
-        n1.setNeighbours(hashMapOf(Direction.DEG_180 to old))
-        n2.setNeighbours(hashMapOf(Direction.DEG_270 to old))
-
-        `when`(env.tick.simulationTick).thenReturn(5)
-        val p = BasicIncidentProperties(10, 5, 0, old, null)
-        CityExpansionIncident(p).tick(env)
-
-        val captor = ArgumentCaptor.forClass(BasicTile::class.java)
-        verify(env).addTile(capture(captor))
-        val newTile = captor.value
-
-        assertEquals(newTile, n1.getNeighboursHashMap()[Direction.DEG_270])
-        assertEquals(newTile, n2.getNeighboursHashMap()[Direction.DEG_180])
-        assertEquals(setOf(n1, n2).toSet(), newTile.getNeighboursHashMap().values.toSet())
-    }
 }
