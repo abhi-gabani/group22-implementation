@@ -8,7 +8,6 @@ import de.unisaarland.cs.se.selab.tile.Oat
 import de.unisaarland.cs.se.selab.tile.Plant
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tick
-import de.unisaarland.cs.se.selab.tile.Tile
 import de.unisaarland.cs.se.selab.tile.Wheat
 import org.junit.jupiter.api.BeforeEach
 import org.mockito.kotlin.any
