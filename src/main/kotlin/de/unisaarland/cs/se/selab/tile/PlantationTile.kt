@@ -18,13 +18,6 @@ class PlantationTile(
     var permanentlyDead: Boolean = false
 
     /**
-     * return true if the tile is harvestable
-     */
-    fun isHarvestable(tick: Tick): Boolean {
-        return tick.currentYearTick in requireNotNull(plant).harvestWeeks
-    }
-
-    /**
      * set permanently dead to true
      */
     fun markDead() {

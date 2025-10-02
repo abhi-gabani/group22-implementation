@@ -18,6 +18,7 @@ import kotlin.test.assertEquals
 class TestRain {
     @Test
     fun test_cloud_rain_road() {
+        // Creating the setup for test
         val env = Environment()
         val tile1 = BasicTile(
             BasicTileProperties(1, Coordinate(-1, -1), TileShape.SQUARE),
@@ -25,19 +26,22 @@ class TestRain {
             false,
             Direction.DEG_135
         )
-        env.addTile(tile1)
-
         val cloud = Cloud(tile1, -1, 5000, 1, 0)
+
+        // adding the cloud and tile to the Environment
+        env.addTile(tile1)
         env.addCloud(cloud)
 
+        // running the Tick method of on the cloud how it handles the Scenario
         cloud.tick(env)
 
-        assertEquals(0, cloud.amount, "Cloud should dissipate after raining out completely")
-        assertEquals(mutableListOf<Cloud>(), env.clouds, "Cloud should be removed from Environment")
+        assertEquals(0, cloud.amount, "CLOUD TEST: Cloud should rain the whole amount")
+        assertEquals(mutableListOf<Cloud>(), env.clouds, "CLOUD TEST: Cloud should not exist in the Environment")
     }
 
     @Test
     fun test_cloud_no_rain_road() {
+        // Creating the setup for test
         val env = Environment()
         val tile1 = BasicTile(
             BasicTileProperties(1, Coordinate(-1, -1), TileShape.SQUARE),
@@ -45,13 +49,14 @@ class TestRain {
             false,
             Direction.DEG_135
         )
-        env.addTile(tile1)
-
         val cloud = Cloud(tile1, -1, 4500, 1, 0)
-        env.addCloud(cloud)
 
+        // adding the tile and cloud to the Environment
+        env.addTile(tile1)
+        env.addCloud(cloud)
+        // calling the tick method on cloud
         cloud.tick(env)
-        assertEquals(4500, cloud.amount, "Cloud cannot rain(4500L)")
+        assertEquals(4500, cloud.amount, "ClOUD TEST: Cloud should not rain below threshold")
     }
 
     @Test
@@ -129,23 +134,37 @@ class TestRain {
 
     @Test
     fun test_cloud_rain_Village() {
+        // create the setup
         val env = Environment()
         val tile1 = BasicTile(
             BasicTileProperties(1, Coordinate(-1, -1), TileShape.SQUARE),
-            BasicTileType.VILLAGE,
+            BasicTileType.ROAD,
             false,
             Direction.DEG_135
         )
-        env.addTile(tile1)
+        val tile2 = BasicTile(
+            BasicTileProperties(2, Coordinate(0, 0), TileShape.OCTAGON),
+            BasicTileType.VILLAGE,
+            false,
+            null
+        )
+        val cloud = Cloud(tile1, -1, 3000, 1, 0)
 
-        val cloud = Cloud(tile1, -1, 6000, 1, 0)
+        // adding the Tile and cloud to the Environment
+        env.addTile(tile1)
+        env.addTile(tile2)
         env.addCloud(cloud)
 
+        tile1.setNeighbour(Direction.DEG_135, tile2)
+        // calling the Tick method
         cloud.tick(env)
+
+        assertEquals(mutableListOf<Cloud>(), env.clouds, "ClOUD TEST: Cloud should not exist in the Environment")
     }
 
     @Test
     fun test_cloud_rain_plantation() {
+        // creating the Setup
         val env = Environment()
         val tile1 = PlantationTile(
             BasicTileProperties(1, Coordinate(-1, -1), TileShape.SQUARE),
@@ -153,18 +172,21 @@ class TestRain {
             null,
             1000
         )
+        val cloud = Cloud(tile1, -1, 6000, 1, 0)
+
+        // adding tile and cloud to the environment
         tile1.moisture = 200
         env.addTile(tile1)
-
-        val cloud = Cloud(tile1, -1, 6000, 1, 0)
         env.addCloud(cloud)
-
+        // calling the tick method on the cloud
         cloud.tick(env)
-        assertEquals(5200, cloud.amount, "difference should be rained")
+
+        assertEquals(5200, cloud.amount, "CLOUD TEST: Cloud water after filling up the moisture")
     }
 
     @Test
     fun test_cloud_rain_plantation_dissipate() {
+        // creating the setup for test
         val env = Environment()
         val tile1 = PlantationTile(
             BasicTileProperties(1, Coordinate(-1, -1), TileShape.SQUARE),
@@ -172,13 +194,17 @@ class TestRain {
             null,
             10000
         )
+        val cloud = Cloud(tile1, -1, 5500, 1, 0)
+        // setting the moisture
         tile1.moisture = 2000
         env.addTile(tile1)
-
-        val cloud = Cloud(tile1, -1, 5500, 1, 0)
         env.addCloud(cloud)
+
+        // calling the Tick method
         cloud.tick(env)
-        assertEquals(0, cloud.amount, "Cloud should dissipate")
+
+        assertEquals(0, cloud.amount, "CLOUD TEST: Cloud should rain the whole amount")
+        assertEquals(mutableListOf<Cloud>(), env.clouds, "ClOUD TEST: Cloud should not exist in the Environment")
     }
 
     @Test
@@ -197,7 +223,8 @@ class TestRain {
         env.addCloud(cloud)
 
         cloud.tick(env)
-        assertEquals(0, cloud.amount, "Cloud should dissipate")
-        assertEquals(7000, tile1.moisture, "Increased Moisture")
+        assertEquals(0, cloud.amount, "CLOUD TEST: Cloud should rain the whole amount")
+        assertEquals(7000, tile1.moisture, "CLOUD TEST: Tile moisture after rain")
+        assertEquals(mutableListOf<Cloud>(), env.clouds, "ClOUD TEST: Cloud should not exist in the Environment")
     }
 }
