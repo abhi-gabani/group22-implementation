@@ -29,7 +29,7 @@ class AlmondTest {
         }
     }
 
-    //isActionRequired() tests
+    // isActionRequired() tests
 
     @Test
     fun `HARVESTING required between harvest weeks`() {
