@@ -34,6 +34,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FourPlantableTil
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.GrapeLateHarvest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimate1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimationSystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Harvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Harvesting1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestingBrockenMachine
@@ -165,6 +166,7 @@ object SystemTestRegistration {
         testSuite.registerTest(HarvestingBrockenMachine())
         testSuite.registerTest(Apple())
         testSuite.registerTest(Jesus1())
+        testSuite.registerTest(HarvestEstimationSystemTest1())
     }
 
     /**
