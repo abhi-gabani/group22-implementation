@@ -5,6 +5,7 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 const val POTATO_SUNLIGHT_OPTIMAL = 130
 const val POTATO_MOISTURE_REQ = 500
 const val POTATO_INITIAL_HARVEST: Long = 1000000
+const val POTATO_BLOOMING_WEEKS_DIFF = 4
 
 /**
  * Represents a potato plant and defines its life cycle,
@@ -85,7 +86,7 @@ class Potato : FieldPlant(PlantType.POTATO) {
     override fun sowingApplied(tick: Tick) {
         var currentTick = tick.currentTick
         val currentTickClone = tick.currentTick
-        this.bloomingWeeks = listOf(currentTick + C3 + 1)
+        this.bloomingWeeks = listOf(currentTick + POTATO_BLOOMING_WEEKS_DIFF)
         this.lastActionTick[ActionType.SOWING] = currentTick
         val mutableWeedingWeeks: MutableList<Int> = mutableListOf()
         currentTick += 2

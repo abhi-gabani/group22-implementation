@@ -4,9 +4,6 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 
 // this number just needs to be some negative number for initializing tick
 const val INITIAL_TICK = -100
-const val C095 = 0.95
-const val C3 = 3
-const val C9 = 9
 const val YEAR = 24
 const val FALLOWTICKS = 4
 const val SUNLIGHT_DAMAGE_DIFF = 25

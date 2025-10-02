@@ -8,6 +8,7 @@ const val OAT_SUNLIGHT_OPTIMAL = 90
 const val OAT_MOISTURE_REQ = 300
 const val OAT_INITIAL_HARVEST: Long = 1200000
 const val OAT_HARVEST_DELAY_DAMAGE = 0.8
+const val OAT_WEEDING_WEEKS_DIFF = 3
 
 /**
  * Represents an oat plant and defines its life cycle,
@@ -93,6 +94,6 @@ class Oat : FieldPlant(PlantType.OAT) {
     override fun sowingApplied(tick: Tick) {
         val currentTick = tick.currentTick
         this.lastActionTick[ActionType.SOWING] = currentTick
-        this.weedingWeeks = listOf<Int>(currentTick + 1, currentTick + 2, currentTick + C3)
+        this.weedingWeeks = listOf<Int>(currentTick + 1, currentTick + 2, currentTick + OAT_WEEDING_WEEKS_DIFF)
     }
 }

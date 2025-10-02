@@ -7,6 +7,7 @@ const val GRAPE_MOISTURE_REQ = 250
 const val GRAPE_SUNLIGHT_OPTIMAL = 150
 const val GRAPE_MOWING_DELAY_DAMAGE = 0.9
 const val GRAPE_HARVESTING_DELAY_DAMAGE = 0.95
+const val GRAPE_HARVESTING_DELAY_WEEKS = 3
 
 /**
  * Represents a grape plant and defines its life cycle,
@@ -47,11 +48,11 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
                 this.harvestPerTile = (this.harvestPerTile * GRAPE_HARVESTING_DELAY_DAMAGE).toLong()
                 estimateChanged = true
             }
-            if (currentTick == harvestWeeks.max() + C3) {
+            if (currentTick == harvestWeeks.max() + GRAPE_HARVESTING_DELAY_WEEKS) {
                 this.harvestPerTile = 0
                 estimateChanged = true
             }
-            if (currentTick > harvestWeeks.max() + C3 && currentTick < RESETTICK) {
+            if (currentTick > harvestWeeks.max() + GRAPE_HARVESTING_DELAY_WEEKS && currentTick < RESETTICK) {
                 lastTickHarvestEstimate[-1] = 0
                 harvestPerTile = 0
             }
@@ -98,7 +99,8 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
                 actionRequired = mowingWeeks.contains(currentTick)
             }
             ActionType.HARVESTING -> {
-                actionRequired = currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + C3
+                actionRequired = currentTick >= harvestWeeks.min() &&
+                    currentTick <= harvestWeeks.max() + GRAPE_HARVESTING_DELAY_WEEKS
             }
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant

@@ -6,6 +6,8 @@ const val WHEAT_SUNLIGHT_OPTIMAL = 90
 const val WHEAT_MOISTURE_REQ = 450
 const val WHEAT_INITIAL_HARVEST: Long = 1500000
 const val WHEAT_HARVEST_DELAY_DAMAGE = 0.8
+const val WHEAT_WEEDING_WEEKS_1 = 3
+const val WHEAT_WEEDING_WEEKS_2 = 9
 
 /**
  * Represents a wheat plant and defines its life cycle,
@@ -97,6 +99,6 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
     override fun sowingApplied(tick: Tick) {
         val currentTick = tick.currentTick
         this.lastActionTick[ActionType.SOWING] = currentTick
-        this.weedingWeeks = listOf<Int>(currentTick + C3, currentTick + C9)
+        this.weedingWeeks = listOf<Int>(currentTick + WHEAT_WEEDING_WEEKS_1, currentTick + WHEAT_WEEDING_WEEKS_2)
     }
 }

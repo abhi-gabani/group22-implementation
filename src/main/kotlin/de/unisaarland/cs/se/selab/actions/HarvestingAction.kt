@@ -7,9 +7,6 @@ import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.Tile
 
-const val FALLOW_TIME = 4
-const val C24 = 24
-
 /**
  * Object responsible for performing Harvest on a tile
  */

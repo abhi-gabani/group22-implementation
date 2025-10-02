@@ -62,7 +62,7 @@ abstract class PlantationPlant(plantType: PlantType) : Plant(plantType) {
                 lastAnimalAttack.currentTick != currentTick &&
                 lastAnimalAttack.currentTick + 1 != currentTick
             if (condition) {
-                this.harvestPerTile = (this.harvestPerTile * PLANTATION_PLANTS_MOWING_DELAY_DAMAGE).toLong() // apply 10% damage
+                this.harvestPerTile = (this.harvestPerTile * PLANTATION_PLANTS_MOWING_DELAY_DAMAGE).toLong()
                 estimateChanged = true
             }
         }
