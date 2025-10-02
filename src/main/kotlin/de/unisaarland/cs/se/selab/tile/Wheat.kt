@@ -5,6 +5,7 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 const val WHEAT_SUNLIGHT_OPTIMAL = 90
 const val WHEAT_MOISTURE_REQ = 450
 const val WHEAT_INITIAL_HARVEST: Long = 1500000
+const val WHEAT_HARVEST_DELAY_DAMAGE = 0.8
 
 /**
  * Represents a wheat plant and defines its life cycle,
@@ -39,11 +40,11 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
         val harvestingAppliedTick = lastActionTick[ActionType.HARVESTING]
         if (harvestingAppliedTick == null) {
             if (currentYearTick == harvestWeeks.max()) {
-                this.harvestPerTile = (this.harvestPerTile * C08).toLong()
+                this.harvestPerTile = (this.harvestPerTile * WHEAT_HARVEST_DELAY_DAMAGE).toLong()
                 estimateChanged = true
             }
             if (currentYearTick == harvestWeeks.max() + 1) {
-                this.harvestPerTile = (this.harvestPerTile * C08).toLong()
+                this.harvestPerTile = (this.harvestPerTile * WHEAT_HARVEST_DELAY_DAMAGE).toLong()
                 estimateChanged = true
             }
             if (currentYearTick == harvestWeeks.max() + 2) {

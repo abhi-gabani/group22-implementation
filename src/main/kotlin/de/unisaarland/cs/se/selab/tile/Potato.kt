@@ -2,6 +2,10 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
+const val POTATO_SUNLIGHT_OPTIMAL = 130
+const val POTATO_MOISTURE_REQ = 500
+const val POTATO_INITIAL_HARVEST: Long = 1000000
+
 /**
  * Represents a potato plant and defines its life cycle,
  * includes all the needed information and functions
@@ -22,10 +26,10 @@ class Potato : FieldPlant(PlantType.POTATO) {
         Month.OCTOBER.firstTick,
         Month.OCTOBER.secondTick
     )
-    override var initialHarvest: Long = C1000000
+    override var initialHarvest: Long = POTATO_INITIAL_HARVEST
     override var harvestPerTile: Long = initialHarvest
-    override var moistureRequired = C500
-    override var sunLightOptimal = C130
+    override var moistureRequired = POTATO_MOISTURE_REQ
+    override var sunLightOptimal = POTATO_SUNLIGHT_OPTIMAL
 
     override fun applyPollinationBonus(tick: Tick) {
         // does not do anything and is not dependent on the Bee Happy incident
