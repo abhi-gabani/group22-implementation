@@ -111,6 +111,11 @@ For each student, this section should provide a detailed day-by-day timeline of 
 - **Day 4**: Changing harvest estimate logic, writing unit tests, fixing bugs and detekt issues
 - **Day 5**: System testing, finalising plants 
 - **Day 6**: Debugging system tests, reading forum, fixing bugs related to specification, had an exam in another course
+- **Day 7**: Fixing a lot of bugs by registering the implementation against the reference implementation, debugging and writing more system tests
+- **Day 8**: Helping to change some logic in harvesting action, writing system tests and fixing minor bugs in plants, looking through the fields once again
+- **Day 9**: Writing and registering more system tests for mutants, identifying buggy parts of the code and fixing them
+- **Day 10**: Writing system tests, finding remaining mutants, attending office hours
+- **Day 11**: Writing more unit and system test, trying to find some remaining issues. Fixing magic numbers for plants
 
 ### Mika
 
