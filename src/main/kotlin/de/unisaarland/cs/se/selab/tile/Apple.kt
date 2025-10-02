@@ -6,8 +6,6 @@ const val APPLE_SUNLIGHT_OPTIMAL = 50
 const val APPLE_MOISTURE_REQ = 100
 const val APPLE_INITIAL_HARVEST: Long = 1700000
 
-
-
 /**
  * Represents an apple plant and defines its life cycle,
  * includes all the needed information and functions

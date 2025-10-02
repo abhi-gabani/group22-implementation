@@ -5,11 +5,13 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 const val GRAPE_INITIAL_HARVEST: Long = 1200000
 const val GRAPE_MOISTURE_REQ = 250
 const val GRAPE_SUNLIGHT_OPTIMAL = 150
+
 /**
  * Represents a grape plant and defines its life cycle,
  * includes all the needed information and functions
  * for the classes Machine and Farm
  */
+
 class Grape : PlantationPlant(PlantType.GRAPE) {
     override var cuttingWeeks: List<Int> = listOf(
         Month.JULY.secondTick,
