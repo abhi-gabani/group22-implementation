@@ -67,7 +67,7 @@ open class Logger1 : Logger2() {
     }
 
     /**
-     * Logs the calculation of simulation statistics.
+     * Logs the the calculation of simulation statistics.
      */
     fun logSimulationStatisticsFarmHarvestTotal(farmId: Int, total: Int) {
         log(LogLevel.IMPORTANT, "Simulation Statistics: Farm $farmId collected $total g of harvest.")

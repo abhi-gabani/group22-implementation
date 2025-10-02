@@ -2,10 +2,6 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-const val PUMPKIN_SUNLIGHT_OPTIMAL = 120
-const val PUMPKIN_MOISTURE_REQ = 600
-const val PUMPKIN_INITIAL_HARVEST: Long = 500000
-
 /**
  * Represents a pumpkin plant and defines its life cycle,
  * includes all the needed information and functions
@@ -26,10 +22,10 @@ class Pumpkin : FieldPlant(PlantType.PUMPKIN) {
         Month.OCTOBER.secondTick
     )
 
-    override var initialHarvest: Long = PUMPKIN_INITIAL_HARVEST
+    override var initialHarvest: Long = C500000
     override var harvestPerTile: Long = initialHarvest
-    override var moistureRequired = PUMPKIN_MOISTURE_REQ
-    override var sunLightOptimal = PUMPKIN_SUNLIGHT_OPTIMAL
+    override var moistureRequired = C600
+    override var sunLightOptimal = C120
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false

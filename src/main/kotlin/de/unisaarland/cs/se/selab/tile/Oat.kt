@@ -7,8 +7,6 @@ import kotlin.text.compareTo
 const val OAT_SUNLIGHT_OPTIMAL = 90
 const val OAT_MOISTURE_REQ = 300
 const val OAT_INITIAL_HARVEST: Long = 1200000
-const val OAT_WEEDING_AFTER_SOWING_WEEKS = 3
-const val OAT_HARVEST_DELAY_DAMAGE = 0.8
 
 /**
  * Represents an oat plant and defines its life cycle,
@@ -41,11 +39,11 @@ class Oat : FieldPlant(PlantType.OAT) {
         val harvestingAppliedTick = lastActionTick[ActionType.HARVESTING]
         if (harvestingAppliedTick == null) {
             if (currentYearTick == harvestWeeks.max()) {
-                this.harvestPerTile = (this.harvestPerTile * OAT_HARVEST_DELAY_DAMAGE).toLong()
+                this.harvestPerTile = (this.harvestPerTile * C08).toLong()
                 estimateChanged = true
             }
             if (currentYearTick == harvestWeeks.max() + 1) {
-                this.harvestPerTile = (this.harvestPerTile * OAT_HARVEST_DELAY_DAMAGE).toLong()
+                this.harvestPerTile = (this.harvestPerTile * C08).toLong()
                 estimateChanged = true
             }
             if (currentYearTick == harvestWeeks.max() + 2) {
@@ -94,6 +92,6 @@ class Oat : FieldPlant(PlantType.OAT) {
     override fun sowingApplied(tick: Tick) {
         val currentTick = tick.currentTick
         this.lastActionTick[ActionType.SOWING] = currentTick
-        this.weedingWeeks = listOf<Int>(currentTick + 1, currentTick + 2, currentTick + OAT_WEEDING_AFTER_SOWING_WEEKS)
+        this.weedingWeeks = listOf<Int>(currentTick + 1, currentTick + 2, currentTick + C3)
     }
 }

@@ -3,7 +3,7 @@ package de.unisaarland.cs.se.selab.logger
 import java.io.PrintWriter
 
 /**
- *  This class just have log function, because we were having 34 functions mod 11 = 1
+ *  This class just have log function, cause we were having 34 functions mod 11 = 1
  */
 open class Logger3 {
     var logLevel: LogLevel = LogLevel.DEBUG
@@ -12,7 +12,7 @@ open class Logger3 {
     /**
      * Logs a message if its level is at or above the current log level.
      */
-    fun log(level: LogLevel, message: String) {
+    public fun log(level: LogLevel, message: String) {
         val levels = listOf(LogLevel.DEBUG, LogLevel.INFO, LogLevel.IMPORTANT)
         if (levels.indexOf(level) >= levels.indexOf(this.logLevel)) {
             output.println("[${level.name}] $message")

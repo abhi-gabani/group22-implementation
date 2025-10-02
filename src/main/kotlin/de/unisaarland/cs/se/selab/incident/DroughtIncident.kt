@@ -7,6 +7,8 @@ import de.unisaarland.cs.se.selab.tile.FieldTile
 import de.unisaarland.cs.se.selab.tile.PlantationTile
 import de.unisaarland.cs.se.selab.tile.Tile
 
+const val DELAY = 4
+
 /**
  * Implements the "Drought" incident.
  */
