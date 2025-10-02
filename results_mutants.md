@@ -1,11 +1,11 @@
 # Test Result
-Commit: 100f50ad29a02bf5dcf1ea3d0560bbe4a02256e4
+Commit: d189405db076da3ef3e9a62934f10e4878ebe4b0
 
-# Mutants (26 / 30)
+# Mutants (27 / 30)
 | Mutant Name | Results | Found By Test |
 | ----------- | ------- | ------------- |
 | CastleInTheSky |✅ (Found) |Bee happy Potato 1 |
-| JesusTakesTheWheel |❌ (Not found) |- |
+| JesusTakesTheWheel |✅ (Found) |Jesus1 |
 | Overtime |✅ (Found) |2 machine do cutting action |
 | MatlabArrays |✅ (Found) |raining on the tile after drought |
 | Floodgates |✅ (Found) |Harvesting |
