@@ -79,9 +79,7 @@ class Machine(
                     }
                         // then sort by id
                         .thenBy { it.id }
-                )
-                .filter { isReachable(it, farm) }
-                .firstOrNull()
+                ).firstOrNull { isReachable(it, farm) }
 
         return nextTile
     }
