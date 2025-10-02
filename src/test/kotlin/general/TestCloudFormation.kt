@@ -54,4 +54,24 @@ class TestCloudFormation {
         verify(env, never()).removeIncident(incident)
         assertFalse(sw.toString().contains("CLOUD_CREATION"))
     }
+
+    @Test
+    fun `forms cloud on non-village tile and logs`() {
+        val t = BasicTile(BasicTileProperties(11, Coordinate(0, 0), TileShape.SQUARE), BasicTileType.ROAD, false, null)
+        val p = BasicIncidentProperties(id = 10, tick = 5, duration = 3, location = t, radius = 0)
+        val incident = CloudFormationIncident(p, amount = 2)
+        `when`(tick.simulationTick).thenReturn(5)
+        val sw = java.io.StringWriter()
+        Logger.getInstance().output = java.io.PrintWriter(sw, true)
+
+        incident.tick(env)
+
+        val cloudCap: ArgumentCaptor<Cloud> = ArgumentCaptor.forClass(Cloud::class.java)
+        verify(env).addCloud(capture(cloudCap))
+        verify(env).removeIncident(incident)
+        kotlin.test.assertEquals(t.coordinate, cloudCap.value.location.coordinate)
+        val log = sw.toString()
+        kotlin.test.assertTrue(log.contains("CLOUD_CREATION"))
+        kotlin.test.assertTrue(log.contains("0"))
+    }
 }
