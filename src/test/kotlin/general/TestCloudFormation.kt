@@ -9,6 +9,7 @@ import de.unisaarland.cs.se.selab.tile.BasicTile
 import de.unisaarland.cs.se.selab.tile.BasicTileProperties
 import de.unisaarland.cs.se.selab.tile.BasicTileType
 import de.unisaarland.cs.se.selab.tile.Coordinate
+import de.unisaarland.cs.se.selab.tile.Direction
 import de.unisaarland.cs.se.selab.tile.Tick
 import de.unisaarland.cs.se.selab.tile.TileShape
 import org.junit.jupiter.api.BeforeEach
@@ -58,6 +59,9 @@ class TestCloudFormation {
     @Test
     fun `forms cloud on non-village tile and logs`() {
         val t = BasicTile(BasicTileProperties(11, Coordinate(0, 0), TileShape.SQUARE), BasicTileType.ROAD, false, null)
+        val t12props = BasicTileProperties(12, Coordinate(0, 1), TileShape.SQUARE)
+        val n = BasicTile(t12props, BasicTileType.VILLAGE, false, null)
+        t.neighbours[Direction.DEG_0] = n
         val p = BasicIncidentProperties(id = 10, tick = 5, duration = 3, location = t, radius = 0)
         val incident = CloudFormationIncident(p, amount = 2)
         `when`(tick.simulationTick).thenReturn(5)

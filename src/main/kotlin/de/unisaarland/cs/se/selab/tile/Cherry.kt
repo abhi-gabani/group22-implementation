@@ -2,6 +2,11 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
+const val CHERRY_SUNLIGHT_OPTIMAL = 120
+const val CHERRY_MOISTURE_REQ = 150
+const val CHERRY_INITIAL_HARVEST: Long = 1200000
+const val CHERRY_HARVEST_DELAY_DAMAGE = 0.3
+
 /**
  * Represents a cherry plant and defines its life cycle,
  * includes all the needed information and functions
@@ -25,10 +30,10 @@ class Cherry : PlantationPlant(PlantType.CHERRY) {
         Month.JULY.firstTick,
         Month.JULY.secondTick
     )
-    override var initialHarvest: Long = C1200000
+    override var initialHarvest: Long = CHERRY_INITIAL_HARVEST
     override var harvestPerTile: Long = initialHarvest
-    override var moistureRequired = C150
-    override var sunLightOptimal = C120
+    override var moistureRequired = CHERRY_MOISTURE_REQ
+    override var sunLightOptimal = CHERRY_SUNLIGHT_OPTIMAL
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
@@ -38,7 +43,7 @@ class Cherry : PlantationPlant(PlantType.CHERRY) {
         val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
         if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
             if (currentTick == harvestWeeks.max()) {
-                this.harvestPerTile = (this.harvestPerTile * C03).toLong()
+                this.harvestPerTile = (this.harvestPerTile * CHERRY_HARVEST_DELAY_DAMAGE).toLong()
                 estimateChanged = true
             }
             if (currentTick == harvestWeeks.max() + 1) {
@@ -57,7 +62,7 @@ class Cherry : PlantationPlant(PlantType.CHERRY) {
     override fun harvestInitialize(tick: Tick) {
         val currentTick = tick.currentYearTick
         if (currentTick == harvestWeeks.max() + 1) {
-            harvestPerTile = (harvestPerTile * C03).toLong()
+            harvestPerTile = (harvestPerTile * CHERRY_HARVEST_DELAY_DAMAGE).toLong()
             lastTickHarvestEstimate[-1] = harvestPerTile
         }
         if (currentTick > harvestWeeks.max() + 1 && currentTick < Month.NOVEMBER.firstTick) {

@@ -92,6 +92,11 @@ For each student, this section should provide a detailed day-by-day timeline of 
 - **Day 4**: fixing the detekt issues and trying to get the implementation running, simulator class
 - **Day 5**: debugging mostly and writing system tests
 - **Day 6**: I had an exam and also changed some part of the logic of the choose machine and perform action machine and also debugging cloud
+- **Day 7**: one small unit test and also writing system test
+- **Day 8**: writing more system tests and trying to improve the logic of the machine in farm
+- **Day 9**: writing system test, trying to find bugs in the logic and implementation and trying to also find the mutants
+- **Day 10**: again writing more system tests going to the office hours and writing unit tests
+- **Day 11**: writing unit tests, commenting the code, fixing some magic numbers
 
 ### Denys
 
