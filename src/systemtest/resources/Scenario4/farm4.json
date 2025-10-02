@@ -23,14 +23,14 @@
           "plants": [
             "WHEAT"
           ],
-          "duration": 10,
+          "duration": 4,
           "location": 9
         }
       ],
       "sowingPlans": [
         {
           "id": 98,
-          "tick": 143,
+          "tick": 0,
           "plant": "WHEAT",
           "fields": [
             7

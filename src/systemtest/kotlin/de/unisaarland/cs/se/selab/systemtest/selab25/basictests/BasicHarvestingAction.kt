@@ -8,7 +8,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
 class BasicHarvestingAction : ExampleSystemTestExtension() {
     override val name = "BasicHarvesting"
     override val description =
-        "To see if we Harvesting works fine"
+        "To see if our Harvesting works fine"
 
     // Paths are relative from the `src/systemtest/resources` directory.
     override val farms = "BasicHarvestingAction/farms.json"
@@ -20,6 +20,12 @@ class BasicHarvestingAction : ExampleSystemTestExtension() {
     override val startYearTick = 17
 
     override suspend fun run() {
-        assert(true)
+        skipUntilString(
+            "[DEBUG] Farm: Farm 0 has the following active sowing plans it intends to pursue in this tick: ."
+        )
+        assertNextLine("[IMPORTANT] Farm Action: Machine 0 performs HARVESTING on tile 1 for 4 days.")
+        assertNextLine("[IMPORTANT] Farm Harvest: Machine 0 has collected 1200000 g of GRAPE harvest.")
+        assertNextLine("[IMPORTANT] Farm Machine: Machine 0 is finished and returns to the shed at 0.")
+        assertNextLine("[IMPORTANT] Farm Machine: Machine 0 unloads 1200000 g of GRAPE harvest in the shed.")
     }
 }

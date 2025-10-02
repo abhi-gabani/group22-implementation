@@ -19,13 +19,24 @@ class Scenario4 : ExampleSystemTestExtension() {
     override val startYearTick = 19
 
     override suspend fun run() {
-//        val expectedLine = "[IMPORTANT] Simulation Statistics: Farm 0 collected 0 g of harvest."
-//        assert(skipUntilLogType(LogLevel.IMPORTANT, LogType.SIMULATION_STATISTICS) == expectedLine)
-//        listOf("POTATO", "WHEAT", "OAT", "PUMPKIN", "APPLE", "GRAPE", "ALMOND", "CHERRY").forEach { plant ->
-//            assertNextLine("[IMPORTANT] Simulation Statistics: Total amount of $plant harvested: 0 g.")
-//        }
-//        assertNextLine(
-//            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 1700000 g."
-//        )
+        skipUntilString("[IMPORTANT] Farm: Farm 5 starts its actions.")
+
+        assertNextLine(
+            "[DEBUG] Farm: Farm 5 has the following active sowing plans it intends to pursue in this tick: 98"
+        )
+        assertNextLine("[IMPORTANT] Farm Action: Machine 10 performs SOWING on tile 7 for 4 days.")
+        assertNextLine("[IMPORTANT] Farm Sowing: Machine 10 has sowed WHEAT according to sowing plan 98.")
+        assertNextLine("[IMPORTANT] Farm Machine: Machine 10 is finished and returns to the shed at 9.")
+        assertNextLine("[IMPORTANT] Farm: Farm 5 finished its actions.")
+        assertNextLine("[IMPORTANT] Incident: Incident 3 of type CLOUD_CREATION happened and affected tiles 7.")
+
+        assertNextLine(
+            "[DEBUG] Harvest Estimate: Required actions on tile 1 were not performed: HARVESTING."
+        )
+        assertNextLine("[INFO] Harvest Estimate: Harvest estimate on tile 1 changed to 1028850 g of GRAPE.")
+        skipUntilString("[IMPORTANT] Simulation Statistics: Total amount of CHERRY harvested: 0 g.")
+        assertNextLine(
+            "[IMPORTANT] Simulation Statistics: Total harvest estimate still in fields and plantations: 2528850 g."
+        )
     }
 }

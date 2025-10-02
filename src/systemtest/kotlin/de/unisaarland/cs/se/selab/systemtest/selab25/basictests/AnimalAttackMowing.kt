@@ -6,7 +6,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.utils.ExampleSystemTestExte
  * sess
  */
 class AnimalAttackMowing : ExampleSystemTestExtension() {
-    override val name = "Animal attack reseting mowing"
+    override val name = "Animal attack resetting mowing"
     override val description =
         "animal attack on plantation"
 
