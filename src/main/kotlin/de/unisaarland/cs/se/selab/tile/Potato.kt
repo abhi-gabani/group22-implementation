@@ -2,6 +2,11 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
+const val POTATO_SUNLIGHT_OPTIMAL = 130
+const val POTATO_MOISTURE_REQ = 500
+const val POTATO_INITIAL_HARVEST: Long = 1000000
+const val POTATO_BLOOMING_WEEKS_DIFF = 4
+
 /**
  * Represents a potato plant and defines its life cycle,
  * includes all the needed information and functions
@@ -22,10 +27,10 @@ class Potato : FieldPlant(PlantType.POTATO) {
         Month.OCTOBER.firstTick,
         Month.OCTOBER.secondTick
     )
-    override var initialHarvest: Long = C1000000
+    override var initialHarvest: Long = POTATO_INITIAL_HARVEST
     override var harvestPerTile: Long = initialHarvest
-    override var moistureRequired = C500
-    override var sunLightOptimal = C130
+    override var moistureRequired = POTATO_MOISTURE_REQ
+    override var sunLightOptimal = POTATO_SUNLIGHT_OPTIMAL
 
     override fun applyPollinationBonus(tick: Tick) {
         // does not do anything and is not dependent on the Bee Happy incident
@@ -81,7 +86,7 @@ class Potato : FieldPlant(PlantType.POTATO) {
     override fun sowingApplied(tick: Tick) {
         var currentTick = tick.currentTick
         val currentTickClone = tick.currentTick
-        this.bloomingWeeks = listOf(currentTick + C3 + 1)
+        this.bloomingWeeks = listOf(currentTick + POTATO_BLOOMING_WEEKS_DIFF)
         this.lastActionTick[ActionType.SOWING] = currentTick
         val mutableWeedingWeeks: MutableList<Int> = mutableListOf()
         currentTick += 2
