@@ -2,6 +2,9 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
+const val GRAPE_INITIAL_HARVEST: Long = 1200000
+const val GRAPE_MOISTURE_REQ = 250
+const val GRAPE_SUNLIGHT_OPTIMAL = 150
 /**
  * Represents a grape plant and defines its life cycle,
  * includes all the needed information and functions
@@ -24,10 +27,10 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
     override var harvestWeeks: List<Int> = listOf(
         Month.SEPTEMBER.firstTick
     )
-    override var initialHarvest: Long = C1200000
+    override var initialHarvest: Long = GRAPE_INITIAL_HARVEST
     override var harvestPerTile: Long = initialHarvest
-    override var moistureRequired = C250
-    override var sunLightOptimal = C150
+    override var moistureRequired = GRAPE_MOISTURE_REQ
+    override var sunLightOptimal = GRAPE_SUNLIGHT_OPTIMAL
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false

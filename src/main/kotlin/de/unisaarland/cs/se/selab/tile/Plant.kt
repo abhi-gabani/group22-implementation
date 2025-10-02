@@ -32,6 +32,7 @@ const val YEAR = 24
 const val FALLOWTICKS = 4
 const val SUNLIGHT_DAMAGE_DIFF = 25
 const val MOISTURE_DAMAGE_DIFF = 100
+const val MOISTURE_DAMAGE = 50
 const val RESETTICK = 21
 
 /**
@@ -76,7 +77,7 @@ abstract class Plant(val plantType: PlantType) {
             return true
         }
         if (moistureLevel <= moistureRequired - MOISTURE_DAMAGE_DIFF) {
-            harvestPerTile -= C50 * ((moistureRequired - moistureLevel) / C100)
+            harvestPerTile -= MOISTURE_DAMAGE * ((moistureRequired - moistureLevel) / C100)
             if (harvestPerTile < 0) harvestPerTile = 0
             estimateChanged = true
         }

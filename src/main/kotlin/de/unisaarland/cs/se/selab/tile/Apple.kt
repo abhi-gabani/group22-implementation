@@ -2,6 +2,12 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
+const val APPLE_SUNLIGHT_OPTIMAL = 50
+const val APPLE_MOISTURE_REQ = 100
+const val APPLE_INITIAL_HARVEST: Long = 1700000
+
+
+
 /**
  * Represents an apple plant and defines its life cycle,
  * includes all the needed information and functions
@@ -31,10 +37,10 @@ class Apple : PlantationPlant(PlantType.APPLE) {
         Month.SEPTEMBER.secondTick,
         Month.OCTOBER.firstTick
     )
-    override var initialHarvest: Long = C1700000
+    override var initialHarvest: Long = APPLE_INITIAL_HARVEST
     override var harvestPerTile: Long = initialHarvest
-    override var moistureRequired = C100
-    override var sunLightOptimal = C50
+    override var moistureRequired = APPLE_MOISTURE_REQ
+    override var sunLightOptimal = APPLE_SUNLIGHT_OPTIMAL
 
     public override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false

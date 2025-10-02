@@ -4,6 +4,10 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 import kotlin.compareTo
 import kotlin.text.compareTo
 
+const val OAT_SUNLIGHT_OPTIMAL = 90
+const val OAT_MOISTURE_REQ = 300
+const val OAT_INITIAL_HARVEST: Long = 1200000
+
 /**
  * Represents an oat plant and defines its life cycle,
  * includes all the needed information and functions
@@ -19,10 +23,10 @@ class Oat : FieldPlant(PlantType.OAT) {
         Month.AUGUST.firstTick,
         Month.AUGUST.secondTick
     )
-    override var initialHarvest: Long = C1200000
+    override var initialHarvest: Long = OAT_INITIAL_HARVEST
     override var harvestPerTile: Long = initialHarvest
-    override var moistureRequired = C300
-    override var sunLightOptimal = C90
+    override var moistureRequired = OAT_MOISTURE_REQ
+    override var sunLightOptimal = OAT_SUNLIGHT_OPTIMAL
 
     override fun applyPollinationBonus(tick: Tick) {
         // does not do anything and is not dependent on the Bee Happy incident

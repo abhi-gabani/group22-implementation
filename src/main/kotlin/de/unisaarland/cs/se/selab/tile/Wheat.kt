@@ -2,6 +2,10 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
+const val WHEAT_SUNLIGHT_OPTIMAL = 90
+const val WHEAT_MOISTURE_REQ = 450
+const val WHEAT_INITIAL_HARVEST: Long = 1500000
+
 /**
  * Represents a wheat plant and defines its life cycle,
  * includes all the needed information and functions
@@ -19,10 +23,10 @@ class Wheat : FieldPlant(PlantType.WHEAT) {
         Month.JUNE.secondTick,
         Month.JULY.firstTick
     )
-    override var initialHarvest: Long = C1500000
+    override var initialHarvest: Long = WHEAT_INITIAL_HARVEST
     override var harvestPerTile: Long = initialHarvest
-    override var moistureRequired = C450
-    override var sunLightOptimal = C90
+    override var moistureRequired = WHEAT_MOISTURE_REQ
+    override var sunLightOptimal = WHEAT_SUNLIGHT_OPTIMAL
 
     override fun applyPollinationBonus(tick: Tick) {
         // does not do anything and is not dependent on the Bee Happy incident
