@@ -20,7 +20,7 @@ import java.io.StringWriter
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class SimulatorTestUnit {
+class SimulatorUnitTest {
     private lateinit var mockEnvironment: Environment
     private lateinit var mockTile1: PlantationTile
     private lateinit var mockTile2: PlantationTile
@@ -89,7 +89,7 @@ class SimulatorTestUnit {
             logOutput
                 .contains(
                     "[INFO] Soil Moisture: " +
-                            "The soil moisture is below threshold in 1 FIELD and 1 PLANTATION tiles."
+                        "The soil moisture is below threshold in 1 FIELD and 1 PLANTATION tiles."
                 )
         )
     }
