@@ -25,10 +25,10 @@ class FieldTile(
         val simulationTick = tick.simulationTick + FALLOWTICKS
         val currentTick = tick.currentTick + FALLOWTICKS
         val currentYearTick: Int
-        if (tick.currentYearTick + FALLOWTICKS > YEAR) {
-            currentYearTick = tick.currentYearTick + FALLOWTICKS - YEAR
+        currentYearTick = if (tick.currentYearTick + FALLOWTICKS > YEAR) {
+            tick.currentYearTick + FALLOWTICKS - YEAR
         } else {
-            currentYearTick = tick.currentYearTick + FALLOWTICKS
+            tick.currentYearTick + FALLOWTICKS
         }
 
         val tickChanged = Tick(
