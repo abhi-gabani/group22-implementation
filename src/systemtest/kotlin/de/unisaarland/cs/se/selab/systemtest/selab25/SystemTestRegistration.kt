@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.AnimalAttackMowing
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Apple
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPlusDrought
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPlusDrought2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPotato
@@ -39,6 +40,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestingBrocke
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationNeed50Below
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IrrigationSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Jesus
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Jesus1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.KamilaTerraNullus
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineHarvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineReturns
@@ -161,6 +163,8 @@ object SystemTestRegistration {
         testSuite.registerTest(TestingBasicFarmAction())
         testSuite.registerTest(BelongsToSystemTest())
         testSuite.registerTest(HarvestingBrockenMachine())
+        testSuite.registerTest(Apple())
+        testSuite.registerTest(Jesus1())
     }
 
     /**
@@ -226,6 +230,8 @@ object SystemTestRegistration {
         testSuite.registerTest(SowingPlan1())
         testSuite.registerTest(HarvestingBrockenMachine())
         testSuite.registerTest(SowingOrder())
+        testSuite.registerTest(Apple())
+        testSuite.registerTest(Jesus1())
     }
 
     /**
@@ -285,5 +291,7 @@ object SystemTestRegistration {
         testSuite.registerTest(BelongsToSystemTest())
         testSuite.registerTest(HarvestingBrockenMachine())
         testSuite.registerTest(SowingOrder())
+        testSuite.registerTest(Apple())
+        testSuite.registerTest(Jesus1())
     }
 }
