@@ -34,6 +34,10 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FourPlantableTil
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.GrapeLateHarvest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimate1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimateA
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimationEverything10
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimationEverything20
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimationEverything30
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimationEverything50
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestEstimationSystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Harvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Harvesting1
@@ -167,6 +171,10 @@ object SystemTestRegistration {
         testSuite.registerTest(Apple())
         testSuite.registerTest(Jesus1())
         testSuite.registerTest(HarvestEstimationSystemTest1())
+        testSuite.registerTest(HarvestEstimationEverything10())
+        testSuite.registerTest(HarvestEstimationEverything20())
+        testSuite.registerTest(HarvestEstimationEverything30())
+        testSuite.registerTest(HarvestEstimationEverything50())
     }
 
     /**
