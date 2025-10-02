@@ -22,7 +22,7 @@ class Cloud(
     id: Int?,
     var traversedTiles: Int
 ) {
-    private var isDissipated = false
+    var isDissipated = false
 
     /**
      * Every cloud is given a static max id field, While creating a new cloud we pass null as id and the maxid plus
@@ -74,7 +74,7 @@ class Cloud(
     }
 
     /** checks and executes raining and eventual dissipation */
-    private fun rain(environment: Environment) {
+    fun rain(environment: Environment) {
         // only rain if cloud contains more than 5000L (spec) and we are not on a village tile
         if (amount < MIN_RAIN_AMOUNT || (location as? BasicTile)?.type == BasicTileType.VILLAGE) return
 
