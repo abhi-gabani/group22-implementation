@@ -28,7 +28,7 @@ class PumpkinTest {
         }
     }
 
-    // --- SOWING checks ---
+    //  SOWING checks
 
     @Test
     fun `SOWING required at sowing min and up to +2, not beyond`() {
@@ -45,7 +45,7 @@ class PumpkinTest {
         assertFalse(pumpkin.isActionRequired(ActionType.SOWING, plantationTile, tick))
     }
 
-    // --- WEEDING checks ---
+    //  WEEDING checks
 
     @Test
     fun `WEEDING not required before sowing, required on weeding weeks after sowingApplied`() {
@@ -67,7 +67,7 @@ class PumpkinTest {
         assertFalse(pumpkin.isActionRequired(ActionType.WEEDING, plantationTile, tick))
     }
 
-    // --- IRRIGATING checks ---
+    //  IRRIGATING checks
 
     @Test
     fun `IRRIGATING required when moisture below requirement and not at capacity, otherwise not`() {
@@ -90,7 +90,7 @@ class PumpkinTest {
         assertFalse(pumpkin.isActionRequired(ActionType.IRRIGATING, null, tick))
     }
 
-    // --- HARVESTING checks ---
+    //  HARVESTING checks
 
     @Test
     fun `HARVESTING required inside harvest window and up to +2, not beyond`() {
@@ -117,7 +117,7 @@ class PumpkinTest {
         assertEquals(before, pumpkin.harvestPerTile)
     }
 
-    // --- sowingApplied tests ---
+    //  sowingApplied tests
 
     @Test
     fun `sowingApplied records lastActionTick and sets weedingWeeks correctly`() {
