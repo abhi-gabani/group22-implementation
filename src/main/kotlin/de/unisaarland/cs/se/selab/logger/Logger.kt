@@ -25,6 +25,13 @@ class Logger : Logger1() {
     }
 
     /**
+     * Displays the collected statistics at the end of the simulation.
+     */
+    fun displayStatistics() {
+        throw NotImplementedError("Method not implemented yet")
+    }
+
+    /**
      * Logging methods for various events in the simulation.
      */
     fun logFileParsedAndValidated(filePath: String) {

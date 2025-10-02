@@ -2,11 +2,6 @@ package de.unisaarland.cs.se.selab.tile
 
 import de.unisaarland.cs.se.selab.actions.ActionType
 
-const val ALMOND_SUNLIGHT_OPTIMAL = 130
-const val ALMOND_MOISTURE_REQ = 400
-const val ALMOND_INITIAL_HARVEST: Long = 800000
-const val ALMOND_HARVEST_DELAY_DAMAGE: Long = 800000
-
 /**
  * Represents an almond plant and defines its life cycle,
  * includes all the needed information and functions
@@ -33,10 +28,10 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
         Month.SEPTEMBER.secondTick,
         Month.OCTOBER.firstTick
     )
-    override var initialHarvest: Long = ALMOND_INITIAL_HARVEST
+    override var initialHarvest: Long = C800000
     override var harvestPerTile: Long = initialHarvest
-    override var moistureRequired = ALMOND_MOISTURE_REQ
-    override var sunLightOptimal = ALMOND_SUNLIGHT_OPTIMAL
+    override var moistureRequired = C400
+    override var sunLightOptimal = C130
 
     override fun applyHarvestDelayDamage(tick: Tick): Boolean {
         var estimateChanged = false
@@ -46,7 +41,7 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
         val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
         if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
             if (currentTick == harvestWeeks.max()) {
-                this.harvestPerTile = this.harvestPerTile * ALMOND_HARVEST_DELAY_DAMAGE
+                this.harvestPerTile = (this.harvestPerTile * C09).toLong()
                 estimateChanged = true
             }
             if (currentTick == harvestWeeks.max() + 1) {
@@ -65,7 +60,7 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
     override fun harvestInitialize(tick: Tick) {
         val currentTick = tick.currentTick
         if (currentTick == harvestWeeks.max() + 1) {
-            this.harvestPerTile = this.harvestPerTile * ALMOND_HARVEST_DELAY_DAMAGE
+            this.harvestPerTile = (this.harvestPerTile * C09).toLong()
             lastTickHarvestEstimate[-1] = harvestPerTile
         }
         // for harvestMax + 2 and so on the harvest will reset
@@ -90,7 +85,7 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
                 actionRequired = currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 1
             }
             ActionType.IRRIGATING -> {
-                val plant = parentTile.plant
+                val plant = parentTile?.plant
                 if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired &&
                     requireNotNull(parentTile.moisture) != requireNotNull(
                         parentTile.capacity
