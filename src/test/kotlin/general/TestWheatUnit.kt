@@ -24,52 +24,52 @@ class TestWheatUnit {
     }
 
     @Test
-    fun harvest_on_time_healthy_pumpkin () {
+    fun harvest_on_time_healthy_pumpkin() {
         val tick = Tick(Month.JUNE.firstTick, Month.JUNE.secondTick, Month.JUNE.secondTick)
         wheat.applyHarvestDelayDamage(tick)
         assertEquals(wheat.harvestPerTile, INITIAL_HARVEST_WHEAT)
     }
 
     @Test
-    fun harvest_with_delay_healthy_pumpkin_tick_1 () {
+    fun harvest_with_delay_healthy_pumpkin_tick_1() {
         val tick = Tick(Month.JUNE.secondTick, Month.JULY.firstTick, Month.JULY.firstTick)
         wheat.applyHarvestDelayDamage(tick)
         assertEquals(wheat.harvestPerTile, REDUCED_HARVEST_WHEAT)
     }
 
     @Test
-    fun poor_pumpkin () {
+    fun poor_pumpkin() {
         val tick = Tick(Month.JULY.secondTick, Month.AUGUST.firstTick, Month.AUGUST.firstTick)
         wheat.applyHarvestDelayDamage(tick)
         assertEquals(wheat.harvestPerTile, 0)
     }
 
     @Test
-    fun is_action_required_sowing () {
+    fun is_action_required_sowing() {
         val tick = Tick(Month.OCTOBER.firstTick, Month.OCTOBER.secondTick, Month.OCTOBER.secondTick)
         assertEquals(wheat.isActionRequired(ActionType.SOWING, tile, tick), true)
     }
 
     @Test
-    fun is_action_required_sowing_delayed_1 () {
+    fun is_action_required_sowing_delayed_1() {
         val tick = Tick(Month.OCTOBER.secondTick, Month.NOVEMBER.firstTick, Month.NOVEMBER.firstTick)
         assertEquals(wheat.isActionRequired(ActionType.SOWING, tile, tick), true)
     }
 
     @Test
-    fun is_action_required_sowing_delayed_2 () {
+    fun is_action_required_sowing_delayed_2() {
         val tick = Tick(Month.NOVEMBER.firstTick, Month.NOVEMBER.secondTick, Month.NOVEMBER.secondTick)
         assertEquals(wheat.isActionRequired(ActionType.SOWING, tile, tick), true)
     }
 
     @Test
-    fun is_action_required_sowing_too_late () {
+    fun is_action_required_sowing_too_late() {
         val tick = Tick(Month.NOVEMBER.secondTick, Month.DECEMBER.firstTick, Month.DECEMBER.firstTick)
         assertEquals(wheat.isActionRequired(ActionType.SOWING, tile, tick), false)
     }
 
     @Test
-    fun is_action_required_weeding () {
+    fun is_action_required_weeding() {
         val tick = Tick(Month.NOVEMBER.secondTick, Month.DECEMBER.firstTick, Month.DECEMBER.firstTick)
         wheat.weedingWeeks = listOf<Int>(Month.NOVEMBER.secondTick)
         assertEquals(wheat.isActionRequired(ActionType.WEEDING, tile, tick), false)
