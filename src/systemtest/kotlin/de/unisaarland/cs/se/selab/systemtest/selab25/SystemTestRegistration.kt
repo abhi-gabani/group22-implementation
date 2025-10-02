@@ -231,6 +231,7 @@ object SystemTestRegistration {
         testSuite.registerTest(HarvestingBrockenMachine())
         testSuite.registerTest(SowingOrder())
         testSuite.registerTest(Apple())
+        testSuite.registerTest(Jesus1())
     }
 
     /**
@@ -291,5 +292,6 @@ object SystemTestRegistration {
         testSuite.registerTest(HarvestingBrockenMachine())
         testSuite.registerTest(SowingOrder())
         testSuite.registerTest(Apple())
+        testSuite.registerTest(Jesus1())
     }
 }
