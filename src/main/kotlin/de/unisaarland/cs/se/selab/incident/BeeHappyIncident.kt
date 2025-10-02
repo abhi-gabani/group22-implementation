@@ -89,7 +89,7 @@ class BeeHappyIncident(
     override fun tick(e: Environment) {
         if (e.tick.simulationTick == p.tick) {
             val affectedTiles = execute(e)
-            Logger.getInstance().logIncidentTriggered(id, BeeHappyIncident.NAME, affectedTiles)
+            Logger.getInstance().logIncidentTriggered(id, NAME, affectedTiles)
             e.removeIncident(this)
         }
     }
