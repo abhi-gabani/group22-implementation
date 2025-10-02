@@ -5,6 +5,8 @@ import de.unisaarland.cs.se.selab.actions.ActionType
 const val GRAPE_INITIAL_HARVEST: Long = 1200000
 const val GRAPE_MOISTURE_REQ = 250
 const val GRAPE_SUNLIGHT_OPTIMAL = 150
+const val GRAPE_HARVEST_DELAY_DAMAGE = 0.95
+const val GRAPE_MAX_HARVEST_DELAY = 3
 
 /**
  * Represents a grape plant and defines its life cycle,
@@ -42,14 +44,14 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
         val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
         if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
             if (currentTick >= harvestWeeks.max() && currentTick <= harvestWeeks.max() + 2) {
-                this.harvestPerTile = (this.harvestPerTile * C095).toLong()
+                this.harvestPerTile = (this.harvestPerTile * GRAPE_HARVEST_DELAY_DAMAGE).toLong()
                 estimateChanged = true
             }
-            if (currentTick == harvestWeeks.max() + C3) {
+            if (currentTick == harvestWeeks.max() + GRAPE_MAX_HARVEST_DELAY) {
                 this.harvestPerTile = 0
                 estimateChanged = true
             }
-            if (currentTick > harvestWeeks.max() + C3 && currentTick < RESETTICK) {
+            if (currentTick > harvestWeeks.max() + GRAPE_MAX_HARVEST_DELAY && currentTick < RESETTICK) {
                 lastTickHarvestEstimate[-1] = 0
                 harvestPerTile = 0
             }
@@ -61,18 +63,18 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
     override fun harvestInitialize(tick: Tick) {
         val currentTick = tick.currentTick
         if (currentTick == harvestWeeks.max() + 1) {
-            this.harvestPerTile = (this.harvestPerTile * C095).toLong()
+            this.harvestPerTile = (this.harvestPerTile * GRAPE_HARVEST_DELAY_DAMAGE).toLong()
             lastTickHarvestEstimate[-1] = harvestPerTile
         }
         if (currentTick == harvestWeeks.max() + 2) {
-            this.harvestPerTile = (this.harvestPerTile * C095).toLong()
-            this.harvestPerTile = (this.harvestPerTile * C095).toLong()
+            this.harvestPerTile = (this.harvestPerTile * GRAPE_HARVEST_DELAY_DAMAGE).toLong()
+            this.harvestPerTile = (this.harvestPerTile * GRAPE_HARVEST_DELAY_DAMAGE).toLong()
             lastTickHarvestEstimate[-1] = harvestPerTile
         }
         if (currentTick == harvestWeeks.max() + 3) {
-            this.harvestPerTile = (this.harvestPerTile * C095).toLong()
-            this.harvestPerTile = (this.harvestPerTile * C095).toLong()
-            this.harvestPerTile = (this.harvestPerTile * C095).toLong()
+            this.harvestPerTile = (this.harvestPerTile * GRAPE_HARVEST_DELAY_DAMAGE).toLong()
+            this.harvestPerTile = (this.harvestPerTile * GRAPE_HARVEST_DELAY_DAMAGE).toLong()
+            this.harvestPerTile = (this.harvestPerTile * GRAPE_HARVEST_DELAY_DAMAGE).toLong()
             lastTickHarvestEstimate[-1] = harvestPerTile
         }
         if (currentTick > harvestWeeks.max() + 3 && currentTick < Month.NOVEMBER.firstTick) {
@@ -96,7 +98,8 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
                 actionRequired = mowingWeeks.contains(currentTick)
             }
             ActionType.HARVESTING -> {
-                actionRequired = currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + C3
+                actionRequired = currentTick >= harvestWeeks.min() &&
+                    currentTick <= harvestWeeks.max() + GRAPE_MAX_HARVEST_DELAY
             }
             ActionType.IRRIGATING -> {
                 val plant = parentTile?.plant
@@ -122,7 +125,7 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
             // if we didn't do cutting this tick even though we had to
             val condition = lastMow == null || currentTick != lastMow
             if (condition) {
-                this.harvestPerTile = (this.harvestPerTile * C09).toLong() // apply 10% damage
+                this.harvestPerTile = (this.harvestPerTile * MOWING_DELAY_DAMAGE).toLong() // apply 10% damage
                 estimateChanged = true
             }
         }
