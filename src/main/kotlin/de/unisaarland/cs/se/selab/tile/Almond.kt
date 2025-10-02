@@ -46,7 +46,7 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
         val lastHarvestAppliedTick = lastActionTick[ActionType.HARVESTING]
         if (lastHarvestAppliedTick == null || lastHarvestAppliedTick < harvestWeeks.min()) {
             if (currentTick == harvestWeeks.max()) {
-                this.harvestPerTile = (this.harvestPerTile * ALMOND_HARVEST_DELAY_DAMAGE).toLong()
+                this.harvestPerTile = this.harvestPerTile * ALMOND_HARVEST_DELAY_DAMAGE
                 estimateChanged = true
             }
             if (currentTick == harvestWeeks.max() + 1) {
@@ -65,7 +65,7 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
     override fun harvestInitialize(tick: Tick) {
         val currentTick = tick.currentTick
         if (currentTick == harvestWeeks.max() + 1) {
-            this.harvestPerTile = (this.harvestPerTile * ALMOND_HARVEST_DELAY_DAMAGE).toLong()
+            this.harvestPerTile = this.harvestPerTile * ALMOND_HARVEST_DELAY_DAMAGE
             lastTickHarvestEstimate[-1] = harvestPerTile
         }
         // for harvestMax + 2 and so on the harvest will reset
@@ -90,7 +90,7 @@ class Almond : PlantationPlant(PlantType.ALMOND) {
                 actionRequired = currentTick >= harvestWeeks.min() && currentTick <= harvestWeeks.max() + 1
             }
             ActionType.IRRIGATING -> {
-                val plant = parentTile?.plant
+                val plant = parentTile.plant
                 if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired &&
                     requireNotNull(parentTile.moisture) != requireNotNull(
                         parentTile.capacity

@@ -71,13 +71,13 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
             this.harvestPerTile = (this.harvestPerTile * GRAPE_HARVEST_DELAY_DAMAGE).toLong()
             lastTickHarvestEstimate[-1] = harvestPerTile
         }
-        if (currentTick == harvestWeeks.max() + 3) {
+        if (currentTick == harvestWeeks.max() + GRAPE_MAX_HARVEST_DELAY) {
             this.harvestPerTile = (this.harvestPerTile * GRAPE_HARVEST_DELAY_DAMAGE).toLong()
             this.harvestPerTile = (this.harvestPerTile * GRAPE_HARVEST_DELAY_DAMAGE).toLong()
             this.harvestPerTile = (this.harvestPerTile * GRAPE_HARVEST_DELAY_DAMAGE).toLong()
             lastTickHarvestEstimate[-1] = harvestPerTile
         }
-        if (currentTick > harvestWeeks.max() + 3 && currentTick < Month.NOVEMBER.firstTick) {
+        if (currentTick > harvestWeeks.max() + GRAPE_MAX_HARVEST_DELAY && currentTick < Month.NOVEMBER.firstTick) {
             this.harvestPerTile = 0
             lastTickHarvestEstimate[-1] = harvestPerTile
         }
@@ -102,7 +102,7 @@ class Grape : PlantationPlant(PlantType.GRAPE) {
                     currentTick <= harvestWeeks.max() + GRAPE_MAX_HARVEST_DELAY
             }
             ActionType.IRRIGATING -> {
-                val plant = parentTile?.plant
+                val plant = parentTile.plant
                 if (plant != null && requireNotNull(parentTile.moisture) < plant.moistureRequired &&
                     requireNotNull(parentTile.moisture) != requireNotNull(
                         parentTile.capacity
