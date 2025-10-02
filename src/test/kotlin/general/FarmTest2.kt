@@ -18,7 +18,7 @@ import org.mockito.kotlin.whenever
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class TestFarm {
+class FarmTest2 {
 
     private lateinit var farm: Farm
     private lateinit var tile1: FieldTile
