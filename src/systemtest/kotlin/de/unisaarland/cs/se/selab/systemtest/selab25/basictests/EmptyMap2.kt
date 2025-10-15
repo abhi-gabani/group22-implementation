@@ -20,6 +20,6 @@ class EmptyMap2 : ExampleSystemTestExtension() {
     override val startYearTick = 13
 
     override suspend fun run() {
-        assertNextLine("[IMPORTANT] Initialization Info: empty.json is invalid.")
+        assertNextLine("[IMPORTANT] Initialization Info: empty2.json is invalid.")
     }
 }
