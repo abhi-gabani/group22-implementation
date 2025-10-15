@@ -2,14 +2,11 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.AnimalAttackMowing
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Apple
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPlusDrought
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPlusDrought2
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPotato
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPotato1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappySystemTest4WithoutPlant
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BelongsToSystemTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BrokenMachineIncident
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BrokenMachineIncident2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionIncident
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CityExpansionSameTile
@@ -17,14 +14,12 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudAfterDrough
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudID
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DetachedMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DisconnectedMapIrrigation
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DontGoOverSomeOnesFarm
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EmptyMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EmptyMap2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Everything
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.EverythingRest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap1
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmToMap3
@@ -67,7 +62,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.Scenario3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingCloudSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingOrder
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlan1
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlanGappedMap
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TestHarvestEstimationMika
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TestingBasicFarmAction
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.TwoCuttings
